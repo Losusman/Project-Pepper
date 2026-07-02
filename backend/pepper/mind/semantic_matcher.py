@@ -184,10 +184,11 @@ def _read_key(path, attempts=4):
     raise RuntimeError("could not read key file (OneDrive may not have rehydrated): %s" % path)
 
 
-def from_openai(principles, key_path, *, model="text-embedding-3-small",
-                base_url="https://api.openai.com/v1", threshold=0.30, margin=0.03, vector_cache=None):
-    """Build a SemanticMatcher backed by OpenAI embeddings, reading the key from a file at
-    call time (never logged). This is the live-pipeline wiring point for real semantics."""
-    emb = OpenAIEmbedder(_read_key(key_path), model=model, base_url=base_url)
+def from_openai(principles, key_path=None, *, model="text-embedding-3-small",
+                base_url="https://api.openai.com/v1", threshold=0.30, margin=0.03,
+                vector_cache=None, api_key=None):
+    """Build a SemanticMatcher backed by OpenAI embeddings. The key comes from `api_key`
+    (e.g. the DPAPI-encrypted store) or is read from a file at call time (never logged)."""
+    emb = OpenAIEmbedder(api_key or _read_key(key_path), model=model, base_url=base_url)
     return SemanticMatcher(principles, embedder=emb, threshold=threshold, margin=margin, vector_cache=vector_cache)
 

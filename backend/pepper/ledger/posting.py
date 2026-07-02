@@ -1,22 +1,112 @@
-"""Posting engine (skeleton) — Layer 3, the Ledger.
+"""The ChainedLedger — the production posting engine. IMPLEMENTED.
 
-Turns a resolved rule + a transaction amount into a BALANCED journal entry
-(header + lines). This is deterministic execution of the Mind's posting template:
+The skeleton's rule was "no posting ever happens without a rule_id (enforced upstream)".
+This is that rule, enforced CRYPTOGRAPHICALLY and at the point of posting:
 
-  1. compute the VAT split for the rule's treatment (vat.py),
-  2. for each template line, compute its amount from `basis` and resolve its
-     account_role -> account (mesh),
-  3. write journal_entries (header) + journal_lines (>=2 legs),
-  4. if the rule has a schedule, create the schedule + pending legs (schedules.py),
-  5. assert balance (balance_check.py) BEFORE commit.
+  * every journal entry must carry a DECISION ID (`begin(did)` before posting) —
+    an unattributed `post()` RAISES. The books physically refuse anonymous entries.
+  * the journal itself is an HMAC hash chain (like the decision log): edit any past
+    entry and the chain breaks; without the root key the chain cannot be recomputed.
+  * `verify_books()` is the COMPLETENESS invariant: both chains intact, every journal
+    entry's decision id exists in the decision log, and each decision's recorded lines
+    equal the lines actually posted. No entry without a decision; no decision that lies
+    about its entry.
 
-No posting ever happens without a rule_id (enforced upstream by the gate).
+The ledger stays event-sourced: books/journal.jsonl replays into balances on startup.
 """
+import json
+import os
+from decimal import Decimal
+
+from . import double_entry as de
+from ..governance import audit_log as al
 
 
-def post_from_rule(tenant_id, rule, txn) -> str:
-    """Create a balanced journal entry (and any schedule) for a transaction.
+class ChainedLedger(de.Ledger):
+    def __init__(self, coa, path, secret=None):
+        super().__init__(coa)
+        self.path = path
+        self.secret = secret
+        self.head = al.GENESIS
+        self._did = None
+        self._captured = {}
+        self._loading = True
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if line:
+                        r = json.loads(line)
+                        super().post(r["date"], r["narrative"],
+                                     *[(a, Decimal(x), s) for a, x, s in r["lines"]])
+                        self.head = r.get("hash", self.head)
+        self._loading = False
 
-    Returns the new journal_entry id. Raises if the entry does not balance.
-    """
-    raise NotImplementedError("skeleton: posting not implemented yet")
+    def begin(self, did):
+        """Open a decision context — every subsequent post is attributed to it."""
+        self._did = did
+
+    def take(self, did):
+        """The lines actually posted under a decision id (for the decision record)."""
+        return self._captured.pop(did, [])
+
+    def post(self, when, narrative, *lines):
+        if self._loading:
+            return super().post(when, narrative, *lines)
+        if not self._did:
+            raise PermissionError(
+                "UNATTRIBUTED POSTING REFUSED — call begin(decision_id) first; "
+                "no journal entry may exist without a decision record")
+        out = super().post(when, narrative, *lines)
+        rec = {"date": str(when), "narrative": narrative,
+               "lines": [[a, str(x), s] for a, x, s in lines],
+               "did": self._did, "alg": "hmac-sha256" if self.secret else "sha256",
+               "prev": self.head}
+        rec["hash"] = al.chain_hash(rec, self.head, self.secret)
+        self.head = rec["hash"]
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        self._captured.setdefault(self._did, []).extend(rec["lines"])
+        return out
+
+
+def verify_books(journal_path, decisions_path, secret=None):
+    """The completeness invariant. Returns (ok, detail)."""
+    # 1. journal chain
+    prev, journal_by_did = al.GENESIS, {}
+    if os.path.exists(journal_path):
+        with open(journal_path, encoding="utf-8") as fh:
+            for i, line in enumerate(fh):
+                line = line.strip()
+                if not line:
+                    continue
+                r = json.loads(line)
+                if "hash" not in r:
+                    return False, "journal entry %d is unchained (legacy record)" % i
+                want = al.chain_hash(r, prev, secret)
+                if r.get("prev") != prev or want is None or want != r["hash"]:
+                    return False, "journal chain broken at entry %d" % i
+                prev = r["hash"]
+                journal_by_did.setdefault(r.get("did"), []).extend(r["lines"])
+    # 2. decision chain
+    log = al.DecisionLog(decisions_path, secret=secret)
+    ok, n, bad = log.verify()
+    if not ok:
+        return False, "decision chain broken at record %s" % bad
+    # 3. cross-tie: every entry has a decision; every decision's journal matches reality
+    decision_dids = {}
+    for rec in log.records() or []:
+        if rec.get("decision_id"):
+            decision_dids[rec["decision_id"]] = rec.get("journal", [])
+    orphans = [d for d in journal_by_did if d not in decision_dids]
+    if None in journal_by_did:
+        return False, "journal contains unattributed entries"
+    if orphans:
+        return False, "journal entries with no decision record: %s" % orphans[:3]
+    for did, recorded in decision_dids.items():
+        actual = journal_by_did.get(did, [])
+        if sorted(map(tuple, recorded)) != sorted(map(tuple, actual)):
+            return False, "decision %s journal does not match posted lines" % did
+    return True, "%d entries / %d decisions, chains intact, 1:1 complete" % (
+        sum(len(v) for v in journal_by_did.values()), n)

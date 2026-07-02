@@ -8,8 +8,11 @@
     py backend/pepper/main.py audit [outdir]                    hash-chained evidence pack
     py backend/pepper/main.py frontview                         writes frontview.html
     py backend/pepper/main.py answer <counterparty> k=v ...     answer a halt (user evidence)
+    py backend/pepper/main.py secure-keys                       encrypt API keys (DPAPI store)
 
 State persists under the_mind/ and books/ — every run continues the same books.
+The journal + decision log are HMAC hash chains; close SEALS the books and anchors the
+seal externally (git + RFC 3161 timestamp token in seals/).
 """
 import json
 import os
@@ -107,6 +110,8 @@ def main(argv):
         print("closed as of %s — %d schedule legs posted" % (r["as_of"], r["legs_posted"]))
         for name, ok, detail in r["checks"]:
             print("  %-46s %s  (%s)" % (name, "OK" if ok else "FAIL", detail))
+        print("  SEAL %s | RFC3161: %s | git: %s" % (r["seal"], r["tsa"],
+              (r["git"] or {}).get("sha") if r["git"] else "n/a"))
     elif cmd == "statements":
         print(p.statements(args[0] if args else None))
     elif cmd == "verify":
@@ -115,9 +120,15 @@ def main(argv):
     elif cmd == "status":
         s = p.snapshot()
         for k in ("journal_entries", "processed_bank_lines", "learner_events", "learner_vendors",
-                  "decision_records", "chain_intact", "knowledge_pack", "semantic", "deferred"):
+                  "decision_records", "chain_intact", "knowledge_pack", "semantic",
+                  "secret_storage", "seals", "last_seal_token", "deferred"):
             print("  %-22s %s" % (k, s[k]))
         print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
+    elif cmd == "secure-keys":
+        from backend.pepper.governance import crypto
+        names = crypto.secure_keys(ROOT)
+        print("encrypted into .pepper.keys (DPAPI): %s" % ", ".join(names))
+        print("the plaintext .txt files were left untouched — delete them yourself once happy")
     elif cmd == "audit":
         print("evidence pack -> %s" % p.audit_pack(args[0] if args else None))
     elif cmd == "frontview":

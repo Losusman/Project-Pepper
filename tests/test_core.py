@@ -20,9 +20,11 @@ from backend.pepper.ledger import double_entry as de           # noqa: E402
 from backend.pepper.ledger import subledger as sl              # noqa: E402
 from backend.pepper.ledger import schedules as sch             # noqa: E402
 from backend.pepper.ledger import presentation as pr           # noqa: E402
+from backend.pepper.ledger import posting                      # noqa: E402
 from backend.pepper.mind import prepayment as pp               # noqa: E402
 from backend.pepper.cognitive import kernel as ck              # noqa: E402
 from backend.pepper.governance import audit_log as al          # noqa: E402
+from backend.pepper.governance import crypto                   # noqa: E402
 
 D = lambda x: Decimal(str(x))
 F = ck.F
@@ -165,9 +167,61 @@ def t_presentation_reconciles():
     assert m_op == s_op == D(2770), "management and statutory views must reconcile"
 
 
+def t_hmac_chain_needs_the_key():
+    tmp = os.path.join(tempfile.mkdtemp(), "dec.jsonl")
+    log = al.DecisionLog(tmp, secret=b"root-key-1")
+    for i in range(3):
+        log.append({"ref": "t%d" % i, "route": "expense"})
+    ok, n, _ = al.DecisionLog(tmp, secret=b"root-key-1").verify()
+    assert ok and n == 3
+    ok, _, bad = al.DecisionLog(tmp, secret=b"WRONG-KEY").verify()
+    assert not ok and bad == 0, "an HMAC chain must not verify under a different key"
+    ok, _, _ = al.DecisionLog(tmp, secret=None).verify()
+    assert not ok, "keyed records are unverifiable (hence unforgeable) without the key"
+
+
+def t_chained_ledger_refuses_and_detects():
+    d = tempfile.mkdtemp()
+    jpath, dpath = os.path.join(d, "journal.jsonl"), os.path.join(d, "decisions.jsonl")
+    secret = b"root-key-1"
+    led = posting.ChainedLedger({"Bank": "asset", "PPE": "asset"}, jpath, secret=secret)
+    log = al.DecisionLog(dpath, secret=secret)
+    try:
+        led.post("2026-01-01", "anon", ("PPE", D(100), "dr"), ("Bank", D(100), "cr"))
+        assert False, "unattributed posting was accepted"
+    except PermissionError:
+        pass
+    led.begin("did1")
+    led.post("2026-01-01", "macbook", ("PPE", D(2099), "dr"), ("Bank", D(2099), "cr"))
+    log.append({"decision_id": "did1", "route": "capitalise", "journal": led.take("did1")})
+    ok, detail = posting.verify_books(jpath, dpath, secret)
+    assert ok, detail
+    led.begin("did-rogue")                                        # entry with no decision
+    led.post("2026-01-02", "rogue", ("PPE", D(1), "dr"), ("Bank", D(1), "cr"))
+    ok, detail = posting.verify_books(jpath, dpath, secret)
+    assert not ok and "no decision" in detail, "completeness must catch unrecorded entries"
+    with open(jpath, encoding="utf-8") as fh:                     # tamper with an amount
+        lines = fh.readlines()
+    lines[0] = lines[0].replace("2099", "1099")
+    with open(jpath, "w", encoding="utf-8") as fh:
+        fh.writelines(lines)
+    ok, detail = posting.verify_books(jpath, dpath, secret)
+    assert not ok and "chain broken" in detail, "journal tampering must break the chain"
+
+
+def t_dpapi_roundtrip():
+    if not crypto.dpapi_available():
+        print("        (skipped: DPAPI is Windows-only)")
+        return
+    secret = b"the pepper root key"
+    blob = crypto.encrypt(secret)
+    assert blob != secret and crypto.decrypt(blob) == secret
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
-         t_decision_chain_tamper_evident, t_presentation_reconciles]
+         t_decision_chain_tamper_evident, t_presentation_reconciles,
+         t_hmac_chain_needs_the_key, t_chained_ledger_refuses_and_detects, t_dpapi_roundtrip]
 
 if __name__ == "__main__":
     failed = 0

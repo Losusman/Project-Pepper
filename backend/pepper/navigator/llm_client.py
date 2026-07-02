@@ -36,8 +36,8 @@ def _read_key(key_path, attempts=4):
 
 
 class DeepSeekClient:
-    def __init__(self, key_path, model="deepseek-chat"):
-        self._key = _read_key(key_path)
+    def __init__(self, key_path=None, model="deepseek-chat", api_key=None):
+        self._key = api_key or _read_key(key_path)      # api_key: from the encrypted store
         self.model = model
         self.calls = 0
         self.tokens_in = 0

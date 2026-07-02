@@ -12,7 +12,7 @@
   "due_date": "2026-02-01",
   "status": "CLOSED",
   "inception_type": "INVOICE",
-  "item_id": "475b0efc9a9b",
+  "item_id": "a220fba21f76",
   "settlement_history": [
    {
     "bank_id": "e40526fa128f",
@@ -34,7 +34,7 @@
   "due_date": "2026-03-10",
   "status": "OPEN",
   "inception_type": "INVOICE",
-  "item_id": "4e439cc1a8bb",
+  "item_id": "73cdd4cf53a6",
   "settlement_history": []
  },
  {
@@ -50,7 +50,7 @@
   "due_date": "2026-01-06",
   "status": "GHOST",
   "inception_type": "BANK_INFERRED",
-  "item_id": "62a998854036",
+  "item_id": "2c80258e6d05",
   "settlement_history": [
    {
     "bank_id": "cf32646f9b10",
@@ -72,7 +72,7 @@
   "due_date": "2026-01-07",
   "status": "GHOST",
   "inception_type": "BANK_INFERRED",
-  "item_id": "44618f8eee61",
+  "item_id": "428ed5c83ae3",
   "settlement_history": [
    {
     "bank_id": "1556e8d20ea3",
@@ -94,7 +94,7 @@
   "due_date": "2026-01-09",
   "status": "GHOST",
   "inception_type": "BANK_INFERRED",
-  "item_id": "66f161129cdd",
+  "item_id": "60ad4f9b87fa",
   "settlement_history": [
    {
     "bank_id": "cf25160502f8",
@@ -116,7 +116,7 @@
   "due_date": "2026-01-10",
   "status": "GHOST",
   "inception_type": "BANK_INFERRED",
-  "item_id": "123ff9f819f7",
+  "item_id": "6df83d811cfb",
   "settlement_history": [
    {
     "bank_id": "19e67d05f8cf",
@@ -138,7 +138,7 @@
   "due_date": "2026-01-12",
   "status": "GHOST",
   "inception_type": "BANK_INFERRED",
-  "item_id": "5c09138a01fc",
+  "item_id": "ae5f5c41d557",
   "settlement_history": [
    {
     "bank_id": "b6ead5b273c6",
@@ -160,7 +160,7 @@
   "due_date": "2026-01-14",
   "status": "GHOST",
   "inception_type": "BANK_INFERRED",
-  "item_id": "58d7c832dc68",
+  "item_id": "d3f60c1194b1",
   "settlement_history": [
    {
     "bank_id": "8c29c80e7fe1",

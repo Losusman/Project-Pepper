@@ -3,23 +3,23 @@
   "vendor_key": "aws",
   "canonical": "AWS",
   "signatures": {
-   "aws": 2
+   "aws": 3
   },
   "tokens": {
-   "aws": 2
+   "aws": 3
   },
   "facts": {
    "business_type": {
-    "cloud services": 2
+    "cloud services": 3
    },
    "is_platform": {
-    "False": 2
+    "False": 3
    },
    "sells": {
-    "[\"cloud computing\", \"storage\", \"database\"]": 2
+    "[\"cloud computing\", \"storage\", \"database\"]": 3
    }
   },
-  "samples": 2,
+  "samples": 3,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -27,23 +27,23 @@
   "vendor_key": "xero",
   "canonical": "Xero",
   "signatures": {
-   "xero": 2
+   "xero": 3
   },
   "tokens": {
-   "xero": 2
+   "xero": 3
   },
   "facts": {
    "business_type": {
-    "SaaS": 2
+    "SaaS": 3
    },
    "is_platform": {
-    "False": 2
+    "False": 3
    },
    "sells": {
-    "[\"accounting software\"]": 2
+    "[\"accounting software\"]": 3
    }
   },
-  "samples": 2,
+  "samples": 3,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -77,23 +77,23 @@
   "vendor_key": "dpd",
   "canonical": "DPD",
   "signatures": {
-   "dpd": 2
+   "dpd": 3
   },
   "tokens": {
-   "dpd": 2
+   "dpd": 3
   },
   "facts": {
    "business_type": {
-    "parcel delivery": 2
+    "parcel delivery": 3
    },
    "is_platform": {
-    "False": 2
+    "False": 3
    },
    "sells": {
-    "[\"delivery services\"]": 2
+    "[\"delivery services\"]": 3
    }
   },
-  "samples": 2,
+  "samples": 3,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -101,24 +101,24 @@
   "vendor_key": "apple",
   "canonical": "Apple",
   "signatures": {
-   "apple store": 2
+   "apple store": 3
   },
   "tokens": {
-   "apple": 2,
-   "store": 2
+   "apple": 3,
+   "store": 3
   },
   "facts": {
    "business_type": {
-    "retailer": 2
+    "retailer": 3
    },
    "is_platform": {
-    "False": 2
+    "False": 3
    },
    "sells": {
-    "[\"electronics\", \"software\", \"accessories\"]": 2
+    "[\"electronics\", \"software\", \"accessories\"]": 3
    }
   },
-  "samples": 2,
+  "samples": 3,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -126,21 +126,21 @@
   "vendor_key": "zyx_analytics",
   "canonical": "ZYX Analytics Ltd",
   "signatures": {
-   "zyx analytics": 2
+   "zyx analytics": 3
   },
   "tokens": {
-   "zyx": 2,
-   "analytics": 2
+   "zyx": 3,
+   "analytics": 3
   },
   "facts": {
    "business_type": {
-    "Analytics": 2
+    "Analytics": 3
    },
    "sells": {
-    "[\"Data analytics services\", \"Business intelligence solutions\"]": 2
+    "[\"Data analytics services\", \"Business intelligence solutions\"]": 3
    }
   },
-  "samples": 2,
+  "samples": 3,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -148,21 +148,21 @@
   "vendor_key": "northwind_agency",
   "canonical": "Northwind Agency",
   "signatures": {
-   "northwind agency": 2
+   "northwind agency": 3
   },
   "tokens": {
-   "northwind": 2,
-   "agency": 2
+   "northwind": 3,
+   "agency": 3
   },
   "facts": {
    "business_type": {
-    "agency": 2
+    "agency": 3
    },
    "sells": {
-    "[\"marketing services\", \"advertising\", \"branding\"]": 2
+    "[\"marketing services\", \"advertising\", \"branding\"]": 3
    }
   },
-  "samples": 2,
+  "samples": 3,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -170,24 +170,24 @@
   "vendor_key": "microsoft",
   "canonical": "Microsoft",
   "signatures": {
-   "microsoft annual": 1
+   "microsoft annual": 2
   },
   "tokens": {
-   "microsoft": 1,
-   "annual": 1
+   "microsoft": 2,
+   "annual": 2
   },
   "facts": {
    "business_type": {
-    "software": 1
+    "software": 2
    },
    "is_platform": {
-    "False": 1
+    "False": 2
    },
    "sells": {
-    "[\"software\", \"cloud services\", \"hardware\"]": 1
+    "[\"software\", \"cloud services\", \"hardware\"]": 2
    }
   },
-  "samples": 1,
+  "samples": 2,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -195,20 +195,20 @@
   "vendor_key": "landlord",
   "canonical": "Landlord Ltd",
   "signatures": {
-   "landlord": 1
+   "landlord": 2
   },
   "tokens": {
-   "landlord": 1
+   "landlord": 2
   },
   "facts": {
    "business_type": {
-    "real estate": 1
+    "real estate": 2
    },
    "sells": {
-    "[\"property rental\", \"property management\"]": 1
+    "[\"property rental\", \"property management\"]": 2
    }
   },
-  "samples": 1,
+  "samples": 2,
   "shadow_seen": 0,
   "shadow_agreed": 0
  }

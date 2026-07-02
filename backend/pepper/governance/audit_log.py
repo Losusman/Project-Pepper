@@ -2,12 +2,21 @@
 
 Each record captures WHAT was decided and WHY: the facts (with evidence), the route,
 the IFRS paragraph, the standards that declined (negative reasoning), the knowledge-pack
-version that was in force, and the journal lines. Each record includes the hash of the
-previous record, so the whole history is TAMPER-EVIDENT: change one byte of one past
-decision and `verify()` pinpoints the break. This is the audit-proof trail — and the
-replay key: facts + rule version -> the same decision, years later.
+version in force, and the journal lines. Each record includes the hash of the previous
+record, so the history is TAMPER-EVIDENT: change one byte and `verify()` pinpoints the
+exact break.
+
+KEYED CHAINS: when a secret is supplied, record hashes are HMAC-SHA256 under the Pepper
+root key (governance.crypto). A plain hash chain can be silently REWRITTEN from the edit
+point forward by anyone holding the file; an HMAC chain cannot be recomputed without the
+key. Records are tagged with their algorithm, so legacy sha256 records still verify and
+a log can upgrade mid-stream.
+
+`full_digest(record)` returns the full 32-byte SHA-256 of a record's chained body —
+secret-INDEPENDENT, so an RFC 3161 timestamp token on it is publicly verifiable.
 """
 import hashlib
+import hmac as hmac_mod
 import json
 import os
 
@@ -28,9 +37,32 @@ def knowledge_pack_version(principles_root):
     return h.hexdigest()[:12]
 
 
+def _body(record):
+    return json.dumps({k: v for k, v in record.items() if k not in ("hash", "prev")},
+                      sort_keys=True, default=str)
+
+
+def chain_hash(record, prev, secret=None):
+    """The chained hash of a record: HMAC-SHA256 under the root key when the record is
+    keyed, plain SHA-256 for legacy records."""
+    msg = (prev + _body(record)).encode()
+    if record.get("alg") == "hmac-sha256":
+        if not secret:
+            return None                                   # unverifiable without the key
+        return hmac_mod.new(secret, msg, hashlib.sha256).hexdigest()[:16]
+    return hashlib.sha256(msg).hexdigest()[:16]
+
+
+def full_digest(record):
+    """Full 32-byte SHA-256 over (prev + body) — secret-independent, for external
+    anchoring (RFC 3161 / OpenTimestamps): anyone with the file can re-derive it."""
+    return hashlib.sha256((record.get("prev", GENESIS) + _body(record)).encode()).digest()
+
+
 class DecisionLog:
-    def __init__(self, path):
+    def __init__(self, path, secret=None):
         self.path = path
+        self.secret = secret
         self._last = GENESIS
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
@@ -39,36 +71,33 @@ class DecisionLog:
                     if line:
                         self._last = json.loads(line).get("hash", self._last)
 
-    @staticmethod
-    def _hash(record, prev):
-        body = json.dumps({k: v for k, v in record.items() if k not in ("hash", "prev")},
-                          sort_keys=True, default=str)
-        return hashlib.sha256((prev + body).encode()).hexdigest()[:16]
-
     def append(self, record):
-        """record: {ts, ref, route, standard, paragraph, facts?, rejections?, journal?, pack}."""
         rec = dict(record)
+        rec["alg"] = "hmac-sha256" if self.secret else "sha256"
         rec["prev"] = self._last
-        rec["hash"] = self._hash(rec, self._last)
+        rec["hash"] = chain_hash(rec, self._last, self.secret)
         self._last = rec["hash"]
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
         with open(self.path, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, default=str) + "\n")
         return rec
 
+    def records(self):
+        if not os.path.exists(self.path):
+            return
+        with open(self.path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line:
+                    yield json.loads(line)
+
     def verify(self):
         """Walk the chain. Returns (ok, count, first_bad_index_or_None)."""
         prev, n = GENESIS, 0
-        if not os.path.exists(self.path):
-            return True, 0, None
-        with open(self.path, encoding="utf-8") as fh:
-            for i, line in enumerate(fh):
-                line = line.strip()
-                if not line:
-                    continue
-                rec = json.loads(line)
-                if rec.get("prev") != prev or self._hash(rec, prev) != rec.get("hash"):
-                    return False, n, i
-                prev = rec["hash"]
-                n += 1
+        for i, rec in enumerate(self.records() or []):
+            want = chain_hash(rec, prev, self.secret)
+            if rec.get("prev") != prev or want is None or want != rec.get("hash"):
+                return False, n, i
+            prev = rec["hash"]
+            n += 1
         return True, n, None

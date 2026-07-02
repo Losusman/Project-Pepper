@@ -3,28 +3,32 @@
     invoices  -> Path 1: open payables (accrual)
     bank feed -> dedupe -> resolve vendor -> learner capture -> kernel shadow
               -> settle open payable | IAS 16 capitalise | prepayment | expense (ghost)
-    close     -> Temporal Register tick (releases + depreciation) -> INVARIANTS -> statements
+    close     -> Temporal Register tick -> INVARIANTS -> SEAL -> ANCHOR (git + RFC 3161)
 
-Everything runs on PERSISTENT state (the_mind/ + books/), so the predictive learner's
-Day-0 capture, the vendor mesh, the subledger and the books accumulate across runs.
-Every decision writes a hash-chained Decision Record (facts, route, IFRS paragraph,
-negative reasoning, knowledge-pack version). The current classifier remains the
-authoritative decision-maker; the cognitive kernel runs in SHADOW on every purchase
-(kernel_authoritative stays False until shadow agreement earns the switch).
+SEALED BOOKS: the journal and the decision log are both HMAC hash chains under the Pepper
+root key (DPAPI-protected). Every journal entry must carry a decision id — the ledger
+REFUSES unattributed postings — and `verify_books` asserts the 1:1 cross-tie, so there is
+no entry without a decision and no decision that lies about its entry. Each close writes a
+SEAL record and anchors it externally (git commit/push + an RFC 3161 timestamp token from
+a public TSA — only a 32-byte hash ever leaves the machine).
+
+The current classifier remains the authoritative decision-maker; the cognitive kernel runs
+in SHADOW on every purchase (kernel_authoritative stays False until agreement earns it).
 """
 import csv
 import hashlib
 import json
 import os
+import uuid
 from datetime import date, datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 
-from ..ledger import double_entry as de
 from ..ledger import subledger as sl
 from ..ledger import expense_engine as ee
 from ..ledger import schedules as sch
 from ..ledger import presentation as pr
 from ..ledger import ias1
+from ..ledger import posting
 from ..mind import cost_classifier as cc
 from ..mind import principle_memory as pm
 from ..mind import prepayment as pp
@@ -34,6 +38,8 @@ from ..navigator import llm_client as llm
 from ..navigator import predictive_learner as pl
 from ..cognitive import kernel as ck
 from ..governance import audit_log as al
+from ..governance import anchor
+from ..governance import crypto
 
 ZERO = Decimal("0.00")
 
@@ -62,41 +68,14 @@ def money(x):
     return Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
-class PersistentLedger(de.Ledger):
-    """The double-entry ledger, event-sourced: every posted entry appends to
-    books/journal.jsonl; on startup the journal replays into balances. The journal file
-    IS the books — replayable, diffable, committable."""
-
-    def __init__(self, coa, path):
-        super().__init__(coa)
-        self.path = path
-        self._loading = True
-        if os.path.exists(path):
-            with open(path, encoding="utf-8") as fh:
-                for line in fh:
-                    line = line.strip()
-                    if line:
-                        r = json.loads(line)
-                        super().post(r["date"], r["narrative"],
-                                     *[(a, Decimal(x), s) for a, x, s in r["lines"]])
-        self._loading = False
-
-    def post(self, when, narrative, *lines):
-        out = super().post(when, narrative, *lines)
-        if not self._loading:
-            os.makedirs(os.path.dirname(self.path), exist_ok=True)
-            with open(self.path, "a", encoding="utf-8") as fh:
-                fh.write(json.dumps({"date": str(when), "narrative": narrative,
-                                     "lines": [(a, str(x), s) for a, x, s in lines]}) + "\n")
-        return out
-
-
 class Pepper:
     def __init__(self, root, use_llm=True):
         self.root = root
         tm, bk = os.path.join(root, "the_mind"), os.path.join(root, "books")
         os.makedirs(bk, exist_ok=True)
-        self.ledger = PersistentLedger(COA, os.path.join(bk, "journal.jsonl"))
+        self.secret = crypto.get_secret(root)
+        self.ledger = posting.ChainedLedger(COA, os.path.join(bk, "journal.jsonl"),
+                                            secret=self.secret)
         self.sub = sl.CounterpartySubledger(os.path.join(tm, "subledger.json"))
         self.register = sch.TemporalRegister(os.path.join(tm, "temporal_register.json"))
         self.mind = vm.VendorMind(os.path.join(tm, "vendor_mind.jsonl"))
@@ -108,18 +87,19 @@ class Pepper:
         self.prepay = pp.PrepaymentModule(self.catalogue)
         self.ppbook = pp.PrepaymentBook(os.path.join(tm, "prepayment_book.json"))
         self.ias16 = pm.load_principles(os.path.join(tm, "principles", "ias16"))
-        self.decisions = al.DecisionLog(os.path.join(bk, "decisions.jsonl"))
+        self.decisions = al.DecisionLog(os.path.join(bk, "decisions.jsonl"), secret=self.secret)
         self.pack = al.knowledge_pack_version(os.path.join(tm, "principles"))
         with open(os.path.join(tm, "global_vendor_library.json"), encoding="utf-8") as fh:
             self.lib = json.load(fh)["vendors"]
         self.client = None
         if use_llm:
             try:
-                self.client = llm.DeepSeekClient(os.path.join(root, "API Key.txt"))
+                self.client = llm.DeepSeekClient(api_key=crypto.get_api_key(root, "deepseek"))
             except Exception:
                 self.client = None
         try:
-            self.matcher = smx.from_openai(cc.load_principles(), os.path.join(root, "Open AI Key.txt"),
+            self.matcher = smx.from_openai(cc.load_principles(),
+                                           api_key=crypto.get_api_key(root, "openai"),
                                            vector_cache=os.path.join(tm, "rule_vectors_openai.json"))
             self.semantic = "openai"
         except Exception:
@@ -131,7 +111,7 @@ class Pepper:
                        "answers": os.path.join(bk, "answers.json"),
                        "shadow": os.path.join(bk, "shadow.jsonl"),
                        "deferred": os.path.join(bk, "deferred.json"),
-                       "books": bk}
+                       "books": bk, "seals": os.path.join(root, "seals")}
         self.processed = set(self._load(self._paths["processed"], []))
         self.halts = self._load(self._paths["halts"], {})
         self.answers = self._load(self._paths["answers"], {})
@@ -152,6 +132,9 @@ class Pepper:
     def _log(self, **rec):
         rec.setdefault("ts", datetime.now(timezone.utc).isoformat())
         rec["pack"] = self.pack
+        did = rec.get("decision_id")
+        if did:
+            rec.setdefault("journal", self.ledger.take(did))   # the lines ACTUALLY posted
         return self.decisions.append(rec)
 
     # ---------- vendor resolution (mesh -> library -> DeepSeek) ----------
@@ -195,6 +178,8 @@ class Pepper:
             invoices = json.load(fh)
         opened = []
         for inv in invoices:
+            did = uuid.uuid4().hex[:12]
+            self.ledger.begin(did)
             fn, _ = cc.classify(inv["counterparty"], inv["description"],
                                 {"canonical_name": inv.get("vendor", inv["counterparty"])},
                                 ENTITY, self.fcache, None, semantic=self.matcher)
@@ -204,10 +189,8 @@ class Pepper:
                 created_by_rule="IAS 1.27 (accrual) / IAS 1.103",
                 invoice_no=inv.get("invoice_no", ""), invoice_date=inv.get("invoice_date", ""),
                 due_date=inv.get("due_date", ""))
-            self._log(ref=inv.get("invoice_no", ""), route="invoice_open",
+            self._log(decision_id=did, ref=inv.get("invoice_no", ""), route="invoice_open",
                       standard="IAS 1", paragraph="IAS 1.27",
-                      journal=[(ee.FN_ACCT[fn], str(money(inv["gross"])), "dr"),
-                               ("Trade payables", str(money(inv["gross"])), "cr")],
                       detail="%s %s" % (inv.get("vendor", ""), inv["description"]))
             opened.append(item.item_id)
         return {"invoices": len(invoices), "opened_or_matched": len(opened)}
@@ -224,7 +207,6 @@ class Pepper:
             else:
                 route = self._process_row(r, bank_id)
                 self.processed.add(bank_id)
-        # persist run state
             summary[route] = summary.get(route, 0) + 1
         self._save("processed", sorted(self.processed))
         self._save("halts", self.halts)
@@ -236,34 +218,36 @@ class Pepper:
         desc, ref = r["Description"], (r.get("Reference") or r["Description"])
         low = (desc + " " + ref).lower()
         amt = money(abs(float(r["Amount"] or 0)))
+        did = uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
         # ---- structural ----
         if typ == "TOPUP":
             acc = "Other Income" if "interest" in low else "Owner's funding"
             self.ledger.post(dt, ref, ("Bank", amt, "dr"), (acc, amt, "cr"))
-            self._log(ref=bank_id, route="structural", standard="IAS 32" if acc != "Other Income" else "IFRS 9",
-                      paragraph="IAS 32.11 (owner contribution)" if acc != "Other Income" else "IFRS 9 (interest)",
-                      journal=[("Bank", str(amt), "dr"), (acc, str(amt), "cr")], detail=desc)
+            self._log(decision_id=did, ref=bank_id, route="structural",
+                      standard="IAS 32" if acc != "Other Income" else "IFRS 9",
+                      paragraph="IAS 32.11 (owner contribution)" if acc != "Other Income"
+                      else "IFRS 9 (interest)", detail=desc)
             return "structural"
         if typ == "TRANSFER" and "stripe" in low:
             self.ledger.post(dt, "Stripe payout", ("Bank", amt, "dr"), ("Revenue", amt, "cr"))
-            self._log(ref=bank_id, route="revenue", standard="IFRS 15",
-                      paragraph="IFRS 15 (cash-settled, v1)", detail=desc,
-                      journal=[("Bank", str(amt), "dr"), ("Revenue", str(amt), "cr")])
+            self._log(decision_id=did, ref=bank_id, route="revenue", standard="IFRS 15",
+                      paragraph="IFRS 15 (cash-settled, v1)", detail=desc)
             return "revenue"
         if "salary" in low or "payroll" in low:
             self.ledger.post(dt, desc, ("Staff costs", amt, "dr"), ("Bank", amt, "cr"))
-            self._log(ref=bank_id, route="payroll", standard="IAS 19", paragraph="IAS 19.11",
-                      journal=[("Staff costs", str(amt), "dr"), ("Bank", str(amt), "cr")], detail=desc)
+            self._log(decision_id=did, ref=bank_id, route="payroll", standard="IAS 19",
+                      paragraph="IAS 19.11", detail=desc)
             return "payroll"
         if typ == "FEE":
             self.ledger.post(dt, desc, ("Bank charges", amt, "dr"), ("Bank", amt, "cr"))
-            self._log(ref=bank_id, route="bank_fee", standard="IAS 1", paragraph="IAS 1.99",
-                      journal=[("Bank charges", str(amt), "dr"), ("Bank", str(amt), "cr")], detail=desc)
+            self._log(decision_id=did, ref=bank_id, route="bank_fee", standard="IAS 1",
+                      paragraph="IAS 1.99", detail=desc)
             return "bank_fee"
         if typ == "EXCHANGE" or "savings" in low or "reserve" in low or "vault" in low:
             self.deferred.append({"bank_id": bank_id, "date": dt, "desc": desc, "amount": str(amt)})
-            self._log(ref=bank_id, route="deferred", standard="IAS 21", paragraph="IAS 21 (pending)",
-                      detail=desc + " — held back until FX lands")
+            self._log(decision_id=did, ref=bank_id, route="deferred", standard="IAS 21",
+                      paragraph="IAS 21 (pending)", detail=desc + " — held back until FX lands")
             return "deferred"
         # ---- purchase ----
         profile, rid, src = self._resolve(desc)
@@ -282,9 +266,8 @@ class Pepper:
             kr = {"rejections": []}
         if m:
             self.sub.settle(self.ledger, m, amt, dt, bank_id)
-            self._log(ref=bank_id, route="settle", standard="IFRS 9",
+            self._log(decision_id=did, ref=bank_id, route="settle", standard="IFRS 9",
                       paragraph="IFRS 9.3.3.1 (liability extinguished)",
-                      journal=[("Trade payables", str(amt), "dr"), ("Bank", str(amt), "cr")],
                       detail="settles %s (%s)" % (m.invoice_no or m.item_id, cp))
             return "settle"
         lib = self._lib_lookup(desc)
@@ -299,9 +282,8 @@ class Pepper:
             self.register.add_monthly("dep:" + bank_id, dt, PPE_LIFE_MONTHS, amt,
                                       "Depreciation", "Accumulated depreciation",
                                       "depreciation %s" % ref[:30])
-            self._log(ref=bank_id, route="capitalise", standard="IAS 16", paragraph="IAS 16.7",
-                      journal=[("PPE", str(amt), "dr"), ("Bank", str(amt), "cr")],
-                      rejections=kr.get("rejections", []), detail=ref)
+            self._log(decision_id=did, ref=bank_id, route="capitalise", standard="IAS 16",
+                      paragraph="IAS 16.7", rejections=kr.get("rejections", []), detail=ref)
             return "capitalise"
         # 2c: prepayment (multi-period plan) -> release legs on the Temporal Register
         info = self.prepay.identify(sig, profile.get("canonical_name", desc), amt, "GBP", None)
@@ -314,8 +296,8 @@ class Pepper:
             self.register.add_monthly(res["schedule_id"], dt, res["term"], amt,
                                       res["account"], "Prepayments",
                                       "release %s" % profile.get("canonical_name", desc)[:28])
-            self._log(ref=bank_id, route="prepaid", standard="IAS 1", paragraph="IAS 1.27 (accrual)",
-                      journal=[("Prepayments", str(amt), "dr"), ("Bank", str(amt), "cr")],
+            self._log(decision_id=did, ref=bank_id, route="prepaid", standard="IAS 1",
+                      paragraph="IAS 1.27 (accrual)",
                       detail="%s over %d months (%s/mo)" % (ref, res["term"], res["monthly"]))
             return "prepaid"
         # 2d: expense now (cash-to-ghost keeps the bank reconciliation complete)
@@ -324,9 +306,8 @@ class Pepper:
         self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                             bank_id=bank_id, account=ee.FN_ACCT[fn], ifrs_classification="IAS_1_103",
                             created_by_rule=(rec or {}).get("reason", "IAS 1.103")[:160])
-        self._log(ref=bank_id, route="expense", standard="IAS 1", paragraph="IAS 1.103",
-                  detail="%s -> %s [%s]" % (ref, ee.FN_ACCT[fn], how),
-                  journal=[(ee.FN_ACCT[fn], str(amt), "dr"), ("Bank", str(amt), "cr")],
+        self._log(decision_id=did, ref=bank_id, route="expense", standard="IAS 1",
+                  paragraph="IAS 1.103", detail="%s -> %s [%s]" % (ref, ee.FN_ACCT[fn], how),
                   rejections=kr.get("rejections", []))
         return "expense"
 
@@ -343,30 +324,57 @@ class Pepper:
         else:
             self.halts.pop(bank_id, None)
 
-    # ---------- the review loop: answers become user-evidence facts ----------
+    # ---------- the review loop: answers become user-evidence facts (chained) ----------
     def answer(self, counterparty, **facts):
         cur = self.answers.get(counterparty, {"_source": "user"})
         cur.update(facts)
         self.answers[counterparty] = cur
         self._save("answers", self.answers)
+        self._log(route="answer", ref=counterparty, standard="—", paragraph="user evidence",
+                  detail=json.dumps(facts, default=str))     # human input is chained too
         return cur
 
-    # ---------- the continuous close ----------
-    def close(self, as_of=None):
+    # ---------- the continuous close: tick -> invariants -> SEAL -> ANCHOR ----------
+    def close(self, as_of=None, anchor_external=True):
         as_of = str(as_of or date.today())[:10]
+        did = uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
         posted = self.register.tick(self.ledger, as_of)
+        if posted:
+            self._log(decision_id=did, ref=as_of, route="close_tick", standard="IAS 1",
+                      paragraph="IAS 1.27 (accrual)", detail="%d schedule legs posted" % len(posted))
         checks = self.verify()
         bad = [c for c in checks if not c[1]]
         if bad:
             raise AssertionError("CLOSE BLOCKED — invariants failed: " +
                                  "; ".join("%s (%s)" % (c[0], c[2]) for c in bad))
-        return {"as_of": as_of, "legs_posted": len(posted), "checks": checks}
+        rows, tdr, _ = self.ledger.trial_balance()
+        seal = self._log(route="seal", ref=as_of, standard="—", paragraph="close seal",
+                         journal_head=self.ledger.head, tb_total=str(tdr),
+                         payables=str(self.sub.control_balance()),
+                         prepayments=str(self.ledger.balance("Prepayments")))
+        result = {"as_of": as_of, "legs_posted": len(posted), "checks": checks,
+                  "seal": seal["hash"], "git": None, "tsa": "skipped"}
+        if anchor_external:
+            os.makedirs(self._paths["seals"], exist_ok=True)
+            try:
+                token, granted = anchor.rfc3161_timestamp(al.full_digest(seal))
+                tsr = os.path.join(self._paths["seals"], "%s-%s.tsr" % (as_of, seal["hash"][:8]))
+                with open(tsr, "wb") as fh:
+                    fh.write(token)
+                result["tsa"] = "granted" if granted else "token saved (status unconfirmed)"
+            except Exception as e:
+                result["tsa"] = "unavailable (%s)" % type(e).__name__
+            result["git"] = anchor.git_anchor(self.root, "seal %s as of %s" % (seal["hash"], as_of))
+        return result
 
     def verify(self):
         rows, tdr, tcr = self.ledger.trial_balance()
         total = self.ledger.total("asset", "liability", "equity", "income", "expense")
         sections, ta, te, tl = ias1.sofp(self.ledger)
         ok_chain, n_chain, bad_at = self.decisions.verify()
+        books_ok, books_detail = posting.verify_books(self.ledger.path, self.decisions.path,
+                                                      self.secret)
         gl_pay = -self.ledger.balance("Trade payables")
         gl_pre = self.ledger.balance("Prepayments")
         return [
@@ -379,8 +387,9 @@ class Pepper:
              self.register.outstanding(cr="Prepayments") == gl_pre,
              "%s vs %s" % (self.register.outstanding(cr="Prepayments"), gl_pre)),
             ("IAS 1 SOFP balances (A == E + L)", ta == te + tl, "%s vs %s" % (ta, te + tl)),
-            ("Decision chain intact", ok_chain, "%d records%s" % (n_chain, "" if ok_chain else
-                                                                  ", broken at line %s" % bad_at)),
+            ("Decision chain intact (HMAC)", ok_chain,
+             "%d records%s" % (n_chain, "" if ok_chain else ", broken at line %s" % bad_at)),
+            ("Books complete (journal<->decisions 1:1)", books_ok, books_detail),
         ]
 
     # ---------- statements ----------
@@ -425,9 +434,14 @@ class Pepper:
                         open(os.path.join(outdir, src), "w", encoding="utf-8") as d:
                     d.write(s.read())
         ok, n, bad = self.decisions.verify()
+        books_ok, books_detail = posting.verify_books(self.ledger.path, self.decisions.path,
+                                                      self.secret)
         with open(os.path.join(outdir, "chain_verification.txt"), "w", encoding="utf-8") as fh:
             fh.write("decision chain: %s (%d records, knowledge pack %s)\n"
                      % ("INTACT" if ok else "BROKEN at %s" % bad, n, self.pack))
+            fh.write("books completeness: %s (%s)\n" % ("OK" if books_ok else "FAIL", books_detail))
+            fh.write("seal tokens (RFC 3161): %s\n" % ", ".join(sorted(
+                os.listdir(self._paths["seals"]))) if os.path.isdir(self._paths["seals"]) else "none\n")
         return outdir
 
     # ---------- snapshot for Frontview / status ----------
@@ -438,14 +452,16 @@ class Pepper:
             with open(self._paths["shadow"], encoding="utf-8") as fh:
                 shadow = [json.loads(l) for l in fh if l.strip()][-20:]
         ok_chain, n_chain, _ = self.decisions.verify()
+        seals = sorted(os.listdir(self._paths["seals"])) if os.path.isdir(self._paths["seals"]) else []
         return {
             "journal_entries": len(self.ledger.journal),
             "processed_bank_lines": len(self.processed),
-            "vendors_known": len(self.mind.by_key) if hasattr(self.mind, "by_key") else "-",
             "learner_events": self.learner.log.count(),
             "learner_vendors": len(self.learner.model),
             "decision_records": n_chain, "chain_intact": ok_chain,
             "knowledge_pack": self.pack, "semantic": self.semantic,
+            "secret_storage": crypto.secret_mode(self.root),
+            "seals": len(seals), "last_seal_token": seals[-1] if seals else "—",
             "halts": self.halts, "shadow_tail": shadow,
             "rollforward": {k: str(v) for k, v in rf.items()},
             "aging": {k: str(v) for k, v in self.sub.aging(str(date.today())).items()},
