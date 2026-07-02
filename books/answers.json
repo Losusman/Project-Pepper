@@ -1,9 +1,0 @@
-{
- "zyx": {
-  "_source": "user",
-  "purpose": "service",
-  "benefit_period_months": 1,
-  "tangible": false,
-  "control_obtained": false
- }
-}

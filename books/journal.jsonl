@@ -1,20 +1,20 @@
-{"date": "2026-01-03", "narrative": "Invoice RENT-Q1 landlord", "lines": [["Administration", "1200.00", "dr"], ["Trade payables", "1200.00", "cr"]]}
-{"date": "2026-01-20", "narrative": "Invoice DEV-12 devtools", "lines": [["Research and development", "480.00", "dr"], ["Trade payables", "480.00", "cr"]]}
-{"date": "2026-01-02", "narrative": "founder capital", "lines": [["Bank", "25000.00", "dr"], ["Owner's funding", "25000.00", "cr"]]}
-{"date": "2026-01-05", "narrative": "Stripe payout", "lines": [["Bank", "4800.00", "dr"], ["Revenue", "4800.00", "cr"]]}
-{"date": "2026-01-06", "narrative": "Cash purchase aws cloud hosting jan", "lines": [["Cost of sales", "820.00", "dr"], ["Bank", "820.00", "cr"]]}
-{"date": "2026-01-07", "narrative": "Cash purchase xero accounting subscription", "lines": [["Administration", "39.00", "dr"], ["Bank", "39.00", "cr"]]}
-{"date": "2026-01-08", "narrative": "Microsoft \u2014 microsoft 365 business annual prepaid (prepaid 12 mo)", "lines": [["Prepayments", "132.00", "dr"], ["Bank", "132.00", "cr"]]}
-{"date": "2026-01-09", "narrative": "Cash purchase dpd next-day courier delivery", "lines": [["Distribution", "45.00", "dr"], ["Bank", "45.00", "cr"]]}
-{"date": "2026-01-10", "narrative": "Cash purchase MacBook Pro 14 M4", "lines": [["PPE", "2099.00", "dr"], ["Bank", "2099.00", "cr"]]}
-{"date": "2026-01-12", "narrative": "Cash purchase monthly product analytics platform", "lines": [["Cost of sales", "300.00", "dr"], ["Bank", "300.00", "cr"]]}
-{"date": "2026-01-14", "narrative": "Cash purchase campaign to bring in new buyers", "lines": [["Selling and marketing", "500.00", "dr"], ["Bank", "500.00", "cr"]]}
-{"date": "2026-01-28", "narrative": "Settle RENT-Q1 landlord", "lines": [["Trade payables", "1200.00", "dr"], ["Bank", "1200.00", "cr"]]}
-{"date": "2026-01-20", "narrative": "Revolut", "lines": [["Bank charges", "5.00", "dr"], ["Bank", "5.00", "cr"]]}
-{"date": "2026-01-25", "narrative": "Payroll", "lines": [["Staff costs", "3000.00", "dr"], ["Bank", "3000.00", "cr"]]}
-{"date": "2026-01-28", "narrative": "[tick:PP-0001] release Microsoft", "lines": [["Administration", "11.00", "dr"], ["Prepayments", "11.00", "cr"]]}
-{"date": "2026-02-28", "narrative": "[tick:PP-0001] release Microsoft", "lines": [["Administration", "11.00", "dr"], ["Prepayments", "11.00", "cr"]]}
-{"date": "2026-03-28", "narrative": "[tick:PP-0001] release Microsoft", "lines": [["Administration", "11.00", "dr"], ["Prepayments", "11.00", "cr"]]}
-{"date": "2026-01-28", "narrative": "[tick:dep:19e67d05f8cf] depreciation MacBook Pro 14 M4", "lines": [["Depreciation", "58.31", "dr"], ["Accumulated depreciation", "58.31", "cr"]]}
-{"date": "2026-02-28", "narrative": "[tick:dep:19e67d05f8cf] depreciation MacBook Pro 14 M4", "lines": [["Depreciation", "58.31", "dr"], ["Accumulated depreciation", "58.31", "cr"]]}
-{"date": "2026-03-28", "narrative": "[tick:dep:19e67d05f8cf] depreciation MacBook Pro 14 M4", "lines": [["Depreciation", "58.31", "dr"], ["Accumulated depreciation", "58.31", "cr"]]}
+{"date": "2026-01-03", "narrative": "Invoice RENT-Q1 landlord", "lines": [["Administration", "1200.00", "dr"], ["Trade payables", "1200.00", "cr"]], "did": "66098a985123", "alg": "hmac-sha256", "prev": "0000000000000000", "hash": "656bd099f9235fc1"}
+{"date": "2026-01-20", "narrative": "Invoice DEV-12 devtools", "lines": [["Research and development", "480.00", "dr"], ["Trade payables", "480.00", "cr"]], "did": "6eb5fef0ee37", "alg": "hmac-sha256", "prev": "656bd099f9235fc1", "hash": "29d4efcec94d4091"}
+{"date": "2026-01-02", "narrative": "founder capital", "lines": [["Bank", "25000.00", "dr"], ["Owner's funding", "25000.00", "cr"]], "did": "5796a298b90f", "alg": "hmac-sha256", "prev": "29d4efcec94d4091", "hash": "eacc27c4af319859"}
+{"date": "2026-01-05", "narrative": "Stripe payout", "lines": [["Bank", "4800.00", "dr"], ["Revenue", "4800.00", "cr"]], "did": "49e5defe27b1", "alg": "hmac-sha256", "prev": "eacc27c4af319859", "hash": "556f1026548db7e1"}
+{"date": "2026-01-06", "narrative": "Cash purchase aws cloud hosting jan", "lines": [["Cost of sales", "820.00", "dr"], ["Bank", "820.00", "cr"]], "did": "1ece0f40b4af", "alg": "hmac-sha256", "prev": "556f1026548db7e1", "hash": "49cffb93843bd7f1"}
+{"date": "2026-01-07", "narrative": "Cash purchase xero accounting subscription", "lines": [["Administration", "39.00", "dr"], ["Bank", "39.00", "cr"]], "did": "0c38b8e6396b", "alg": "hmac-sha256", "prev": "49cffb93843bd7f1", "hash": "ec432b5d9502ccb7"}
+{"date": "2026-01-08", "narrative": "Microsoft \u2014 microsoft 365 business annual prepaid (prepaid 12 mo)", "lines": [["Prepayments", "132.00", "dr"], ["Bank", "132.00", "cr"]], "did": "16b7eae3f5e5", "alg": "hmac-sha256", "prev": "ec432b5d9502ccb7", "hash": "bfa18e947078cdff"}
+{"date": "2026-01-09", "narrative": "Cash purchase dpd next-day courier delivery", "lines": [["Distribution", "45.00", "dr"], ["Bank", "45.00", "cr"]], "did": "4c661dfa50a3", "alg": "hmac-sha256", "prev": "bfa18e947078cdff", "hash": "60ddea449f47100a"}
+{"date": "2026-01-10", "narrative": "Cash purchase MacBook Pro 14 M4", "lines": [["PPE", "2099.00", "dr"], ["Bank", "2099.00", "cr"]], "did": "6aa83f6ee8d3", "alg": "hmac-sha256", "prev": "60ddea449f47100a", "hash": "754b6b3cf7c8c163"}
+{"date": "2026-01-12", "narrative": "Cash purchase monthly product analytics platform", "lines": [["Cost of sales", "300.00", "dr"], ["Bank", "300.00", "cr"]], "did": "a39b6bc96307", "alg": "hmac-sha256", "prev": "754b6b3cf7c8c163", "hash": "7e2f3048142906af"}
+{"date": "2026-01-14", "narrative": "Cash purchase campaign to bring in new buyers", "lines": [["Selling and marketing", "500.00", "dr"], ["Bank", "500.00", "cr"]], "did": "0f7152a40640", "alg": "hmac-sha256", "prev": "7e2f3048142906af", "hash": "d5c87231b4a49304"}
+{"date": "2026-01-28", "narrative": "Settle RENT-Q1 landlord", "lines": [["Trade payables", "1200.00", "dr"], ["Bank", "1200.00", "cr"]], "did": "62cb7c6dd634", "alg": "hmac-sha256", "prev": "d5c87231b4a49304", "hash": "0c8d10f156af07b5"}
+{"date": "2026-01-20", "narrative": "Revolut", "lines": [["Bank charges", "5.00", "dr"], ["Bank", "5.00", "cr"]], "did": "a6b7f5c7f2de", "alg": "hmac-sha256", "prev": "0c8d10f156af07b5", "hash": "f8026b476d5facff"}
+{"date": "2026-01-25", "narrative": "Payroll", "lines": [["Staff costs", "3000.00", "dr"], ["Bank", "3000.00", "cr"]], "did": "10415d9babad", "alg": "hmac-sha256", "prev": "f8026b476d5facff", "hash": "97496bc758c18ecb"}
+{"date": "2026-01-28", "narrative": "[tick:PP-0001] release Microsoft", "lines": [["Administration", "11.00", "dr"], ["Prepayments", "11.00", "cr"]], "did": "f9f7e8782bd6", "alg": "hmac-sha256", "prev": "97496bc758c18ecb", "hash": "ae50ce6b7b6b90ac"}
+{"date": "2026-02-28", "narrative": "[tick:PP-0001] release Microsoft", "lines": [["Administration", "11.00", "dr"], ["Prepayments", "11.00", "cr"]], "did": "f9f7e8782bd6", "alg": "hmac-sha256", "prev": "ae50ce6b7b6b90ac", "hash": "ebe36dca44e6dfd8"}
+{"date": "2026-03-28", "narrative": "[tick:PP-0001] release Microsoft", "lines": [["Administration", "11.00", "dr"], ["Prepayments", "11.00", "cr"]], "did": "f9f7e8782bd6", "alg": "hmac-sha256", "prev": "ebe36dca44e6dfd8", "hash": "6d176c886d1227fe"}
+{"date": "2026-01-28", "narrative": "[tick:dep:19e67d05f8cf] depreciation MacBook Pro 14 M4", "lines": [["Depreciation", "58.31", "dr"], ["Accumulated depreciation", "58.31", "cr"]], "did": "f9f7e8782bd6", "alg": "hmac-sha256", "prev": "6d176c886d1227fe", "hash": "8685b32378353077"}
+{"date": "2026-02-28", "narrative": "[tick:dep:19e67d05f8cf] depreciation MacBook Pro 14 M4", "lines": [["Depreciation", "58.31", "dr"], ["Accumulated depreciation", "58.31", "cr"]], "did": "f9f7e8782bd6", "alg": "hmac-sha256", "prev": "8685b32378353077", "hash": "999f6fad15f57dee"}
+{"date": "2026-03-28", "narrative": "[tick:dep:19e67d05f8cf] depreciation MacBook Pro 14 M4", "lines": [["Depreciation", "58.31", "dr"], ["Accumulated depreciation", "58.31", "cr"]], "did": "f9f7e8782bd6", "alg": "hmac-sha256", "prev": "999f6fad15f57dee", "hash": "bb5effc331f89ecb"}
