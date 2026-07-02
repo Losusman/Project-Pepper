@@ -1,0 +1,8 @@
+{"bank_id": "cf32646f9b10", "desc": "AWS", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "1556e8d20ea3", "desc": "Xero", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "759d675f970e", "desc": "Microsoft 365 Annual", "kernel": "CAPITALISE PPE", "missing": []}
+{"bank_id": "cf25160502f8", "desc": "DPD", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "19e67d05f8cf", "desc": "Apple Store", "kernel": "CAPITALISE PPE", "missing": []}
+{"bank_id": "b6ead5b273c6", "desc": "ZYX Analytics Ltd", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "8c29c80e7fe1", "desc": "Northwind Agency", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "e40526fa128f", "desc": "Landlord Ltd", "kernel": "HALT", "missing": ["benefit_period_months"]}

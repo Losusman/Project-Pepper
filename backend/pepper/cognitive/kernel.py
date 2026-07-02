@@ -262,7 +262,10 @@ _HARDWARE_ITEM = ("laptop", "macbook", "monitor", "printer", "server rack", "des
                   "machine", "vehicle", " van", "equipment", "furniture", "handset")
 _PROPERTY = ("building", "property", " land", "office block", "premises", "warehouse", "unit")
 _SERVICE = ("hosting", "cloud", "subscription", "saas", "software", " api", "consulting",
-            "advertis", "insurance", "service", "licence", "license", "platform")
+            "advertis", "insurance", "service", "licence", "license", "platform",
+            # deriver fusion phase 1: vocabulary the shadow run showed we were missing —
+            "365", "workspace", "courier", "delivery", "postage", "freight", "logistics",
+            "campaign", "marketing", "agency", "accounting", "analytics", "telecom", "email")
 
 
 class ParsingClerk:

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "PP-0001",
+    "date": "2026-01-08",
+    "vendor": "Microsoft",
+    "plan": "365 Business Standard (annual)",
+    "account": "Administration",
+    "total": "132.00",
+    "term": 12,
+    "releases": [
+      {
+        "month": "2026-01",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-02",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-03",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-04",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-05",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-06",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-07",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-08",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-09",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-10",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-11",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      },
+      {
+        "month": "2026-12",
+        "amount": "11.00",
+        "account": "Administration",
+        "posted": false
+      }
+    ]
+  }
+]

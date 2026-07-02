@@ -1,0 +1,14 @@
+Type,Date,Description,Reference,Amount
+TOPUP,2026-01-02,Owner funding,founder capital,25000
+TRANSFER,2026-01-05,Stripe payout,stripe payout jan,4800
+CARD,2026-01-06,AWS,aws cloud hosting jan,-820
+CARD,2026-01-07,Xero,xero accounting subscription,-39
+CARD,2026-01-08,Microsoft 365 Annual,microsoft 365 business annual prepaid,-132
+CARD,2026-01-09,DPD,dpd next-day courier delivery,-45
+CARD,2026-01-10,Apple Store,MacBook Pro 14 M4,-2099
+CARD,2026-01-12,ZYX Analytics Ltd,monthly product analytics platform,-300
+CARD,2026-01-14,Northwind Agency,campaign to bring in new buyers,-500
+TRANSFER,2026-01-28,Landlord Ltd,DD RENT-Q1 landlord ltd,-1200
+EXCHANGE,2026-01-15,FX USD,usd conversion,-200
+FEE,2026-01-20,Revolut,monthly account fee,-5
+CARD,2026-01-25,Payroll,salary january,-3000

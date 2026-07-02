@@ -1,0 +1,172 @@
+[
+ {
+  "counterparty_id": "landlord",
+  "entry_type": "PAYABLE",
+  "original_amount": "1200.00",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "RENT-Q1",
+  "invoice_date": "2026-01-03",
+  "due_date": "2026-02-01",
+  "status": "CLOSED",
+  "inception_type": "INVOICE",
+  "item_id": "475b0efc9a9b",
+  "settlement_history": [
+   {
+    "bank_id": "e40526fa128f",
+    "date": "2026-01-28",
+    "amount": "1200.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "devtools",
+  "entry_type": "PAYABLE",
+  "original_amount": "480.00",
+  "outstanding_amount": "480.00",
+  "account": "Research and development",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "DEV-12",
+  "invoice_date": "2026-01-20",
+  "due_date": "2026-03-10",
+  "status": "OPEN",
+  "inception_type": "INVOICE",
+  "item_id": "4e439cc1a8bb",
+  "settlement_history": []
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "820.00",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-01-06",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "62a998854036",
+  "settlement_history": [
+   {
+    "bank_id": "cf32646f9b10",
+    "date": "2026-01-06",
+    "amount": "820.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "xero",
+  "entry_type": "PAYABLE",
+  "original_amount": "39.00",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-01-07",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "44618f8eee61",
+  "settlement_history": [
+   {
+    "bank_id": "1556e8d20ea3",
+    "date": "2026-01-07",
+    "amount": "39.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "dpd",
+  "entry_type": "PAYABLE",
+  "original_amount": "45.00",
+  "outstanding_amount": "0.00",
+  "account": "Distribution",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "[SD-distribution] IAS 1.103 | Selling and distribution expenses -- Costs of physically moving the product to the customer after the sale are distribution costs,",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-01-09",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "66f161129cdd",
+  "settlement_history": [
+   {
+    "bank_id": "cf25160502f8",
+    "date": "2026-01-09",
+    "amount": "45.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "apple",
+  "entry_type": "PAYABLE",
+  "original_amount": "2099.00",
+  "outstanding_amount": "0.00",
+  "account": "PPE",
+  "ifrs_classification": "IAS_16_PPE",
+  "created_by_rule": "IAS 16.7",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-01-10",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "123ff9f819f7",
+  "settlement_history": [
+   {
+    "bank_id": "19e67d05f8cf",
+    "date": "2026-01-10",
+    "amount": "2099.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "zyx",
+  "entry_type": "PAYABLE",
+  "original_amount": "300.00",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "The analytics platform is used to deliver the live product to customers, similar to production compute or hosting.",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-01-12",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "5c09138a01fc",
+  "settlement_history": [
+   {
+    "bank_id": "b6ead5b273c6",
+    "date": "2026-01-12",
+    "amount": "300.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "northwind",
+  "entry_type": "PAYABLE",
+  "original_amount": "500.00",
+  "outstanding_amount": "0.00",
+  "account": "Selling and marketing",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "[SD-advertising] IAS 38.69; IAS 1.103 | Selling and distribution expenses -- Advertising and promotional costs are expensed as incurred (IAS 38.69) and, being d",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-01-14",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "58d7c832dc68",
+  "settlement_history": [
+   {
+    "bank_id": "8c29c80e7fe1",
+    "date": "2026-01-14",
+    "amount": "500.00"
+   }
+  ]
+ }
+]

@@ -1,23 +1,138 @@
-"""Pepper API entry point (skeleton).
+"""Pepper CLI — run the bookkeeper as a system.
 
-FastAPI app that exposes:
-  - POST /webhooks/transactions   (ingestion.webhooks) — real-time bank feed
-  - GET  /healthz                 — liveness
-  - (later) review-queue + correction endpoints (governance)
-  - (later) reporting endpoints (reporting)
+    py backend/pepper/main.py invoices samples/invoices.json    Path 1: open payables
+    py backend/pepper/main.py ingest samples/statement_2026Q1.csv
+    py backend/pepper/main.py close [YYYY-MM-DD]                temporal tick + invariants
+    py backend/pepper/main.py statements [YYYY-MM-DD]
+    py backend/pepper/main.py verify | status
+    py backend/pepper/main.py audit [outdir]                    hash-chained evidence pack
+    py backend/pepper/main.py frontview                         writes frontview.html
+    py backend/pepper/main.py answer <counterparty> k=v ...     answer a halt (user evidence)
 
-Nothing is wired yet. This module only declares intent.
+State persists under the_mind/ and books/ — every run continues the same books.
 """
+import json
+import os
+import sys
 
-# from fastapi import FastAPI
-# from .config import Settings
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+from backend.pepper.orchestrator.pipeline import Pepper  # noqa: E402
 
 
-def create_app():
-    """Build and return the FastAPI application.
+def _coerce(v):
+    low = str(v).lower()
+    if low in ("true", "false"):
+        return low == "true"
+    try:
+        return int(v)
+    except ValueError:
+        try:
+            return float(v)
+        except ValueError:
+            return v
 
-    Will: load settings, init DB + Redis pools, load+validate the Mind,
-    register routers (ingestion, governance, reporting), attach the audit
-    middleware. Returns the ASGI app.
-    """
-    raise NotImplementedError("skeleton: app wiring not implemented yet")
+
+_CSS = ("body{font-family:Segoe UI,Arial,sans-serif;background:#111418;color:#dde3ea;margin:0;padding:24px}"
+        "h1{font-size:20px}h2{font-size:15px;color:#9ecbff;margin-top:28px}"
+        ".ok{color:#7ee787}.bad{color:#ff7b72}.muted{color:#8b949e}"
+        "table{border-collapse:collapse;margin-top:6px}td,th{padding:3px 12px;border-bottom:1px solid #2a2f36;"
+        "font-size:13px;text-align:left}pre{background:#161b22;padding:14px;border-radius:8px;font-size:12px;"
+        "overflow-x:auto}.chip{display:inline-block;background:#1f2630;border-radius:10px;padding:2px 10px;"
+        "margin:2px;font-size:12px}")
+
+
+def frontview(p):
+    s = p.snapshot()
+    rows = []
+    rows.append("<h1>Pepper — Frontview</h1>")
+    rows.append("<div>" + "".join(
+        "<span class='chip'>%s: <b>%s</b></span>" % kv for kv in [
+            ("journal entries", s["journal_entries"]), ("bank lines", s["processed_bank_lines"]),
+            ("learner events", s["learner_events"]), ("learner vendors", s["learner_vendors"]),
+            ("decision records", s["decision_records"]),
+            ("chain", "intact" if s["chain_intact"] else "BROKEN"),
+            ("knowledge pack", s["knowledge_pack"]), ("semantic", s["semantic"]),
+            ("deferred (IAS 21)", s["deferred"])]) + "</div>")
+    rows.append("<h2>Invariants (the books that refuse to lie)</h2><table>")
+    for name, ok, detail in s["checks"]:
+        rows.append("<tr><td>%s</td><td class='%s'>%s</td><td class='muted'>%s</td></tr>"
+                    % (name, "ok" if ok else "bad", "OK" if ok else "FAIL", detail))
+    rows.append("</table>")
+    rows.append("<h2>Review queue — the kernel wants a fact (shadow)</h2>")
+    if s["halts"]:
+        rows.append("<table><tr><th>transaction</th><th>counterparty</th><th>missing</th><th>answer via CLI</th></tr>")
+        for bid, h in s["halts"].items():
+            rows.append("<tr><td>%s</td><td>%s</td><td>%s</td>"
+                        "<td class='muted'>py backend/pepper/main.py answer %s %s=...</td></tr>"
+                        % (h["desc"], h["counterparty"], ", ".join(h["missing"]),
+                           h["counterparty"], (h["missing"] or ["fact"])[0]))
+        rows.append("</table>")
+    else:
+        rows.append("<p class='ok'>empty — no unanswered questions</p>")
+    rows.append("<h2>Payables</h2><p>roll-forward: raised %(invoices_raised)s − paid %(payments)s "
+                "= closing %(closing)s <span class='muted'>(direct purchases %(direct_purchases_memo)s)</span></p>"
+                % s["rollforward"])
+    rows.append("<p>aging: " + " | ".join("%s <b>%s</b>" % kv for kv in s["aging"].items()) + "</p>")
+    rows.append("<h2>Kernel shadow (last %d)</h2><table>" % len(s["shadow_tail"]))
+    for sh in s["shadow_tail"]:
+        rows.append("<tr><td>%s</td><td>%s</td><td class='muted'>%s</td></tr>"
+                    % (sh["desc"], sh["kernel"], ", ".join(sh.get("missing", []))))
+    rows.append("</table>")
+    rows.append("<h2>Financial statements</h2><pre>%s</pre>" % p.statements())
+    html = "<!doctype html><meta charset='utf-8'><title>Pepper</title><style>%s</style>%s" % (_CSS, "".join(rows))
+    out = os.path.join(ROOT, "frontview.html")
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    return out
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 0
+    cmd, args = argv[0], argv[1:]
+    p = Pepper(ROOT)
+    if cmd == "invoices":
+        print(json.dumps(p.capture_invoices(args[0]), indent=1))
+    elif cmd == "ingest":
+        print(json.dumps(p.ingest_statement(args[0]), indent=1))
+    elif cmd == "close":
+        r = p.close(args[0] if args else None)
+        print("closed as of %s — %d schedule legs posted" % (r["as_of"], r["legs_posted"]))
+        for name, ok, detail in r["checks"]:
+            print("  %-46s %s  (%s)" % (name, "OK" if ok else "FAIL", detail))
+    elif cmd == "statements":
+        print(p.statements(args[0] if args else None))
+    elif cmd == "verify":
+        for name, ok, detail in p.verify():
+            print("  %-46s %s  (%s)" % (name, "OK" if ok else "FAIL", detail))
+    elif cmd == "status":
+        s = p.snapshot()
+        for k in ("journal_entries", "processed_bank_lines", "learner_events", "learner_vendors",
+                  "decision_records", "chain_intact", "knowledge_pack", "semantic", "deferred"):
+            print("  %-22s %s" % (k, s[k]))
+        print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
+    elif cmd == "audit":
+        print("evidence pack -> %s" % p.audit_pack(args[0] if args else None))
+    elif cmd == "frontview":
+        print("frontview -> %s" % frontview(p))
+    elif cmd == "answer":
+        cp = args[0]
+        facts = dict(kv.split("=", 1) for kv in args[1:])
+        facts = {k: _coerce(v) for k, v in facts.items()}
+        print(json.dumps(p.answer(cp, **facts), indent=1))
+        print("stored — the kernel will use these as user-evidence facts on the next run")
+    else:
+        print(__doc__)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

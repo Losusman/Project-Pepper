@@ -43,3 +43,7 @@ API Key.txt
 Open AI Key.txt
 *Key*.txt
 *.key
+
+# generated artifacts (rebuild with: main.py audit / frontview)
+audit_pack/
+frontview.html
