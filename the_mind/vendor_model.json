@@ -1,0 +1,169 @@
+{
+ "aws": {
+  "vendor_key": "aws",
+  "canonical": "AWS",
+  "signatures": {
+   "aws": 1
+  },
+  "tokens": {
+   "aws": 1
+  },
+  "facts": {
+   "business_type": {
+    "cloud services": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"cloud computing\", \"storage\", \"database\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "xero": {
+  "vendor_key": "xero",
+  "canonical": "Xero",
+  "signatures": {
+   "xero": 1
+  },
+  "tokens": {
+   "xero": 1
+  },
+  "facts": {
+   "business_type": {
+    "SaaS": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"accounting software\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "github": {
+  "vendor_key": "github",
+  "canonical": "GitHub",
+  "signatures": {
+   "github copilot annual": 1
+  },
+  "tokens": {
+   "github": 1,
+   "copilot": 1,
+   "annual": 1
+  },
+  "facts": {
+   "business_type": {
+    "software development platform": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"code hosting\", \"version control\", \"collaboration tools\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "dpd": {
+  "vendor_key": "dpd",
+  "canonical": "DPD",
+  "signatures": {
+   "dpd": 1
+  },
+  "tokens": {
+   "dpd": 1
+  },
+  "facts": {
+   "business_type": {
+    "parcel delivery": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"delivery services\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "apple": {
+  "vendor_key": "apple",
+  "canonical": "Apple",
+  "signatures": {
+   "apple store": 1
+  },
+  "tokens": {
+   "apple": 1,
+   "store": 1
+  },
+  "facts": {
+   "business_type": {
+    "retailer": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"electronics\", \"software\", \"accessories\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "zyx_analytics": {
+  "vendor_key": "zyx_analytics",
+  "canonical": "ZYX Analytics Ltd",
+  "signatures": {
+   "zyx analytics": 1
+  },
+  "tokens": {
+   "zyx": 1,
+   "analytics": 1
+  },
+  "facts": {
+   "business_type": {
+    "Analytics": 1
+   },
+   "sells": {
+    "[\"Data analytics services\", \"Business intelligence solutions\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "northwind_agency": {
+  "vendor_key": "northwind_agency",
+  "canonical": "Northwind Agency",
+  "signatures": {
+   "northwind agency": 1
+  },
+  "tokens": {
+   "northwind": 1,
+   "agency": 1
+  },
+  "facts": {
+   "business_type": {
+    "agency": 1
+   },
+   "sells": {
+    "[\"marketing services\", \"advertising\", \"branding\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ }
+}

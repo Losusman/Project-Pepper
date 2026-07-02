@@ -1,0 +1,204 @@
+"""Principle-memory engine — Pepper's "memory orchestra" for IFRS standards.
+
+Generic and reusable across standards (IAS 16 first; IAS 36/38/40 plug in the
+same way by adding their own principle folder). Mirrors Claude Code's memdir:
+each principle is a file whose frontmatter `description` is the cheap index, and
+only the principles relevant to a task are pulled in full.
+
+Two deliberate differences from memdir:
+  1. Selection is HYBRID — a DETERMINISTIC trigger match runs offline and always
+     (same input -> same principles, audit-stable); an optional LLM refine step
+     disambiguates when online (llm_refine, stubbed until a model is wired).
+  2. A selected principle does not merely inform — its `effect` DRIVES the
+     decision. The highest-priority matched principle's effect is the verdict;
+     every matched principle is returned as a citation for the audit trail.
+
+Principle file — the_mind/principles/<standard>/<name>.md:
+
+    ---
+    id: IAS16.12
+    name: subsequent-costs-repairs
+    description: Repairs/maintenance of PPE are expensed, not capitalised.
+    rule: {"triggers": ["repair","maintenance"], "effect": "EXPENSE", "priority": 80}
+    ---
+    <the IFRS principle, restated, with the paragraph cite>
+
+scan/load -> select (deterministic substring trigger match, priority-ordered)
+-> [llm_refine if online] -> decide (top effect drives; all matches cited).
+"""
+import json
+import os
+import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
+
+
+@dataclass
+class Principle:
+    id: str
+    name: str
+    description: str
+    triggers: tuple
+    effect: str
+    priority: int
+    text: str
+    path: str
+
+
+def _parse_frontmatter(content):
+    """Return (fields, body). Simple `key: value` lines; the `rule:` value is a
+    single JSON object. No YAML dependency, so it runs anywhere offline."""
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", content, re.S)
+    if not m:
+        return {}, content.strip()
+    fields, body = {}, m.group(2).strip()
+    for line in m.group(1).splitlines():
+        if ":" not in line:
+            continue
+        key, _, val = line.partition(":")
+        fields[key.strip()] = val.strip()
+    return fields, body
+
+
+def load_principles(standard_dir):
+    """Load every principle file in a standard's folder (skips INDEX.md)."""
+    principles = []
+    for fn in sorted(os.listdir(standard_dir)):
+        if not fn.endswith(".md") or fn.upper() == "INDEX.MD":
+            continue
+        with open(os.path.join(standard_dir, fn), encoding="utf-8") as fh:
+            fields, body = _parse_frontmatter(fh.read())
+        try:
+            rule = json.loads(fields.get("rule", "{}"))
+        except Exception:
+            rule = {}
+        principles.append(Principle(
+            id=fields.get("id", fn),
+            name=fields.get("name", fn[:-3]),
+            description=fields.get("description", ""),
+            triggers=tuple(t.lower() for t in rule.get("triggers", [])),
+            effect=rule.get("effect", "NONE"),
+            priority=int(rule.get("priority", 0)),
+            text=body,
+            path=os.path.join(standard_dir, fn),
+        ))
+    return principles
+
+
+def manifest(principles):
+    """The cheap index — one line per principle (description IS the index)."""
+    return "\n".join(f"- [{p.id}] {p.name}: {p.description}" for p in principles)
+
+
+def select(task_text, principles):
+    """Deterministic offline recall: principles whose triggers appear in the task
+    text as WHOLE WORDS (word boundary + optional plural), highest priority first.
+    Boundaries kill the substring trap — 'desk' no longer fires inside 'desktop',
+    'land' no longer fires inside a vendor name — while 'desks' still matches."""
+    t = task_text.lower()
+
+    def fires(p):
+        return any(re.search(r"\b" + re.escape(tr) + r"s?\b", t) for tr in p.triggers)
+
+    return sorted([p for p in principles if fires(p)], key=lambda p: -p.priority)
+
+
+def llm_refine(task_text, candidates, *, online=False):
+    """Hybrid online step (stub). When a model is wired it disambiguates among
+    `candidates` using their descriptions — like memdir's Sonnet selector. The
+    deterministic result is the floor; the LLM can only narrow/reorder, never
+    invent a principle that did not match. Offline: identity."""
+    if not online:
+        return candidates
+    raise NotImplementedError("principle-memory: wire DeepSeek/Anthropic refine when online")
+
+
+def signature(task_text):
+    """Normalise a description into a stable recall key, so the same KIND of item
+    maps to one learned decision (drops codes, quantities, parentheticals)."""
+    t = re.sub(r"\([^)]*\)", " ", task_text.lower())  # drop "(Office)" etc.
+    t = re.sub(r"[^a-z\s]", " ", t)                    # letters only (drop digits/codes)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+class LearnedCache:
+    """The self-improvement layer. Every decision made for a previously-unknown
+    item (by the LLM, or a human) is DOCUMENTED here — recall key, effect,
+    citations, and provenance (source + timestamp) — so the same recall is served
+    deterministically next time, with NO LLM. This is the Memory-Bus idea applied
+    to principle selection: AI dependency decays toward zero as the cache fills.
+    Persisted as JSONL: survives across runs and is fully auditable."""
+
+    def __init__(self, path):
+        self.path = path
+        self.by_sig = {}
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if line:
+                        rec = json.loads(line)
+                        self.by_sig[rec["sig"]] = rec
+
+    def get(self, sig):
+        return self.by_sig.get(sig)
+
+    def record(self, sig, raw, verdict):
+        rec = {
+            "sig": sig, "raw": raw,
+            "effect": verdict["effect"], "driver": verdict.get("driver"),
+            "citations": verdict.get("citations", []),
+            "source": verdict.get("source", "llm"),
+            "ts": datetime.now(timezone.utc).isoformat(),
+        }
+        self.by_sig[sig] = rec
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        return rec
+
+
+def deepseek_refiner(task_text, principles):
+    """Online disambiguation via DeepSeek (the chosen provider). Returns a verdict
+    {effect, driver, citations, source}. Stub until the DeepSeek client (API or
+    self-hosted) is wired; callers inject a refiner so the engine stays
+    provider-agnostic and testable offline."""
+    raise NotImplementedError("principle-memory: wire the DeepSeek client (API or self-hosted)")
+
+
+def decide(task_text, principles, *, cache=None, refiner=None, has_parent_asset=False):
+    """Hybrid + self-improving recall. The deterministic verdict drives, EXCEPT an
+    ATTACH (directly-attributable cost) with NO parent asset is an orphan — not
+    capitalisable on its own — so it is escalated like a miss:
+      1. deterministic trigger match -> confident verdict (offline, no LLM);
+      2. on MISS or orphan-ATTACH: serve from the LearnedCache if seen before;
+         else consult the LLM refiner (DeepSeek) and RECORD the verdict so the same
+         recall never needs the LLM again;
+      3. no refiner: orphan-ATTACH -> EXPENSE, pure miss -> ASK.
+    Every verdict carries its `source` (deterministic | learned(...) | deepseek |
+    orphan-attach->expense | ask) for the audit trail."""
+    selected = select(task_text, principles)
+    orphan_attach = bool(selected) and selected[0].effect == "ATTACH" and not has_parent_asset
+    if selected and not orphan_attach:
+        return {"effect": selected[0].effect, "driver": selected[0].id,
+                "citations": [p.id for p in selected], "selected": selected,
+                "source": "deterministic"}
+
+    sig = signature(task_text)
+    if cache is not None:
+        learned = cache.get(sig)
+        if learned is not None:                         # taught previously -> no LLM
+            return {"effect": learned["effect"], "driver": learned.get("driver"),
+                    "citations": learned.get("citations", []), "selected": selected,
+                    "source": "learned(" + learned["source"] + ")"}
+
+    if refiner is not None:                             # consult LLM, then LEARN it
+        verdict = refiner(task_text, principles)
+        if cache is not None:
+            cache.record(sig, task_text, verdict)
+        return {**verdict, "selected": selected, "source": verdict.get("source", "deepseek")}
+
+    if orphan_attach:
+        return {"effect": "EXPENSE", "driver": "IAS16.16/orphan", "citations": [],
+                "selected": selected, "source": "orphan-attach->expense"}
+    return {"effect": "ASK", "driver": None, "citations": [], "selected": [], "source": "ask"}

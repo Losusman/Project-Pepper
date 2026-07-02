@@ -1,0 +1,4 @@
+{"sig": "microsoft", "raw": "Microsoft 365", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek:deepseek-chat", "ts": "2026-06-24T16:13:53.918899+00:00"}
+{"sig": "icloud storage", "raw": "iCloud+ storage", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek:deepseek-chat", "ts": "2026-06-24T16:13:55.148560+00:00"}
+{"sig": "cables adapters", "raw": "Cables & adapters", "effect": "EXPENSE", "driver": "IAS16.08", "citations": ["IAS16.08"], "source": "deepseek:deepseek-chat", "ts": "2026-06-24T16:13:56.467785+00:00"}
+{"sig": "developer program", "raw": "Developer Program", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek:deepseek-chat", "ts": "2026-06-24T16:13:58.725444+00:00"}

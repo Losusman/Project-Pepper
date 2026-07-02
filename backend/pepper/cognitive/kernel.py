@@ -1,0 +1,384 @@
+"""The Cognitive CA Kernel (renovation increment 1) — reasoning over FACTS, not text.
+
+  Clerk (LLM, upstream) -> FACT BASE (economic substance + evidence)
+      -> SCOPE ROUTER   which standards own this? why did the others decline? (negative reasoning)
+      -> REQUIRED FACTS missing & material? HALT and ask — never guess.
+      -> OWNER EXPERT   recognise() + measure(), citing the IFRS paragraph.
+
+Zero AI in this loop: pure deduction over typed facts. Scope is decided by SUBSTANCE
+(purpose = rental -> IAS 40, not IAS 16) — no keyword guessing, no bright-line myths. Owners
+are mutually exclusive by facts; genuine conflicts or missing facts HALT for human review.
+
+The knowledge still lives in the_mind/principles/<std>; an expert is the reasoning that
+consumes facts and cites the paragraph. This grafts onto the existing pipeline (the Navigator
+is the Clerk; the double-entry engine is downstream); nothing here posts a journal.
+"""
+from dataclasses import dataclass, field
+from decimal import Decimal
+from enum import Enum
+from typing import Any
+
+
+# ── the economic-substance fact vocabulary (union of what the experts test) ──────────────
+class F(str, Enum):
+    TANGIBLE = "tangible"                              # bool  physical substance?
+    CONTROL_OBTAINED = "control_obtained"              # bool  entity controls the resource?
+    PURPOSE = "purpose"                                # own_use|rental|capital_appreciation|resale|construction|consumption|service
+    BENEFIT_PERIOD_MONTHS = "benefit_period_months"    # int   expected period of future benefit
+    OBLIGATION_CREATED = "obligation_created"          # bool  a present obligation arises?
+    PERFORMANCE_OBLIGATION = "performance_obligation"  # bool  promise to transfer goods/services to a customer?
+    RISK_REWARD_TRANSFER = "risk_reward_transfer"      # bool  substantially all risks & rewards transferred?
+    IS_LEASE = "is_lease"                              # bool  right to use an identified asset for a period?
+    CONSIDERATION = "consideration"                    # Decimal  amount
+    CURRENCY = "currency"                              # str
+    CONTRACT_TERM_MONTHS = "contract_term_months"      # int
+    DISCOUNT_RATE = "discount_rate"                    # Decimal
+
+
+@dataclass
+class Evidence:
+    source: str = "bank_feed"      # bank_feed | invoice.pdf | contract.pdf | user
+    locator: str = ""              # "line 42" | "page 6"
+    confidence: float = 1.0
+
+
+@dataclass
+class Fact:
+    key: F
+    value: Any
+    evidence: Evidence = field(default_factory=Evidence)
+
+
+@dataclass
+class FactBase:
+    subject: str = "txn"
+    facts: dict = field(default_factory=dict)
+
+    def put(self, key, value, source="bank_feed", locator="", confidence=1.0):
+        self.facts[key] = Fact(key, value, Evidence(source, locator, confidence))
+        return self
+
+    def get(self, key, default=None):
+        f = self.facts.get(key)
+        return f.value if f is not None else default
+
+    def has(self, key):
+        return key in self.facts and self.facts[key].value is not None
+
+    def evidence(self, key):
+        f = self.facts.get(key)
+        return f.evidence if f else None
+
+
+@dataclass
+class Policy:
+    """Client accounting-policy elections — same facts + same standard can yield different
+    treatments, so this is kept OUT of the IFRS knowledge and fed to measure()."""
+    ias16_model: str = "cost"          # cost | revaluation
+    ias40_model: str = "fair_value"    # fair_value | cost
+    inventory: str = "FIFO"            # FIFO | weighted_average
+    functional_currency: str = "GBP"
+
+
+# ── the IFRS experts (recognition layer) ─────────────────────────────────────────────────
+class Standard:
+    code, name = "IAS-XX", ""
+    def owns(self, fb): return False
+    def why_not(self, fb): return "not applicable"
+    def required_facts(self): return []
+    def recognise(self, fb, policy): return {}
+    def measure(self, fb, policy): return {}
+
+
+class IAS16(Standard):
+    code, name = "IAS 16", "Property, Plant and Equipment"
+    def owns(self, fb):
+        return (fb.get(F.TANGIBLE) is True and fb.get(F.CONTROL_OBTAINED) is True
+                and fb.get(F.IS_LEASE) is not True and fb.get(F.PURPOSE) in ("own_use", "construction")
+                and (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) > 12)
+    def why_not(self, fb):
+        if fb.get(F.TANGIBLE) is False: return "IAS 16.6 — not a tangible item"
+        if fb.get(F.IS_LEASE) is True: return "IFRS 16 — right-of-use under a lease, not owned PPE"
+        if fb.get(F.PURPOSE) == "rental": return "IAS 16.5 — held to earn rentals -> IAS 40"
+        if fb.get(F.PURPOSE) == "capital_appreciation": return "IAS 16.5 — held for appreciation -> IAS 40"
+        if fb.get(F.PURPOSE) == "resale": return "IAS 2 — held for sale in ordinary course -> inventory"
+        if (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) <= 12: return "IAS 16.7 — benefit <= 12 months, not capitalised"
+        return "does not meet the IAS 16 definition of PPE"
+    def required_facts(self):
+        return [F.TANGIBLE, F.CONTROL_OBTAINED, F.PURPOSE, F.BENEFIT_PERIOD_MONTHS, F.CONSIDERATION]
+    def recognise(self, fb, policy):
+        return {"layer": "recognition", "effect": "CAPITALISE", "account": "PPE", "paragraph": "IAS 16.7",
+                "narrative": "tangible item, controlled, held for own use, benefit > 12 months -> capitalise as PPE"}
+    def measure(self, fb, policy):
+        basis = "revalued amount (IAS 16.31)" if policy.ias16_model == "revaluation" else "cost (IAS 16.15)"
+        return {"layer": "measurement", "paragraph": "IAS 16.30/50", "basis": basis,
+                "narrative": "%s; depreciate straight-line over %s months (IAS 16.50)"
+                             % (basis, fb.get(F.BENEFIT_PERIOD_MONTHS))}
+
+
+class IAS40(Standard):
+    code, name = "IAS 40", "Investment Property"
+    def owns(self, fb):
+        return (fb.get(F.TANGIBLE) is True and fb.get(F.CONTROL_OBTAINED) is True
+                and fb.get(F.IS_LEASE) is not True and fb.get(F.PURPOSE) in ("rental", "capital_appreciation")
+                and (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) > 12)
+    def why_not(self, fb):
+        if fb.get(F.PURPOSE) in ("own_use", "construction"): return "IAS 40.5 — owner-occupied -> IAS 16"
+        if fb.get(F.PURPOSE) == "resale": return "IAS 2 — held for sale -> inventory"
+        if fb.get(F.TANGIBLE) is False: return "IAS 40.5 — not land/building"
+        return "not held to earn rentals or for capital appreciation"
+    def required_facts(self):
+        return [F.TANGIBLE, F.PURPOSE, F.CONSIDERATION]
+    def recognise(self, fb, policy):
+        return {"layer": "recognition", "effect": "CAPITALISE", "account": "Investment property",
+                "paragraph": "IAS 40.16",
+                "narrative": "property held to earn rentals / for capital appreciation -> investment property"}
+    def measure(self, fb, policy):
+        if policy.ias40_model == "fair_value":
+            return {"layer": "measurement", "paragraph": "IAS 40.33 / IFRS 13", "basis": "fair value",
+                    "narrative": "fair value model — remeasured to fair value through P&L, no depreciation"}
+        return {"layer": "measurement", "paragraph": "IAS 40.56", "basis": "cost model",
+                "narrative": "cost less accumulated depreciation"}
+
+
+class IAS2(Standard):
+    code, name = "IAS 2", "Inventories"
+    def owns(self, fb):
+        return fb.get(F.PURPOSE) == "resale" and fb.get(F.IS_LEASE) is not True
+    def why_not(self, fb):
+        return "IAS 2.6 — not held for sale in the ordinary course of business"
+    def required_facts(self):
+        return [F.PURPOSE, F.CONSIDERATION]
+    def recognise(self, fb, policy):
+        return {"layer": "recognition", "effect": "CAPITALISE", "account": "Inventories", "paragraph": "IAS 2.9",
+                "narrative": "held for sale in the ordinary course of business -> inventory"}
+
+
+class IAS38(Standard):
+    code, name = "IAS 38", "Intangible Assets"
+    def owns(self, fb):
+        return (fb.get(F.TANGIBLE) is False and fb.get(F.CONTROL_OBTAINED) is True
+                and fb.get(F.IS_LEASE) is not True and (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) > 12)
+    def why_not(self, fb):
+        if fb.get(F.TANGIBLE) is True: return "IAS 38.8 — has physical substance -> not intangible"
+        if fb.get(F.CONTROL_OBTAINED) is False: return "IAS 38.13 — no control (e.g. SaaS service, not a licence)"
+        if (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) <= 12: return "IAS 38 — benefit <= 12 months -> expense"
+        return "does not meet the IAS 38 definition"
+    def required_facts(self):
+        return [F.TANGIBLE, F.CONTROL_OBTAINED, F.BENEFIT_PERIOD_MONTHS, F.CONSIDERATION]
+    def recognise(self, fb, policy):
+        return {"layer": "recognition", "effect": "CAPITALISE", "account": "Intangible assets", "paragraph": "IAS 38.21",
+                "narrative": "identifiable non-monetary asset without physical substance, controlled, benefit > 12 months"}
+
+
+class IFRS16(Standard):
+    code, name = "IFRS 16", "Leases"
+    def owns(self, fb):
+        return fb.get(F.IS_LEASE) is True and (fb.get(F.CONTRACT_TERM_MONTHS) or 0) > 12
+    def why_not(self, fb):
+        if fb.get(F.IS_LEASE) is not True: return "IFRS 16.9 — no contract conveying the right to use an identified asset"
+        if (fb.get(F.CONTRACT_TERM_MONTHS) or 0) <= 12: return "IFRS 16.5 — short-term lease exemption (<= 12 months)"
+        return ""
+    def required_facts(self):
+        return [F.IS_LEASE, F.CONTRACT_TERM_MONTHS, F.DISCOUNT_RATE, F.CONSIDERATION]
+    def recognise(self, fb, policy):
+        return {"layer": "recognition", "effect": "CAPITALISE", "account": "Right-of-use asset", "paragraph": "IFRS 16.22",
+                "narrative": "lease > 12 months -> recognise a right-of-use asset and a lease liability (lessee)"}
+    def measure(self, fb, policy):
+        return {"layer": "measurement", "paragraph": "IFRS 16.23/26", "basis": "present value of lease payments",
+                "narrative": "lease liability = PV of payments at the discount rate; ROU asset at cost"}
+
+
+EXPERTS = [IAS16(), IAS40(), IAS2(), IAS38(), IFRS16()]
+# facts needed just to ROUTE (which standard owns it) — checked before anything else.
+ROUTING_FACTS = [F.TANGIBLE, F.PURPOSE, F.BENEFIT_PERIOD_MONTHS, F.IS_LEASE]
+
+
+def reason(fb, policy=None, material=True):
+    """Deterministic reasoning result: status + participants + rejections (negative reasoning)
+    + missing facts + recognition/measurement decisions. Never guesses; HALTs when material
+    facts are missing or the scope is genuinely ambiguous."""
+    policy = policy or Policy()
+    r = {"status": "OK", "participants": [], "rejections": [], "missing": [], "decisions": [], "ask": ""}
+
+    missing_routing = [k.value for k in ROUTING_FACTS if not fb.has(k)]   # 1. can we route at all?
+    if missing_routing and material:
+        r.update(status="HALT", missing=missing_routing,
+                 ask="cannot determine which IFRS standard owns this without: " + ", ".join(missing_routing))
+        return r
+
+    participants = [e for e in EXPERTS if e.owns(fb)]                     # 2. scope router + negative reasoning
+    r["rejections"] = [(e.code, e.why_not(fb)) for e in EXPERTS if e not in participants]
+
+    if len(participants) > 1:
+        r.update(status="CONFLICT", participants=[e.code for e in participants],
+                 ask="scope conflict — more than one standard claims this; human review")
+        return r
+    if not participants:                                                 # 3a. no asset/lease -> expensed
+        r["decisions"] = [{"layer": "recognition", "standard": "—", "effect": "EXPENSE", "account": "Expense",
+                           "paragraph": "Conceptual Framework 4.68 / IAS 1.27",
+                           "narrative": "no asset or lease recognised (consumed / <=12m / no control) -> expense"}]
+        return r
+
+    owner = participants[0]
+    r["participants"] = [owner.code]
+    missing = [k.value for k in owner.required_facts() if not fb.has(k)]  # 3b. facts to MEASURE?
+    if missing and material:
+        r.update(status="HALT", missing=missing,
+                 ask="%s needs these facts to measure: %s" % (owner.code, ", ".join(missing)))
+        return r
+
+    rec = owner.recognise(fb, policy); rec["standard"] = owner.code       # 4. recognise + measure
+    r["decisions"] = [rec]
+    meas = owner.measure(fb, policy)
+    if meas:
+        meas["standard"] = owner.code
+        r["decisions"].append(meas)
+    return r
+
+
+def facts_from_profile(profile, item_text, amount):
+    """Adapter: current vendor profile + item -> economic-substance facts. A DETERMINISTIC
+    stand-in for the LLM Parsing Clerk (which will populate the FactBase with confidence and
+    null-on-uncertain). Shows the existing pipeline plugging into the kernel."""
+    fb = FactBase()
+    bt = (profile.get("business_type", "") + " " + " ".join(profile.get("sells", []))).lower()
+    it = (item_text or "").lower()
+    tangible = (any(w in bt for w in ("hardware", "equipment", "furniture", "computer", "electronics", "manufactur"))
+                or any(w in it for w in ("laptop", "macbook", "monitor", "printer", "server rack", "desk", "chair", "machine")))
+    fb.put(F.TANGIBLE, bool(tangible), source="clerk", confidence=0.9)
+    fb.put(F.CONTROL_OBTAINED, bool(tangible), source="clerk", confidence=0.8)   # owned goods -> control; SaaS -> no control
+    fb.put(F.IS_LEASE, False, source="clerk")
+    fb.put(F.PURPOSE, "own_use" if tangible else "service", source="clerk", confidence=0.7)
+    fb.put(F.BENEFIT_PERIOD_MONTHS, 36 if tangible else 1, source="clerk", confidence=0.6)
+    fb.put(F.CONSIDERATION, Decimal(str(amount)), source="bank_feed")
+    return fb
+
+
+# ── The Parsing Clerk (renovation gap 1) — the "eyes", layered so the LLM is the last resort ──
+_GOODS = ("hardware", "equipment", "furniture", "computer", "electronics", "manufactur",
+          "appliance", "machinery", "vehicle", "tool", "device")
+_HARDWARE_ITEM = ("laptop", "macbook", "monitor", "printer", "server rack", "desk", "chair",
+                  "machine", "vehicle", " van", "equipment", "furniture", "handset")
+_PROPERTY = ("building", "property", " land", "office block", "premises", "warehouse", "unit")
+_SERVICE = ("hosting", "cloud", "subscription", "saas", "software", " api", "consulting",
+            "advertis", "insurance", "service", "licence", "license", "platform")
+
+
+class ParsingClerk:
+    """raw text + vendor profile (+ optional parsed document) -> economic-substance FactBase.
+
+      1. DERIVE deterministically from the vendor library/essence   (free — the routine ~90%)
+      2. DOCUMENT facts (authoritative) from a parsed invoice/contract if present
+      3. DeepSeek ONLY for routing facts still missing, NULL-ON-UNCERTAIN (never guess)
+
+    Reuses the existing DeepSeek client (not a second AI). Whatever stays null after all three
+    layers is left ABSENT, so the kernel halts and asks rather than inventing a fact."""
+
+    def __init__(self, client=None):
+        self.client = client
+        self.deepseek_calls = 0
+
+    def extract(self, bank_desc, profile, amount, document=None):
+        fb = FactBase()
+        self._derive(fb, bank_desc, profile or {}, amount)
+        if document:
+            self._apply_document(fb, document)
+        self._residual(fb, bank_desc, profile or {})
+        return fb
+
+    def _coerce(self, key, v):
+        try:
+            if key in (F.BENEFIT_PERIOD_MONTHS, F.CONTRACT_TERM_MONTHS):
+                return int(v)
+            if key in (F.DISCOUNT_RATE, F.CONSIDERATION):
+                return Decimal(str(v))
+            if key in (F.TANGIBLE, F.CONTROL_OBTAINED, F.IS_LEASE, F.OBLIGATION_CREATED,
+                       F.PERFORMANCE_OBLIGATION, F.RISK_REWARD_TRANSFER):
+                return v if isinstance(v, bool) else str(v).strip().lower() in ("true", "1", "yes")
+            return v
+        except Exception:
+            return v
+
+    def _derive(self, fb, desc, profile, amount):
+        text = (desc + " " + profile.get("business_type", "") + " " + " ".join(profile.get("sells", []))).lower()
+        it = (desc or "").lower()
+        fb.put(F.CONSIDERATION, Decimal(str(amount)), source="bank_feed")
+        fb.put(F.IS_LEASE, False, source="derived", confidence=0.8)          # a purchase unless a document says otherwise
+        if any(w in it for w in _PROPERTY):
+            fb.put(F.TANGIBLE, True, source="derived", confidence=0.9)
+            fb.put(F.CONTROL_OBTAINED, True, source="derived", confidence=0.7)
+            fb.put(F.BENEFIT_PERIOD_MONTHS, 480, source="derived", confidence=0.5)
+            # PURPOSE deliberately NOT derived: own-use vs rental vs resale is unknowable from the string
+        elif any(w in text for w in _GOODS) or any(w in it for w in _HARDWARE_ITEM):
+            fb.put(F.TANGIBLE, True, source="derived", confidence=0.9)
+            fb.put(F.CONTROL_OBTAINED, True, source="derived", confidence=0.85)
+            fb.put(F.PURPOSE, "own_use", source="derived", confidence=0.75)
+            fb.put(F.BENEFIT_PERIOD_MONTHS, 36, source="derived", confidence=0.6)
+        elif any(w in text for w in _SERVICE):
+            fb.put(F.TANGIBLE, False, source="derived", confidence=0.9)
+            fb.put(F.CONTROL_OBTAINED, False, source="derived", confidence=0.8)   # SaaS = service, no control (IFRIC)
+            fb.put(F.PURPOSE, "service", source="derived", confidence=0.85)
+            fb.put(F.BENEFIT_PERIOD_MONTHS, 1, source="derived", confidence=0.8)
+        # else: routing facts left missing -> residual (DeepSeek) or halt
+
+    def _apply_document(self, fb, doc):
+        src = doc.get("_source", "invoice.pdf")
+        for key in F:
+            if key.value in doc and doc[key.value] is not None:
+                fb.put(key, self._coerce(key, doc[key.value]), source=src, confidence=0.99)
+
+    def _residual(self, fb, desc, profile):
+        missing = [k for k in ROUTING_FACTS if not fb.has(k)]
+        if not missing or self.client is None:
+            return
+        keys = [k.value for k in missing]
+        system = ("You extract economic-substance facts for accounting. STRICT JSON only. "
+                  "Use null for any value the text does not make clear. NEVER infer the accounting treatment.")
+        user = ('Transaction: "%s" (vendor: %s, %s).\nExtract ONLY these keys, null if unclear: %s.\n'
+                'purpose is one of own_use|rental|capital_appreciation|resale|construction|service. '
+                'is_lease is true only for a contract to use an identified asset for a period.\nReturn JSON.'
+                % (desc, profile.get("canonical_name", "?"), profile.get("business_type", "?"), ", ".join(keys)))
+        try:
+            self.deepseek_calls += 1
+            r = self.client.chat_json(system, user, 120)
+        except Exception:
+            return
+        for k in missing:
+            v = r.get(k.value) if isinstance(r, dict) else None
+            if v is not None:
+                fb.put(k, self._coerce(k, v), source="deepseek", confidence=0.7)
+
+
+# ── The bridge (gap 2): a kernel decision -> a balanced AccountingEvent -> posted ──────────
+@dataclass
+class AccountingEvent:
+    date: str
+    standard: str
+    paragraph: str
+    narrative: str
+    lines: list = field(default_factory=list)          # [(account, Decimal, "dr"|"cr")]
+
+
+def to_event(result, facts, date, credit_account="Bank", expense_account="Administration"):
+    """Turn a kernel reason() result into a balanced AccountingEvent. The kernel supplies the
+    DEBIT side (which asset/expense + measured amount + standard + paragraph); the CREDIT side
+    (Bank now, or Trade payables if invoiced) is supplied by the caller = the subledger.
+    Returns None if the kernel HALTed — no posting is made on missing facts."""
+    if result.get("status") != "OK":
+        return None
+    rec = next((d for d in result["decisions"] if d.get("layer") == "recognition"), None)
+    if rec is None:
+        return None
+    amount = facts.get(F.CONSIDERATION)
+    debit = rec["account"] if rec["effect"] == "CAPITALISE" else expense_account
+    return AccountingEvent(date=date, standard=rec.get("standard", "—"),
+                           paragraph=rec.get("paragraph", ""), narrative=rec.get("narrative", ""),
+                           lines=[(debit, amount, "dr"), (credit_account, amount, "cr")])
+
+
+def post_event(ledger, event):
+    """Post an AccountingEvent to the double-entry ledger (which enforces Dr == Cr)."""
+    ledger.post(event.date, "[%s %s] %s" % (event.standard, event.paragraph, event.narrative[:44]),
+                *event.lines)
+    return event

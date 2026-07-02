@@ -1,0 +1,228 @@
+"""Function-of-expense classifier (IAS 1.103 / IFRS 18) — DETERMINISTIC, no API.
+
+Two ideas working together:
+
+1. PRODUCT-ESSENCE keying (the memory). The same vendor sells different things with
+   different functions, and the bank string churns monthly. So we key the learned
+   function on (vendor + month-stable product essence), not the raw string.
+
+2. THE FUNCTIONAL-PURPOSE PRINCIPLE (the decision). IAS 1.103 classifies a cost by its
+   FUNCTION = what the activity is FOR, NOT by line-item lists. The same nature of cost
+   (employee benefits, depreciation, software, travel) lands in a different function
+   depending on the role/department that consumes it:
+
+       cost_of_sales    delivering the live product/service (production hosting/compute,
+                        payment processing, contracted support).
+       selling          the go-to-market engine — acquiring, retaining or growing
+                        customers and generating revenue.
+       distribution     physically moving the product to the customer after the sale.
+       administrative   running the entity as a going concern — finance, legal, HR,
+                        audit, executive/corporate stewardship.
+       r_and_d          building the product (engineering, experimentation; IAS 38).
+
+   The principles are NOT held in code — the Mind READS them from
+   `the_mind/principles/ias1_function/*.md`, each carrying its IFRS citation and the
+   statutory caption it rolls into. Editing a rule = editing a Markdown file. Every
+   decision records the principle id + IFRS paragraph into the audit trail, so the trail
+   cites IFRS and never US GAAP. The LLM is only ever reached for what the principles and
+   the global vendor library cannot resolve.
+"""
+import json
+import os
+import re
+from datetime import datetime, timezone
+
+FUNCTIONS = ("cost_of_sales", "r_and_d", "selling", "distribution", "administrative")
+
+# Month-stable product essence — used as the CACHE KEY, not the decision.
+_ESSENCE = (
+    ("api_compute", ("api", "credits", "usage", "compute", "inference", "tokens", "requests")),
+    ("hosting",     ("hosting", "web service", "server", "deployment", "infrastructure",
+                     "cdn", "backend", "storage", "registrar", "domain")),
+    ("advertising", ("ads", "advertis", "campaign", "promoted", "ppc")),
+    ("recruiting",  ("recruit", "headhunt", "talent", "hiring", "candidate")),
+    ("consulting",  ("consult", "advisory", "audit", "accounting", "legal", "professional fee")),
+    ("distribution", ("courier", "postage", "postal", "parcel", "freight", "shipping",
+                      "delivery", "fulfil", "fulfill", "warehous", "logistics", "haulage",
+                      "carriage", "dispatch", "last mile", "last-mile")),
+    ("hardware",    ("laptop", "macbook", "monitor", "server rack", "machine", "printer",
+                     "shredder", "webcam", "desk", "chair", "furniture", "equipment", "device")),
+    ("saas_seat",   ("seat", "team", "pro ", "plan", "subscription", "licen", "user",
+                     "standard", "starter", "premium", "plus", "creator", "all products", "membership")),
+)
+
+# Strong PRODUCT-DELIVERY essences — a fast fallback if the principle table is silent.
+_ESSENCE_FN = {
+    "api_compute": "cost_of_sales",
+    "hosting": "cost_of_sales",
+    "advertising": "selling",
+    "distribution": "distribution",
+}
+
+_PRINCIPLE_DIR = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+    "the_mind", "principles", "ias1_function"))
+_PRINCIPLES = None
+
+
+def _parse_principle(path):
+    with open(path, encoding="utf-8") as fh:
+        raw = fh.read()
+    parts = raw.split("---", 2)
+    if len(parts) < 3:
+        return None
+    meta, body = parts[1], parts[2]
+    p = {"why": " ".join(body.split()), "priority": 0, "triggers": ()}
+    for line in meta.splitlines():
+        if ":" not in line:
+            continue
+        k, _, v = line.partition(":")
+        k, v = k.strip(), v.strip()
+        if k == "triggers":
+            p["triggers"] = tuple(t.strip().lower() for t in v.split(",") if t.strip())
+        elif k == "priority":
+            p["priority"] = int(v) if v.lstrip("-").isdigit() else 0
+        else:
+            p[k] = v
+    return p
+
+
+def load_principles(directory=None):
+    """Read the IAS 1 function principles from .md files (highest priority first)."""
+    d = directory or _PRINCIPLE_DIR
+    out = []
+    if os.path.isdir(d):
+        for name in sorted(os.listdir(d)):
+            if name.endswith(".md"):
+                p = _parse_principle(os.path.join(d, name))
+                if p and p.get("function") and p.get("triggers"):
+                    out.append(p)
+    out.sort(key=lambda p: -p["priority"])
+    return out
+
+
+def principles():
+    global _PRINCIPLES
+    if _PRINCIPLES is None:
+        _PRINCIPLES = load_principles()
+    return _PRINCIPLES
+
+
+def reload_principles(directory=None):
+    """Re-read the principle files (use after editing them, or to point at a test dir)."""
+    global _PRINCIPLES, _PRINCIPLE_DIR
+    if directory:
+        _PRINCIPLE_DIR = os.path.normpath(directory)
+    _PRINCIPLES = load_principles(_PRINCIPLE_DIR)
+    return _PRINCIPLES
+
+
+def essence(text):
+    t = text.lower()
+    for name, words in _ESSENCE:
+        if any(w in t for w in words):
+            return name
+    return "general"
+
+
+def _principle_match(text):
+    """Highest-priority principle whose any trigger appears at a word start (suffixes
+    allowed, e.g. 'advertis' -> 'advertising'). Pure string logic — no API, no randomness."""
+    t = text.lower()
+    best = None
+    for p in principles():
+        if any(re.search(r"\b" + re.escape(w), t) for w in p["triggers"]):
+            if best is None or p["priority"] > best["priority"]:
+                best = p
+    return best
+
+
+class FunctionCache:
+    """Learned function per (vendor relationship + product essence) — a month-stable key."""
+
+    def __init__(self, path):
+        self.path = path
+        self.by_key = {}
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if line:
+                        r = json.loads(line)
+                        if "key" in r:
+                            self.by_key[r["key"]] = r
+
+    def get(self, key):
+        return self.by_key.get(key)
+
+    def put(self, key, rel, ess, vendor, function, source, reason=""):
+        rec = {"key": key, "rel": rel, "essence": ess, "vendor": vendor,
+               "function": function, "source": source, "reason": reason,
+               "ts": datetime.now(timezone.utc).isoformat()}
+        self.by_key[key] = rec
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        return rec
+
+
+def deepseek_function(headline, ess, vendor_profile, entity, client):
+    system = "You classify a business cost by FUNCTIONAL PURPOSE for an IAS 1 by-function P&L. Return STRICT JSON only."
+    user = (f'Entity: {entity}\n'
+            f'Vendor: "{vendor_profile.get("canonical_name", "?")}" ({vendor_profile.get("business_type", "?")}).\n'
+            f'Item: "{headline}"  (product type: {ess}).\n'
+            'Classify by what the activity is FOR, for THIS entity (IAS 1.103): cost_of_sales '
+            '(delivers the live product — production compute/API, hosting, payment processing, '
+            'contracted support); r_and_d (building it — engineering, dev tools; IAS 38); selling '
+            '(winning/retaining customers — advertising, sales, commissions, CRM, customer growth); '
+            'distribution (moving the product to the customer — delivery, courier, freight, postage, '
+            'warehousing, fulfilment); administrative (running the company — finance, legal, HR, audit, '
+            'executive, corporate IT).\n'
+            'Return JSON: {"function": one of cost_of_sales|r_and_d|selling|distribution|administrative, "reason": short}')
+    try:
+        r = client.chat_json(system, user, max_tokens=90)
+        fn = str(r.get("function", "administrative")).lower().replace(" ", "_").replace("&", "and")
+        return (fn if fn in FUNCTIONS else "administrative"), r.get("reason", "")
+    except Exception:
+        return "administrative", "refiner unavailable"
+
+
+def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=None):
+    """Return (function, source). Resolution order: cache -> keyword PRINCIPLES (exact, fast)
+    -> SEMANTIC nearest-principle (fuzzy retrieval, deterministic finish) -> product essence
+    -> vendor library -> LLM (last resort, then learned). Every principle hit records its IFRS
+    citation into the audit trail; the semantic hit also records the cosine similarity."""
+    ess = essence(headline)
+    key = "%s|%s" % (rel_id, ess)
+    canon = vendor_profile.get("canonical_name", "")
+    cached = cache.get(key)
+    if cached:
+        return cached["function"], "cached"
+
+    text = "%s %s %s" % (headline, vendor_profile.get("business_type", ""),
+                         " ".join(vendor_profile.get("sells", [])))
+    p = _principle_match(text)                                  # the purpose test — exact triggers
+    if p:
+        reason = "[%s] %s | %s -- %s" % (p.get("id", ""), p.get("ifrs", ""),
+                                         p.get("caption", ""), p.get("why", ""))
+        cache.put(key, rel_id, ess, canon, p["function"], "principle", reason)
+        return p["function"], "principle"
+    if semantic is not None:                                    # fuzzy retrieval, deterministic finish
+        sm = semantic.match(text)
+        if sm:
+            reason = "[%s] %s | %s -- semantic match (cosine %.2f) -- %s" % (
+                sm.get("id", ""), sm.get("ifrs", ""), sm.get("caption", ""),
+                sm.get("score", 0.0), sm.get("why", ""))
+            cache.put(key, rel_id, ess, canon, sm["function"], "semantic", reason)
+            return sm["function"], "semantic"
+    fn = _ESSENCE_FN.get(ess)                                  # strong product-delivery essence
+    if fn:
+        cache.put(key, rel_id, ess, canon, fn, "essence")
+        return fn, "essence:" + ess
+    df = vendor_profile.get("default_function")                # global-library default
+    if df in FUNCTIONS:
+        cache.put(key, rel_id, ess, canon, df, "library")
+        return df, "library"
+    fn, reason = deepseek_function(headline, ess, vendor_profile, entity, client)
+    cache.put(key, rel_id, ess, canon, fn, "deepseek", reason)
+    return fn, "deepseek"
