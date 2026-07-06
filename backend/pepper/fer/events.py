@@ -1,0 +1,126 @@
+"""FER stage 2 — the event registry. Financial events as founder-editable files.
+
+Each event the engine may reconstruct lives in `the_mind/events/<name>.md`, exactly like
+IFRS principles: frontmatter carries the machine rule, the body carries the human why.
+The founder CHOOSES the taxonomy by editing files (enable/disable, reorder priority,
+change the posting accounts); the ENGINE validates them on load (`lint`) and refuses to
+guess around a broken file — it disables it and reports.
+
+    ---
+    id: EV-TRANSFER
+    name: INTERNAL_TRANSFER
+    description: Money moved between two accounts owned by the same entity.
+    rule: {"priority": 90, "enabled": true, "handler": "simple", "min_status": "CORROBORATED",
+           "posting": {"outflow": ["Other own accounts", "Bank"],
+                       "inflow":  ["Bank", "Other own accounts"]}}
+    ---
+    <why this event exists, what evidence proves it>
+
+Handlers: simple (post the pair from the file) | purchase (the merchant ladder) |
+settle (extinguish an open payable) | refund (credit the original function) |
+suspense (park + ask). `min_status`: the evidence tier below which the event may NOT
+post its own accounts and parks in Suspense instead.
+
+Evidence tiers (audit-honest, no fake percentages):
+    PROVEN        every required evidence atom present
+    CORROBORATED  pattern + independent support (registry, history, rail)
+    INFERRED      pattern only
+    UNKNOWN       nothing earned — Suspense, and the engine asks
+"""
+import json
+import os
+import re
+from dataclasses import dataclass, field
+
+TIERS = ("UNKNOWN", "INFERRED", "CORROBORATED", "PROVEN")
+
+
+def tier_rank(t):
+    return TIERS.index(t) if t in TIERS else 0
+
+
+@dataclass
+class Event:
+    id: str
+    name: str
+    description: str
+    priority: int
+    enabled: bool
+    handler: str
+    min_status: str
+    posting: dict
+    ask: str
+    text: str
+    path: str
+    problems: list = field(default_factory=list)
+
+
+_FM = re.compile(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", re.S)
+_HANDLERS = ("simple", "purchase", "settle", "refund", "suspense")
+
+
+def _parse(content):
+    m = _FM.match(content)
+    if not m:
+        return {}, content.strip()
+    fields, body = {}, m.group(2).strip()
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, _, v = line.partition(":")
+            fields[k.strip()] = v.strip()
+    return fields, body
+
+
+def load_events(directory):
+    """Load every enabled event file, priority-ordered. Never raises on a bad file —
+    the event is loaded disabled with its problems listed (lint shows them)."""
+    out = []
+    if not os.path.isdir(directory):
+        return out
+    for fn in sorted(os.listdir(directory)):
+        if not fn.endswith(".md") or fn.upper() == "INDEX.MD":
+            continue
+        with open(os.path.join(directory, fn), encoding="utf-8") as fh:
+            fields, body = _parse(fh.read())
+        problems = []
+        try:
+            rule = json.loads(fields.get("rule", "{}"))
+        except Exception as e:
+            rule, problems = {}, ["unparseable rule JSON (%s)" % type(e).__name__]
+        handler = rule.get("handler", "simple")
+        if handler not in _HANDLERS:
+            problems.append("unknown handler '%s'" % handler)
+        min_status = rule.get("min_status", "CORROBORATED")
+        if min_status not in TIERS:
+            problems.append("unknown min_status '%s'" % min_status)
+        posting = rule.get("posting", {})
+        if handler == "simple" and not (posting.get("outflow") or posting.get("inflow")):
+            problems.append("simple handler without a posting pair")
+        out.append(Event(
+            id=fields.get("id", fn), name=fields.get("name", fn[:-3]).upper(),
+            description=fields.get("description", ""),
+            priority=int(rule.get("priority", 0)),
+            enabled=bool(rule.get("enabled", True)) and not problems,
+            handler=handler, min_status=min_status, posting=posting,
+            ask=rule.get("ask", ""), text=body,
+            path=os.path.join(directory, fn), problems=problems))
+    return sorted(out, key=lambda e: -e.priority)
+
+
+def lint(events, coa):
+    """Validate the founder's taxonomy against the books. Findings, never mutation."""
+    findings = []
+    seen = {}
+    for e in events:
+        for p in e.problems:
+            findings.append("%s: %s" % (e.name, p))
+        if e.priority in seen:
+            findings.append("%s and %s share priority %d" % (e.name, seen[e.priority], e.priority))
+        seen[e.priority] = e.name
+        for pair in (e.posting or {}).values():
+            for acct in (pair if isinstance(pair, list) else []):
+                if acct not in coa and acct != "Suspense":
+                    findings.append("%s posts to unknown account '%s'" % (e.name, acct))
+    if not any(e.name == "UNKNOWN" and e.enabled for e in events):
+        findings.append("no enabled UNKNOWN fallback event — reconstruction cannot abstain")
+    return findings

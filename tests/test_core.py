@@ -32,6 +32,9 @@ from backend.pepper import config as cfg_mod                   # noqa: E402
 from backend.pepper.mind import principle_memory as pm         # noqa: E402
 from backend.pepper.mind import cost_classifier as cc          # noqa: E402
 from backend.pepper.mesh import vendor_mind as vm              # noqa: E402
+from backend.pepper.fer import normalizer as norm              # noqa: E402
+from backend.pepper.fer import events as fev                   # noqa: E402
+from backend.pepper.fer import detectors as fdet               # noqa: E402
 
 D = lambda x: Decimal(str(x))
 F = ck.F
@@ -351,7 +354,8 @@ def t_mesh_prefix_guard_and_people():
         and vm.looks_personal("R LAWRENCE")
     for biz in ("VIRGIN MEDIA PYMTS", "SAVE THE CHANGE", "EAST MIDS RAILWAY",
                 "COSMIC KITCHEN LIM", "TESCO STORE 3033",
-                "WAGAMAMA CARDIFF L", "STARBUCKS COFFEE C", "T K MAXX"):
+                "WAGAMAMA CARDIFF L", "STARBUCKS COFFEE C", "T K MAXX",
+                "PRET A MANGER", "DOSA N CHUTNEY"):
         assert not vm.looks_personal(biz), biz + " wrongly flagged as a person"
     lint = mind.lint()
     assert lint["vendors"] == 3 and "uber" in lint["token_collisions"]
@@ -379,6 +383,167 @@ def t_fcache_entity_scoped():
         "same vendor+essence, different entity -> different learned function"
 
 
+DIALECTS = norm.load_dialects(os.path.join(ROOT, "the_mind", "bank_dialects"))
+REGISTRY = fev.load_events(os.path.join(ROOT, "the_mind", "events"))
+
+
+def _write(path, text):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def t_fer_normalizer_dialects():
+    d = tempfile.mkdtemp()
+    p1 = os.path.join(d, "a.csv")
+    _write(p1, "Type,Date,Description,Reference,Amount\n"
+               "CARD,2026-07-01,AWS,aws hosting,-30.50\n"
+               "TOPUP,2026-07-02,Owner funding,founder capital,1000\n")
+    txns, dia, breaks = norm.normalize_file(p1, DIALECTS)
+    assert dia == "pepper_v1" and breaks == 0 and len(txns) == 2
+    assert txns[0].amount == D("-30.50") and txns[0].direction == "outflow" \
+        and txns[0].rail == "card"
+    assert txns[1].rail == "topup" and txns[1].direction == "inflow"
+    import hashlib as _h
+    raw = txns[0].raw
+    legacy = _h.sha256(json.dumps(raw, sort_keys=True).encode()).hexdigest()[:12]
+    assert txns[0].bank_id == legacy, "bank_id must keep the pre-FER formula (dedupe continuity)"
+    p2 = os.path.join(d, "b.txt")                       # UK tsv: newest first, dd/mm/yyyy
+    _write(p2, "Transaction Number\tTransaction Date\tTransaction Type\t"
+               "Transaction Description\tDebit Amount\tCredit Amount\tBalance\n"
+               "2\t02/07/2026\tDEB\tLIDL GB NOTTINGHA\t15.02\t\t84.98\n"
+               "1\t01/07/2026\tFPI\tSHEILA SMITH\t\t100\t100.00\n")
+    txns, dia, breaks = norm.normalize_file(p2, DIALECTS)
+    assert dia == "uk_bank_tsv" and breaks == 0
+    assert txns[0].date == "2026-07-01" and txns[0].direction == "inflow" \
+        and txns[0].rail == "faster_payment_in", "reverse file must come out oldest-first"
+    assert txns[1].amount == D("-15.02") and txns[1].rail == "card"
+    p3 = os.path.join(d, "c.txt")                       # a MISSING row: balance cannot walk
+    _write(p3, "Transaction Number\tTransaction Date\tTransaction Type\t"
+               "Transaction Description\tDebit Amount\tCredit Amount\tBalance\n"
+               "3\t03/07/2026\tDEB\tTESCO\t10\t\t70.00\n"
+               "1\t01/07/2026\tFPI\tOPENING\t\t100\t100.00\n")
+    _, _, breaks = norm.normalize_file(p3, DIALECTS)
+    assert breaks == 1, "a gap in the source file must be reported, not silently absorbed"
+
+
+def t_fer_event_registry_dynamic():
+    assert len(REGISTRY) >= 14 and any(e.name == "UNKNOWN" for e in REGISTRY)
+    assert not fev.lint(REGISTRY, {"Bank": "asset", "Bank charges": "expense",
+                                   "Other Income": "income", "Petty cash": "asset",
+                                   "Other own accounts": "asset", "Owner's funding": "equity",
+                                   "Revenue": "income", "Staff costs": "expense"}), \
+        "shipped taxonomy must lint clean against the COA"
+    d = tempfile.mkdtemp()                              # the founder EDITS the taxonomy:
+    _write(os.path.join(d, "x.md"),
+           '---\nid: EV-X\nname: MY_EVENT\ndescription: test\n'
+           'rule: {"priority": 10, "enabled": false, "handler": "simple", '
+           '"posting": {"outflow": ["Bank charges", "Bank"]}}\n---\nwhy\n')
+    _write(os.path.join(d, "broken.md"),
+           '---\nid: EV-B\nname: BROKEN\ndescription: bad\nrule: {not json\n---\nwhy\n')
+    evs = fev.load_events(d)
+    assert not any(e.enabled and e.name == "MY_EVENT" for e in evs), "disabled stays disabled"
+    broken = next(e for e in evs if e.name == "BROKEN")
+    assert not broken.enabled and broken.problems, "a broken file is disabled and reported"
+    findings = fev.lint(evs, {"Bank": "asset"})
+    assert any("UNKNOWN" in f for f in findings), "lint must demand an UNKNOWN fallback"
+
+
+def _txn(desc, amount, rail, ref=""):
+    return norm.Txn(bank_id="t" + desc[:6], date="2026-07-03", amount=D(str(amount)),
+                    direction="inflow" if D(str(amount)) > 0 else "outflow",
+                    rail=rail, rail_code="", description=desc, reference=ref or desc,
+                    merchant_hint=desc, screened=[], balance_after=None, raw={}, dialect="t")
+
+
+def t_fer_detectors_reconstruct():
+    recon = fdet.Reconstructor(
+        REGISTRY, own_accounts=["save the change", "savings pot"], payout_providers=["stripe"],
+        merchant_probe=lambda t: "mesh" if "aws" in t.description.lower() else None,
+        history_probe=lambda cp: [("2026-06-01", 30.5)])
+    c = recon.detect(_txn("SAVE THE CHANGE", -3.11, "bill_payment"))
+    assert c["event"].name == "INTERNAL_TRANSFER" and c["status"] == "CORROBORATED", \
+        "declared own-account -> proven asset relocation, never P&L"
+    c = recon.detect(_txn("NON-GBP PURCH FEE", -0.5, "fee"))
+    assert c["event"].name == "BANK_FEE" and c["status"] == "PROVEN"
+    c = recon.detect(_txn("LNK COOPERATIVE PL", -40, "atm"))
+    assert c["event"].name == "ATM_WITHDRAWAL"
+    c = recon.detect(_txn("MISS D WU", -25, "faster_payment_out"))
+    assert c["event"].name == "PERSON_PAYMENT", "a person is an event, never a vendor"
+    c = recon.detect(_txn("STRIPE PAYOUT", 4800, "transfer"))
+    assert c["event"].name == "REVENUE_PAYOUT"
+    c = recon.detect(_txn("AWS", -830, "card"))
+    assert c["event"].name == "MERCHANT_PURCHASE" and c["status"] == "CORROBORATED"
+    c = recon.detect(_txn("MYSTERY CO LTD 998", -900, "faster_payment_out"))
+    assert c["event"].name == "UNKNOWN", "an unknown push payment is NOT a purchase"
+    c = recon.detect(_txn("AWS REFUND", 30.50, "card"))
+    assert c["event"].name == "REFUND_IN" and "history:amount-match" in c["evidence"]
+
+
+def t_fer_pipeline_end_to_end():
+    """The crown jewel: a fresh tenant root runs the FULL FER pipeline offline — events
+    chain, suspense parks, material suspense BLOCKS the close, resolution unblocks it."""
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({
+        "own_accounts": ["savings pot", "round up"], "payout_providers": ["stripe"]}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TOPUP,2026-07-01,Owner funding,founder capital,10000\n"
+                 "TRANSFER,2026-07-02,Stripe payout,stripe payout jul,1500\n"
+                 "CARD,2026-07-03,AWS,aws cloud hosting jul,-30\n"
+                 "FEE,2026-07-03,Account fee,fee,-5\n"
+                 "TRANSFER,2026-07-04,ROUND UP TO SAVINGS POT,round up,-5.20\n"
+                 "TRANSFER,2026-07-05,PAYROLL JULY,payroll,-2000\n"
+                 "TRANSFER,2026-07-06,Weird transfer 998877,ref 998877,-900\n")
+    s = p.ingest_statement(feed)
+    assert s["OWNER_CONTRIBUTION"] == 1 and s["REVENUE_PAYOUT"] == 1 \
+        and s["BANK_FEE"] == 1 and s["INTERNAL_TRANSFER"] == 1 \
+        and s["SALARY_PAYMENT"] == 1 and s.get("expense", 0) == 1
+    assert s.get("SUSPENSE(INTERNAL_TRANSFER)", 0) + s.get("SUSPENSE(UNKNOWN)", 0) == 1, \
+        "the unexplained transfer must PARK, not become an expense"
+    assert p.ledger.balance("Bank") == D("10000") + D("1500") - D("30") - 5 - D("5.20") - 2000 - 900, \
+        "bank rec ties INCLUDING the parked line"
+    assert p.mind.lint()["vendors"] <= 1, "only the true merchant may enter the mesh"
+    checks = {n: ok for n, ok, _ in p.verify()}
+    assert checks["Suspense register == GL Suspense"]
+    assert not checks["No material unresolved suspense (close gate)"]
+    try:
+        p.close("2026-07-31", anchor_external=False)
+        assert False, "close must BLOCK on material suspense (founder ruling)"
+    except AssertionError as e:
+        if "must BLOCK" in str(e):
+            raise
+    bid = next(k for k, v in p.suspense.items() if v["state"] == "open")
+    p.resolve_suspense(bid, "INTERNAL_TRANSFER")
+    assert all(ok for _, ok, _ in p.verify()), "resolution restores every invariant"
+    r = p.close("2026-07-31", anchor_external=False)
+    assert r["seal"], "books close and seal once nothing material is unproven"
+    ok, n, _ = p.events_log.verify()
+    assert ok and n == 8, "7 reconstructions + 1 RESOLVED, chained and intact"
+
+
+def t_mesh_quarantine_tombstones():
+    d = tempfile.mkdtemp()
+    path = os.path.join(d, "vm.jsonl")
+    mind = vm.VendorMind(path)
+    mind.register("SAVE THE CHANGE", "Save The Change", {"canonical_name": "Save The Change"}, "test")
+    mind.register("AWS", "AWS", {"canonical_name": "AWS"}, "test")
+    assert mind.resolve("SAVE THE CHANGE") is not None
+    assert mind.quarantine("save change", "not a vendor: internal transfer note")
+    assert mind.resolve("SAVE THE CHANGE") is None, "tombstoned records are never served"
+    mind2 = vm.VendorMind(path)                         # tombstone survives reload
+    assert mind2.resolve("SAVE THE CHANGE") is None and mind2.resolve("AWS") is not None
+    assert "save change" in mind2.quarantined
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -386,7 +551,10 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_guard_screens_and_sanitizes, t_immune_system_learns_and_flags,
          t_measurement_library, t_kernel_layer_composition, t_config_loads_and_overrides,
          t_injector_never_learns_poison, t_mesh_prefix_guard_and_people,
-         t_fcache_entity_scoped]
+         t_fcache_entity_scoped,
+         t_fer_normalizer_dialects, t_fer_event_registry_dynamic,
+         t_fer_detectors_reconstruct, t_fer_pipeline_end_to_end,
+         t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

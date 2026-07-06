@@ -4,5 +4,7 @@
   "ppe_life_months": 36,
   "review_threshold": 500,
   "capitalisation_floor": 250,
+  "own_accounts": ["savings pot", "vault", "reserve"],
+  "payout_providers": ["stripe"],
   "policy": {"ias16_model": "cost", "ias40_model": "fair_value", "inventory": "FIFO"}
 }

@@ -8,6 +8,8 @@
     py backend/pepper/main.py audit [outdir]                    hash-chained evidence pack
     py backend/pepper/main.py frontview                         writes frontview.html
     py backend/pepper/main.py answer <counterparty> k=v ...     answer a halt (user evidence)
+    py backend/pepper/main.py suspense                          open (unproven) bank lines
+    py backend/pepper/main.py resolve <bank_id> <EVENT|Acct>    reclassify a suspense item
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py secure-keys                       encrypt API keys (DPAPI store)
 
@@ -130,10 +132,24 @@ def main(argv):
     elif cmd == "status":
         s = p.snapshot()
         for k in ("journal_entries", "processed_bank_lines", "learner_events", "learner_vendors",
-                  "decision_records", "chain_intact", "knowledge_pack", "semantic",
-                  "secret_storage", "seals", "last_seal_token", "deferred", "review_flags"):
+                  "decision_records", "event_records", "suspense_open", "chain_intact",
+                  "knowledge_pack", "semantic", "secret_storage", "seals", "last_seal_token",
+                  "deferred", "review_flags"):
             print("  %-22s %s" % (k, s[k]))
         print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
+        for w in s.get("event_lint", []):
+            print("  event-registry lint:  %s" % w)
+    elif cmd == "resolve":
+        item = p.resolve_suspense(args[0], args[1])
+        print("resolved: %s (%s) -> %s" % (item["desc"], item["amount"], item["resolved_as"]))
+    elif cmd == "suspense":
+        open_items = {k: v for k, v in p.suspense.items() if v.get("state") == "open"}
+        if not open_items:
+            print("suspense is empty — every bank line is a proven event")
+        for bid, i in sorted(open_items.items(), key=lambda kv: kv[1]["date"]):
+            print("  %s  %-11s %10s  %-34s %s" % (bid, i["date"], i["amount"], i["desc"][:34],
+                                                  i["ask"]))
+            print("      resolve with: py backend/pepper/main.py resolve %s <EVENT|Account>" % bid)
     elif cmd == "mesh":
         lint = p.mind.lint()
         rep = p.learner.report()

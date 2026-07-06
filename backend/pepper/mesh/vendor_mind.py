@@ -76,6 +76,10 @@ def looks_personal(desc):
     initials = [i for i, t in enumerate(w) if len(t) == 1]
     if len(initials) != 1 or initials[0] == len(w) - 1:
         return False
+    # a middle connector letter is BRAND grammar, not an initial: PRET A MANGER,
+    # DOSA N CHUTNEY, FISH N CHIPS — but MISS D WU keeps its true initial
+    if len(w) == 3 and initials[0] == 1 and w[1].lower() in ("a", "n", "o"):
+        return False
     return not any(t.lower() in _BIZ for t in w)
 
 
@@ -84,6 +88,7 @@ class VendorMind:
         self.path = path
         self.by_ckey = {}
         self.alias = {}
+        self.quarantined = {}       # ckey -> reason (tombstoned: history kept, never served)
         self.corrupt = 0            # torn lines (interrupted append / cloud-sync collision):
         if os.path.exists(path):    # learned knowledge tolerates them — the BOOKS never do
             with open(path, encoding="utf-8") as fh:
@@ -98,7 +103,12 @@ class VendorMind:
                         continue
                     if rec.get("type") == "alias":
                         self.alias[rec["raw_sig"]] = rec["ckey"]
+                    elif rec.get("type") == "tombstone":
+                        self.quarantined[rec["ckey"]] = rec.get("reason", "")
+                        self.by_ckey.pop(rec["ckey"], None)
                     elif rec.get("ckey"):
+                        if rec["ckey"] in self.quarantined:
+                            continue                     # stays dead until explicitly revived
                         self.by_ckey[rec["ckey"]] = rec
 
     def resolve(self, raw_desc):
@@ -154,6 +164,18 @@ class VendorMind:
 
     def alias_count(self, ckey):
         return sum(1 for v in self.alias.values() if v == ckey)
+
+    def quarantine(self, ckey, reason):
+        """Tombstone a non-merchant record (a person, a bank fee, a transfer note that
+        should never have become a vendor). Append-only — history is kept, the record
+        just stops being served. FER prevents new pollution; this cleans the past."""
+        if ckey not in self.by_ckey and ckey not in self.quarantined:
+            return False
+        self.by_ckey.pop(ckey, None)
+        self.quarantined[ckey] = reason
+        self._append({"type": "tombstone", "ckey": ckey, "reason": reason,
+                      "ts": datetime.now(timezone.utc).isoformat()})
+        return True
 
     def lint(self):
         """Mesh integrity report — the counterparty engine auditing itself.

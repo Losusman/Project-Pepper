@@ -1,0 +1,7 @@
+---
+id: EV-OWNER
+name: OWNER_CONTRIBUTION
+description: The founder/owner putting their own money into the entity.
+rule: {"priority": 65, "enabled": true, "handler": "simple", "min_status": "CORROBORATED", "posting": {"inflow": ["Bank", "Owner's funding"]}}
+---
+IAS 32.11 equity contribution. Evidence: top-up rail (PROVEN with wording), owner/founder/capital wording.

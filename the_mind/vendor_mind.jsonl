@@ -1257,3 +1257,17 @@ seek", "ts": "2026-07-06T09:48:10.994753+00:00"}
 {"type": "vendor", "ckey": "terrace cafe m", "relationship_id": "REL-9ECDBA", "canonical_name": "THE TERRACE CAFE M", "profile": {"canonical_name": "THE TERRACE CAFE M", "business_type": "unknown", "sells": [], "is_platform": false, "likely_person": false, "_error": "<urlopen error [Errno 11002] getaddrinfo failed>"}, "source": "deepseek", "ts": "2026-07-06T09:48:13.419817+00:00"}
 {"type": "vendor", "ckey": "mr j dome", "relationship_id": "REL-46FFEA", "canonical_name": "MR J DOME", "profile": {"canonical_name": "MR J DOME", "business_type": "unknown", "sells": [], "is_platform": false, "likely_person": false, "_error": "<urlopen error [Errno 11002] getaddrinfo failed>"}, "source": "deepseek", "ts": "2026-07-06T09:48:13.422838+00:00"}
 {"type": "vendor", "ckey": "travelium", "relationship_id": "REL-544D3B", "canonical_name": "TRAVELIUM LLC", "profile": {"canonical_name": "TRAVELIUM LLC", "business_type": "unknown", "sells": [], "is_platform": false, "likely_person": false, "_error": "<urlopen error [Errno 11002] getaddrinfo failed>"}, "source": "deepseek", "ts": "2026-07-06T09:48:13.427617+00:00"}
+{"type": "tombstone", "ckey": "bamford c adgd", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.489032+00:00"}
+{"type": "tombstone", "ckey": "e jakubowska", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.491245+00:00"}
+{"type": "tombstone", "ckey": "l catate", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.492015+00:00"}
+{"type": "tombstone", "ckey": "miss d wu", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.492520+00:00"}
+{"type": "tombstone", "ckey": "mr ian ellis", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.492996+00:00"}
+{"type": "tombstone", "ckey": "mr j dome", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.493430+00:00"}
+{"type": "tombstone", "ckey": "mr j litchfield", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.493829+00:00"}
+{"type": "tombstone", "ckey": "non gbp cash fee", "reason": "rail noise \u2014 fee/transfer/ATM note, not a counterparty", "ts": "2026-07-06T14:23:21.494189+00:00"}
+{"type": "tombstone", "ckey": "o connor carol", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.494526+00:00"}
+{"type": "tombstone", "ckey": "p prokurat", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.495343+00:00"}
+{"type": "tombstone", "ckey": "q wang", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.496727+00:00"}
+{"type": "tombstone", "ckey": "r lawrence", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.497570+00:00"}
+{"type": "tombstone", "ckey": "u canteen", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.498208+00:00"}
+{"type": "tombstone", "ckey": "v spot", "reason": "person \u2014 never a merchant (GDPR: name stays local)", "ts": "2026-07-06T14:23:21.498777+00:00"}

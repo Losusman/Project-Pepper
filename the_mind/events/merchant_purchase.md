@@ -1,0 +1,7 @@
+---
+id: EV-PURCHASE
+name: MERCHANT_PURCHASE
+description: A purchase from a business merchant on a card or pull-payment rail.
+rule: {"priority": 30, "enabled": true, "handler": "purchase", "min_status": "INFERRED"}
+---
+The ONLY event that enters the vendor mesh and the IAS 16/IAS 1 ladder. Evidence: a purchase rail (card/direct debit/standing order/bill payment) or a push payment to a counterparty the mesh/library already knows as a business.

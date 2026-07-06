@@ -1,0 +1,17 @@
+{
+  "id": "uk_bank_tsv",
+  "description": "UK high-street bank export (Lloyds-style): tab-separated, debit/credit columns, dd/mm/yyyy, newest first",
+  "fingerprint": ["Transaction Number", "Transaction Date", "Transaction Type", "Transaction Description"],
+  "columns": {"type": "Transaction Type", "date": "Transaction Date",
+              "description": "Transaction Description",
+              "debit": "Debit Amount", "credit": "Credit Amount", "balance": "Balance"},
+  "date_format": "dmy",
+  "order": "reverse",
+  "currency": "GBP",
+  "rail_map": {"DEB": "card", "CPM": "card", "FPO": "faster_payment", "FPI": "faster_payment",
+               "DD": "direct_debit", "D/D": "direct_debit", "SO": "standing_order",
+               "S/O": "standing_order", "BP": "bill_payment", "CPT": "atm", "C/P": "atm",
+               "CSH": "atm", "FEE": "fee", "CHG": "fee", "COM": "fee", "TFR": "transfer",
+               "TRF": "transfer", "BGC": "deposit", "DEP": "deposit", "CHQ": "cheque",
+               "MPO": "faster_payment", "MPI": "faster_payment", "PAY": "faster_payment"}
+}

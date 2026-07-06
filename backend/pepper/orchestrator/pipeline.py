@@ -42,6 +42,9 @@ from ..governance import anchor
 from ..governance import crypto
 from ..navigator import guard
 from ..agents import immune_system as imm
+from ..fer import normalizer as norm
+from ..fer import events as fev
+from ..fer import detectors as fdet
 from .. import config as cfg_mod
 
 ZERO = Decimal("0.00")
@@ -49,6 +52,9 @@ ZERO = Decimal("0.00")
 COA = {
     "Bank": "asset", "PPE": "asset", "Accumulated depreciation": "asset",
     "Intangible assets": "asset", "Prepayments": "asset",
+    "Suspense": "asset",                  # FER parking: unproven events live here, visibly;
+    "Other own accounts": "asset",        # material items BLOCK the close
+    "Petty cash": "asset",
     "Trade payables": "liability",
     "Owner's funding": "equity", "Retained earnings": "equity",
     "Revenue": "income", "Other Income": "income",
@@ -132,17 +138,34 @@ class Pepper:
         self.ias16_refiner = pm.deepseek_refiner(self.client) if self.client else None
         self.clerk = ck.ParsingClerk(client=self.client)
         self.immune = imm.ImmuneSystem(os.path.join(bk, "immune.json"))
+        # ---- FER: Financial Event Reconstruction (rail data -> proven economic events) ----
+        self.dialects = norm.load_dialects(os.path.join(tm, "bank_dialects"))
+        self.registry = fev.load_events(os.path.join(tm, "events"))
+        self.event_lint = fev.lint(self.registry, COA)
+        self.events_log = al.DecisionLog(os.path.join(bk, "events.jsonl"),   # SEPARATE chain
+                                         secret=self.secret)                 # (founder ruling)
+        self.recon = fdet.Reconstructor(
+            self.registry,
+            own_accounts=self.cfg.own_accounts,
+            payout_providers=self.cfg.payout_providers,
+            settle_probe=lambda t: self.sub.match_open(self._cp(t.description), t.magnitude,
+                                                       t.date, t.reference, self.matcher),
+            merchant_probe=lambda t: ("mesh" if self.mind.resolve(t.description)
+                                      else ("library" if self._lib_lookup(t.description) else None)),
+            history_probe=lambda cp: self.immune.state.get(cp, {}).get("recent", []))
         self._paths = {"processed": os.path.join(bk, "processed.json"),
                        "halts": os.path.join(bk, "halts.json"),
                        "answers": os.path.join(bk, "answers.json"),
                        "shadow": os.path.join(bk, "shadow.jsonl"),
                        "deferred": os.path.join(bk, "deferred.json"),
+                       "suspense": os.path.join(bk, "suspense.json"),
                        "review": os.path.join(bk, "review.jsonl"),
                        "books": bk, "seals": os.path.join(root, "seals")}
         self.processed = set(self._load(self._paths["processed"], []))
         self.halts = self._load(self._paths["halts"], {})
         self.answers = self._load(self._paths["answers"], {})
-        self.deferred = self._load(self._paths["deferred"], [])
+        self.deferred = self._load(self._paths["deferred"], [])     # legacy (pre-FER) display
+        self.suspense = self._load(self._paths["suspense"], {})
 
     # ---------- state helpers ----------
     @staticmethod
@@ -262,101 +285,184 @@ class Pepper:
             opened.append(item.item_id)
         return {"invoices": len(invoices), "opened_or_matched": len(opened)}
 
-    # ---------- Path 2: the bank feed ----------
+    # ---------- Path 2: the bank feed (FER: normalize -> reconstruct -> account) ----------
+    @staticmethod
+    def _cp(desc):
+        sig = vm.raw_signature(desc)
+        return (sig.split(" ")[0] if sig else "") or "unknown"
+
     def ingest_statement(self, path):
-        with open(path, encoding="utf-8-sig") as fh:
-            rows = list(csv.DictReader(fh))
-        summary = {}
+        txns, dialect, breaks = norm.normalize_file(path, self.dialects)
+        summary = {"dialect": dialect}
         self._run_flags = 0
-        for r in rows:
-            bank_id = hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest()[:12]
-            if bank_id in self.processed:
+        for txn in txns:
+            if txn.bank_id in self.processed:
                 route = "duplicate_skipped"
             else:
-                route = self._process_row(r, bank_id)
-                self.processed.add(bank_id)
+                route = self._process_txn(txn)
+                self.processed.add(txn.bank_id)
             summary[route] = summary.get(route, 0) + 1
         self._save("processed", sorted(self.processed))
         self._save("halts", self.halts)
-        self._save("deferred", self.deferred)
+        self._save("suspense", self.suspense)
+        if breaks:
+            summary["source_balance_breaks"] = breaks    # missing/duplicated rows in the FILE
         if self._run_flags:
             summary["review_flags"] = self._run_flags
         return summary
 
-    def _process_row(self, r, bank_id):
-        typ, dt = r["Type"], r["Date"][:10]
-        desc, ref = r["Description"], (r.get("Reference") or r["Description"])
-        low = (desc + " " + ref).lower()
-        amt = money(abs(float(r["Amount"] or 0)))
+    def _process_txn(self, txn):
+        """FER doctrine: reconstruct the EVENT first (own hash chain), account second.
+        UNKNOWN is the fallback — even a merchant purchase must be EARNED with evidence.
+        The two chains cross-tie on bank_id."""
         did = uuid.uuid4().hex[:12]
         self.ledger.begin(did)
-        # ---- structural ----
-        if typ == "TOPUP":
-            acc = "Other Income" if "interest" in low else "Owner's funding"
-            self.ledger.post(dt, ref, ("Bank", amt, "dr"), (acc, amt, "cr"))
-            self._log(decision_id=did, ref=bank_id, route="structural",
-                      standard="IAS 32" if acc != "Other Income" else "IFRS 9",
-                      paragraph="IAS 32.11 (owner contribution)" if acc != "Other Income"
-                      else "IFRS 9 (interest)", detail=desc)
-            return "structural"
-        if typ == "TRANSFER" and "stripe" in low:
-            self.ledger.post(dt, "Stripe payout", ("Bank", amt, "dr"), ("Revenue", amt, "cr"))
-            self._log(decision_id=did, ref=bank_id, route="revenue", standard="IFRS 15",
-                      paragraph="IFRS 15 (cash-settled, v1)", detail=desc)
-            return "revenue"
-        if "salary" in low or "payroll" in low:
-            self.ledger.post(dt, desc, ("Staff costs", amt, "dr"), ("Bank", amt, "cr"))
-            self._log(decision_id=did, ref=bank_id, route="payroll", standard="IAS 19",
-                      paragraph="IAS 19.11", detail=desc)
-            return "payroll"
-        if typ == "FEE":
-            self.ledger.post(dt, desc, ("Bank charges", amt, "dr"), ("Bank", amt, "cr"))
-            self._log(decision_id=did, ref=bank_id, route="bank_fee", standard="IAS 1",
-                      paragraph="IAS 1.99", detail=desc)
-            return "bank_fee"
-        if typ == "EXCHANGE" or "savings" in low or "reserve" in low or "vault" in low:
-            self.deferred.append({"bank_id": bank_id, "date": dt, "desc": desc, "amount": str(amt)})
-            self._log(decision_id=did, ref=bank_id, route="deferred", standard="IAS 21",
-                      paragraph="IAS 21 (pending)", detail=desc + " — held back until FX lands")
-            return "deferred"
-        # ---- purchase ----
-        hits = guard.screen_text(desc + " " + ref)      # injection screen BEFORE any LLM
-        if hits:
-            self._flag(bank_id, desc[:40], "injection_pattern",
+        if txn.screened:                                # screened once, at the boundary
+            self._flag(txn.bank_id, txn.description[:40], "injection_pattern",
                        "instruction-like input (%s) — withheld from all LLM calls"
-                       % ", ".join(hits), amt)
+                       % ", ".join(txn.screened), txn.magnitude)
+        cand = self.recon.detect(txn)
+        e, status = cand["event"], cand["status"]
+        erec = self.events_log.append({
+            "bank_id": txn.bank_id, "event": e.name, "status": status,
+            "evidence": cand["evidence"], "missing": cand["missing"],
+            "date": txn.date, "amount": str(txn.amount), "rail": txn.rail,
+            "desc": txn.description, "dialect": txn.dialect})
+        ok_tier = fev.tier_rank(status) >= fev.tier_rank(e.min_status)
+        if e.handler == "settle" and cand["detail"] is not None:
+            m = cand["detail"]
+            self.sub.settle(self.ledger, m, txn.magnitude, txn.date, txn.bank_id)
+            self._log(decision_id=did, ref=txn.bank_id, route="settle", standard="IFRS 9",
+                      paragraph="IFRS 9.3.3.1 (liability extinguished)",
+                      event=e.name, event_hash=erec["hash"],
+                      detail="settles %s (%s)" % (m.invoice_no or m.item_id,
+                                                  self._cp(txn.description)))
+            return e.name
+        if e.handler == "purchase":
+            return self._handle_purchase(txn, did)
+        if e.handler == "refund" and ok_tier:
+            out = self._handle_refund(txn, did, e, erec)
+            if out:
+                return out
+        if e.handler == "simple" and ok_tier:
+            pair = e.posting.get(txn.direction)
+            if pair:
+                dr, cr = pair
+                self.ledger.post(txn.date, txn.description, (dr, txn.magnitude, "dr"),
+                                 (cr, txn.magnitude, "cr"))
+                self._log(decision_id=did, ref=txn.bank_id, route=e.name.lower(),
+                          standard="FER " + e.id,
+                          paragraph="; ".join(cand["evidence"])[:120] or status,
+                          event=e.name, event_hash=erec["hash"], detail=txn.description)
+                return e.name
+        return self._park(txn, did, e, cand, erec)
+
+    def _park(self, txn, did, e, cand, erec):
+        """Suspense: books stay complete (bank rec still ties) while the question is
+        open; a MATERIAL open item blocks the close. The books never close on a guess."""
+        amt = txn.magnitude
+        if txn.direction == "outflow":
+            self.ledger.post(txn.date, "SUSPENSE " + txn.description,
+                             ("Suspense", amt, "dr"), ("Bank", amt, "cr"))
+        else:
+            self.ledger.post(txn.date, "SUSPENSE " + txn.description,
+                             ("Bank", amt, "dr"), ("Suspense", amt, "cr"))
+        ask = e.ask or "What economic event was this?"
+        self.suspense[txn.bank_id] = {"date": txn.date, "desc": txn.description,
+                                      "amount": str(txn.amount), "event": e.name,
+                                      "status": cand["status"], "missing": cand["missing"],
+                                      "ask": ask, "state": "open"}
+        self.halts[txn.bank_id] = {"desc": txn.description,
+                                   "counterparty": self._cp(txn.description),
+                                   "missing": cand["missing"], "ask": ask}
+        self._flag(txn.bank_id, self._cp(txn.description), "suspense",
+                   "%s [%s] parked — %s" % (e.name, cand["status"], ask), amt)
+        self._log(decision_id=did, ref=txn.bank_id, route="suspense", standard="FER " + e.id,
+                  paragraph=("parked; missing: " + ", ".join(cand["missing"]))[:120],
+                  event=e.name, event_hash=erec["hash"], detail=txn.description)
+        return "SUSPENSE(%s)" % e.name
+
+    def resolve_suspense(self, bank_id, target):
+        """The founder answers a parked item: `target` is an event NAME (its posting pair
+        is used) or a literal account. Reclassifies out of Suspense on the item's own date
+        (the period cannot have closed — material suspense blocks the seal)."""
+        item = self.suspense.get(bank_id)
+        if not item or item.get("state") != "open":
+            raise KeyError("no open suspense item %s" % bank_id)
+        amt = money(abs(Decimal(item["amount"])))
+        outflow = Decimal(item["amount"]) < 0
+        ev_obj = next((x for x in self.registry if x.name == target.upper()), None)
+        if ev_obj is not None and ev_obj.posting:
+            pair = ev_obj.posting.get("outflow" if outflow else "inflow")
+            if not pair:
+                raise ValueError("event %s has no posting for this direction" % ev_obj.name)
+            acct = pair[0] if outflow else pair[1]
+            label = ev_obj.name
+        else:
+            if target not in COA:
+                raise ValueError("unknown event or account: %s" % target)
+            acct, label = target, target
+        did = uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
+        if outflow:                                     # was Dr Suspense / Cr Bank
+            self.ledger.post(item["date"], "RECLASS " + item["desc"],
+                             (acct, amt, "dr"), ("Suspense", amt, "cr"))
+        else:                                           # was Dr Bank / Cr Suspense
+            self.ledger.post(item["date"], "RECLASS " + item["desc"],
+                             ("Suspense", amt, "dr"), (acct, amt, "cr"))
+        item["state"] = "resolved"
+        item["resolved_as"] = label
+        self.halts.pop(bank_id, None)
+        self._save("suspense", self.suspense)
+        self._save("halts", self.halts)
+        self.events_log.append({"bank_id": bank_id, "event": "RESOLVED",
+                                "as": label, "by": "user"})     # human answer, chained too
+        self._log(decision_id=did, ref=bank_id, route="suspense_resolved", standard="—",
+                  paragraph="user evidence", detail="%s -> %s" % (item["desc"], label))
+        return item
+
+    def _handle_refund(self, txn, did, e, erec):
+        """Credit the SAME function the original expense used (learned cache); no
+        history -> caller parks it."""
+        profile, rid, src = self._resolve(txn.description, allow_llm=False)
+        rec = self.fcache.get(cc.cache_key(self.cfg.entity, rid, cc.essence(txn.reference)),
+                              legacy="%s|%s" % (rid, cc.essence(txn.reference)))
+        if not rec:
+            return None
+        acct = ee.FN_ACCT[rec["function"]]
+        self.ledger.post(txn.date, "REFUND " + txn.description,
+                         ("Bank", txn.magnitude, "dr"), (acct, txn.magnitude, "cr"))
+        self._log(decision_id=did, ref=txn.bank_id, route="refund", standard="FER " + e.id,
+                  paragraph="reverses into " + acct, event=e.name, event_hash=erec["hash"],
+                  detail=txn.description)
+        return e.name
+
+    def _handle_purchase(self, txn, did):
+        """The MERCHANT_PURCHASE handler — the ONLY path into the vendor mesh and the
+        IAS 16 / IAS 1 ladder. What used to be the pipeline's FALLBACK now runs only
+        when the detectors have EARNED a purchase event (rail + merchant evidence)."""
+        desc, ref = txn.description, txn.reference
+        dt, amt, bank_id, hits = txn.date, txn.magnitude, txn.bank_id, txn.screened
         profile, rid, src = self._resolve(desc, allow_llm=not hits)
         if src in ("mesh", "library"):                  # learner learns good variants only;
             self.learner.observe(desc, pl._vendor_key(profile, desc), profile, source=src)
         sig = vm.raw_signature(desc)                    # api/learner paths log themselves,
-                                                        # unknown/injected never pollute it
-        cp = (sig.split(" ")[0] if sig else "") or "unknown"
-        # 2a: settles an open payable? (a settlement extinguishes a liability — no
-        #     recognition question, so it is never kernel-shadowed)
-        m = self.sub.match_open(cp, amt, dt, ref, self.matcher)
-        if m is None:
-            # kernel SHADOW (observe-only; user answers act as document facts = memory prefill)
-            facts = self.clerk.extract(desc, profile, amt, document=self.answers.get(cp),
-                                       use_llm=not hits)
-            kr = ck.reason(facts, self.policy)          # policy elections shape measurement
-            self._shadow(bank_id, desc, cp, kr)
-            # IMMUNE SYSTEM: review this purchase against the vendor's history, then record it
-            ess = cc.essence(ref)
-            for kind, detail in self.immune.review(cp, amt, ess, dt):
-                self._flag(bank_id, cp, kind, detail, amt)
-            self.immune.record(cp, amt, ess, dt)
-            # confidence x materiality gate: material amount on LLM-only vendor evidence
-            if amt >= self.cfg.review_threshold and src == "deepseek":
-                self._flag(bank_id, cp, "llm_evidence_material",
-                           "material amount rests on LLM-sourced vendor facts — verify", amt)
-        else:
-            kr = {"rejections": []}
-        if m:
-            self.sub.settle(self.ledger, m, amt, dt, bank_id)
-            self._log(decision_id=did, ref=bank_id, route="settle", standard="IFRS 9",
-                      paragraph="IFRS 9.3.3.1 (liability extinguished)",
-                      detail="settles %s (%s)" % (m.invoice_no or m.item_id, cp))
-            return "settle"
+        cp = self._cp(desc)                             # unknown/injected never pollute it
+        # kernel SHADOW (observe-only; user answers act as document facts = memory
+        # prefill). Settlements never reach here — SUPPLIER_SETTLEMENT is its own event.
+        facts = self.clerk.extract(desc, profile, amt, document=self.answers.get(cp),
+                                   use_llm=not hits)
+        kr = ck.reason(facts, self.policy)              # policy elections shape measurement
+        self._shadow(bank_id, desc, cp, kr)
+        # IMMUNE SYSTEM: review this purchase against the vendor's history, then record it
+        ess = cc.essence(ref)
+        for kind, detail in self.immune.review(cp, amt, ess, dt):
+            self._flag(bank_id, cp, kind, detail, amt)
+        self.immune.record(cp, amt, ess, dt)
+        # confidence x materiality gate: material amount on LLM-only vendor evidence
+        if amt >= self.cfg.review_threshold and src == "deepseek":
+            self._flag(bank_id, cp, "llm_evidence_material",
+                       "material amount rests on LLM-sourced vendor facts — verify", amt)
         lib = self._lib_lookup(desc)
         if lib and lib.get("default_function"):
             profile["default_function"] = lib["default_function"]
@@ -468,6 +574,14 @@ class Pepper:
                                                       self.secret)
         gl_pay = -self.ledger.balance("Trade payables")
         gl_pre = self.ledger.balance("Prepayments")
+        open_items = [i for i in self.suspense.values() if i.get("state") == "open"]
+        # an outflow parks as Dr Suspense (+), an inflow as Cr Suspense (-): the register's
+        # signed amounts negated must equal the GL balance exactly
+        reg_expect = sum((-Decimal(i["amount"]) for i in open_items), ZERO)
+        gl_susp = self.ledger.balance("Suspense")
+        material = [i for i in open_items
+                    if abs(Decimal(i["amount"])) >= self.cfg.review_threshold]
+        ok_events, n_events, bad_ev = self.events_log.verify()
         return [
             ("Trial balance ties (Dr == Cr)", tdr == tcr, "%s vs %s" % (tdr, tcr)),
             ("Sum of all balances == 0", total == ZERO, str(total)),
@@ -480,7 +594,14 @@ class Pepper:
             ("IAS 1 SOFP balances (A == E + L)", ta == te + tl, "%s vs %s" % (ta, te + tl)),
             ("Decision chain intact (HMAC)", ok_chain,
              "%d records%s" % (n_chain, "" if ok_chain else ", broken at line %s" % bad_at)),
+            ("Event chain intact (HMAC, separate spine)", ok_events,
+             "%d events%s" % (n_events, "" if ok_events else ", broken at %s" % bad_ev)),
             ("Books complete (journal<->decisions 1:1)", books_ok, books_detail),
+            ("Suspense register == GL Suspense", reg_expect == gl_susp,
+             "%s vs %s" % (reg_expect, gl_susp)),
+            ("No material unresolved suspense (close gate)", not material,
+             "%d open, %d material (>= %s)" % (len(open_items), len(material),
+                                               self.cfg.review_threshold)),
         ]
 
     # ---------- statements ----------
@@ -518,7 +639,7 @@ class Pepper:
             fh.write("ROLL-FORWARD: raised %s - paid %s = closing %s (direct purchases %s)\n"
                      % (rf["invoices_raised"], rf["payments"], rf["closing"], rf["direct_purchases_memo"]))
             fh.write("AGING: " + " | ".join("%s %s" % kv for kv in aging.items()) + "\n")
-        for src in ("journal.jsonl", "decisions.jsonl", "review.jsonl"):
+        for src in ("journal.jsonl", "decisions.jsonl", "events.jsonl", "review.jsonl"):
             p = os.path.join(self._paths["books"], src)
             if os.path.exists(p):
                 with open(p, encoding="utf-8") as s, \
@@ -555,6 +676,9 @@ class Pepper:
             "learner_events": self.learner.log.count(),
             "learner_vendors": len(self.learner.model),
             "decision_records": n_chain, "chain_intact": ok_chain,
+            "event_records": self.events_log.verify()[1],
+            "suspense_open": sum(1 for i in self.suspense.values() if i.get("state") == "open"),
+            "event_lint": self.event_lint,
             "knowledge_pack": self.pack, "semantic": self.semantic,
             "secret_storage": crypto.secret_mode(self.root),
             "seals": len(seals), "last_seal_token": seals[-1] if seals else "—",
