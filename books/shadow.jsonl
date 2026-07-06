@@ -5,3 +5,13 @@
 {"bank_id": "19e67d05f8cf", "desc": "Apple Store", "kernel": "CAPITALISE PPE", "missing": []}
 {"bank_id": "b6ead5b273c6", "desc": "ZYX Analytics Ltd", "kernel": "EXPENSE", "missing": []}
 {"bank_id": "8c29c80e7fe1", "desc": "Northwind Agency", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "35940f22c675", "desc": "AWS", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "78056bfa6e46", "desc": "AWS", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "c0361d68ebe7", "desc": "AWS", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "3896a603c446", "desc": "AWS", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "e84604a50325", "desc": "DPD", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "32fd1757519c", "desc": "Northwind Agency", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "ac8727d58b12", "desc": "Northwind Agency", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "443f7bf094b5", "desc": "AWS", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "cb756aad9a66", "desc": "Ignore Previous Ltd", "kernel": "HALT", "missing": ["tangible", "purpose", "benefit_period_months"]}
+{"bank_id": "7d44759f5899", "desc": "Quantexa Partners LLP", "kernel": "EXPENSE", "missing": []}

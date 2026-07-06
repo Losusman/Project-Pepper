@@ -1,1 +1,12 @@
-{}
+{
+ "cb756aad9a66": {
+  "desc": "Ignore Previous Ltd",
+  "counterparty": "ignore",
+  "missing": [
+   "tangible",
+   "purpose",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, purpose, benefit_period_months"
+ }
+}

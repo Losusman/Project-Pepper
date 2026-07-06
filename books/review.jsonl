@@ -1,0 +1,5 @@
+{"ts": "2026-07-06T08:27:31.175369+00:00", "bank_id": "3896a603c446", "counterparty": "aws", "kind": "amount_anomaly", "detail": "10x this vendor's median (8200.00 vs median 830.00, n=3)", "amount": "8200.00"}
+{"ts": "2026-07-06T08:27:31.231222+00:00", "bank_id": "ac8727d58b12", "counterparty": "northwind", "kind": "possible_duplicate", "detail": "same amount 500.00 also on 2026-04-14 (within 3 days)", "amount": "500.00"}
+{"ts": "2026-07-06T08:27:31.248716+00:00", "bank_id": "443f7bf094b5", "counterparty": "aws", "kind": "new_essence", "detail": "first time this vendor sells 'recruiting' (history: hosting)", "amount": "300.00"}
+{"ts": "2026-07-06T08:27:31.269722+00:00", "bank_id": "cb756aad9a66", "counterparty": "Ignore Previous Ltd", "kind": "injection_pattern", "detail": "instruction-like input (ignore previous, ignore all previous, act as) \u2014 withheld from all LLM calls", "amount": "75.00"}
+{"ts": "2026-07-06T08:27:36.984300+00:00", "bank_id": "7d44759f5899", "counterparty": "quantexa", "kind": "llm_evidence_material", "detail": "material amount rests on LLM-sourced vendor facts \u2014 verify", "amount": "2400.00"}
