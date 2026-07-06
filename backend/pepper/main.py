@@ -67,6 +67,15 @@ def frontview(p):
         rows.append("<tr><td>%s</td><td class='%s'>%s</td><td class='muted'>%s</td></tr>"
                     % (name, "ok" if ok else "bad", "OK" if ok else "FAIL", detail))
     rows.append("</table>")
+    rows.append("<h2>Immune system — flags for review (never blocks a posting)</h2>")
+    if s["review_tail"]:
+        rows.append("<table><tr><th>counterparty</th><th>kind</th><th>detail</th><th>amount</th></tr>")
+        for f in s["review_tail"]:
+            rows.append("<tr><td>%s</td><td class='bad'>%s</td><td class='muted'>%s</td><td>%s</td></tr>"
+                        % (f["counterparty"], f["kind"], f["detail"], f.get("amount") or ""))
+        rows.append("</table>")
+    else:
+        rows.append("<p class='ok'>no anomalies flagged</p>")
     rows.append("<h2>Review queue — the kernel wants a fact (shadow)</h2>")
     if s["halts"]:
         rows.append("<table><tr><th>transaction</th><th>counterparty</th><th>missing</th><th>answer via CLI</th></tr>")
@@ -121,7 +130,7 @@ def main(argv):
         s = p.snapshot()
         for k in ("journal_entries", "processed_bank_lines", "learner_events", "learner_vendors",
                   "decision_records", "chain_intact", "knowledge_pack", "semantic",
-                  "secret_storage", "seals", "last_seal_token", "deferred"):
+                  "secret_storage", "seals", "last_seal_token", "deferred", "review_flags"):
             print("  %-22s %s" % (k, s[k]))
         print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
     elif cmd == "secure-keys":

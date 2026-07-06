@@ -33,7 +33,7 @@
   "cr": "Prepayments",
   "amount": "11.00",
   "memo": "release Microsoft",
-  "posted": false
+  "posted": true
  },
  {
   "source": "PP-0001",
@@ -42,7 +42,7 @@
   "cr": "Prepayments",
   "amount": "11.00",
   "memo": "release Microsoft",
-  "posted": false
+  "posted": true
  },
  {
   "source": "PP-0001",
@@ -51,7 +51,7 @@
   "cr": "Prepayments",
   "amount": "11.00",
   "memo": "release Microsoft",
-  "posted": false
+  "posted": true
  },
  {
   "source": "PP-0001",
@@ -141,7 +141,7 @@
   "cr": "Accumulated depreciation",
   "amount": "58.31",
   "memo": "depreciation MacBook Pro 14 M4",
-  "posted": false
+  "posted": true
  },
  {
   "source": "dep:19e67d05f8cf",
@@ -150,7 +150,7 @@
   "cr": "Accumulated depreciation",
   "amount": "58.31",
   "memo": "depreciation MacBook Pro 14 M4",
-  "posted": false
+  "posted": true
  },
  {
   "source": "dep:19e67d05f8cf",
@@ -159,7 +159,7 @@
   "cr": "Accumulated depreciation",
   "amount": "58.31",
   "memo": "depreciation MacBook Pro 14 M4",
-  "posted": false
+  "posted": true
  },
  {
   "source": "dep:19e67d05f8cf",

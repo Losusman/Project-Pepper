@@ -40,6 +40,8 @@ from ..cognitive import kernel as ck
 from ..governance import audit_log as al
 from ..governance import anchor
 from ..governance import crypto
+from ..navigator import guard
+from ..agents import immune_system as imm
 
 ZERO = Decimal("0.00")
 
@@ -62,6 +64,8 @@ SERVICE = ("software", "saas", "cloud", "hosting", "technology", "coworking", "t
 ENTITY = ("ABC Company, an AI/SaaS startup delivering software online as subscriptions; "
           "no physical inventory.")           # TODO: per-tenant config
 PPE_LIFE_MONTHS = 36                          # placeholder life until per-class lives
+REVIEW_THRESHOLD = Decimal("500")             # material-amount gate: LLM-only evidence at or
+                                              # above this posts BUT flags for human review
 
 
 def money(x):
@@ -106,11 +110,13 @@ class Pepper:
             self.matcher = smx.SemanticMatcher(cc.load_principles(), smx.HashingEmbedder())
             self.semantic = "hashing"
         self.clerk = ck.ParsingClerk(client=self.client)
+        self.immune = imm.ImmuneSystem(os.path.join(bk, "immune.json"))
         self._paths = {"processed": os.path.join(bk, "processed.json"),
                        "halts": os.path.join(bk, "halts.json"),
                        "answers": os.path.join(bk, "answers.json"),
                        "shadow": os.path.join(bk, "shadow.jsonl"),
                        "deferred": os.path.join(bk, "deferred.json"),
+                       "review": os.path.join(bk, "review.jsonl"),
                        "books": bk, "seals": os.path.join(root, "seals")}
         self.processed = set(self._load(self._paths["processed"], []))
         self.halts = self._load(self._paths["halts"], {})
@@ -137,6 +143,15 @@ class Pepper:
             rec.setdefault("journal", self.ledger.take(did))   # the lines ACTUALLY posted
         return self.decisions.append(rec)
 
+    def _flag(self, bank_id, counterparty, kind, detail, amount=None):
+        """Immune-system / gate finding -> the review queue. Flags never block a posting."""
+        with open(self._paths["review"], "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"ts": datetime.now(timezone.utc).isoformat(),
+                                 "bank_id": bank_id, "counterparty": counterparty,
+                                 "kind": kind, "detail": detail,
+                                 "amount": str(amount) if amount is not None else None}) + "\n")
+        self._run_flags = getattr(self, "_run_flags", 0) + 1
+
     # ---------- vendor resolution (mesh -> library -> DeepSeek) ----------
     @staticmethod
     def _clean(d):
@@ -146,7 +161,7 @@ class Pepper:
         sig = vm.raw_signature(desc)
         return self.lib.get(sig) or self.lib.get(sig.split(" ")[0] if sig else "")
 
-    def _resolve(self, desc):
+    def _resolve(self, desc, allow_llm=True):
         k = self.mind.resolve(desc)
         if k:
             return dict(k["profile"]), k["relationship_id"], "mesh"
@@ -156,12 +171,15 @@ class Pepper:
             r = self.mind.register(desc, prof["canonical_name"], prof, "library")
             return dict(r["profile"]), r["relationship_id"], "library"
         prof = {"canonical_name": self._clean(desc), "business_type": "unknown", "sells": []}
-        if self.client is not None:
+        if self.client is not None and allow_llm:      # screened text never reaches a prompt
             try:
-                prof = self.client.chat_json(
+                raw = self.client.chat_json(
                     "Classify a vendor. STRICT JSON only.",
                     f'Vendor: "{self._clean(desc)}". JSON: {{"canonical_name": brand, '
                     '"business_type": short, "sells": [..]}}', 140)
+                clean = guard.sanitize_profile(raw)    # whitelist the LLM's output
+                if clean.get("canonical_name"):
+                    prof = {**prof, **clean}
             except Exception:
                 pass
         r = self.mind.register(desc, prof.get("canonical_name") or self._clean(desc), prof, "deepseek")
@@ -200,6 +218,7 @@ class Pepper:
         with open(path, encoding="utf-8-sig") as fh:
             rows = list(csv.DictReader(fh))
         summary = {}
+        self._run_flags = 0
         for r in rows:
             bank_id = hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest()[:12]
             if bank_id in self.processed:
@@ -211,6 +230,8 @@ class Pepper:
         self._save("processed", sorted(self.processed))
         self._save("halts", self.halts)
         self._save("deferred", self.deferred)
+        if self._run_flags:
+            summary["review_flags"] = self._run_flags
         return summary
 
     def _process_row(self, r, bank_id):
@@ -250,7 +271,12 @@ class Pepper:
                       paragraph="IAS 21 (pending)", detail=desc + " — held back until FX lands")
             return "deferred"
         # ---- purchase ----
-        profile, rid, src = self._resolve(desc)
+        hits = guard.screen_text(desc + " " + ref)      # injection screen BEFORE any LLM
+        if hits:
+            self._flag(bank_id, desc[:40], "injection_pattern",
+                       "instruction-like input (%s) — withheld from all LLM calls"
+                       % ", ".join(hits), amt)
+        profile, rid, src = self._resolve(desc, allow_llm=not hits)
         self.learner.observe(desc, pl._vendor_key(profile, desc), profile, source=src)
         sig = vm.raw_signature(desc)
         cp = (sig.split(" ")[0] if sig else "") or "unknown"
@@ -259,9 +285,19 @@ class Pepper:
         m = self.sub.match_open(cp, amt, dt, ref, self.matcher)
         if m is None:
             # kernel SHADOW (observe-only; user answers act as document facts = memory prefill)
-            facts = self.clerk.extract(desc, profile, amt, document=self.answers.get(cp))
+            facts = self.clerk.extract(desc, profile, amt, document=self.answers.get(cp),
+                                       use_llm=not hits)
             kr = ck.reason(facts)
             self._shadow(bank_id, desc, cp, kr)
+            # IMMUNE SYSTEM: review this purchase against the vendor's history, then record it
+            ess = cc.essence(ref)
+            for kind, detail in self.immune.review(cp, amt, ess, dt):
+                self._flag(bank_id, cp, kind, detail, amt)
+            self.immune.record(cp, amt, ess, dt)
+            # confidence x materiality gate: material amount on LLM-only vendor evidence
+            if amt >= REVIEW_THRESHOLD and src == "deepseek":
+                self._flag(bank_id, cp, "llm_evidence_material",
+                           "material amount rests on LLM-sourced vendor facts — verify", amt)
         else:
             kr = {"rejections": []}
         if m:
@@ -301,7 +337,8 @@ class Pepper:
                       detail="%s over %d months (%s/mo)" % (ref, res["term"], res["monthly"]))
             return "prepaid"
         # 2d: expense now (cash-to-ghost keeps the bank reconciliation complete)
-        fn, how = cc.classify(rid, ref, profile, ENTITY, self.fcache, self.client, semantic=self.matcher)
+        fn, how = cc.classify(rid, ref, profile, ENTITY, self.fcache,
+                              self.client if not hits else None, semantic=self.matcher)
         rec = self.fcache.get("%s|%s" % (rid, cc.essence(ref)))
         self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                             bank_id=bank_id, account=ee.FN_ACCT[fn], ifrs_classification="IAS_1_103",
@@ -427,7 +464,7 @@ class Pepper:
             fh.write("ROLL-FORWARD: raised %s - paid %s = closing %s (direct purchases %s)\n"
                      % (rf["invoices_raised"], rf["payments"], rf["closing"], rf["direct_purchases_memo"]))
             fh.write("AGING: " + " | ".join("%s %s" % kv for kv in aging.items()) + "\n")
-        for src in ("journal.jsonl", "decisions.jsonl"):
+        for src in ("journal.jsonl", "decisions.jsonl", "review.jsonl"):
             p = os.path.join(self._paths["books"], src)
             if os.path.exists(p):
                 with open(p, encoding="utf-8") as s, \
@@ -453,7 +490,12 @@ class Pepper:
                 shadow = [json.loads(l) for l in fh if l.strip()][-20:]
         ok_chain, n_chain, _ = self.decisions.verify()
         seals = sorted(os.listdir(self._paths["seals"])) if os.path.isdir(self._paths["seals"]) else []
+        review = []
+        if os.path.exists(self._paths["review"]):
+            with open(self._paths["review"], encoding="utf-8") as fh:
+                review = [json.loads(l) for l in fh if l.strip()]
         return {
+            "review_flags": len(review), "review_tail": review[-10:],
             "journal_entries": len(self.ledger.journal),
             "processed_bank_lines": len(self.processed),
             "learner_events": self.learner.log.count(),

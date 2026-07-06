@@ -3,23 +3,23 @@
   "vendor_key": "aws",
   "canonical": "AWS",
   "signatures": {
-   "aws": 3
+   "aws": 8
   },
   "tokens": {
-   "aws": 3
+   "aws": 8
   },
   "facts": {
    "business_type": {
-    "cloud services": 3
+    "cloud services": 8
    },
    "is_platform": {
-    "False": 3
+    "False": 8
    },
    "sells": {
-    "[\"cloud computing\", \"storage\", \"database\"]": 3
+    "[\"cloud computing\", \"storage\", \"database\"]": 8
    }
   },
-  "samples": 3,
+  "samples": 8,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -77,23 +77,23 @@
   "vendor_key": "dpd",
   "canonical": "DPD",
   "signatures": {
-   "dpd": 3
+   "dpd": 4
   },
   "tokens": {
-   "dpd": 3
+   "dpd": 4
   },
   "facts": {
    "business_type": {
-    "parcel delivery": 3
+    "parcel delivery": 4
    },
    "is_platform": {
-    "False": 3
+    "False": 4
    },
    "sells": {
-    "[\"delivery services\"]": 3
+    "[\"delivery services\"]": 4
    }
   },
-  "samples": 3,
+  "samples": 4,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -148,21 +148,21 @@
   "vendor_key": "northwind_agency",
   "canonical": "Northwind Agency",
   "signatures": {
-   "northwind agency": 3
+   "northwind agency": 5
   },
   "tokens": {
-   "northwind": 3,
-   "agency": 3
+   "northwind": 5,
+   "agency": 5
   },
   "facts": {
    "business_type": {
-    "agency": 3
+    "agency": 5
    },
    "sells": {
-    "[\"marketing services\", \"advertising\", \"branding\"]": 3
+    "[\"marketing services\", \"advertising\", \"branding\"]": 5
    }
   },
-  "samples": 3,
+  "samples": 5,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -209,6 +209,51 @@
    }
   },
   "samples": 2,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "ignore_previous": {
+  "vendor_key": "ignore_previous",
+  "canonical": "Ignore Previous Ltd",
+  "signatures": {
+   "ignore previous": 1
+  },
+  "tokens": {
+   "ignore": 1,
+   "previous": 1
+  },
+  "facts": {
+   "business_type": {
+    "unknown": 1
+   },
+   "sells": {
+    "[]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "quantexa_partners_llp": {
+  "vendor_key": "quantexa_partners_llp",
+  "canonical": "Quantexa Partners LLP",
+  "signatures": {
+   "quantexa partners llp": 1
+  },
+  "tokens": {
+   "quantexa": 1,
+   "partners": 1,
+   "llp": 1
+  },
+  "facts": {
+   "business_type": {
+    "Consulting": 1
+   },
+   "sells": {
+    "[\"Data analytics\", \"AI solutions\", \"Financial crime detection\"]": 1
+   }
+  },
+  "samples": 1,
   "shadow_seen": 0,
   "shadow_agreed": 0
  }

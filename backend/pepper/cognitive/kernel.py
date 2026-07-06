@@ -282,12 +282,13 @@ class ParsingClerk:
         self.client = client
         self.deepseek_calls = 0
 
-    def extract(self, bank_desc, profile, amount, document=None):
+    def extract(self, bank_desc, profile, amount, document=None, use_llm=True):
         fb = FactBase()
         self._derive(fb, bank_desc, profile or {}, amount)
         if document:
             self._apply_document(fb, document)
-        self._residual(fb, bank_desc, profile or {})
+        if use_llm:                       # withheld for screened/injected input
+            self._residual(fb, bank_desc, profile or {})
         return fb
 
     def _coerce(self, key, v):

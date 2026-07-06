@@ -168,5 +168,225 @@
     "amount": "500.00"
    }
   ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "830.00",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-02-06",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "342de586fc12",
+  "settlement_history": [
+   {
+    "bank_id": "35940f22c675",
+    "date": "2026-02-06",
+    "amount": "830.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "815.00",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-03-06",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "b06f96f182f8",
+  "settlement_history": [
+   {
+    "bank_id": "78056bfa6e46",
+    "date": "2026-03-06",
+    "amount": "815.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "845.00",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-04-06",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "1665d26166ee",
+  "settlement_history": [
+   {
+    "bank_id": "c0361d68ebe7",
+    "date": "2026-04-06",
+    "amount": "845.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "8200.00",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-05-06",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "67561c358aaa",
+  "settlement_history": [
+   {
+    "bank_id": "3896a603c446",
+    "date": "2026-05-06",
+    "amount": "8200.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "dpd",
+  "entry_type": "PAYABLE",
+  "original_amount": "45.00",
+  "outstanding_amount": "0.00",
+  "account": "Distribution",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "[SD-distribution] IAS 1.103 | Selling and distribution expenses -- Costs of physically moving the product to the customer after the sale are distribution costs,",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-04-09",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "260de8f18d91",
+  "settlement_history": [
+   {
+    "bank_id": "e84604a50325",
+    "date": "2026-04-09",
+    "amount": "45.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "northwind",
+  "entry_type": "PAYABLE",
+  "original_amount": "500.00",
+  "outstanding_amount": "0.00",
+  "account": "Selling and marketing",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "[SD-advertising] IAS 38.69; IAS 1.103 | Selling and distribution expenses -- Advertising and promotional costs are expensed as incurred (IAS 38.69) and, being d",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-04-14",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "68b3eb1937b2",
+  "settlement_history": [
+   {
+    "bank_id": "32fd1757519c",
+    "date": "2026-04-14",
+    "amount": "500.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "northwind",
+  "entry_type": "PAYABLE",
+  "original_amount": "500.00",
+  "outstanding_amount": "0.00",
+  "account": "Selling and marketing",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "[SD-advertising] IAS 38.69; IAS 1.103 | Selling and distribution expenses -- Advertising and promotional costs are expensed as incurred (IAS 38.69) and, being d",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-04-16",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "9f02022d90f0",
+  "settlement_history": [
+   {
+    "bank_id": "ac8727d58b12",
+    "date": "2026-04-16",
+    "amount": "500.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "300.00",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "[ADM-hr] IAS 1.103 | Administrative expenses -- Human-resources and general recruitment are corporate functions and are Administrative expenses (IAS 1.103), unl",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-05-08",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "daef52fddb37",
+  "settlement_history": [
+   {
+    "bank_id": "443f7bf094b5",
+    "date": "2026-05-08",
+    "amount": "300.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "ignore",
+  "entry_type": "PAYABLE",
+  "original_amount": "75.00",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "refiner unavailable",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-05-10",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "e04ebdb9712e",
+  "settlement_history": [
+   {
+    "bank_id": "cb756aad9a66",
+    "date": "2026-05-10",
+    "amount": "75.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "quantexa",
+  "entry_type": "PAYABLE",
+  "original_amount": "2400.00",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "[ADM-professional] IAS 1.103 | Administrative expenses -- External professional, advisory and audit fees are corporate overhead and are Administrative expenses ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2026-05-12",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "item_id": "79bb86a7136b",
+  "settlement_history": [
+   {
+    "bank_id": "7d44759f5899",
+    "date": "2026-05-12",
+    "amount": "2400.00"
+   }
+  ]
  }
 ]
