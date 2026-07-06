@@ -127,10 +127,19 @@ def _xlsx_rows(path, sheet="xl/worksheets/sheet1.xml"):
     """Minimal stdlib .xlsx reader (zip + XML): header row -> list of dicts. Cells are
     mapped by their CELL REFERENCE (r=\"B2\"), so sparse rows (empty credit column) never
     shift. Float noise like 541.42999999999995 is later killed by money() quantization."""
+    import time
     import zipfile
     from xml.etree import ElementTree as ET
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
-    z = zipfile.ZipFile(path)
+    z = None
+    for attempt in range(4):                # OneDrive sync / an open Excel window holds a
+        try:                                # transient lock — retry, don't die after a
+            z = zipfile.ZipFile(path)       # two-hour ingest (live test #3 postmortem)
+            break
+        except PermissionError:
+            if attempt == 3:
+                raise
+            time.sleep(1.5 * (attempt + 1))
     shared = []
     if "xl/sharedStrings.xml" in z.namelist():
         for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iter(ns + "si"):
