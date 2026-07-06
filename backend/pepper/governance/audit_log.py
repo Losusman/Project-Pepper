@@ -92,12 +92,16 @@ class DecisionLog:
                     yield json.loads(line)
 
     def verify(self):
-        """Walk the chain. Returns (ok, count, first_bad_index_or_None)."""
+        """Walk the chain. Returns (ok, count, first_bad_index_or_None). A torn/corrupt
+        line is a FAILED verification (reported, not raised) — the books never shrug."""
         prev, n = GENESIS, 0
-        for i, rec in enumerate(self.records() or []):
-            want = chain_hash(rec, prev, self.secret)
-            if rec.get("prev") != prev or want is None or want != rec.get("hash"):
-                return False, n, i
-            prev = rec["hash"]
-            n += 1
+        try:
+            for i, rec in enumerate(self.records() or []):
+                want = chain_hash(rec, prev, self.secret)
+                if rec.get("prev") != prev or want is None or want != rec.get("hash"):
+                    return False, n, i
+                prev = rec["hash"]
+                n += 1
+        except Exception:
+            return False, n, "unparseable record after %d" % n
         return True, n, None

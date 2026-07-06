@@ -33,6 +33,7 @@ class F(str, Enum):
     CURRENCY = "currency"                              # str
     CONTRACT_TERM_MONTHS = "contract_term_months"      # int
     DISCOUNT_RATE = "discount_rate"                    # Decimal
+    PAYMENT_PER_MONTH = "payment_per_month"            # Decimal  periodic lease payment
 
 
 @dataclass
@@ -88,6 +89,7 @@ class Standard:
     def required_facts(self): return []
     def recognise(self, fb, policy): return {}
     def measure(self, fb, policy): return {}
+    def disclose(self, fb, policy): return {}
 
 
 class IAS16(Standard):
@@ -111,9 +113,19 @@ class IAS16(Standard):
                 "narrative": "tangible item, controlled, held for own use, benefit > 12 months -> capitalise as PPE"}
     def measure(self, fb, policy):
         basis = "revalued amount (IAS 16.31)" if policy.ias16_model == "revaluation" else "cost (IAS 16.15)"
+        months = fb.get(F.BENEFIT_PERIOD_MONTHS) or 0
+        per = None
+        if months and fb.get(F.CONSIDERATION) is not None:
+            per = (Decimal(str(fb.get(F.CONSIDERATION))) / months).quantize(Decimal("0.01"))
         return {"layer": "measurement", "paragraph": "IAS 16.30/50", "basis": basis,
-                "narrative": "%s; depreciate straight-line over %s months (IAS 16.50)"
-                             % (basis, fb.get(F.BENEFIT_PERIOD_MONTHS))}
+                "monthly_depreciation": str(per) if per is not None else None,
+                "narrative": "%s; depreciate straight-line over %s months (IAS 16.50)%s"
+                             % (basis, months, " = %s/month" % per if per is not None else "")}
+
+    def disclose(self, fb, policy):
+        return {"layer": "disclosure", "standard": "IAS 16", "paragraph": "IAS 16.73",
+                "narrative": "disclose measurement basis, useful lives, and the gross carrying "
+                             "amount + accumulated depreciation reconciliation"}
 
 
 class IAS40(Standard):
@@ -139,6 +151,11 @@ class IAS40(Standard):
                     "narrative": "fair value model — remeasured to fair value through P&L, no depreciation"}
         return {"layer": "measurement", "paragraph": "IAS 40.56", "basis": "cost model",
                 "narrative": "cost less accumulated depreciation"}
+
+    def disclose(self, fb, policy):
+        return {"layer": "disclosure", "standard": "IAS 40", "paragraph": "IAS 40.75-76",
+                "narrative": "disclose the model applied, fair-value movements, and rental "
+                             "income earned from the property"}
 
 
 class IAS2(Standard):
@@ -185,13 +202,37 @@ class IFRS16(Standard):
         return {"layer": "recognition", "effect": "CAPITALISE", "account": "Right-of-use asset", "paragraph": "IFRS 16.22",
                 "narrative": "lease > 12 months -> recognise a right-of-use asset and a lease liability (lessee)"}
     def measure(self, fb, policy):
-        return {"layer": "measurement", "paragraph": "IFRS 16.23/26", "basis": "present value of lease payments",
-                "narrative": "lease liability = PV of payments at the discount rate; ROU asset at cost"}
+        out = {"layer": "measurement", "paragraph": "IFRS 16.23/26",
+               "basis": "present value of lease payments",
+               "narrative": "lease liability = PV of payments at the discount rate; ROU asset at cost"}
+        pay, n, rate = fb.get(F.PAYMENT_PER_MONTH), fb.get(F.CONTRACT_TERM_MONTHS), fb.get(F.DISCOUNT_RATE)
+        if pay is not None and n and rate is not None:      # compute when the facts allow
+            i = Decimal(str(rate)) / 12
+            pv = (Decimal(str(pay)) * ((1 - (1 + i) ** -int(n)) / i) if i
+                  else Decimal(str(pay)) * int(n)).quantize(Decimal("0.01"))
+            out["liability_pv"] = str(pv)
+            out["narrative"] += " = %s (%s/month x %s months @ %s)" % (pv, pay, n, rate)
+        return out
+
+    def disclose(self, fb, policy):
+        return {"layer": "disclosure", "standard": "IFRS 16", "paragraph": "IFRS 16.53",
+                "narrative": "disclose ROU carrying amounts by class, interest expense on lease "
+                             "liabilities, and the maturity analysis"}
 
 
 EXPERTS = [IAS16(), IAS40(), IAS2(), IAS38(), IFRS16()]
 # facts needed just to ROUTE (which standard owns it) — checked before anything else.
 ROUTING_FACTS = [F.TANGIBLE, F.PURPOSE, F.BENEFIT_PERIOD_MONTHS, F.IS_LEASE]
+
+# recognised account -> IAS 1 statement-of-financial-position presentation (gap 5.1:
+# presentation is its OWN layer, owned by IAS 1, composed with the recognising standard).
+_PRESENTATION = {
+    "PPE": ("non-current asset — property, plant and equipment", "IAS 1.66 / 54(a)"),
+    "Investment property": ("non-current asset — investment property", "IAS 1.66 / 54(b)"),
+    "Right-of-use asset": ("non-current asset — right-of-use assets", "IAS 1.66 / IFRS 16.47"),
+    "Inventories": ("current asset — inventories", "IAS 1.66(a) / 54(g)"),
+    "Intangible assets": ("non-current asset — intangible assets", "IAS 1.66 / 54(c)"),
+}
 
 
 def reason(fb, policy=None, material=True):
@@ -217,7 +258,9 @@ def reason(fb, policy=None, material=True):
     if not participants:                                                 # 3a. no asset/lease -> expensed
         r["decisions"] = [{"layer": "recognition", "standard": "—", "effect": "EXPENSE", "account": "Expense",
                            "paragraph": "Conceptual Framework 4.68 / IAS 1.27",
-                           "narrative": "no asset or lease recognised (consumed / <=12m / no control) -> expense"}]
+                           "narrative": "no asset or lease recognised (consumed / <=12m / no control) -> expense"},
+                          {"layer": "presentation", "standard": "IAS 1", "paragraph": "IAS 1.99/103",
+                           "narrative": "profit or loss — analysed by function (cost of sales method)"}]
         return r
 
     owner = participants[0]
@@ -228,12 +271,19 @@ def reason(fb, policy=None, material=True):
                  ask="%s needs these facts to measure: %s" % (owner.code, ", ".join(missing)))
         return r
 
-    rec = owner.recognise(fb, policy); rec["standard"] = owner.code       # 4. recognise + measure
-    r["decisions"] = [rec]
-    meas = owner.measure(fb, policy)
-    if meas:
+    rec = owner.recognise(fb, policy); rec["standard"] = owner.code       # 4. the decision SET:
+    r["decisions"] = [rec]                                                #    recognition + measurement
+    meas = owner.measure(fb, policy)                                      #    + presentation + disclosure
+    if meas:                                                              #    (accounting is LAYERED)
         meas["standard"] = owner.code
         r["decisions"].append(meas)
+    pres = _PRESENTATION.get(rec.get("account"))
+    if pres:
+        r["decisions"].append({"layer": "presentation", "standard": "IAS 1",
+                               "paragraph": pres[1], "narrative": pres[0]})
+    disc = owner.disclose(fb, policy)
+    if disc:
+        r["decisions"].append(disc)
     return r
 
 
@@ -295,7 +345,7 @@ class ParsingClerk:
         try:
             if key in (F.BENEFIT_PERIOD_MONTHS, F.CONTRACT_TERM_MONTHS):
                 return int(v)
-            if key in (F.DISCOUNT_RATE, F.CONSIDERATION):
+            if key in (F.DISCOUNT_RATE, F.CONSIDERATION, F.PAYMENT_PER_MONTH):
                 return Decimal(str(v))
             if key in (F.TANGIBLE, F.CONTROL_OBTAINED, F.IS_LEASE, F.OBLIGATION_CREATED,
                        F.PERFORMANCE_OBLIGATION, F.RISK_REWARD_TRANSFER):

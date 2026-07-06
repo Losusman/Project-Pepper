@@ -1,18 +1,51 @@
-"""Configuration / settings (skeleton).
+"""Configuration — IMPLEMENTED (was skeleton). Per-tenant settings, zero dependencies.
 
-Loads runtime config from environment (see ../../.env.example). Centralises:
-  - DATABASE_URL, REDIS_URL
-  - ANTHROPIC_API_KEY, NAVIGATOR_MODEL, NAVIGATOR_CONFIDENCE_THRESHOLD
-  - BANK_PROVIDER + credentials
-  - PEPPER_ENCRYPTION_KEY
-
-Intended implementation: a pydantic BaseSettings subclass so config is typed and
-validated at startup (fail fast on missing secrets).
+Everything that was hardcoded in the pipeline (entity profile, asset lives, the review
+threshold, policy elections, functional currency) now loads from `pepper.config.json`
+at the project root, falling back to sensible defaults. Policy elections feed the
+cognitive kernel's `Policy` (same facts + same standard can measure differently by
+election — IAS 40 fair-value vs cost, IAS 16 cost vs revaluation).
 """
+import json
+import os
+from dataclasses import dataclass, field
+from decimal import Decimal
+
+CONFIG_FILE = "pepper.config.json"
+
+_DEFAULTS = {
+    "entity": ("ABC Company, an AI/SaaS startup delivering software online as "
+               "subscriptions; no physical inventory."),
+    "functional_currency": "GBP",
+    "ppe_life_months": 36,
+    "review_threshold": 500,
+    "capitalisation_floor": 250,
+    "policy": {"ias16_model": "cost", "ias40_model": "fair_value", "inventory": "FIFO"},
+}
 
 
+@dataclass
 class Settings:
-    """Typed application settings (to become pydantic BaseSettings)."""
+    entity: str = _DEFAULTS["entity"]
+    functional_currency: str = "GBP"
+    ppe_life_months: int = 36
+    review_threshold: Decimal = Decimal("500")
+    capitalisation_floor: Decimal = Decimal("250")   # below this: expense (IAS 8.8 —
+    policy: dict = field(default_factory=lambda: dict(_DEFAULTS["policy"]))  # immaterial)
 
-    def __init__(self) -> None:
-        raise NotImplementedError("skeleton: settings loading not implemented yet")
+
+def load(root):
+    cfg = dict(_DEFAULTS)
+    path = os.path.join(root, CONFIG_FILE)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            user = json.load(fh)
+        policy = {**cfg["policy"], **user.get("policy", {})}
+        cfg.update({k: v for k, v in user.items() if k in cfg})
+        cfg["policy"] = policy
+    return Settings(entity=str(cfg["entity"]),
+                    functional_currency=str(cfg["functional_currency"]),
+                    ppe_life_months=int(cfg["ppe_life_months"]),
+                    review_threshold=Decimal(str(cfg["review_threshold"])),
+                    capitalisation_floor=Decimal(str(cfg["capitalisation_floor"])),
+                    policy=cfg["policy"])

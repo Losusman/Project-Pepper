@@ -121,27 +121,65 @@ def signature(task_text):
     return re.sub(r"\s+", " ", t).strip()
 
 
+# Verdicts the cache is allowed to LEARN. An ASK is a question, not knowledge; an error is
+# a failure, not knowledge. Recording either would poison the memory permanently (live test
+# #2 proved it: 1,144 network-failure ASKs were durably recorded before this gate existed).
+AUTHORITATIVE = ("CAPITALISE", "EXPENSE", "NOT_IN_SCOPE", "CAPITALISE_REPLACEMENT", "ATTACH")
+
+
+def teachable(verdict):
+    return (verdict.get("effect") in AUTHORITATIVE
+            and "error" not in str(verdict.get("source", "")).lower())
+
+
 class LearnedCache:
     """The self-improvement layer. Every decision made for a previously-unknown
     item (by the LLM, or a human) is DOCUMENTED here — recall key, effect,
     citations, and provenance (source + timestamp) — so the same recall is served
     deterministically next time, with NO LLM. This is the Memory-Bus idea applied
     to principle selection: AI dependency decays toward zero as the cache fills.
-    Persisted as JSONL: survives across runs and is fully auditable."""
+    Persisted as JSONL: survives across runs and is fully auditable.
+
+    Defensive on both sides: corrupt lines (interrupted append / cloud-sync
+    collision) are skipped, not fatal; non-authoritative records already in the
+    file are never loaded, so a polluted cache cannot serve poison."""
 
     def __init__(self, path):
         self.path = path
         self.by_sig = {}
+        self.corrupt = 0
+        self.refused = 0
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
                 for line in fh:
                     line = line.strip()
-                    if line:
+                    if not line:
+                        continue
+                    try:
                         rec = json.loads(line)
+                        rec["sig"]
+                    except Exception:
+                        self.corrupt += 1
+                        continue
+                    if teachable(rec):
                         self.by_sig[rec["sig"]] = rec
+                    else:
+                        self.refused += 1
 
     def get(self, sig):
         return self.by_sig.get(sig)
+
+    def compact(self):
+        """Rewrite the file keeping only what the loader accepted (drops corrupt and
+        non-authoritative lines). Returns (kept, dropped)."""
+        total = 0
+        if os.path.exists(self.path):
+            with open(self.path, encoding="utf-8") as fh:
+                total = sum(1 for l in fh if l.strip())
+        with open(self.path, "w", encoding="utf-8") as fh:
+            for rec in self.by_sig.values():
+                fh.write(json.dumps(rec) + "\n")
+        return len(self.by_sig), total - len(self.by_sig)
 
     def record(self, sig, raw, verdict):
         rec = {
@@ -158,12 +196,40 @@ class LearnedCache:
         return rec
 
 
-def deepseek_refiner(task_text, principles):
-    """Online disambiguation via DeepSeek (the chosen provider). Returns a verdict
-    {effect, driver, citations, source}. Stub until the DeepSeek client (API or
-    self-hosted) is wired; callers inject a refiner so the engine stays
-    provider-agnostic and testable offline."""
-    raise NotImplementedError("principle-memory: wire the DeepSeek client (API or self-hosted)")
+# Cheap structural gate: only consult the LLM refiner when the text carries a capital-asset
+# signal at all. "LIDL GB NOTTINGHA £15" should never cost an API call to be ruled not-PPE.
+_CAPEX_HINTS = re.compile(
+    r"\b(laptop|macbook|computer|monitor|server|desk|chair|furniture|equipment|appliance|"
+    r"iphone|ipad|phone|printer|shredder|machine|machinery|hardware|tool|drill|vehicle|"
+    r"car|van|bike|bicycle|camera|television|tv|fixture|fitting|plant|premises|property|"
+    r"building|install|renovation|refurb)\b", re.I)
+
+
+def capex_hints(text):
+    return bool(_CAPEX_HINTS.search(text or ""))
+
+
+def deepseek_refiner(client):
+    """Build the online disambiguation rung: a refiner closure over an injected chat
+    client (provider-agnostic — anything with chat_json(system, user, max_tokens)).
+    Returns a verdict {effect, driver, citations, source}. On failure the verdict is
+    ASK with an error-tagged source — decide() will neither trust nor RECORD it."""
+    def refine(task_text, principles):
+        user = (f'Purchase description: "{task_text}"\n'
+                'Apply IAS 16 (Property, Plant and Equipment). Return STRICT JSON: '
+                '{"effect": one of CAPITALISE|EXPENSE|NOT_IN_SCOPE|CAPITALISE_REPLACEMENT|ASK, '
+                '"driver": "IAS16.xx", "citations": ["IAS16.xx"]}')
+        try:
+            r = client.chat_json("IAS 16 PPE classifier. STRICT JSON only.", user, max_tokens=120)
+            effect = str(r.get("effect", "ASK")).upper()
+            if effect not in AUTHORITATIVE + ("ASK",):
+                effect = "ASK"
+            return {"effect": effect, "driver": r.get("driver"),
+                    "citations": r.get("citations", []), "source": "deepseek"}
+        except Exception as e:
+            return {"effect": "ASK", "driver": None, "citations": [],
+                    "source": "deepseek_error:" + type(e).__name__}
+    return refine
 
 
 def decide(task_text, principles, *, cache=None, refiner=None, has_parent_asset=False):
@@ -192,11 +258,12 @@ def decide(task_text, principles, *, cache=None, refiner=None, has_parent_asset=
                     "citations": learned.get("citations", []), "selected": selected,
                     "source": "learned(" + learned["source"] + ")"}
 
-    if refiner is not None:                             # consult LLM, then LEARN it
-        verdict = refiner(task_text, principles)
-        if cache is not None:
+    if refiner is not None:                             # consult LLM, then LEARN it —
+        verdict = refiner(task_text, principles)        # but ONLY a real verdict: an ASK
+        if cache is not None and teachable(verdict):    # or an error is never knowledge
             cache.record(sig, task_text, verdict)
-        return {**verdict, "selected": selected, "source": verdict.get("source", "deepseek")}
+        if teachable(verdict):
+            return {**verdict, "selected": selected, "source": verdict.get("source", "deepseek")}
 
     if orphan_attach:
         return {"effect": "EXPENSE", "driver": "IAS16.16/orphan", "citations": [],

@@ -27,6 +27,11 @@ from backend.pepper.governance import audit_log as al          # noqa: E402
 from backend.pepper.governance import crypto                   # noqa: E402
 from backend.pepper.navigator import guard                     # noqa: E402
 from backend.pepper.agents import immune_system as imm         # noqa: E402
+from backend.pepper import measurement as meas                 # noqa: E402
+from backend.pepper import config as cfg_mod                   # noqa: E402
+from backend.pepper.mind import principle_memory as pm         # noqa: E402
+from backend.pepper.mind import cost_classifier as cc          # noqa: E402
+from backend.pepper.mesh import vendor_mind as vm              # noqa: E402
 
 D = lambda x: Decimal(str(x))
 F = ck.F
@@ -249,11 +254,139 @@ def t_immune_system_learns_and_flags():
     assert im.review("aws", 825, "hosting", "2026-06-05") == [], "normal purchases stay quiet"
 
 
+def t_measurement_library():
+    legs = meas.straight_line(100, 12)
+    assert sum(legs) == D(100) and legs[-1] == D("8.37"), "final leg absorbs the remainder"
+    pv = meas.present_value(1000, 36, "0.06")
+    check = sum((D(1000) / (1 + D("0.06") / 12) ** k for k in range(1, 37)), D(0))
+    assert abs(pv - check) < D("0.02"), "PV must agree with brute-force discounting"
+    pv2, rows = meas.lease_schedule(1000, 60, "0.06")
+    assert rows[-1]["closing"] == "0.00", "lease liability must close at exactly zero"
+    assert sum(D(r["principal"]) for r in rows) == pv2, "principal repayments equal the PV"
+    assert meas.ecl_provision({"0-30": 1000, "31-60": 500}, {"0-30": "0.01", "31-60": "0.05"}) == D("35.00")
+
+
+def t_kernel_layer_composition():
+    fb = ck.FactBase().put(F.TANGIBLE, True).put(F.CONTROL_OBTAINED, True).put(F.IS_LEASE, False) \
+        .put(F.PURPOSE, "own_use").put(F.BENEFIT_PERIOD_MONTHS, 36).put(F.CONSIDERATION, D(2099))
+    r = ck.reason(fb)
+    layers = {d["layer"] for d in r["decisions"]}
+    assert {"recognition", "measurement", "presentation", "disclosure"} <= layers, \
+        "accounting is layered — the kernel must return the decision SET"
+    pres = next(d for d in r["decisions"] if d["layer"] == "presentation")
+    assert "IAS 1.66" in pres["paragraph"], "IAS 1 owns the presentation layer"
+    m = next(d for d in r["decisions"] if d["layer"] == "measurement")
+    assert m["monthly_depreciation"] == "58.31", "measurement computes, not just describes"
+    disc = next(d for d in r["decisions"] if d["layer"] == "disclosure")
+    assert disc["paragraph"] == "IAS 16.73"
+    fb2 = ck.FactBase().put(F.TANGIBLE, True).put(F.CONTROL_OBTAINED, True).put(F.IS_LEASE, True) \
+        .put(F.PURPOSE, "own_use").put(F.BENEFIT_PERIOD_MONTHS, 60).put(F.CONTRACT_TERM_MONTHS, 60) \
+        .put(F.DISCOUNT_RATE, D("0.06")).put(F.CONSIDERATION, D(120000)) \
+        .put(F.PAYMENT_PER_MONTH, D(1000))
+    r2 = ck.reason(fb2)
+    m2 = next(d for d in r2["decisions"] if d["layer"] == "measurement")
+    assert m2["liability_pv"] == str(meas.present_value(1000, 60, "0.06")), \
+        "IFRS 16 liability computed from the facts"
+
+
+def t_config_loads_and_overrides():
+    d = tempfile.mkdtemp()
+    cfg = cfg_mod.load(d)
+    assert "ABC" in cfg.entity and cfg.ppe_life_months == 36 and cfg.review_threshold == D(500)
+    assert cfg.capitalisation_floor == D(250)
+    with open(os.path.join(d, cfg_mod.CONFIG_FILE), "w", encoding="utf-8") as fh:
+        json.dump({"entity": "X Landlord Ltd", "policy": {"ias40_model": "cost"}}, fh)
+    cfg = cfg_mod.load(d)
+    assert cfg.entity == "X Landlord Ltd" and cfg.policy["ias40_model"] == "cost" \
+        and cfg.policy["ias16_model"] == "cost", "file overrides merge over defaults"
+
+
+def t_injector_never_learns_poison():
+    """Live test #2 postmortem: 1,144 network-failure ASKs were recorded as knowledge.
+    The cache must refuse to learn errors/ASKs, survive corrupt lines, and never serve
+    poison already in the file."""
+    d = tempfile.mkdtemp()
+    path = os.path.join(d, "_learned.jsonl")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"sig": "good thing", "raw": "Good thing", "effect": "EXPENSE",
+                             "driver": "IAS16.08", "citations": [], "source": "deepseek"}) + "\n")
+        fh.write(json.dumps({"sig": "poisoned", "raw": "Poisoned", "effect": "ASK",
+                             "driver": None, "citations": [],
+                             "source": "deepseek_error:URLError"}) + "\n")
+        fh.write('00"}\n')                                     # torn append (cloud-sync)
+    cache = pm.LearnedCache(path)
+    assert cache.get("good thing")["effect"] == "EXPENSE"
+    assert cache.get("poisoned") is None, "an error verdict must never be served"
+    assert cache.corrupt == 1 and cache.refused == 1
+    principles = []                                            # no triggers -> always a miss
+    bad = lambda t, p: {"effect": "ASK", "driver": None, "citations": [],
+                        "source": "deepseek_error:URLError"}
+    v = pm.decide("Mystery item 77", principles, cache=cache, refiner=bad)
+    assert v["effect"] == "ASK" and cache.get(pm.signature("Mystery item 77")) is None, \
+        "a failed refiner call must not be recorded"
+    good = lambda t, p: {"effect": "CAPITALISE", "driver": "IAS16.07",
+                         "citations": ["IAS16.07"], "source": "deepseek"}
+    v = pm.decide("Warehouse racking install", principles, cache=cache, refiner=good)
+    assert v["effect"] == "CAPITALISE"
+    assert cache.get(pm.signature("Warehouse racking install"))["effect"] == "CAPITALISE"
+    kept, dropped = cache.compact()
+    assert kept == 2 and dropped == 2, "compact keeps knowledge, drops poison + torn lines"
+    assert pm.capex_hints("Ergonomic chair delivery") and not pm.capex_hints("LIDL GB NOTTINGHA")
+
+
+def t_mesh_prefix_guard_and_people():
+    d = tempfile.mkdtemp()
+    mind = vm.VendorMind(os.path.join(d, "vendor_mind.jsonl"))
+    mind.register("UBER   *TRIP", "Uber", {"canonical_name": "Uber"}, "test")
+    mind.register("UBER EATS LONDON", "Uber Eats", {"canonical_name": "Uber Eats"}, "test")
+    assert mind.resolve("UBER EATS OSL0999")["canonical_name"] == "Uber Eats", \
+        "longest prefix wins — Eats never folds into Uber rides"
+    assert mind.resolve("UBER *TRIP HELP.UBER.COM")["canonical_name"] == "Uber"
+    assert mind.resolve("UBER PROMO XYZ123") is None, \
+        "ambiguous single token escalates instead of guessing"
+    mind.register("IKEA LTD WEMBLEY", "IKEA", {"canonical_name": "IKEA"}, "test")
+    assert mind.resolve("IKEA CROYDON")["canonical_name"] == "IKEA", \
+        "unambiguous first token still merges variants"
+    assert vm.looks_personal("MISS D WU") and vm.looks_personal("MR J DOME") \
+        and vm.looks_personal("R LAWRENCE")
+    for biz in ("VIRGIN MEDIA PYMTS", "SAVE THE CHANGE", "EAST MIDS RAILWAY",
+                "COSMIC KITCHEN LIM", "TESCO STORE 3033",
+                "WAGAMAMA CARDIFF L", "STARBUCKS COFFEE C", "T K MAXX"):
+        assert not vm.looks_personal(biz), biz + " wrongly flagged as a person"
+    lint = mind.lint()
+    assert lint["vendors"] == 3 and "uber" in lint["token_collisions"]
+
+
+def t_fcache_entity_scoped():
+    d = tempfile.mkdtemp()
+    path = os.path.join(d, "fcache.jsonl")
+    with open(path, "w", encoding="utf-8") as fh:                # legacy, pre-scoping record
+        fh.write(json.dumps({"key": "REL-1|general", "rel": "REL-1", "essence": "general",
+                             "vendor": "Acme", "function": "administrative",
+                             "source": "principle", "reason": "r"}) + "\n")
+        fh.write("{broken\n")
+    fc = cc.FunctionCache(path)
+    assert fc.corrupt == 1
+    saas, cafe = "SaaS startup, software subscriptions", "Cafe selling food to customers"
+    k = cc.cache_key(saas, "REL-1", "general")
+    rec = fc.get(k, legacy="REL-1|general")
+    assert rec and rec["function"] == "administrative" and rec["source"].endswith("+migrated"), \
+        "legacy knowledge is grandfathered under the scoped key"
+    fc.put(cc.cache_key(cafe, "REL-1", "general"), "REL-1", "general", "Acme",
+           "cost_of_sales", "principle")
+    assert fc.get(cc.cache_key(saas, "REL-1", "general"))["function"] == "administrative"
+    assert fc.get(cc.cache_key(cafe, "REL-1", "general"))["function"] == "cost_of_sales", \
+        "same vendor+essence, different entity -> different learned function"
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
          t_hmac_chain_needs_the_key, t_chained_ledger_refuses_and_detects, t_dpapi_roundtrip,
-         t_guard_screens_and_sanitizes, t_immune_system_learns_and_flags]
+         t_guard_screens_and_sanitizes, t_immune_system_learns_and_flags,
+         t_measurement_library, t_kernel_layer_composition, t_config_loads_and_overrides,
+         t_injector_never_learns_poison, t_mesh_prefix_guard_and_people,
+         t_fcache_entity_scoped]
 
 if __name__ == "__main__":
     failed = 0

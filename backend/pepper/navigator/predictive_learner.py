@@ -74,8 +74,12 @@ class NavigationLog:
             with open(self.path, encoding="utf-8") as fh:
                 for line in fh:
                     line = line.strip()
-                    if line:
-                        yield json.loads(line)
+                    if not line:
+                        continue
+                    try:                       # learned corpus: skip torn lines (cloud-sync
+                        yield json.loads(line)  # collisions); the BOOKS stay strict
+                    except Exception:
+                        continue
 
     def count(self):
         return sum(1 for _ in self.replay())

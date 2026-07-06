@@ -49,18 +49,53 @@ def canonical_key(name):
     return " ".join(t for t in _strip(name or "")).strip()
 
 
+# Words that mark a string as a BUSINESS even when it is short and shouty.
+_BIZ = {"media", "payments", "pymts", "bank", "travel", "events", "railway", "rail",
+        "store", "stores", "cafe", "hotel", "energy", "water", "council", "insurance",
+        "kitchen", "trading", "gov", "hmrc", "school", "university", "club", "taxi",
+        "market", "mkts", "supermarket", "pharmacy", "clinic", "garage", "motors"} | STOP
+_TITLE = re.compile(r"^(mr|mrs|miss|ms|dr|prof|master)\b[\s.]", re.I)
+
+
+def looks_personal(desc):
+    """Conservative person detector for P2P payments ('MISS D WU', 'MR J DOME').
+    A person is NOT a vendor: no LLM enrichment (their name never leaves the machine),
+    no business profile, no library lookup. Conservative on purpose — a false negative
+    just means normal enrichment; a false positive would wrongly skip it. Rule: a title
+    prefix, OR 2-3 all-alpha words in caps with EXACTLY ONE single-letter initial that
+    is NOT the last token (a trailing letter is bank truncation: 'STARBUCKS COFFEE C';
+    two initials are brand-shaped: 'T K MAXX'), and no business vocabulary."""
+    d = (desc or "").strip()
+    if _TITLE.match(d):
+        return True
+    w = d.split()
+    if not (2 <= len(w) <= 3) or d != d.upper():
+        return False
+    if any(not t.isalpha() for t in w):
+        return False
+    initials = [i for i, t in enumerate(w) if len(t) == 1]
+    if len(initials) != 1 or initials[0] == len(w) - 1:
+        return False
+    return not any(t.lower() in _BIZ for t in w)
+
+
 class VendorMind:
     def __init__(self, path):
         self.path = path
         self.by_ckey = {}
         self.alias = {}
-        if os.path.exists(path):
+        self.corrupt = 0            # torn lines (interrupted append / cloud-sync collision):
+        if os.path.exists(path):    # learned knowledge tolerates them — the BOOKS never do
             with open(path, encoding="utf-8") as fh:
                 for line in fh:
                     line = line.strip()
                     if not line:
                         continue
-                    rec = json.loads(line)
+                    try:
+                        rec = json.loads(line)
+                    except Exception:
+                        self.corrupt += 1
+                        continue
                     if rec.get("type") == "alias":
                         self.alias[rec["raw_sig"]] = rec["ckey"]
                     elif rec.get("ckey"):
@@ -68,7 +103,10 @@ class VendorMind:
 
     def resolve(self, raw_desc):
         """Deterministic, offline. Return the relationship for a known brand/variant
-        with NO LLM, or None if the brand is genuinely new."""
+        with NO LLM, or None if the brand is genuinely new. Prefix matching is
+        LONGEST-FIRST and the single-token fallback is ambiguity-guarded: once both
+        'uber' and 'uber eats' exist, 'UBER EATS OSLO' merges into Uber Eats and a
+        bare ambiguous 'uber …' string escalates instead of silently guessing."""
         sig = raw_signature(raw_desc)
         if not sig:
             return None
@@ -76,9 +114,15 @@ class VendorMind:
             return self.by_ckey.get(self.alias[sig])
         if sig in self.by_ckey:
             return self.by_ckey[sig]
-        first = sig.split(" ")[0]
-        if first in self.by_ckey:                 # "ikea croydon" -> ckey "ikea"
-            return self.by_ckey[first]
+        toks = sig.split(" ")
+        for n in (3, 2):                          # longest brand prefix first
+            if len(toks) > n and " ".join(toks[:n]) in self.by_ckey:
+                return self.by_ckey[" ".join(toks[:n])]
+        first = toks[0]
+        if first in self.by_ckey:                 # "ikea croydon" -> ckey "ikea", but only
+            others = any(k.startswith(first + " ") for k in self.by_ckey)
+            if not others:                        # if no longer brand shares the token
+                return self.by_ckey[first]
         return None
 
     def _append(self, rec):
@@ -110,3 +154,22 @@ class VendorMind:
 
     def alias_count(self, ckey):
         return sum(1 for v in self.alias.values() if v == ckey)
+
+    def lint(self):
+        """Mesh integrity report — the counterparty engine auditing itself.
+        Returns findings only; never mutates."""
+        orphan_aliases = [s for s, ck in self.alias.items() if ck not in self.by_ckey]
+        person_vendors = [ck for ck, r in self.by_ckey.items()
+                          if looks_personal(r.get("canonical_name", ""))]
+        unenriched = [ck for ck, r in self.by_ckey.items()
+                      if (r.get("profile") or {}).get("business_type") in (None, "", "unknown")]
+        tokens = {}
+        for ck in self.by_ckey:
+            tokens.setdefault(ck.split(" ")[0], []).append(ck)
+        collisions = {t: ks for t, ks in tokens.items() if len(ks) > 1}
+        fan = sorted(((self.alias_count(ck), ck) for ck in self.by_ckey), reverse=True)
+        return {"vendors": len(self.by_ckey), "aliases": len(self.alias),
+                "corrupt_lines": self.corrupt,
+                "orphan_aliases": orphan_aliases, "person_vendors": person_vendors,
+                "unenriched": unenriched, "token_collisions": collisions,
+                "top_alias_fanout": [(ck, n) for n, ck in fan[:10] if n]}

@@ -27,6 +27,7 @@ Two ideas working together:
    cites IFRS and never US GAAP. The LLM is only ever reached for what the principles and
    the global vendor library cannot resolve.
 """
+import hashlib
 import json
 import os
 import re
@@ -137,23 +138,51 @@ def _principle_match(text):
     return best
 
 
+def etag(entity):
+    """Short stable tag for an entity profile. A cost FUNCTION is entity-RELATIVE
+    (groceries are admin for a SaaS but cost-of-sales for a caterer), so the learned
+    cache must be scoped per entity — live test #2 proved the leak by teaching a
+    household's functions into the business cache."""
+    return hashlib.sha256((entity or "").encode()).hexdigest()[:8]
+
+
+def cache_key(entity, rel_id, ess):
+    return "%s|%s|%s" % (etag(entity), rel_id, ess)
+
+
 class FunctionCache:
-    """Learned function per (vendor relationship + product essence) — a month-stable key."""
+    """Learned function per (entity + vendor relationship + product essence).
+    Corrupt lines (interrupted append / cloud-sync collision) are skipped, not fatal."""
 
     def __init__(self, path):
         self.path = path
         self.by_key = {}
+        self.corrupt = 0
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
                 for line in fh:
                     line = line.strip()
-                    if line:
+                    if not line:
+                        continue
+                    try:
                         r = json.loads(line)
-                        if "key" in r:
-                            self.by_key[r["key"]] = r
+                    except Exception:
+                        self.corrupt += 1
+                        continue
+                    if "key" in r:
+                        self.by_key[r["key"]] = r
 
-    def get(self, key):
-        return self.by_key.get(key)
+    def get(self, key, legacy=None):
+        """Scoped lookup; a legacy (pre-scoping) record is grandfathered on first hit:
+        migrated under the scoped key so old knowledge is kept, once, explicitly."""
+        rec = self.by_key.get(key)
+        if rec is not None or legacy is None:
+            return rec
+        old = self.by_key.get(legacy)
+        if old is not None:
+            rec = self.put(key, old["rel"], old["essence"], old["vendor"],
+                           old["function"], old["source"] + "+migrated", old.get("reason", ""))
+        return rec
 
     def put(self, key, rel, ess, vendor, function, source, reason=""):
         rec = {"key": key, "rel": rel, "essence": ess, "vendor": vendor,
@@ -193,9 +222,9 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
     -> vendor library -> LLM (last resort, then learned). Every principle hit records its IFRS
     citation into the audit trail; the semantic hit also records the cosine similarity."""
     ess = essence(headline)
-    key = "%s|%s" % (rel_id, ess)
-    canon = vendor_profile.get("canonical_name", "")
-    cached = cache.get(key)
+    key = cache_key(entity, rel_id, ess)               # entity-scoped: functions never
+    canon = vendor_profile.get("canonical_name", "")   # leak across tenants
+    cached = cache.get(key, legacy="%s|%s" % (rel_id, ess))
     if cached:
         return cached["function"], "cached"
 

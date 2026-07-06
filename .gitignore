@@ -49,3 +49,6 @@ Open AI Key.txt
 # generated artifacts (rebuild with: main.py audit / frontview)
 audit_pack/
 frontview.html
+
+# generated test reports (rebuild with the runner scripts)
+output/

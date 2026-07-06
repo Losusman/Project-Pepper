@@ -8,6 +8,7 @@
     py backend/pepper/main.py audit [outdir]                    hash-chained evidence pack
     py backend/pepper/main.py frontview                         writes frontview.html
     py backend/pepper/main.py answer <counterparty> k=v ...     answer a halt (user evidence)
+    py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py secure-keys                       encrypt API keys (DPAPI store)
 
 State persists under the_mind/ and books/ — every run continues the same books.
@@ -133,6 +134,29 @@ def main(argv):
                   "secret_storage", "seals", "last_seal_token", "deferred", "review_flags"):
             print("  %-22s %s" % (k, s[k]))
         print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
+    elif cmd == "mesh":
+        lint = p.mind.lint()
+        rep = p.learner.report()
+        print("VENDOR MESH — %d vendors, %d aliases | learner: %d observations, %d trusted"
+              % (lint["vendors"], lint["aliases"], rep["observations"], len(rep["trusted"])))
+        print("  learned IAS 16 cache: %d verdicts (%d corrupt line(s) skipped, %d poison refused)"
+              % (len(p.ias16_cache.by_sig), p.ias16_cache.corrupt, p.ias16_cache.refused))
+        if lint["top_alias_fanout"]:
+            print("  canonicalisation wins (variants -> one vendor):")
+            for ckey, n in lint["top_alias_fanout"]:
+                print("    %-28s %d alias(es)" % (ckey, n))
+        for key, label in (("token_collisions", "token collisions (prefix guard active)"),
+                           ("person_vendors", "PEOPLE in the mesh (never LLM-enriched)"),
+                           ("orphan_aliases", "orphan aliases")):
+            v = lint[key]
+            if v:
+                items = list(v)[:8]
+                print("  %s: %d  e.g. %s" % (label, len(v), ", ".join(map(str, items))))
+        print("  unenriched vendors (no business_type yet): %d" % len(lint["unenriched"]))
+        for vk in rep["rows"][:10]:
+            print("    %-28s samples %-4d shadow %-4d hit %.0f%% %s"
+                  % (vk["vendor"], vk["samples"], vk["shadow"], vk["hit_rate"] * 100,
+                     "TRUSTED (no API)" if vk["trusted"] else ""))
     elif cmd == "secure-keys":
         from backend.pepper.governance import crypto
         names = crypto.secure_keys(ROOT)

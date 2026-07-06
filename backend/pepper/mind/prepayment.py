@@ -56,9 +56,13 @@ class PricingCatalogue:
             with open(learned_path, encoding="utf-8") as fh:
                 for line in fh:
                     line = line.strip()
-                    if line:
-                        r = json.loads(line)
+                    if not line:
+                        continue
+                    try:                       # learned knowledge: torn lines skipped
+                        r = json.loads(line)   # (cloud-sync collisions); books stay strict
                         self.vendors[r["signature"]] = r
+                    except Exception:
+                        continue
 
     def plans(self, signature):
         v = self.vendors.get(signature)

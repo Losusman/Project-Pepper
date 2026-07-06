@@ -42,6 +42,7 @@ from ..governance import anchor
 from ..governance import crypto
 from ..navigator import guard
 from ..agents import immune_system as imm
+from .. import config as cfg_mod
 
 ZERO = Decimal("0.00")
 
@@ -61,11 +62,8 @@ GOODS = ("manufactur", "retail", "electronics", "hardware", "furniture", "equipm
 SERVICE = ("software", "saas", "cloud", "hosting", "technology", "coworking", "telecom",
            "advertis", "marketing", "consult", "account", "legal", "agency", "subscription",
            "recruit", "insurance", "research", "service", "api", "platform", "analytics")
-ENTITY = ("ABC Company, an AI/SaaS startup delivering software online as subscriptions; "
-          "no physical inventory.")           # TODO: per-tenant config
-PPE_LIFE_MONTHS = 36                          # placeholder life until per-class lives
-REVIEW_THRESHOLD = Decimal("500")             # material-amount gate: LLM-only evidence at or
-                                              # above this posts BUT flags for human review
+# entity profile, PPE life, review threshold, currency and policy elections now live in
+# pepper.config.json (config.load) — per-tenant, no longer hardcoded here.
 
 
 def money(x):
@@ -77,6 +75,9 @@ class Pepper:
         self.root = root
         tm, bk = os.path.join(root, "the_mind"), os.path.join(root, "books")
         os.makedirs(bk, exist_ok=True)
+        self.cfg = cfg_mod.load(root)                 # per-tenant settings (was hardcoded)
+        self.policy = ck.Policy(functional_currency=self.cfg.functional_currency,
+                                **self.cfg.policy)    # client accounting-policy elections
         self.secret = crypto.get_secret(root)
         self.ledger = posting.ChainedLedger(COA, os.path.join(bk, "journal.jsonl"),
                                             secret=self.secret)
@@ -85,7 +86,9 @@ class Pepper:
         self.mind = vm.VendorMind(os.path.join(tm, "vendor_mind.jsonl"))
         self.fcache = cc.FunctionCache(os.path.join(tm, "cost_function_learned.jsonl"))
         self.learner = pl.PredictiveLearner(os.path.join(tm, "navigation_log.jsonl"),
-                                            os.path.join(tm, "vendor_model.json"))
+                                            os.path.join(tm, "vendor_model.json"),
+                                            cutover=True)   # serve locally ONLY per-vendor
+                                                            # trusted (>=8 shadowed @ >=95%)
         self.catalogue = pp.PricingCatalogue(os.path.join(tm, "vendor_pricing_learned.jsonl"),
                                              os.path.join(tm, "vendor_pricing.json"))
         self.prepay = pp.PrepaymentModule(self.catalogue)
@@ -109,6 +112,24 @@ class Pepper:
         except Exception:
             self.matcher = smx.SemanticMatcher(cc.load_principles(), smx.HashingEmbedder())
             self.semantic = "hashing"
+        # semantic rung for the IAS 16 injector: embed the recognition principles so a
+        # paraphrase with no trigger word ("ergonomic sitting solution") still finds its rule
+        adapted = [{"id": p.id, "function": p.effect, "caption": p.name + " " + p.description,
+                    "why": p.text[:400], "triggers": p.triggers} for p in self.ias16]
+        try:
+            # calibrated on live probes: rule captions are short, so absolute cosines run low
+            # (right answer at 0.21) — but a WRONG capitalisation ("annual repainting", top-1
+            # CAPITALISE by 0.03) must abstain, hence low threshold + WIDE margin.
+            th, mg = (0.18, 0.06) if self.semantic == "openai" else (0.18, 0.05)
+            self.ias16_sem = smx.SemanticMatcher(adapted, embedder=self.matcher.embedder,
+                                                 threshold=th, margin=mg,
+                                                 vector_cache=os.path.join(tm, "rule_vectors_ias16.json"))
+        except Exception:                                # embedding endpoint down must never
+            self.ias16_sem = smx.SemanticMatcher(        # block the books from opening
+                adapted, smx.HashingEmbedder(), threshold=0.18, margin=0.05)
+        # the injector's memory + online rung: learned cache (poison-proof) + DeepSeek refiner
+        self.ias16_cache = pm.LearnedCache(os.path.join(tm, "principles", "ias16", "_learned.jsonl"))
+        self.ias16_refiner = pm.deepseek_refiner(self.client) if self.client else None
         self.clerk = ck.ParsingClerk(client=self.client)
         self.immune = imm.ImmuneSystem(os.path.join(bk, "immune.json"))
         self._paths = {"processed": os.path.join(bk, "processed.json"),
@@ -165,30 +186,58 @@ class Pepper:
         k = self.mind.resolve(desc)
         if k:
             return dict(k["profile"]), k["relationship_id"], "mesh"
+        if vm.looks_personal(desc):                    # a PERSON is not a vendor: no library,
+            prof = {"canonical_name": desc.strip().title(),  # no LLM — the name never
+                    "business_type": "individual", "sells": [],  # leaves the machine (GDPR)
+                    "is_individual": True}
+            r = self.mind.register(desc, prof["canonical_name"], prof, "person")
+            return dict(r["profile"]), r["relationship_id"], "person"
         lib = self._lib_lookup(desc)
         if lib:
             prof = {"canonical_name": self._clean(desc), **lib}
             r = self.mind.register(desc, prof["canonical_name"], prof, "library")
             return dict(r["profile"]), r["relationship_id"], "library"
-        prof = {"canonical_name": self._clean(desc), "business_type": "unknown", "sells": []}
+        prof, src = {"canonical_name": self._clean(desc), "business_type": "unknown", "sells": []}, "deepseek"
         if self.client is not None and allow_llm:      # screened text never reaches a prompt
-            try:
-                raw = self.client.chat_json(
+            def api_fn(raw):
+                out = self.client.chat_json(
                     "Classify a vendor. STRICT JSON only.",
-                    f'Vendor: "{self._clean(desc)}". JSON: {{"canonical_name": brand, '
+                    f'Vendor: "{self._clean(raw)}". JSON: {{"canonical_name": brand, '
                     '"business_type": short, "sells": [..]}}', 140)
-                clean = guard.sanitize_profile(raw)    # whitelist the LLM's output
-                if clean.get("canonical_name"):
-                    prof = {**prof, **clean}
+                clean = guard.sanitize_profile(out)    # whitelist the LLM's output
+                return clean if clean.get("canonical_name") else \
+                    {"canonical_name": self._clean(raw), "business_type": "unknown", "sells": []}
+            try:
+                # the PREDICTIVE LEARNER is the resolution rung: predicts locally, shadow
+                # cross-checks against the API, and serves trusted vendors with NO API call
+                out, psrc, _conf = self.learner.resolve(desc, api_fn)
+                prof, src = dict(out), ("learner" if psrc == "learner" else "deepseek")
             except Exception:
                 pass
-        r = self.mind.register(desc, prof.get("canonical_name") or self._clean(desc), prof, "deepseek")
-        return dict(r["profile"]), r["relationship_id"], "deepseek"
+        r = self.mind.register(desc, prof.get("canonical_name") or self._clean(desc), prof, src)
+        return dict(r["profile"]), r["relationship_id"], src
 
     @staticmethod
     def _is_service(p):
         s = (p.get("business_type", "") + " " + " ".join(p.get("sells", []))).lower()
         return False if any(g in s for g in GOODS) else any(h in s for h in SERVICE)
+
+    def _ias16_decide(self, ref, amt):
+        """IAS 16 recognition, full ladder: materiality floor -> deterministic triggers ->
+        learned cache -> DeepSeek refiner (only on capex signals; verdicts learned, errors
+        never) -> semantic rung. Fuzzy retrieval where useful, but the rule that executes
+        is always a hard, cited principle. Returns (capitalise, driver, source)."""
+        if amt < self.cfg.capitalisation_floor:             # £15 groceries never cost an
+            return False, "IAS 8.8 (immaterial)", "materiality_floor"  # API call to rule out
+        refiner = self.ias16_refiner if pm.capex_hints(ref) else None
+        d = pm.decide(ref, self.ias16, cache=self.ias16_cache, refiner=refiner)
+        if d["effect"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
+            return True, d.get("driver") or "IAS 16.7", d.get("source", "deterministic")
+        if d.get("source") == "ask":                        # no trigger matched at all
+            sm = self.ias16_sem.match(ref)
+            if sm and sm["function"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
+                return True, sm["id"], "semantic(%.2f)" % sm.get("score", 0)
+        return False, d.get("driver"), d.get("source", "deterministic")
 
     # ---------- Path 1: captured invoices open payables ----------
     def capture_invoices(self, path):
@@ -200,7 +249,7 @@ class Pepper:
             self.ledger.begin(did)
             fn, _ = cc.classify(inv["counterparty"], inv["description"],
                                 {"canonical_name": inv.get("vendor", inv["counterparty"])},
-                                ENTITY, self.fcache, None, semantic=self.matcher)
+                                self.cfg.entity, self.fcache, None, semantic=self.matcher)
             item = self.sub.open_invoice(
                 self.ledger, counterparty_id=inv["counterparty"], account=ee.FN_ACCT[fn],
                 gross=money(inv["gross"]), ifrs_classification="IAS_1_103",
@@ -277,8 +326,10 @@ class Pepper:
                        "instruction-like input (%s) — withheld from all LLM calls"
                        % ", ".join(hits), amt)
         profile, rid, src = self._resolve(desc, allow_llm=not hits)
-        self.learner.observe(desc, pl._vendor_key(profile, desc), profile, source=src)
-        sig = vm.raw_signature(desc)
+        if src in ("mesh", "library"):                  # learner learns good variants only;
+            self.learner.observe(desc, pl._vendor_key(profile, desc), profile, source=src)
+        sig = vm.raw_signature(desc)                    # api/learner paths log themselves,
+                                                        # unknown/injected never pollute it
         cp = (sig.split(" ")[0] if sig else "") or "unknown"
         # 2a: settles an open payable? (a settlement extinguishes a liability — no
         #     recognition question, so it is never kernel-shadowed)
@@ -287,7 +338,7 @@ class Pepper:
             # kernel SHADOW (observe-only; user answers act as document facts = memory prefill)
             facts = self.clerk.extract(desc, profile, amt, document=self.answers.get(cp),
                                        use_llm=not hits)
-            kr = ck.reason(facts)
+            kr = ck.reason(facts, self.policy)          # policy elections shape measurement
             self._shadow(bank_id, desc, cp, kr)
             # IMMUNE SYSTEM: review this purchase against the vendor's history, then record it
             ess = cc.essence(ref)
@@ -295,7 +346,7 @@ class Pepper:
                 self._flag(bank_id, cp, kind, detail, amt)
             self.immune.record(cp, amt, ess, dt)
             # confidence x materiality gate: material amount on LLM-only vendor evidence
-            if amt >= REVIEW_THRESHOLD and src == "deepseek":
+            if amt >= self.cfg.review_threshold and src == "deepseek":
                 self._flag(bank_id, cp, "llm_evidence_material",
                            "material amount rests on LLM-sourced vendor facts — verify", amt)
         else:
@@ -310,25 +361,28 @@ class Pepper:
         if lib and lib.get("default_function"):
             profile["default_function"] = lib["default_function"]
         # 2b: IAS 16 capitalise (+ depreciation legs on the Temporal Register)
-        if not self._is_service(profile) and \
-                pm.decide(ref, self.ias16)["effect"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
+        cap, driver, dsource = self._ias16_decide(ref, amt)
+        if not self._is_service(profile) and cap:
             self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                                 bank_id=bank_id, account="PPE", ifrs_classification="IAS_16_PPE",
-                                created_by_rule="IAS 16.7")
-            self.register.add_monthly("dep:" + bank_id, dt, PPE_LIFE_MONTHS, amt,
+                                created_by_rule=driver or "IAS 16.7")
+            self.register.add_monthly("dep:" + bank_id, dt, self.cfg.ppe_life_months, amt,
                                       "Depreciation", "Accumulated depreciation",
                                       "depreciation %s" % ref[:30])
             self._log(decision_id=did, ref=bank_id, route="capitalise", standard="IAS 16",
-                      paragraph="IAS 16.7", rejections=kr.get("rejections", []), detail=ref)
+                      paragraph=driver or "IAS 16.7", rejections=kr.get("rejections", []),
+                      detail="%s [%s]" % (ref, dsource))
             return "capitalise"
         # 2c: prepayment (multi-period plan) -> release legs on the Temporal Register
-        info = self.prepay.identify(sig, profile.get("canonical_name", desc), amt, "GBP", None)
+        info = self.prepay.identify(sig, profile.get("canonical_name", desc), amt,
+                                    self.cfg.functional_currency, None)
         if info["prepay"]:
             res = ee.post_expense(self.ledger, self.ppbook, date=dt,
                                   vendor=profile.get("canonical_name", desc), signature=sig,
-                                  headline=ref, amount=amt, currency="GBP", basis="accrual",
-                                  prepay=self.prepay, client=None, cc=cc, rid=rid, profile=profile,
-                                  entity=ENTITY, fcache=self.fcache, semantic=self.matcher)
+                                  headline=ref, amount=amt, currency=self.cfg.functional_currency,
+                                  basis="accrual", prepay=self.prepay, client=None, cc=cc, rid=rid,
+                                  profile=profile, entity=self.cfg.entity, fcache=self.fcache,
+                                  semantic=self.matcher)
             self.register.add_monthly(res["schedule_id"], dt, res["term"], amt,
                                       res["account"], "Prepayments",
                                       "release %s" % profile.get("canonical_name", desc)[:28])
@@ -337,9 +391,9 @@ class Pepper:
                       detail="%s over %d months (%s/mo)" % (ref, res["term"], res["monthly"]))
             return "prepaid"
         # 2d: expense now (cash-to-ghost keeps the bank reconciliation complete)
-        fn, how = cc.classify(rid, ref, profile, ENTITY, self.fcache,
+        fn, how = cc.classify(rid, ref, profile, self.cfg.entity, self.fcache,
                               self.client if not hits else None, semantic=self.matcher)
-        rec = self.fcache.get("%s|%s" % (rid, cc.essence(ref)))
+        rec = self.fcache.get(cc.cache_key(self.cfg.entity, rid, cc.essence(ref)))
         self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                             bank_id=bank_id, account=ee.FN_ACCT[fn], ifrs_classification="IAS_1_103",
                             created_by_rule=(rec or {}).get("reason", "IAS 1.103")[:160])

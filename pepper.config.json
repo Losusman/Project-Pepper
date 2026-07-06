@@ -1,0 +1,8 @@
+{
+  "entity": "ABC Company, an AI/SaaS startup delivering software online as subscriptions; no physical inventory.",
+  "functional_currency": "GBP",
+  "ppe_life_months": 36,
+  "review_threshold": 500,
+  "capitalisation_floor": 250,
+  "policy": {"ias16_model": "cost", "ias40_model": "fair_value", "inventory": "FIFO"}
+}

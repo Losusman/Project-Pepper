@@ -81,7 +81,10 @@ def verify_books(journal_path, decisions_path, secret=None):
                 line = line.strip()
                 if not line:
                     continue
-                r = json.loads(line)
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    return False, "journal line %d is unparseable (torn write?)" % i
                 if "hash" not in r:
                     return False, "journal entry %d is unchained (legacy record)" % i
                 want = al.chain_hash(r, prev, secret)
