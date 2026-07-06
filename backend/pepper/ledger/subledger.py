@@ -139,8 +139,11 @@ class CounterpartySubledger:
 
     def book_ghost(self, ledger, *, counterparty_id, amount, when, desc, bank_id, account,
                    ifrs_classification, created_by_rule):
-        """Cash-to-Ghost: a direct purchase with no invoice. Dr account / Cr Bank (bypasses
-        payables); logs a CLOSED ghost (outstanding 0) so the bank reconciliation stays complete."""
+        """Cash-to-Ghost: a direct purchase with no invoice. The payable is INCEPTED and
+        then SETTLED through the control account — Dr account / Cr Trade payables, then
+        Dr Trade payables / Cr Bank — so the GL shows the full obligation flow (every
+        purchase passes through the counterparty's payable, as a bookkeeper would post
+        it), the subledger records the ghost item, and control still nets to zero."""
         amount = money(amount)
         ghost = OpenItem(counterparty_id=counterparty_id, entry_type="PAYABLE",
                          original_amount=str(amount), outstanding_amount="0.00", account=account,
@@ -148,7 +151,10 @@ class CounterpartySubledger:
                          due_date=when, status="GHOST", inception_type="BANK_INFERRED",
                          settlement_history=[{"bank_id": bank_id, "date": when, "amount": str(amount)}])
         self.items.append(ghost)
-        ledger.post(when, "Cash purchase %s" % desc[:40], (account, amount, "dr"), ("Bank", amount, "cr"))
+        ledger.post(when, "Ghost payable raised %s" % desc[:36],
+                    (account, amount, "dr"), ("Trade payables", amount, "cr"))
+        ledger.post(when, "Ghost payable settled %s" % desc[:36],
+                    ("Trade payables", amount, "dr"), ("Bank", amount, "cr"))
         self._save()
         return ghost
 
