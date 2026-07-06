@@ -216,12 +216,19 @@ def deepseek_function(headline, ess, vendor_profile, entity, client):
         return "administrative", "refiner unavailable"
 
 
-def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=None):
+def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=None,
+             facet=None):
     """Return (function, source). Resolution order: cache -> keyword PRINCIPLES (exact, fast)
     -> SEMANTIC nearest-principle (fuzzy retrieval, deterministic finish) -> product essence
     -> vendor library -> LLM (last resort, then learned). Every principle hit records its IFRS
-    citation into the audit trail; the semantic hit also records the cosine similarity."""
+    citation into the audit trail; the semantic hit also records the cosine similarity.
+
+    `facet`: the vendor's product-line facet ('mktp', 'prime'). When the headline is
+    OPAQUE (essence 'general') the facet becomes the cache key, so one grouped vendor
+    can learn a DIFFERENT function per facet — Amazon Prime is not Amazon Marketplace."""
     ess = essence(headline)
+    if ess == "general" and facet and facet != "core":
+        ess = "facet:" + facet
     key = cache_key(entity, rel_id, ess)               # entity-scoped: functions never
     canon = vendor_profile.get("canonical_name", "")   # leak across tenants
     cached = cache.get(key, legacy="%s|%s" % (rel_id, ess))

@@ -244,6 +244,42 @@ class Pepper:
                 {"canonical_name": self._clean(raw), "business_type": "unknown", "sells": []}
         return api_fn
 
+    def _facet(self, desc, profile, allow_llm=True, ctx=None):
+        """One vendor, many product lines. 'AMZN Mktp' and 'Amazon Prime' GROUP under one
+        relationship (the mesh's job) but carry different cost functions (the books' job).
+        The facet is derived from the raw descriptor; a NEW facet of an enriched vendor is
+        asked ONCE, with the vendor as context, then lives on the mesh record forever.
+        Returns (facet, facet_data)."""
+        k = self.mind.resolve(desc)
+        if not k:
+            return "core", {}
+        facet = vm.facet_of(desc, k["ckey"])
+        facets = dict((k.get("profile") or {}).get("facets") or {})
+        if facet == "core" or facet in facets:
+            return facet, facets.get(facet, {})
+        data = {}
+        if self.client is not None and allow_llm and not self._unenriched(profile) \
+                and len(facets) < 12:                  # facet cap: noise can't explode it
+            try:
+                out = self.client.chat_json(
+                    "You identify which PRODUCT LINE of a known vendor a bank descriptor "
+                    "refers to. STRICT JSON only. Do not invent.",
+                    'Vendor: "%s" (%s). Descriptor: "%s"%s.\nWhich product line is this? '
+                    'Return JSON like: {"product_line": "third-party marketplace goods", '
+                    '"sells": ["household goods"]}'
+                    % (profile.get("canonical_name", ""), profile.get("business_type", ""),
+                       self._clean(desc),
+                       (" (country: %s)" % (ctx or {}).get("country")) if (ctx or {}).get("country") else ""),
+                    120)
+                data = guard.sanitize_facet(out)
+                if data.get("product_line"):
+                    facets[facet] = data
+                    self.mind.update_profile(k["ckey"], {**(k.get("profile") or {}),
+                                                         "facets": facets}, "deepseek-facet")
+            except Exception:
+                self.enrich_failures += 1
+        return facet, data
+
     def _resolve(self, desc, allow_llm=True, ctx=None):
         k = self.mind.resolve(desc)
         if k:
@@ -341,13 +377,16 @@ class Pepper:
         txns, dialect, breaks = norm.normalize_file(path, self.dialects)
         summary = {"dialect": dialect}
         self._run_flags = 0
-        for txn in txns:
+        for i, txn in enumerate(txns):
             if txn.bank_id in self.processed:
                 route = "duplicate_skipped"
             else:
                 route = self._process_txn(txn)
                 self.processed.add(txn.bank_id)
             summary[route] = summary.get(route, 0) + 1
+            if i % 200 == 199:                      # crash-safe on long LIVE runs: dedupe
+                self._save("processed", sorted(self.processed))   # state survives a kill
+                self._save("suspense", self.suspense)
         self._save("processed", sorted(self.processed))
         self._save("halts", self.halts)
         self._save("suspense", self.suspense)
@@ -494,6 +533,14 @@ class Pepper:
                                                "amount": txn.magnitude})
         if src in ("mesh", "library"):                  # learner learns good variants only;
             self.learner.observe(desc, pl._vendor_key(profile, desc), profile, source=src)
+        # WHICH Amazon is this? the facet separates product lines the mesh groups
+        facet, fdata = self._facet(desc, profile, allow_llm=not hits,
+                                   ctx={"country": txn.country})
+        if fdata.get("product_line"):
+            profile = {**profile,
+                       "business_type": (profile.get("business_type", "") + " — " +
+                                         fdata["product_line"]).strip(" —"),
+                       "sells": fdata.get("sells") or profile.get("sells", [])}
         sig = vm.raw_signature(desc)                    # api/learner paths log themselves,
         cp = self._cp(desc)                             # unknown/injected never pollute it
         # kernel SHADOW (observe-only; user answers act as document facts = memory
@@ -546,8 +593,12 @@ class Pepper:
             return "prepaid"
         # 2d: expense now (cash-to-ghost keeps the bank reconciliation complete)
         fn, how = cc.classify(rid, ref, profile, self.cfg.entity, self.fcache,
-                              self.client if not hits else None, semantic=self.matcher)
-        rec = self.fcache.get(cc.cache_key(self.cfg.entity, rid, cc.essence(ref)))
+                              self.client if not hits else None, semantic=self.matcher,
+                              facet=facet)
+        ess = cc.essence(ref)
+        if ess == "general" and facet and facet != "core":
+            ess = "facet:" + facet
+        rec = self.fcache.get(cc.cache_key(self.cfg.entity, rid, ess))
         self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                             bank_id=bank_id, account=ee.FN_ACCT[fn], ifrs_classification="IAS_1_103",
                             created_by_rule=(rec or {}).get("reason", "IAS 1.103")[:160])

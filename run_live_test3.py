@@ -1,16 +1,20 @@
-"""Live Test #3 — the FER Engine vs the 6,583-row real bank statement.
+"""Live Test #3 — the FER Engine vs the real bank statement (openbanktransaction.xlsx).
 
-Same dataset as Live Test #2, but ingested through Financial Event Reconstruction:
-normalize -> reconstruct the EVENT with evidence -> account (Suspense when unproven).
-Runs fully OFFLINE (use_llm=False): free, deterministic, and every unknown is an honest
-finding. A fresh sandbox tenant is created so the business books are untouched.
+Ingested through Financial Event Reconstruction: normalize -> reconstruct the EVENT
+with evidence -> account (Suspense when unproven). A fresh sandbox tenant is created
+so the business books are untouched.
+
+    py run_live_test3.py            OFFLINE (free, deterministic)
+    py run_live_test3.py --live     FULL MECHANICS: DeepSeek vendor enrichment +
+                                    facets ('which Amazon is what') + heal-on-encounter
+                                    + OpenAI semantic matcher + learner shadow
 
 Success criteria (agreed before the run):
   1. ZERO non-merchants enter the vendor mesh (fees, transfers, people, ATM noise)
   2. bank reconciliation ties to the statement to the penny, INCLUDING parked lines
   3. the UNKNOWN/suspense rate is MEASURED (honesty metric, not vanity)
 
-    py run_live_test3.py     ->  output/Live_Test_3_FER_Report.txt
+Output: output/Live_Test_3_FER_Report.txt
 """
 import json
 import os
@@ -27,6 +31,7 @@ except Exception:
     pass
 
 os.environ.setdefault("PEPPER_HMAC_KEY", "live-test-3-sandbox-key")
+LIVE = "--live" in sys.argv
 SANDBOX = os.path.join(ROOT, "output", "live_test3_root")
 DATASET = os.path.join(ROOT, "openbanktransaction.xlsx")   # test 2's dataset, now xlsx +
                                                            # Location Country, 8.3k rows
@@ -46,8 +51,18 @@ with open(os.path.join(SANDBOX, "pepper.config.json"), "w", encoding="utf-8") as
 from backend.pepper.orchestrator.pipeline import Pepper  # noqa: E402
 from backend.pepper.fer import normalizer as norm        # noqa: E402
 from backend.pepper.mesh import vendor_mind as vm        # noqa: E402
+from backend.pepper.governance import crypto             # noqa: E402
 
-p = Pepper(SANDBOX, use_llm=False)
+if LIVE:                                                 # sandbox needs the real keys
+    import shutil as _sh
+    for kf in ("API Key.txt", "Open AI Key.txt", ".pepper.keys"):
+        src = os.path.join(ROOT, kf)
+        if os.path.exists(src):
+            _sh.copy(src, SANDBOX)
+
+p = Pepper(SANDBOX, use_llm=LIVE)
+print("mode: %s | LLM client: %s | semantic: %s" % (
+    "LIVE" if LIVE else "offline", "yes" if p.client else "no", p.semantic), flush=True)
 summary = p.ingest_statement(DATASET)
 
 # ---- metrics ----
@@ -79,10 +94,39 @@ for pat in ("save", "fee", "lnk", "atm", "round", "interest", "charge"):
 ok_ev, n_ev, _ = p.events_log.verify()
 checks = p.verify()
 
+# ---- mechanics: every machine the engine used, with counts ----
+mesh_src = Counter((r.get("source") or "?").split("-")[0] for r in p.mind.by_ckey.values())
+facets_n = sum(len((r.get("profile") or {}).get("facets") or {}) for r in p.mind.by_ckey.values())
+facet_ex = [(ck, f) for ck, r in p.mind.by_ckey.items()
+            for f in ((r.get("profile") or {}).get("facets") or {})][:8]
+fc_src = Counter((r.get("source") or "?") for r in p.fcache.by_key.values())
+rep = p.learner.report()
+enriched = sum(1 for r in p.mind.by_ckey.values() if not p._unenriched(r.get("profile")))
+
+mech = ["0. MECHANICS — what the engine actually used",
+        "   mode: %s" % ("LIVE (full API mechanics)" if LIVE else "offline (0 API calls)")]
+if p.client:
+    mech.append("   DeepSeek: %d calls | %d in / %d out tokens | $%.4f"
+                % (p.client.calls, p.client.tokens_in, p.client.tokens_out,
+                   p.client.cost_estimate_usd()))
+emb = getattr(p.matcher.embedder, "calls", None)
+mech.append("   semantic matcher: %s%s" % (p.semantic,
+            (" (%d embedding calls)" % emb) if emb is not None else ""))
+mech.append("   vendor mesh: %d vendors (%d enriched, %d facets e.g. %s)"
+            % (len(p.mind.by_ckey), enriched, facets_n,
+               ", ".join("%s/%s" % x for x in facet_ex[:4]) or "-"))
+mech.append("   mesh sources: %s" % dict(mesh_src))
+mech.append("   context enrichment failures: %d (visible, never silent)" % p.enrich_failures)
+mech.append("   function cache: %d learned slots, by source %s" % (len(p.fcache.by_key), dict(fc_src)))
+mech.append("   learner: %d observations, %d vendors, %d trusted (served with no API)"
+            % (rep["observations"], rep["vendors"], len(rep["trusted"])))
+mech.append("")
+
 out = ["=" * 78,
-       "LIVE TEST #3 — FER ENGINE vs %d-row real bank statement (offline, 0 API calls)" % total,
+       "LIVE TEST #3 — FER ENGINE vs %d-row real bank statement%s" % (
+           total, " — LIVE MECHANICS RUN" if LIVE else " (offline, 0 API calls)"),
        "=" * 78,
-       "",
+       ""] + mech + [
        "1. RECONCILIATION (books stay complete even while questions are open)",
        "   statement: opening %s -> closing %s (movement %s)" % (opening, closing, closing - opening),
        "   GL Bank per engine: %s  ->  %s" % (gl_bank, "TIES TO THE PENNY" if tie else "OFF"),

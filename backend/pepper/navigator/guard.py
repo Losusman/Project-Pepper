@@ -34,6 +34,21 @@ def _clean_str(v, cap):
     return _CTRL.sub("", str(v)).strip()[:cap]
 
 
+def sanitize_facet(d):
+    """Whitelist a facet answer: what product line this descriptor variant of the
+    vendor is. Known keys only, capped, typed."""
+    d = d if isinstance(d, dict) else {}
+    out = {}
+    if d.get("product_line"):
+        out["product_line"] = _clean_str(d["product_line"], 60)
+    sells = d.get("sells")
+    if isinstance(sells, str):
+        sells = [s for s in sells.split(",") if s.strip()]
+    if isinstance(sells, list):
+        out["sells"] = [_clean_str(s, 40) for s in sells[:5] if str(s).strip()]
+    return out
+
+
 def sanitize_profile(profile):
     """Whitelist an LLM vendor profile: known keys, capped lengths, typed values."""
     p = profile if isinstance(profile, dict) else {}

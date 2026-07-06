@@ -49,6 +49,35 @@ def canonical_key(name):
     return " ".join(t for t in _strip(name or "")).strip()
 
 
+def _skeleton(tok):
+    """Consonant skeleton: 'amzn' and 'amazon' both -> 'mzn', so a brand's own
+    abbreviation is recognised as the brand, not as a facet."""
+    return re.sub(r"[aeiou]", "", tok) or tok
+
+
+_FACET_DROP = LEGAL | {"uk", "gb", "com", "eu", "us", "www", "co"}
+
+
+def facet_of(raw_desc, ckey):
+    """The FACET of a grouped vendor: one brand, many product lines. 'AMZN Mktp UK'
+    and 'Amazon Prime' both group under ckey 'amazon', but their facets differ —
+    'mktp' vs 'prime' — and each may carry a DIFFERENT cost function. Deliberately
+    keeps filler words the signature would drop (mktp, prime, marketplace): they ARE
+    the facet. Brand tokens are removed by consonant skeleton so abbreviations
+    ('AMZN') don't leak into the facet. No distinguishing tokens -> 'core'."""
+    s = (raw_desc or "").split("*")[0].lower()
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    brand = {_skeleton(t) for t in (ckey or "").split()}
+    toks = []
+    for t in s.split():
+        if t in _FACET_DROP or re.fullmatch(r"\d+|[a-z]{1,3}\d{2,}[a-z0-9]*", t):
+            continue
+        if _skeleton(t) in brand:
+            continue
+        toks.append(t)
+    return " ".join(toks[:3]) or "core"
+
+
 # Words that mark a string as a BUSINESS even when it is short and shouty.
 _BIZ = {"media", "payments", "pymts", "bank", "travel", "events", "railway", "rail",
         "store", "stores", "cafe", "hotel", "energy", "water", "council", "insurance",

@@ -581,6 +581,53 @@ def t_enricher_heals_with_context():
     assert src in ("person", "mesh") and noise.calls == before, "people never reach the LLM"
 
 
+def t_vendor_facets_which_amazon():
+    """One vendor, many product lines: the mesh GROUPS Amazon variants, but the books
+    must not throw every ball in one basket — each facet learns its own function."""
+    assert vm.facet_of("AMZN Mktp UK*2X4", "amazon") == "mktp", \
+        "brand abbreviation (AMZN~amazon by consonant skeleton) must not leak into the facet"
+    assert vm.facet_of("Amazon Prime", "amazon") == "prime"
+    assert vm.facet_of("AMAZON SVCS EU-UK", "amazon") == "svcs"
+    assert vm.facet_of("Amazon.co.uk*VK6IN", "amazon") == "core", "no distinguishing tokens"
+    e = "SaaS startup"
+    k_prime = cc.cache_key(e, "REL-9", "facet:prime")
+    k_mktp = cc.cache_key(e, "REL-9", "facet:mktp")
+    assert k_prime != k_mktp, "same vendor, different facet -> different learned slot"
+    d = tempfile.mkdtemp()
+    fc = cc.FunctionCache(os.path.join(d, "f.jsonl"))
+    fc.put(k_prime, "REL-9", "facet:prime", "Amazon", "administrative", "test")
+    fn, how = cc.classify("REL-9", "AMZN X7", {"canonical_name": "Amazon"}, e, fc, None,
+                          facet="prime")
+    assert (fn, how) == ("administrative", "cached"), "opaque headline + facet -> facet slot"
+    # pipeline: a NEW facet of an enriched vendor is asked ONCE, with vendor context
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    prof = {"canonical_name": "Amazon", "business_type": "e-commerce", "sells": ["goods"]}
+    p.mind.register("Amazon.co.uk", "Amazon", prof, "deepseek")
+    p.mind.register("AMZN Mktp UK", "Amazon", prof, "deepseek")      # alias amzn -> amazon
+    fake = _FakeEnricher({"product_line": "third-party marketplace goods",
+                          "sells": "household goods, electronics"})
+    p.client = fake
+    facet, data = p._facet("AMZN Mktp UK", prof, True, {"country": "UK"})
+    assert facet == "mktp" and data["product_line"] == "third-party marketplace goods"
+    assert data["sells"] == ["household goods", "electronics"], "string sells coerced"
+    assert 'Vendor: "Amazon"' in fake.prompts[0] and "country: UK" in fake.prompts[0], \
+        "the facet question carries the VENDOR as context — that is 'which Amazon is what'"
+    facet, data = p._facet("AMZN Mktp UK", prof, True, {})
+    assert fake.calls == 1, "a learned facet never pays again"
+    mind2 = vm.VendorMind(os.path.join(tm, "vendor_mind.jsonl"))
+    assert mind2.resolve("AMZN Mktp UK")["profile"]["facets"]["mktp"]["product_line"] \
+        == "third-party marketplace goods", "facet knowledge persists on the mesh record"
+
+
 def t_mesh_quarantine_tombstones():
     d = tempfile.mkdtemp()
     path = os.path.join(d, "vm.jsonl")
@@ -605,7 +652,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_fcache_entity_scoped,
          t_fer_normalizer_dialects, t_fer_event_registry_dynamic,
          t_fer_detectors_reconstruct, t_fer_pipeline_end_to_end,
-         t_enricher_heals_with_context, t_mesh_quarantine_tombstones]
+         t_enricher_heals_with_context, t_vendor_facets_which_amazon,
+         t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0
