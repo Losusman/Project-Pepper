@@ -256,5 +256,29 @@
   "samples": 1,
   "shadow_seen": 0,
   "shadow_agreed": 0
+ },
+ "non_stg_trans": {
+  "vendor_key": "non_stg_trans",
+  "canonical": "NON-STG TRANS FEE",
+  "signatures": {
+   "non stg trans fee": 1
+  },
+  "tokens": {
+   "non": 1,
+   "stg": 1,
+   "trans": 1,
+   "fee": 1
+  },
+  "facts": {
+   "business_type": {
+    "unknown": 1
+   },
+   "sells": {
+    "[]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
  }
 }

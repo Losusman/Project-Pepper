@@ -11,6 +11,7 @@
     py backend/pepper/main.py suspense                          open (unproven) bank lines
     py backend/pepper/main.py resolve <bank_id> <EVENT|Acct>    reclassify a suspense item
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
+    py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
     py backend/pepper/main.py secure-keys                       encrypt API keys (DPAPI store)
 
 State persists under the_mind/ and books/ — every run continues the same books.
@@ -29,6 +30,7 @@ except Exception:
     pass
 
 from backend.pepper.orchestrator.pipeline import Pepper  # noqa: E402
+from backend.pepper.mesh import vendor_mind as vm        # noqa: E402
 
 
 def _coerce(v):
@@ -133,12 +135,42 @@ def main(argv):
         s = p.snapshot()
         for k in ("journal_entries", "processed_bank_lines", "learner_events", "learner_vendors",
                   "decision_records", "event_records", "suspense_open", "chain_intact",
+                  "unenriched_vendors", "enrich_failures",
                   "knowledge_pack", "semantic", "secret_storage", "seals", "last_seal_token",
                   "deferred", "review_flags"):
             print("  %-22s %s" % (k, s[k]))
         print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
         for w in s.get("event_lint", []):
             print("  event-registry lint:  %s" % w)
+    elif cmd == "mesh-heal":
+        limit = int(args[0]) if args else 25
+        if p.client is None:
+            print("no LLM client available — cannot heal")
+            return 1
+        healed = failed = 0
+        for ckey, rec in sorted(p.mind.by_ckey.items()):
+            if healed + failed >= limit:
+                break
+            prof = rec.get("profile") or {}
+            name = rec.get("canonical_name") or ckey
+            if not p._unenriched(prof) or vm.looks_personal(name) or vm.looks_personal(name.upper()):
+                continue
+            try:
+                better = p._enrich_fn({"country": "UK"})(name)
+                if not p._unenriched(better):
+                    p.mind.update_profile(ckey, {**prof, **better}, "deepseek-heal")
+                    healed += 1
+                    print("  healed %-30s -> %s" % (ckey[:30], better["business_type"]))
+                else:
+                    failed += 1
+                    print("  not a merchant / no answer: %s" % ckey[:40])
+            except Exception as e:
+                failed += 1
+                print("  FAILED %s (%s)" % (ckey[:40], type(e).__name__))
+        left = sum(1 for r in p.mind.by_ckey.values()
+                   if p._unenriched(r.get("profile")))
+        print("healed %d | no-answer/failed %d | still unenriched %d | cost $%.4f"
+              % (healed, failed, left, p.client.cost_estimate_usd()))
     elif cmd == "resolve":
         item = p.resolve_suspense(args[0], args[1])
         print("resolved: %s (%s) -> %s" % (item["desc"], item["amount"], item["resolved_as"]))

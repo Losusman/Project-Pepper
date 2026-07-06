@@ -530,6 +530,57 @@ def t_fer_pipeline_end_to_end():
     assert ok and n == 8, "7 reconstructions + 1 RESOLVED, chained and intact"
 
 
+class _FakeEnricher:
+    """Stands in for DeepSeek: returns a canned profile and records every prompt."""
+    def __init__(self, answer):
+        self.answer, self.prompts, self.calls = answer, [], 0
+
+    def chat_json(self, system, user, max_tokens=300):
+        self.calls += 1
+        self.prompts.append(user)
+        return dict(self.answer)
+
+
+def t_enricher_heals_with_context():
+    """The context-enricher fix: (1) rail context reaches the prompt, (2) a mesh record
+    stuck at business_type=unknown HEALS on re-encounter and the heal persists,
+    (3) rail noise can never gain a hallucinated business, (4) people are never sent."""
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    p.mind.register("LIDLGB NOTTINGHA", "LIDLGB NOTTINGHA",             # fossilised record
+                    {"canonical_name": "LIDLGB NOTTINGHA", "business_type": "unknown",
+                     "sells": []}, "deepseek")
+    fake = _FakeEnricher({"canonical_name": "Lidl", "business_type": "supermarket chain",
+                          "sells": "groceries, food"})                  # string sells: coerced
+    p.client = fake
+    prof, rid, src = p._resolve("LIDLGB NOTTINGHA",
+                                ctx={"country": "UK", "rail": "card", "amount": D("15.02")})
+    assert src == "deepseek" and prof["business_type"] == "supermarket chain"
+    assert prof["sells"] == ["groceries", "food"], "comma-string sells must coerce, not drop"
+    assert "country: UK" in fake.prompts[0] and "paid by: card" in fake.prompts[0], \
+        "the feed's context must reach the prompt — that IS the context enricher"
+    mind2 = vm.VendorMind(os.path.join(tm, "vendor_mind.jsonl"))
+    healed = mind2.resolve("LIDLGB NOTTINGHA")
+    assert healed["profile"]["business_type"] == "supermarket chain", "heal must persist"
+    prof, _, _ = p._resolve("LIDLGB NOTTINGHA", ctx={})
+    assert fake.calls == 1, "a healed record never pays for enrichment again"
+    noise = _FakeEnricher({"canonical_name": None})    # the model says: not a merchant
+    p.client = noise
+    prof, _, _ = p._resolve("MYSTERY SWEEP 77X", ctx={})
+    assert prof["business_type"] == "unknown", "a null answer stays unknown — no hallucination"
+    before = noise.calls
+    prof, _, src = p._resolve("MISS D WU")
+    assert src in ("person", "mesh") and noise.calls == before, "people never reach the LLM"
+
+
 def t_mesh_quarantine_tombstones():
     d = tempfile.mkdtemp()
     path = os.path.join(d, "vm.jsonl")
@@ -554,7 +605,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_fcache_entity_scoped,
          t_fer_normalizer_dialects, t_fer_event_registry_dynamic,
          t_fer_detectors_reconstruct, t_fer_pipeline_end_to_end,
-         t_mesh_quarantine_tombstones]
+         t_enricher_heals_with_context, t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

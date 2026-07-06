@@ -165,6 +165,22 @@ class VendorMind:
     def alias_count(self, ckey):
         return sum(1 for v in self.alias.values() if v == ckey)
 
+    def update_profile(self, ckey, profile, source):
+        """The mesh HEALS: replace a vendor's profile with richer evidence (e.g. a
+        record stuck at business_type=unknown finally enriched). Append-only — the new
+        record supersedes on load (last wins), the old one stays as history."""
+        rec = self.by_ckey.get(ckey)
+        if rec is None:
+            return None
+        new = dict(rec)
+        new["profile"] = dict(profile)
+        new["canonical_name"] = profile.get("canonical_name") or rec.get("canonical_name")
+        new["source"] = source
+        new["ts"] = datetime.now(timezone.utc).isoformat()
+        self.by_ckey[ckey] = new
+        self._append(new)
+        return new
+
     def quarantine(self, ckey, reason):
         """Tombstone a non-merchant record (a person, a bank fee, a transfer note that
         should never have become a vendor). Append-only — history is kept, the record

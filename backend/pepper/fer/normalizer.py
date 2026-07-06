@@ -45,6 +45,7 @@ class Txn:
     balance_after: object          # Decimal | None
     raw: dict
     dialect: str
+    country: str = ""              # from the feed when the dialect declares the column
 
     @property
     def magnitude(self):
@@ -118,7 +119,8 @@ def normalize_row(r, d):
                rail=rail, rail_code=code, description=desc, reference=ref or desc,
                merchant_hint=_clean_hint(desc),
                screened=guard.screen_text(desc + " " + ref),
-               balance_after=bal, raw=dict(r), dialect=d["id"])
+               balance_after=bal, raw=dict(r), dialect=d["id"],
+               country=(r.get(cols.get("country", "")) or "").strip())
 
 
 def _xlsx_rows(path, sheet="xl/worksheets/sheet1.xml"):

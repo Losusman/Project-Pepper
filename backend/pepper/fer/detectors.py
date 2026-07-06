@@ -65,8 +65,13 @@ class Reconstructor:
             return None
         if txn.rail == "fee":
             return "PROVEN", ["rail:fee"], []
-        if _FEE_PAT.search(txn.description) and self.merchant_probe(txn) is None:
-            return "CORROBORATED", ["pattern:fee", "merchant:none"], []
+        if _FEE_PAT.search(txn.description):
+            src = self.merchant_probe(txn)
+            # a mesh hit only defeats the fee pattern if it is an ENRICHED merchant —
+            # a fee string that once leaked into the mesh as "unknown" must not convert
+            # bank charges into purchases forever (a real shop named "Fee's" is enriched)
+            if src is None or src == "mesh-unenriched":
+                return "CORROBORATED", ["pattern:fee", "merchant:" + (src or "none")], []
         return None
 
     def _interest(self, txn):

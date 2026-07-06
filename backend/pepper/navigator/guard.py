@@ -43,6 +43,8 @@ def sanitize_profile(profile):
     if p.get("business_type"):
         out["business_type"] = _clean_str(p["business_type"], 80)
     sells = p.get("sells")
+    if isinstance(sells, str):                          # models sometimes return a comma
+        sells = [s for s in sells.split(",") if s.strip()]   # string — coerce, don't drop
     if isinstance(sells, list):
         out["sells"] = [_clean_str(s, 40) for s in sells[:5] if str(s).strip()]
     if isinstance(p.get("is_platform"), bool):

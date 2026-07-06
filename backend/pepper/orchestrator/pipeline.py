@@ -150,8 +150,7 @@ class Pepper:
             payout_providers=self.cfg.payout_providers,
             settle_probe=lambda t: self.sub.match_open(self._cp(t.description), t.magnitude,
                                                        t.date, t.reference, self.matcher),
-            merchant_probe=lambda t: ("mesh" if self.mind.resolve(t.description)
-                                      else ("library" if self._lib_lookup(t.description) else None)),
+            merchant_probe=self._merchant_probe,
             history_probe=lambda cp: self.immune.state.get(cp, {}).get("recent", []))
         self._paths = {"processed": os.path.join(bk, "processed.json"),
                        "halts": os.path.join(bk, "halts.json"),
@@ -166,6 +165,7 @@ class Pepper:
         self.answers = self._load(self._paths["answers"], {})
         self.deferred = self._load(self._paths["deferred"], [])     # legacy (pre-FER) display
         self.suspense = self._load(self._paths["suspense"], {})
+        self.enrich_failures = 0                       # per-run counter (status shows it)
 
     # ---------- state helpers ----------
     @staticmethod
@@ -205,10 +205,64 @@ class Pepper:
         sig = vm.raw_signature(desc)
         return self.lib.get(sig) or self.lib.get(sig.split(" ")[0] if sig else "")
 
-    def _resolve(self, desc, allow_llm=True):
+    @staticmethod
+    def _unenriched(profile):
+        return (profile or {}).get("business_type") in (None, "", "unknown")
+
+    def _merchant_probe(self, t):
+        """Detector evidence: is this string a KNOWN merchant? Distinguishes an enriched
+        mesh identity from a bare unknown record, so leaked noise can't masquerade."""
+        k = self.mind.resolve(t.description)
+        if k is not None:
+            return "mesh-unenriched" if self._unenriched(k.get("profile")) else "mesh"
+        return "library" if self._lib_lookup(t.description) else None
+
+    def _enrich_fn(self, ctx=None):
+        """Build the CONTEXT-AWARE enrichment call: the merchant string plus the rail
+        facts the feed already knows (country, payment rail, amount). A non-merchant
+        string must come back canonical_name=null, so rail noise can never gain a
+        hallucinated business (the probe showed 'SAVE THE CHANGE' -> 'Nonprofit')."""
+        ctx = ctx or {}
+
+        def api_fn(raw):
+            hints = "; ".join(h for h in (
+                ("country: " + ctx["country"]) if ctx.get("country") else "",
+                ("paid by: " + str(ctx["rail"]).replace("_", " ")) if ctx.get("rail") else "",
+                ("amount: %s" % ctx["amount"]) if ctx.get("amount") is not None else "") if h)
+            out = self.client.chat_json(
+                "You identify the MERCHANT behind a bank-statement string. STRICT JSON "
+                "only. Use the context given; never invent one. If the string is NOT a "
+                "real merchant (a bank fee, an internal transfer or savings sweep, a "
+                'reference code), return {"canonical_name": null}.',
+                'Bank string: "%s"%s\nReturn JSON exactly like: '
+                '{"canonical_name": "Starbucks", "business_type": "coffee shop chain", '
+                '"sells": ["coffee", "food"], "is_platform": false} — the BRAND, without '
+                "store numbers or city suffixes."
+                % (self._clean(raw), (" (" + hints + ")") if hints else ""), 160)
+            clean = guard.sanitize_profile(out)        # whitelist the LLM's output
+            return clean if clean.get("canonical_name") else \
+                {"canonical_name": self._clean(raw), "business_type": "unknown", "sells": []}
+        return api_fn
+
+    def _resolve(self, desc, allow_llm=True, ctx=None):
         k = self.mind.resolve(desc)
         if k:
-            return dict(k["profile"]), k["relationship_id"], "mesh"
+            prof = dict(k["profile"])
+            # HEAL-ON-ENCOUNTER: a mesh record stuck at business_type=unknown gets a
+            # fresh, context-aware enrichment whenever it is seen again — the mesh was
+            # write-once before, which fossilised 429 unknown profiles
+            if self._unenriched(prof) and self.client is not None and allow_llm \
+                    and not vm.looks_personal(desc):
+                try:
+                    better = self._enrich_fn(ctx)(desc)
+                    if not self._unenriched(better):
+                        healed = self.mind.update_profile(k["ckey"], {**prof, **better},
+                                                          "deepseek-heal")
+                        if healed:
+                            return dict(healed["profile"]), k["relationship_id"], "deepseek"
+                except Exception:
+                    self.enrich_failures += 1          # visible, never silent
+            return prof, k["relationship_id"], "mesh"
         if vm.looks_personal(desc):                    # a PERSON is not a vendor: no library,
             prof = {"canonical_name": desc.strip().title(),  # no LLM — the name never
                     "business_type": "individual", "sells": [],  # leaves the machine (GDPR)
@@ -222,21 +276,13 @@ class Pepper:
             return dict(r["profile"]), r["relationship_id"], "library"
         prof, src = {"canonical_name": self._clean(desc), "business_type": "unknown", "sells": []}, "deepseek"
         if self.client is not None and allow_llm:      # screened text never reaches a prompt
-            def api_fn(raw):
-                out = self.client.chat_json(
-                    "Classify a vendor. STRICT JSON only.",
-                    f'Vendor: "{self._clean(raw)}". JSON: {{"canonical_name": brand, '
-                    '"business_type": short, "sells": [..]}}', 140)
-                clean = guard.sanitize_profile(out)    # whitelist the LLM's output
-                return clean if clean.get("canonical_name") else \
-                    {"canonical_name": self._clean(raw), "business_type": "unknown", "sells": []}
             try:
                 # the PREDICTIVE LEARNER is the resolution rung: predicts locally, shadow
                 # cross-checks against the API, and serves trusted vendors with NO API call
-                out, psrc, _conf = self.learner.resolve(desc, api_fn)
+                out, psrc, _conf = self.learner.resolve(desc, self._enrich_fn(ctx))
                 prof, src = dict(out), ("learner" if psrc == "learner" else "deepseek")
             except Exception:
-                pass
+                self.enrich_failures += 1              # visible, never silent
         r = self.mind.register(desc, prof.get("canonical_name") or self._clean(desc), prof, src)
         return dict(r["profile"]), r["relationship_id"], src
 
@@ -443,7 +489,9 @@ class Pepper:
         when the detectors have EARNED a purchase event (rail + merchant evidence)."""
         desc, ref = txn.description, txn.reference
         dt, amt, bank_id, hits = txn.date, txn.magnitude, txn.bank_id, txn.screened
-        profile, rid, src = self._resolve(desc, allow_llm=not hits)
+        profile, rid, src = self._resolve(desc, allow_llm=not hits,
+                                          ctx={"country": txn.country, "rail": txn.rail,
+                                               "amount": txn.magnitude})
         if src in ("mesh", "library"):                  # learner learns good variants only;
             self.learner.observe(desc, pl._vendor_key(profile, desc), profile, source=src)
         sig = vm.raw_signature(desc)                    # api/learner paths log themselves,
@@ -678,6 +726,9 @@ class Pepper:
             "decision_records": n_chain, "chain_intact": ok_chain,
             "event_records": self.events_log.verify()[1],
             "suspense_open": sum(1 for i in self.suspense.values() if i.get("state") == "open"),
+            "enrich_failures": self.enrich_failures,
+            "unenriched_vendors": sum(1 for r in self.mind.by_ckey.values()
+                                      if self._unenriched(r.get("profile"))),
             "event_lint": self.event_lint,
             "knowledge_pack": self.pack, "semantic": self.semantic,
             "secret_storage": crypto.secret_mode(self.root),
