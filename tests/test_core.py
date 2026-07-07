@@ -499,6 +499,7 @@ def t_fer_pipeline_end_to_end():
                  "TOPUP,2026-07-01,Owner funding,founder capital,10000\n"
                  "TRANSFER,2026-07-02,Stripe payout,stripe payout jul,1500\n"
                  "CARD,2026-07-03,AWS,aws cloud hosting jul,-30\n"
+                 "DD,2026-07-03,Virgin Media,broadband direct debit,-56.25\n"
                  "FEE,2026-07-03,Account fee,fee,-5\n"
                  "TRANSFER,2026-07-04,ROUND UP TO SAVINGS POT,round up,-5.20\n"
                  "TRANSFER,2026-07-05,PAYROLL JULY,payroll,-2000\n"
@@ -506,12 +507,12 @@ def t_fer_pipeline_end_to_end():
     s = p.ingest_statement(feed)
     assert s["OWNER_CONTRIBUTION"] == 1 and s["REVENUE_PAYOUT"] == 1 \
         and s["BANK_FEE"] == 1 and s["INTERNAL_TRANSFER"] == 1 \
-        and s["SALARY_PAYMENT"] == 1 and s.get("expense", 0) == 1
+        and s["SALARY_PAYMENT"] == 1 and s.get("expense", 0) == 2
     assert s.get("SUSPENSE(INTERNAL_TRANSFER)", 0) + s.get("SUSPENSE(UNKNOWN)", 0) == 1, \
         "the unexplained transfer must PARK, not become an expense"
-    assert p.ledger.balance("Bank") == D("10000") + D("1500") - D("30") - 5 - D("5.20") - 2000 - 900, \
-        "bank rec ties INCLUDING the parked line"
-    assert p.mind.lint()["vendors"] <= 1, "only the true merchant may enter the mesh"
+    assert p.ledger.balance("Bank") == D("10000") + D("1500") - D("30") - D("56.25") - 5 \
+        - D("5.20") - 2000 - 900, "bank rec ties INCLUDING the parked line"
+    assert p.mind.lint()["vendors"] <= 2, "only true merchants may enter the mesh"
     checks = {n: ok for n, ok, _ in p.verify()}
     assert checks["Suspense register == GL Suspense"]
     assert not checks["No material unresolved suspense (close gate)"]
@@ -527,7 +528,17 @@ def t_fer_pipeline_end_to_end():
     r = p.close("2026-07-31", anchor_external=False)
     assert r["seal"], "books close and seal once nothing material is unproven"
     ok, n, _ = p.events_log.verify()
-    assert ok and n == 8, "7 reconstructions + 1 RESOLVED, chained and intact"
+    assert ok and n == 9, "8 reconstructions + 1 RESOLVED, chained and intact"
+    reg = os.path.join(root, "register.csv")
+    assert p.transaction_register(reg) == 8, "one register row per bank transaction"
+    content = open(reg, encoding="utf-8-sig").read()
+    head = content.splitlines()[0]
+    assert "evidence" in head and "obligation" in head and "postings" in head
+    assert "settlement=automatic" in content, "the DD row carries its obligation model"
+    assert "outstanding=no" in content and "CR Bank" in content, \
+        "every row shows lifecycle + the actual postings; no invented payables"
+    assert "Trade payables" not in content, \
+        "no observed outstanding obligation -> the control never moved"
 
 
 class _FakeEnricher:
@@ -628,6 +639,53 @@ def t_vendor_facets_which_amazon():
         == "third-party marketplace goods", "facet knowledge persists on the mesh record"
 
 
+def t_obligation_engine():
+    """Founder's ruling: accounting follows the OBLIGATION LIFECYCLE, never the payment
+    instrument. A liability is recognised ONLY when the obligation was observably
+    outstanding; the engine never invents a payable the evidence didn't show."""
+    from backend.pepper.fer import obligation as fob
+    m = fob.assess("MERCHANT_PURCHASE", "card")
+    assert m["created"] and not m["outstanding"] and not m["recognize"] \
+        and m["settlement"] == "immediate", "card tap: obligation settled instantly"
+    m = fob.assess("MERCHANT_PURCHASE", "direct_debit")
+    assert m["settlement"] == "automatic" and not m["recognize"], \
+        "a DD seen only from the bank feed must not invent an unobserved payable"
+    m = fob.assess("MERCHANT_PURCHASE", "card", settles_open_item=True)
+    assert m["outstanding"] and m["recognize"] and m["settlement"] == "deferred", \
+        "an observed open invoice IS a recognised liability"
+    m = fob.assess("REVENUE_PAYOUT", "transfer")
+    assert m["side"] == "receivable" and not m["recognize"]
+    assert not fob.assess("INTERNAL_TRANSFER", "transfer")["created"], \
+        "moving your own money creates no obligation"
+    coa = {"Bank": "asset", "Administration": "expense", "Trade payables": "liability",
+           "Trade receivables": "asset", "Revenue": "income"}
+    led = de.Ledger(coa)
+    sub = sl.CounterpartySubledger(None)
+    sub.book_ghost(led, counterparty_id="lidl", amount=D("15.02"), when="2026-07-07",
+                   desc="groceries", bank_id="b1", account="Administration",
+                   ifrs_classification="IAS_1_103", created_by_rule="IAS 1.103")
+    legs = [(acc, side) for e in led.journal for acc, amt, side in e[2]]
+    assert len(led.journal) == 1 and ("Trade payables", "cr") not in legs, \
+        "bank-feed purchase posts DIRECT — no invented payable"
+    inv = sub.open_invoice(led, counterparty_id="acme", account="Administration",
+                           gross=D("480"), ifrs_classification="IAS_1_103",
+                           created_by_rule="IAS 1.27", invoice_no="INV-9",
+                           invoice_date="2026-07-01", due_date="2026-07-31")
+    assert led.balance("Trade payables") == D("-480") and sub.control_balance() == D("480"), \
+        "an OBSERVED outstanding obligation is a recognised liability"
+    sub.settle(led, inv, D("480"), "2026-07-20", "b9")
+    assert led.balance("Trade payables") == D(0) and sub.control_balance() == D(0)
+    sub.book_ghost_receivable(led, counterparty_id="stripe", amount=D("1500"),
+                              when="2026-07-07", desc="payout", bank_id="b3",
+                              account="Revenue", ifrs_classification="IFRS_15",
+                              created_by_rule="FER EV-REVENUE")
+    legs = [(acc, side) for e in led.journal[-1:] for acc, amt, side in e[2]]
+    assert ("Bank", "dr") in legs and ("Trade receivables", "dr") not in legs, \
+        "receipt with no observable outstanding receivable posts direct"
+    assert sub.receivables_control() == D(0) and sub.control_balance() == D(0), \
+        "register items never cross-contaminate the controls"
+
+
 def t_mesh_quarantine_tombstones():
     d = tempfile.mkdtemp()
     path = os.path.join(d, "vm.jsonl")
@@ -653,7 +711,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_fer_normalizer_dialects, t_fer_event_registry_dynamic,
          t_fer_detectors_reconstruct, t_fer_pipeline_end_to_end,
          t_enricher_heals_with_context, t_vendor_facets_which_amazon,
-         t_mesh_quarantine_tombstones]
+         t_obligation_engine, t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

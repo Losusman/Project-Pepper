@@ -10,6 +10,7 @@
     py backend/pepper/main.py answer <counterparty> k=v ...     answer a halt (user evidence)
     py backend/pepper/main.py suspense                          open (unproven) bank lines
     py backend/pepper/main.py resolve <bank_id> <EVENT|Acct>    reclassify a suspense item
+    py backend/pepper/main.py register [out.csv]                per-transaction register (chains)
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
     py backend/pepper/main.py secure-keys                       encrypt API keys (DPAPI store)
@@ -142,6 +143,10 @@ def main(argv):
         print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
         for w in s.get("event_lint", []):
             print("  event-registry lint:  %s" % w)
+    elif cmd == "register":
+        out = args[0] if args else os.path.join(ROOT, "books", "transaction_register.csv")
+        n = p.transaction_register(out)
+        print("full per-transaction register -> %s (%d transactions)" % (out, n))
     elif cmd == "mesh-heal":
         limit = int(args[0]) if args else 25
         if p.client is None:

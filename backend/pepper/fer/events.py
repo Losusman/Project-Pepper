@@ -52,6 +52,7 @@ class Event:
     ask: str
     text: str
     path: str
+    via: str = ""                  # "receivables": route the receipt THROUGH the control
     problems: list = field(default_factory=list)
 
 
@@ -93,6 +94,9 @@ def load_events(directory):
         min_status = rule.get("min_status", "CORROBORATED")
         if min_status not in TIERS:
             problems.append("unknown min_status '%s'" % min_status)
+        via = rule.get("via", "")
+        if via not in ("", "receivables"):
+            problems.append("unknown via '%s'" % via)
         posting = rule.get("posting", {})
         if handler == "simple" and not (posting.get("outflow") or posting.get("inflow")):
             problems.append("simple handler without a posting pair")
@@ -102,7 +106,7 @@ def load_events(directory):
             priority=int(rule.get("priority", 0)),
             enabled=bool(rule.get("enabled", True)) and not problems,
             handler=handler, min_status=min_status, posting=posting,
-            ask=rule.get("ask", ""), text=body,
+            ask=rule.get("ask", ""), text=body, via=via,
             path=os.path.join(directory, fn), problems=problems))
     return sorted(out, key=lambda e: -e.priority)
 

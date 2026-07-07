@@ -45,6 +45,7 @@ from ..agents import immune_system as imm
 from ..fer import normalizer as norm
 from ..fer import events as fev
 from ..fer import detectors as fdet
+from ..fer import obligation as fob
 from .. import config as cfg_mod
 
 ZERO = Decimal("0.00")
@@ -55,6 +56,7 @@ COA = {
     "Suspense": "asset",                  # FER parking: unproven events live here, visibly;
     "Other own accounts": "asset",        # material items BLOCK the close
     "Petty cash": "asset",
+    "Trade receivables": "asset",
     "Trade payables": "liability",
     "Owner's funding": "equity", "Retained earnings": "equity",
     "Revenue": "income", "Other Income": "income",
@@ -68,6 +70,10 @@ GOODS = ("manufactur", "retail", "electronics", "hardware", "furniture", "equipm
 SERVICE = ("software", "saas", "cloud", "hosting", "technology", "coworking", "telecom",
            "advertis", "marketing", "consult", "account", "legal", "agency", "subscription",
            "recruit", "insurance", "research", "service", "api", "platform", "analytics")
+# OBLIGATION ENGINE (founder's ruling): the accounting follows the obligation's
+# lifecycle, never the payment instrument — see fer/obligation.py. Trade payables /
+# receivables move ONLY when an obligation is OBSERVED outstanding (a captured
+# invoice); a bank line that already shows settlement posts direct.
 # entity profile, PPE life, review threshold, currency and policy elections now live in
 # pepper.config.json (config.load) — per-tenant, no longer hardcoded here.
 
@@ -408,9 +414,12 @@ class Pepper:
                        % ", ".join(txn.screened), txn.magnitude)
         cand = self.recon.detect(txn)
         e, status = cand["event"], cand["status"]
+        ob = fob.assess(e.name, txn.rail,               # the OBLIGATION ENGINE: lifecycle
+                        settles_open_item=cand["detail"] is not None)   # over instrument
         erec = self.events_log.append({
             "bank_id": txn.bank_id, "event": e.name, "status": status,
             "evidence": cand["evidence"], "missing": cand["missing"],
+            "obligation": ob,
             "date": txn.date, "amount": str(txn.amount), "rail": txn.rail,
             "desc": txn.description, "dialect": txn.dialect})
         ok_tier = fev.tier_rank(status) >= fev.tier_rank(e.min_status)
@@ -433,8 +442,17 @@ class Pepper:
             pair = e.posting.get(txn.direction)
             if pair:
                 dr, cr = pair
-                self.ledger.post(txn.date, txn.description, (dr, txn.magnitude, "dr"),
-                                 (cr, txn.magnitude, "cr"))
+                if e.via == "receivables" and txn.direction == "inflow":
+                    # customer money: post DIRECT (no receivable was observably
+                    # outstanding) but keep the counterparty item in the register
+                    self.sub.book_ghost_receivable(
+                        self.ledger, counterparty_id=self._cp(txn.description),
+                        amount=txn.magnitude, when=txn.date, desc=txn.description,
+                        bank_id=txn.bank_id, account=cr, ifrs_classification="IFRS_15",
+                        created_by_rule="FER " + e.id)
+                else:
+                    self.ledger.post(txn.date, txn.description, (dr, txn.magnitude, "dr"),
+                                     (cr, txn.magnitude, "cr"))
                 self._log(decision_id=did, ref=txn.bank_id, route=e.name.lower(),
                           standard="FER " + e.id,
                           paragraph="; ".join(cand["evidence"])[:120] or status,
@@ -515,8 +533,13 @@ class Pepper:
         if not rec:
             return None
         acct = ee.FN_ACCT[rec["function"]]
-        self.ledger.post(txn.date, "REFUND " + txn.description,
-                         ("Bank", txn.magnitude, "dr"), (acct, txn.magnitude, "cr"))
+        # a refund is a receivable FROM the merchant (credit note): raise it against the
+        # original function, settle it with the bank receipt — full obligation flow
+        self.sub.book_ghost_receivable(
+            self.ledger, counterparty_id=self._cp(txn.description), amount=txn.magnitude,
+            when=txn.date, desc="REFUND " + txn.description, bank_id=txn.bank_id,
+            account=acct, ifrs_classification="IAS_1_103",
+            created_by_rule="refund reverses " + acct)
         self._log(decision_id=did, ref=txn.bank_id, route="refund", standard="FER " + e.id,
                   paragraph="reverses into " + acct, event=e.name, event_hash=erec["hash"],
                   detail=txn.description)
@@ -687,6 +710,10 @@ class Pepper:
             ("Subledger control == GL Trade payables",
              self.sub.control_balance() == gl_pay,
              "%s vs %s" % (self.sub.control_balance(), gl_pay)),
+            ("Receivables control == GL Trade receivables",
+             self.sub.receivables_control() == self.ledger.balance("Trade receivables"),
+             "%s vs %s" % (self.sub.receivables_control(),
+                           self.ledger.balance("Trade receivables"))),
             ("Register prepay outstanding == GL Prepayments",
              self.register.outstanding(cr="Prepayments") == gl_pre,
              "%s vs %s" % (self.register.outstanding(cr="Prepayments"), gl_pre)),
@@ -702,6 +729,54 @@ class Pepper:
              "%d open, %d material (>= %s)" % (len(open_items), len(material),
                                                self.cfg.review_threshold)),
         ]
+
+    # ---------- the full per-transaction register ----------
+    def transaction_register(self, out_path):
+        """One row PER BANK TRANSACTION — no summaries. Joined across the two chains:
+        the EVENT record (what happened, with its evidence) and the DECISION record
+        (what was posted, with the ACTUAL journal lines captured at posting time).
+        UTF-8 CSV for Excel; regenerable identically from the sealed chains forever."""
+        import csv as _csv
+        by_ref = {}
+        for rec in self.decisions.records() or []:
+            ref = rec.get("ref")
+            if ref and rec.get("decision_id") and ref not in by_ref:
+                by_ref[ref] = rec
+        rows = []
+        for ev in self.events_log.records() or []:
+            bid = ev.get("bank_id")
+            if not bid or ev.get("event") == "RESOLVED":
+                continue
+            d = by_ref.get(bid, {})
+            postings = " | ".join("%s %s %s" % (str(side).upper(), acc, amt)
+                                  for acc, amt, side in d.get("journal", []))
+            susp = self.suspense.get(bid, {})
+            ob = ev.get("obligation") or {}
+            rows.append({"date": ev.get("date", ""), "bank_id": bid,
+                         "description": ev.get("desc", ""), "rail": ev.get("rail", ""),
+                         "amount": ev.get("amount", ""), "event": ev.get("event", ""),
+                         "status": ev.get("status", ""),
+                         "evidence": "; ".join(ev.get("evidence", [])),
+                         "obligation": ("created=%s outstanding=%s settlement=%s" % (
+                             "yes" if ob.get("created") else "no",
+                             "yes" if ob.get("outstanding") else "no",
+                             ob.get("settlement", ""))) if ob else "",
+                         "route": d.get("route", ""), "standard": d.get("standard", ""),
+                         "paragraph": d.get("paragraph", ""), "postings": postings,
+                         "suspense": susp.get("state", ""), "ask": susp.get("ask", ""),
+                         "event_hash": ev.get("hash", ""),
+                         "decision_hash": d.get("hash", "")})
+        cols = ["date", "bank_id", "description", "rail", "amount", "event", "status",
+                "evidence", "obligation", "route", "standard", "paragraph", "postings",
+                "suspense", "ask", "event_hash", "decision_hash"]
+        parent = os.path.dirname(out_path)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        with open(out_path, "w", encoding="utf-8-sig", newline="") as fh:
+            w = _csv.DictWriter(fh, fieldnames=cols)
+            w.writeheader()
+            w.writerows(sorted(rows, key=lambda r: (r["date"], r["bank_id"])))
+        return len(rows)
 
     # ---------- statements ----------
     def statements(self, report_date=None):

@@ -139,11 +139,16 @@ class CounterpartySubledger:
 
     def book_ghost(self, ledger, *, counterparty_id, amount, when, desc, bank_id, account,
                    ifrs_classification, created_by_rule):
-        """Cash-to-Ghost: a direct purchase with no invoice. The payable is INCEPTED and
-        then SETTLED through the control account — Dr account / Cr Trade payables, then
-        Dr Trade payables / Cr Bank — so the GL shows the full obligation flow (every
-        purchase passes through the counterparty's payable, as a bookkeeper would post
-        it), the subledger records the ghost item, and control still nets to zero."""
+        """Cash-to-Ghost: a purchase whose obligation was NEVER observably outstanding
+        (the bank line already shows it settled). Obligation Engine ruling: an
+        economic obligation that lives for a moment is not a recognisable liability,
+        and a payable the evidence never showed must not be invented — so the posting
+        is direct: Dr account / Cr Bank. Trade payables moves ONLY when an obligation
+        is observed outstanding (a captured invoice) and later settled.
+
+        The ghost item still lands in the counterparty register (outstanding 0), so
+        the relationship history is complete and reverse-matching (the invoice that
+        arrives AFTER the card payment) still works."""
         amount = money(amount)
         ghost = OpenItem(counterparty_id=counterparty_id, entry_type="PAYABLE",
                          original_amount=str(amount), outstanding_amount="0.00", account=account,
@@ -151,10 +156,26 @@ class CounterpartySubledger:
                          due_date=when, status="GHOST", inception_type="BANK_INFERRED",
                          settlement_history=[{"bank_id": bank_id, "date": when, "amount": str(amount)}])
         self.items.append(ghost)
-        ledger.post(when, "Ghost payable raised %s" % desc[:36],
-                    (account, amount, "dr"), ("Trade payables", amount, "cr"))
-        ledger.post(when, "Ghost payable settled %s" % desc[:36],
-                    ("Trade payables", amount, "dr"), ("Bank", amount, "cr"))
+        ledger.post(when, "Cash purchase %s" % desc[:40],
+                    (account, amount, "dr"), ("Bank", amount, "cr"))
+        self._save()
+        return ghost
+
+    def book_ghost_receivable(self, ledger, *, counterparty_id, amount, when, desc, bank_id,
+                              account, ifrs_classification, created_by_rule):
+        """RECEIVABLE mirror of cash-to-ghost — a receipt whose receivable was never
+        observably outstanding posts DIRECT (Dr Bank / Cr income); the register keeps
+        the counterparty item. Trade receivables will move only when the IFRS 15
+        invoice module makes a receivable OBSERVABLY outstanding before settlement."""
+        amount = money(amount)
+        ghost = OpenItem(counterparty_id=counterparty_id, entry_type="RECEIVABLE",
+                         original_amount=str(amount), outstanding_amount="0.00", account=account,
+                         ifrs_classification=ifrs_classification, created_by_rule=created_by_rule,
+                         due_date=when, status="GHOST", inception_type="BANK_INFERRED",
+                         settlement_history=[{"bank_id": bank_id, "date": when, "amount": str(amount)}])
+        self.items.append(ghost)
+        ledger.post(when, "Receipt %s" % desc[:40],
+                    ("Bank", amount, "dr"), (account, amount, "cr"))
         self._save()
         return ghost
 
@@ -195,7 +216,14 @@ class CounterpartySubledger:
 
     # ---------------- the control invariant ----------------
     def control_balance(self):
-        return sum((i.out() for i in self.items if i.status in ("OPEN", "PARTIALLY_SETTLED")), ZERO)
+        return sum((i.out() for i in self.items
+                    if i.status in ("OPEN", "PARTIALLY_SETTLED")
+                    and i.entry_type == "PAYABLE"), ZERO)
+
+    def receivables_control(self):
+        return sum((i.out() for i in self.items
+                    if i.status in ("OPEN", "PARTIALLY_SETTLED")
+                    and i.entry_type == "RECEIVABLE"), ZERO)
 
     def assert_ties(self, ledger, account="Trade payables"):
         gl = -ledger.balance(account)                               # liability: credit balance -> positive owed
