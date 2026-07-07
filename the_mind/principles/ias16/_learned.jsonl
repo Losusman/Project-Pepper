@@ -7,12 +7,9 @@
 {"sig": "amazon uk marketpl", "raw": "Amazon UK Marketpl", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:18:04.124058+00:00"}
 {"sig": "amazon svcs europe", "raw": "Amazon Svcs Europe", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:18:06.550201+00:00"}
 {"sig": "univ col union", "raw": "UNIV & COL UNION", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:18:15.561909+00:00"}
-{"sig": "arriva trains wale", "raw": "ARRIVA TRAINS WALE", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:18:20.450030+00:00"}
-{"sig": "dwr cymru w water", "raw": "DWR CYMRU W WATER", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:18:28.391838+00:00"}
 {"sig": "assurant inter ltd", "raw": "ASSURANT INTER LTD", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:18:31.570751+00:00"}
 {"sig": "good energy ltd", "raw": "GOOD ENERGY LTD", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:18:35.742639+00:00"}
 {"sig": "good energy gas", "raw": "GOOD ENERGY GAS", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:18:41.143566+00:00"}
-{"sig": "cc swansea c tax", "raw": "CC SWANSEA C.TAX", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:18:45.281717+00:00"}
 {"sig": "natwest bank", "raw": "NATWEST BANK", "effect": "NOT_IN_SCOPE", "driver": "IAS16.6", "citations": ["IAS16.6"], "source": "deepseek", "ts": "2026-07-06T09:18:47.472652+00:00"}
 {"sig": "amazon uk retail", "raw": "Amazon UK Retail", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:18:53.516764+00:00"}
 {"sig": "exotica", "raw": "EXOTICA", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:19:00.693108+00:00"}
@@ -25,46 +22,29 @@
 {"sig": "istanbul restauran", "raw": "ISTANBUL RESTAURAN", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:19:52.820485+00:00"}
 {"sig": "virgin media pymts", "raw": "VIRGIN MEDIA PYMTS", "effect": "EXPENSE", "driver": "IAS16.16", "citations": ["IAS16.16"], "source": "deepseek", "ts": "2026-07-06T09:20:05.353782+00:00"}
 {"sig": "big sleep hotel", "raw": "BIG SLEEP HOTEL", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:20:11.394747+00:00"}
-{"sig": "easyjet epk", "raw": "EASYJET   000EPK", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:20:35.800913+00:00"}
 {"sig": "", "raw": "41", "effect": "NOT_IN_SCOPE", "driver": "IAS16.01", "citations": ["IAS16.01"], "source": "deepseek", "ts": "2026-07-06T09:22:38.652768+00:00"}
-{"sig": "fgw websales", "raw": "FGW WEBSALES", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:22:46.481131+00:00"}
-{"sig": "ibis bristol templ", "raw": "IBIS BRISTOL TEMPL", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:22:55.964499+00:00"}
 {"sig": "amazon mktplace pm", "raw": "AMAZON MKTPLACE PM", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:23:09.059434+00:00"}
 {"sig": "cyclechic ltd", "raw": "CYCLECHIC LTD", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:23:13.862090+00:00"}
 {"sig": "clkbank com rgehnh", "raw": "CLKBANK*COM_RGEHNH", "effect": "EXPENSE", "driver": "IAS16.16", "citations": ["IAS16.16"], "source": "deepseek", "ts": "2026-07-06T09:23:23.060623+00:00"}
 {"sig": "uplands chiropract", "raw": "UPLANDS CHIROPRACT", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:23:30.355861+00:00"}
-{"sig": "national westminst", "raw": "NATIONAL WESTMINST", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:23:53.963530+00:00"}
 {"sig": "itunes com bill", "raw": "ITUNES.COM/BILL", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:24:10.264741+00:00"}
 {"sig": "clkbank com ys dq", "raw": "CLKBANK*COM_YS2DQ7", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:24:27.005932+00:00"}
 {"sig": "susu trading ltd", "raw": "SUSU TRADING LTD", "effect": "NOT_IN_SCOPE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:24:48.489912+00:00"}
-{"sig": "hilton hotels palm", "raw": "HILTON HOTELS PALM", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:24:53.797092+00:00"}
 {"sig": "city flowers", "raw": "CITY FLOWERS", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:24:56.277063+00:00"}
 {"sig": "italian village", "raw": "ITALIAN VILLAGE", "effect": "NOT_IN_SCOPE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:25:02.469335+00:00"}
-{"sig": "skechers usa", "raw": "SKECHERS-USA #229", "effect": "CAPITALISE", "driver": "IAS16.6", "citations": ["IAS16.6"], "source": "deepseek", "ts": "2026-07-06T09:25:06.734648+00:00"}
-{"sig": "freshii", "raw": "FRESHII - 653", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:25:09.318874+00:00"}
 {"sig": "feelings gift shop", "raw": "FEELINGS GIFT SHOP", "effect": "NOT_IN_SCOPE", "driver": "IAS16.xx", "citations": ["IAS16.xx"], "source": "deepseek", "ts": "2026-07-06T09:25:11.900323+00:00"}
-{"sig": "e monroe st lbb", "raw": "17 E MONROE ST LBB", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:25:17.679633+00:00"}
 {"sig": "non stg cash fee", "raw": "NON-STG CASH FEE", "effect": "EXPENSE", "driver": "IAS16.16", "citations": ["IAS16.16"], "source": "deepseek", "ts": "2026-07-06T09:25:20.317486+00:00"}
-{"sig": "premier inn", "raw": "PREMIER INN4401262", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:26:13.215112+00:00"}
 {"sig": "iz friska ltd", "raw": "IZ *Friska Ltd", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:26:15.859396+00:00"}
-{"sig": "gwr stoke giff sst", "raw": "GWR STOKE GIFF SST", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:26:21.679980+00:00"}
-{"sig": "sainsburys swans", "raw": "SAINSBURYS - SWANS", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:29:47.108662+00:00"}
 {"sig": "activatorme", "raw": "ACTIVATORME", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:27:15.385986+00:00"}
 {"sig": "wikimedia", "raw": "WIKIMEDIA", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:27:45.061902+00:00"}
 {"sig": "pub on the pond", "raw": "PUB ON THE POND", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:27:55.085258+00:00"}
 {"sig": "expedia", "raw": "EXPEDIA 1104152727", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:28:12.397786+00:00"}
 {"sig": "godaddy com europe", "raw": "GODADDY COM EUROPE", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:28:17.365640+00:00"}
-{"sig": "united air", "raw": "UNITED AIR  016936", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:28:23.764360+00:00"}
 {"sig": "odeon bookit", "raw": "ODEON/BOOKIT", "effect": "NOT_IN_SCOPE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:28:27.970755+00:00"}
 {"sig": "co op group food", "raw": "CO-OP GROUP FOOD", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:31:49.376722+00:00"}
-{"sig": "sportsdirect", "raw": "SPORTSDIRECT 141", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:32:05.600381+00:00"}
-{"sig": "lush retail ltd", "raw": "LUSH RETAIL LTD", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:32:08.423505+00:00"}
 {"sig": "paypal carl davie", "raw": "PAYPAL *CARL DAVIE", "effect": "NOT_IN_SCOPE", "driver": "IAS16.6", "citations": ["IAS16.6"], "source": "deepseek", "ts": "2026-07-06T09:29:02.575705+00:00"}
-{"sig": "united", "raw": "UNITED  016260", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:29:40.361504+00:00"}
-{"sig": "houston george bus", "raw": "HOUSTON GEORGE BUS", "effect": "CAPITALISE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:29:42.970356+00:00"}
 {"sig": "holiday inn housto", "raw": "HOLIDAY INN HOUSTO", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:29:48.117070+00:00"}
 {"sig": "university of hou", "raw": "*UNIVERSITY OF HOU", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:29:53.344997+00:00"}
-{"sig": "hilton htl univ of", "raw": "HILTON HTL UNIV OF", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:30:01.456786+00:00"}
 {"sig": "a meadowcroft", "raw": "A.MEADOWCROFT", "effect": "NOT_IN_SCOPE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:30:32.990106+00:00"}
 {"sig": "ikea online", "raw": "IKEA ONLINE", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:31:06.704811+00:00"}
 {"sig": "actblue bernie san", "raw": "ACTBLUE*BERNIE.SAN", "effect": "NOT_IN_SCOPE", "driver": "IAS16.xx", "citations": ["IAS16.xx"], "source": "deepseek", "ts": "2026-07-06T09:31:32.258767+00:00"}
@@ -78,14 +58,10 @@
 {"sig": "china visa service", "raw": "CHINA VISA SERVICE", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:33:17.725594+00:00"}
 {"sig": "the bike hub", "raw": "THE BIKE HUB", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:33:26.954452+00:00"}
 {"sig": "w davies son", "raw": "W DAVIES & SON", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:33:33.829701+00:00"}
-{"sig": "shop fashion sh", "raw": "Shop 1/ Fashion Sh", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:33:39.947803+00:00"}
 {"sig": "www hotspotschipho", "raw": "WWW.HOTSPOTSCHIPHO", "effect": "NOT_IN_SCOPE", "driver": "IAS16.6", "citations": ["IAS16.6"], "source": "deepseek", "ts": "2026-07-06T09:33:44.101099+00:00"}
-{"sig": "hmshost amsterdam", "raw": "HMSHOST AMSTERDAM", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:33:49.900041+00:00"}
 {"sig": "ucu b account", "raw": "UCU B ACCOUNT", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:34:11.819472+00:00"}
-{"sig": "klm uk", "raw": "KLM UK  074174", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:34:44.678691+00:00"}
 {"sig": "hampton by hilton", "raw": "HAMPTON BY HILTON", "effect": "NOT_IN_SCOPE", "driver": "IAS16.1", "citations": ["IAS16.1"], "source": "deepseek", "ts": "2026-07-06T09:34:46.998669+00:00"}
 {"sig": "james davies", "raw": "JAMES DAVIES", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:34:51.338532+00:00"}
-{"sig": "easyjet eqp", "raw": "EASYJET   000EQP", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:35:32.479204+00:00"}
 {"sig": "ns schiphol", "raw": "NS SCHIPHOL", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:35:53.711649+00:00"}
 {"sig": "schimmelpennickhuy", "raw": "SCHIMMELPENNICKHUY", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:35:57.975894+00:00"}
 {"sig": "ing bank", "raw": "ING BANK", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:36:03.988462+00:00"}
@@ -94,21 +70,12 @@
 {"sig": "foreign cash fee", "raw": "FOREIGN CASH FEE", "effect": "EXPENSE", "driver": "IAS16.16", "citations": ["IAS16.16"], "source": "deepseek", "ts": "2026-07-06T09:36:45.925907+00:00"}
 {"sig": "swansea university", "raw": "SWANSEA UNIVERSITY", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:37:00.298825+00:00"}
 {"sig": "alexander beach ho", "raw": "ALEXANDER BEACH HO", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:37:08.746358+00:00"}
-{"sig": "easyjet eqwfkg", "raw": "EASYJET   EQWFKG", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:37:29.331671+00:00"}
-{"sig": "amazon uk retail a", "raw": "AMAZON UK RETAIL A", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:37:41.041710+00:00"}
-{"sig": "klm netherla", "raw": "KLM NETHERLA074821", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:38:20.783210+00:00"}
-{"sig": "gwr websales ecom", "raw": "GWR WEBSALES ECOM", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:38:31.977342+00:00"}
 {"sig": "crowne plaza", "raw": "CROWNE PLAZA", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:38:40.644183+00:00"}
-{"sig": "fb edmunds", "raw": "FB EDMUNDS", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:39:04.536479+00:00"}
 {"sig": "terra restaurante", "raw": "TERRA RESTAURANTE", "effect": "NOT_IN_SCOPE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:39:28.904043+00:00"}
 {"sig": "skr ethical pets", "raw": "SKR*ETHICAL PETS", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:39:54.898706+00:00"}
 {"sig": "pizza express", "raw": "PIZZA EXPRESS", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:40:05.590958+00:00"}
 {"sig": "ec giftware ltd", "raw": "EC GIFTWARE LTD", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:40:39.858752+00:00"}
 {"sig": "audible co uk", "raw": "Audible.co.uk", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:40:50.356762+00:00"}
-{"sig": "easyjet erb", "raw": "EASYJET   ERB813", "effect": "CAPITALISE", "driver": "IAS16.08", "citations": ["IAS16.08"], "source": "deepseek", "ts": "2026-07-06T09:41:00.698393+00:00"}
-{"sig": "supreme airport sh", "raw": "SUPREME AIRPORT SH", "effect": "CAPITALISE", "driver": "IAS16.08", "citations": ["IAS16.08"], "source": "deepseek", "ts": "2026-07-06T09:41:06.281986+00:00"}
-{"sig": "embassy suites bal", "raw": "EMBASSY SUITES BAL", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:41:10.546892+00:00"}
-{"sig": "swansea uni cate", "raw": "SWANSEA UNI - CATE", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:41:23.771159+00:00"}
 {"sig": "www allbambooltd c", "raw": "WWW.ALLBAMBOOLTD.C", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:41:38.549850+00:00"}
 {"sig": "amazon de payments", "raw": "AMAZON.DE PAYMENTS", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:42:22.705836+00:00"}
 {"sig": "vue bsl ltd", "raw": "VUE BSL LTD", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:43:00.032422+00:00"}
@@ -119,16 +86,12 @@
 {"sig": "wasabi birmingham", "raw": "WASABI BIRMINGHAM", "effect": "NOT_IN_SCOPE", "driver": "IAS16.6", "citations": ["IAS16.6"], "source": "deepseek", "ts": "2026-07-06T09:44:38.543508+00:00"}
 {"sig": "asha s", "raw": "ASHA'S", "effect": "NOT_IN_SCOPE", "driver": "IAS16.1", "citations": ["IAS16.1"], "source": "deepseek", "ts": "2026-07-06T09:44:44.354020+00:00"}
 {"sig": "amazon uk prime am", "raw": "AMAZON UK PRIME AM", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:44:52.185040+00:00"}
-{"sig": "airmaro g b i", "raw": "AIRMARO G.B I", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:44:56.863960+00:00"}
 {"sig": "amazon co uk", "raw": "AMAZON.CO.UK", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:45:03.478098+00:00"}
-{"sig": "gwr websales", "raw": "GWR WEBSALES", "effect": "CAPITALISE", "driver": "IAS16.07", "citations": ["IAS16.07"], "source": "deepseek", "ts": "2026-07-06T09:45:10.263285+00:00"}
-{"sig": "casa aereport m", "raw": "CASA AEREPORT M", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:45:27.893376+00:00"}
 {"sig": "tetouan mhannec", "raw": "TETOUAN MHANNEC", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:45:33.974477+00:00"}
 {"sig": "grupo hoteles play", "raw": "GRUPO HOTELES PLAY", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:46:38.274229+00:00"}
 {"sig": "www dezrezlegal co", "raw": "WWW.DEZREZLEGAL.CO", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:46:44.621629+00:00"}
 {"sig": "persimmon homes we", "raw": "PERSIMMON HOMES WE", "effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": ["IAS16.03"], "source": "deepseek", "ts": "2026-07-06T09:46:50.193309+00:00"}
 {"sig": "cool fish rides s", "raw": "COOL FISH RIDES S", "effect": "EXPENSE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:47:58.514560+00:00"}
 {"sig": "dezrez legal ltd", "raw": "DEZREZ LEGAL LTD", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:47:04.310948+00:00"}
-{"sig": "lvfs ltd a a c", "raw": "LVFS LTD A A/C", "effect": "CAPITALISE", "driver": "IAS16.7", "citations": ["IAS16.7"], "source": "deepseek", "ts": "2026-07-06T09:47:33.621011+00:00"}
 {"sig": "plusnet plc", "raw": "PLUSNET PLC 0845 1", "effect": "EXPENSE", "driver": "IAS16.15", "citations": ["IAS16.15"], "source": "deepseek", "ts": "2026-07-06T09:47:46.215589+00:00"}
 {"sig": "aviva life", "raw": "AVIVA LIFE", "effect": "NOT_IN_SCOPE", "driver": "IAS16.3", "citations": ["IAS16.3"], "source": "deepseek", "ts": "2026-07-06T09:47:57.895111+00:00"}

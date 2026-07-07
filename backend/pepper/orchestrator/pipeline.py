@@ -69,7 +69,15 @@ GOODS = ("manufactur", "retail", "electronics", "hardware", "furniture", "equipm
          "wholesale", "distributor", "goods", "appliance", "computer")
 SERVICE = ("software", "saas", "cloud", "hosting", "technology", "coworking", "telecom",
            "advertis", "marketing", "consult", "account", "legal", "agency", "subscription",
-           "recruit", "insurance", "research", "service", "api", "platform", "analytics")
+           "recruit", "insurance", "research", "service", "api", "platform", "analytics",
+           # consumption vendors (enrichment-era categories): what they sell is consumed,
+           # never capitalised — a flight is not PPE (live test #3 postmortem)
+           "airline", "flight", "travel", "hotel", "hospitality", "accommodation",
+           "railway", "rail", "train", "transport", "transit", "taxi", "ride",
+           "restaurant", "cafe", "coffee", "food", "grocery", "supermarket", "bakery",
+           "takeaway", "bar", "pub", "entertainment", "cinema", "leisure", "gym",
+           "fitness", "pharmacy", "education", "university", "charity", "utility",
+           "utilities", "energy", "water", "council", "nightclub")
 # OBLIGATION ENGINE (founder's ruling): the accounting follows the obligation's
 # lifecycle, never the payment instrument — see fer/obligation.py. Trade payables /
 # receivables move ONLY when an obligation is OBSERVED outstanding (a captured
@@ -139,9 +147,9 @@ class Pepper:
         except Exception:                                # embedding endpoint down must never
             self.ias16_sem = smx.SemanticMatcher(        # block the books from opening
                 adapted, smx.HashingEmbedder(), threshold=0.18, margin=0.05)
-        # the injector's memory + online rung: learned cache (poison-proof) + DeepSeek refiner
+        # the injector's memory: learned cache (poison-proof). The refiner is built
+        # PER PURCHASE so it carries the enriched vendor as context (never bare strings)
         self.ias16_cache = pm.LearnedCache(os.path.join(tm, "principles", "ias16", "_learned.jsonl"))
-        self.ias16_refiner = pm.deepseek_refiner(self.client) if self.client else None
         self.clerk = ck.ParsingClerk(client=self.client)
         self.immune = imm.ImmuneSystem(os.path.join(bk, "immune.json"))
         # ---- FER: Financial Event Reconstruction (rail data -> proven economic events) ----
@@ -333,14 +341,22 @@ class Pepper:
         s = (p.get("business_type", "") + " " + " ".join(p.get("sells", []))).lower()
         return False if any(g in s for g in GOODS) else any(h in s for h in SERVICE)
 
-    def _ias16_decide(self, ref, amt):
+    def _ias16_decide(self, ref, amt, profile=None):
         """IAS 16 recognition, full ladder: materiality floor -> deterministic triggers ->
-        learned cache -> DeepSeek refiner (only on capex signals; verdicts learned, errors
-        never) -> semantic rung. Fuzzy retrieval where useful, but the rule that executes
-        is always a hard, cited principle. Returns (capitalise, driver, source)."""
+        learned cache -> DeepSeek refiner (only on capex signals; carries the ENRICHED
+        VENDOR as context; verdicts learned, errors never) -> semantic rung. Fuzzy
+        retrieval where useful, but the rule that executes is always a hard, cited
+        principle. Returns (capitalise, driver, source)."""
         if amt < self.cfg.capitalisation_floor:             # £15 groceries never cost an
             return False, "IAS 8.8 (immaterial)", "materiality_floor"  # API call to rule out
-        refiner = self.ias16_refiner if pm.capex_hints(ref) else None
+        refiner = None
+        if self.client is not None and pm.capex_hints(ref):
+            p = profile or {}
+            vline = "%s (%s%s)" % (p.get("canonical_name", "unknown"),
+                                   p.get("business_type", "unknown"),
+                                   ("; sells " + ", ".join(p.get("sells", [])[:3]))
+                                   if p.get("sells") else "")
+            refiner = pm.deepseek_refiner(self.client, context=vline)
         d = pm.decide(ref, self.ias16, cache=self.ias16_cache, refiner=refiner)
         if d["effect"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
             return True, d.get("driver") or "IAS 16.7", d.get("source", "deterministic")
@@ -585,7 +601,13 @@ class Pepper:
         if lib and lib.get("default_function"):
             profile["default_function"] = lib["default_function"]
         # 2b: IAS 16 capitalise (+ depreciation legs on the Temporal Register)
-        cap, driver, dsource = self._ias16_decide(ref, amt)
+        # consumption vendors never reach the IAS 16 ladder at all: the enriched
+        # profile IS the context — a flight from an airline is not a capital asset,
+        # whatever a poisoned cache or an eager model might say
+        if self._is_service(profile):
+            cap, driver, dsource = False, None, "consumption-vendor"
+        else:
+            cap, driver, dsource = self._ias16_decide(ref, amt, profile)
         if not self._is_service(profile) and cap:
             self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                                 bank_id=bank_id, account="PPE", ifrs_classification="IAS_16_PPE",

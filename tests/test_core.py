@@ -639,6 +639,25 @@ def t_vendor_facets_which_amazon():
         == "third-party marketplace goods", "facet knowledge persists on the mesh record"
 
 
+def t_ias16_context_gate():
+    """Live test #3 postmortem: EASYJET/HILTON/GWR were capitalised as PPE by cache
+    verdicts a context-free refiner taught in test #2. Three permanent guards:
+    (1) consumption vendors (travel/hospitality/transport/food) never pass the gate,
+    (2) the refiner prompt always carries the enriched vendor,
+    (3) a goods vendor still passes — real PPE stays capitalisable."""
+    from backend.pepper.orchestrator.pipeline import Pepper
+    for biz in ("airline", "flight booking website", "hotel chain", "railway operator",
+                "restaurant", "supermarket chain", "ride-hailing platform", "nightclub"):
+        assert Pepper._is_service({"business_type": biz}), biz + " must be gated"
+    assert not Pepper._is_service({"business_type": "office furniture retailer"}), \
+        "a goods vendor stays capitalise-eligible (real PPE exists)"
+    fake = _FakeEnricher({"effect": "NOT_IN_SCOPE", "driver": "IAS16.03", "citations": []})
+    refine = pm.deepseek_refiner(fake, context="easyJet (airline; sells flights)")
+    v = refine("EASYJET 000EPK", [])
+    assert v["effect"] == "NOT_IN_SCOPE" and "Vendor context: easyJet (airline" in fake.prompts[0], \
+        "the IAS 16 question must carry what the enricher knows"
+
+
 def t_obligation_engine():
     """Founder's ruling: accounting follows the OBLIGATION LIFECYCLE, never the payment
     instrument. A liability is recognised ONLY when the obligation was observably
@@ -711,7 +730,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_fer_normalizer_dialects, t_fer_event_registry_dynamic,
          t_fer_detectors_reconstruct, t_fer_pipeline_end_to_end,
          t_enricher_heals_with_context, t_vendor_facets_which_amazon,
-         t_obligation_engine, t_mesh_quarantine_tombstones]
+         t_obligation_engine, t_ias16_context_gate, t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

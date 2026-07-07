@@ -209,14 +209,21 @@ def capex_hints(text):
     return bool(_CAPEX_HINTS.search(text or ""))
 
 
-def deepseek_refiner(client):
+def deepseek_refiner(client, context=None):
     """Build the online disambiguation rung: a refiner closure over an injected chat
     client (provider-agnostic — anything with chat_json(system, user, max_tokens)).
-    Returns a verdict {effect, driver, citations, source}. On failure the verdict is
-    ASK with an error-tagged source — decide() will neither trust nor RECORD it."""
+    `context` carries the ENRICHED VENDOR ("easyJet (airline; sells flights)") so the
+    model judges the purchase with the mesh's knowledge — live test #3 proved that a
+    context-free refiner will call a flight booking PPE. Returns a verdict {effect,
+    driver, citations, source}. On failure the verdict is ASK with an error-tagged
+    source — decide() will neither trust nor RECORD it."""
     def refine(task_text, principles):
         user = (f'Purchase description: "{task_text}"\n'
-                'Apply IAS 16 (Property, Plant and Equipment). Return STRICT JSON: '
+                + (f"Vendor context: {context}\n" if context else "")
+                + 'Apply IAS 16 (Property, Plant and Equipment). A purchase FROM a '
+                'travel, hospitality, transport, food, retail-consumables or similar '
+                'consumption vendor is almost never PPE — prefer NOT_IN_SCOPE or '
+                'EXPENSE there. Return STRICT JSON: '
                 '{"effect": one of CAPITALISE|EXPENSE|NOT_IN_SCOPE|CAPITALISE_REPLACEMENT|ASK, '
                 '"driver": "IAS16.xx", "citations": ["IAS16.xx"]}')
         try:
