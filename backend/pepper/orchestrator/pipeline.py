@@ -46,6 +46,7 @@ from ..fer import normalizer as norm
 from ..fer import events as fev
 from ..fer import detectors as fdet
 from ..fer import obligation as fob
+from ..fer import reconciliation as frec
 from .. import config as cfg_mod
 
 ZERO = Decimal("0.00")
@@ -63,7 +64,7 @@ COA = {
     "Cost of sales": "expense", "Research and development": "expense",
     "Selling and marketing": "expense", "Distribution": "expense",
     "Administration": "expense", "Staff costs": "expense",
-    "Bank charges": "expense", "Depreciation": "expense",
+    "Bank charges": "expense", "Finance costs": "expense", "Depreciation": "expense",
 }
 GOODS = ("manufactur", "retail", "electronics", "hardware", "furniture", "equipment",
          "wholesale", "distributor", "goods", "appliance", "computer")
@@ -757,6 +758,13 @@ class Pepper:
              "%d open, %d material (>= %s)" % (len(open_items), len(material),
                                                self.cfg.review_threshold)),
         ]
+
+    # ---------- the reconciliation PROOF ----------
+    def reconcile(self, statement_path):
+        """Prove the GL bank balance against a statement file and EXPLAIN any gap by
+        category (bank-side not in books, book-side not in bank, duplicates, source
+        balance breaks). See fer/reconciliation.py."""
+        return frec.prove(self, statement_path)
 
     # ---------- the full per-transaction register ----------
     def transaction_register(self, out_path):

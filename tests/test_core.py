@@ -431,7 +431,8 @@ def t_fer_event_registry_dynamic():
     assert not fev.lint(REGISTRY, {"Bank": "asset", "Bank charges": "expense",
                                    "Other Income": "income", "Petty cash": "asset",
                                    "Other own accounts": "asset", "Owner's funding": "equity",
-                                   "Revenue": "income", "Staff costs": "expense"}), \
+                                   "Revenue": "income", "Staff costs": "expense",
+                                   "Finance costs": "expense"}), \
         "shipped taxonomy must lint clean against the COA"
     d = tempfile.mkdtemp()                              # the founder EDITS the taxonomy:
     _write(os.path.join(d, "x.md"),
@@ -461,10 +462,13 @@ def t_fer_detectors_reconstruct():
         merchant_probe=lambda t: "mesh" if "aws" in t.description.lower() else None,
         history_probe=lambda cp: [("2026-06-01", 30.5)])
     c = recon.detect(_txn("SAVE THE CHANGE", -3.11, "bill_payment"))
-    assert c["event"].name == "INTERNAL_TRANSFER" and c["status"] == "CORROBORATED", \
-        "declared own-account -> proven asset relocation, never P&L"
+    assert c["event"].name == "SAVINGS_ROUNDUP" and c["status"] == "CORROBORATED", \
+        "registry-backed round-up -> asset relocation, never P&L"
+    c = recon.detect(_txn("TRANSFER TO ESAVINGS ACCOUNT", -300, "standing_order"))
+    assert c["event"].name == "INTERNAL_TRANSFER", "ESAVINGS is a transfer, never a vendor"
     c = recon.detect(_txn("NON-GBP PURCH FEE", -0.5, "fee"))
-    assert c["event"].name == "BANK_FEE" and c["status"] == "PROVEN"
+    assert c["event"].name == "FX_TRANSACTION_FEE" and c["status"] == "PROVEN", \
+        "the fee taxonomy separates FX fees from generic service fees"
     c = recon.detect(_txn("LNK COOPERATIVE PL", -40, "atm"))
     assert c["event"].name == "ATM_WITHDRAWAL"
     c = recon.detect(_txn("MISS D WU", -25, "faster_payment_out"))
@@ -506,7 +510,7 @@ def t_fer_pipeline_end_to_end():
                  "TRANSFER,2026-07-06,Weird transfer 998877,ref 998877,-900\n")
     s = p.ingest_statement(feed)
     assert s["OWNER_CONTRIBUTION"] == 1 and s["REVENUE_PAYOUT"] == 1 \
-        and s["BANK_FEE"] == 1 and s["INTERNAL_TRANSFER"] == 1 \
+        and s["BANK_FEE"] == 1 and s["SAVINGS_ROUNDUP"] == 1 \
         and s["SALARY_PAYMENT"] == 1 and s.get("expense", 0) == 2
     assert s.get("SUSPENSE(INTERNAL_TRANSFER)", 0) + s.get("SUSPENSE(UNKNOWN)", 0) == 1, \
         "the unexplained transfer must PARK, not become an expense"
@@ -525,6 +529,16 @@ def t_fer_pipeline_end_to_end():
     bid = next(k for k, v in p.suspense.items() if v["state"] == "open")
     p.resolve_suspense(bid, "INTERNAL_TRANSFER")
     assert all(ok for _, ok, _ in p.verify()), "resolution restores every invariant"
+    r = p.reconcile(feed)
+    assert r["proved"] and r["gap"]["bank_side_not_in_books"]["count"] == 0, \
+        "the reconciliation prover ties the GL to the statement"
+    feed2 = os.path.join(root, "feed2.csv")
+    with open(feed, encoding="utf-8") as fh:
+        _write(feed2, fh.read() + "CARD,2026-07-07,Newshop,extra row,-42\n")
+    r2 = p.reconcile(feed2)
+    assert not r2["proved"] and r2["gap"]["bank_side_not_in_books"]["count"] == 1 \
+        and r2["gap"]["bank_side_not_in_books"]["amount"] == D(-42), \
+        "the prover EXPLAINS the gap: one bank-side row not yet in the books"
     r = p.close("2026-07-31", anchor_external=False)
     assert r["seal"], "books close and seal once nothing material is unproven"
     ok, n, _ = p.events_log.verify()
@@ -658,6 +672,47 @@ def t_ias16_context_gate():
         "the IAS 16 question must carry what the enricher knows"
 
 
+def t_bank_protocol_router():
+    """Founder's architecture review: bank/system events are decided BEFORE the vendor
+    mesh — the router never consults a merchant probe for them; 'savings' is never an
+    interest keyword; fees split into a taxonomy; loans and card payments park."""
+    probes = {"n": 0}
+
+    def spy(txn):
+        probes["n"] += 1
+        return None
+
+    recon = fdet.Reconstructor(REGISTRY, own_accounts=["esavings account", "save the change"],
+                               merchant_probe=spy)
+    bank_rows = [
+        ("SAVE THE CHANGE", -0.94, "bill_payment", "SAVINGS_ROUNDUP"),
+        ("ESAVINGS ACCOUNT", -300, "standing_order", "INTERNAL_TRANSFER"),
+        ("CREDIT INT", 5.40, "deposit", "INTEREST_EARNED"),
+        ("INT PAID", 2.10, "deposit", "INTEREST_EARNED"),
+        ("OVERDRAFT INTEREST", -8.20, "direct_debit", "OVERDRAFT_INTEREST"),
+        ("O/D USAGE FEE", -6.00, "fee", "OVERDRAFT_FEE"),
+        ("NON-STG TRANS FEE", -3.10, "card", "FX_TRANSACTION_FEE"),
+        ("ACCOUNT FEE", -9.95, "fee", "BANK_FEE"),
+        ("FEE REFUND", 9.95, "deposit", "FEE_REVERSAL"),
+        ("CASH DEP 4471", 250, "deposit", "CASH_DEPOSIT"),
+        ("LNK COOPERATIVE PL", -40, "atm", "ATM_WITHDRAWAL"),
+        ("HSBC LOAN REPAYMENT", -400, "direct_debit", "LOAN_REPAYMENT"),
+        ("PAYMENT TO CREDIT CARD 1234", -600, "faster_payment_out", "CREDIT_CARD_PAYMENT"),
+    ]
+    for desc, amt, rail, expect in bank_rows:
+        c = recon.detect(_txn(desc, amt, rail))
+        assert c["event"].name == expect, "%s -> %s (wanted %s)" % (desc, c["event"].name, expect)
+    assert probes["n"] == 0, \
+        "the Bank Protocol Router must NEVER consult the vendor mesh for bank events"
+    c = recon.detect(_txn("TRANSFER TO SAVINGS", -50, "transfer"))
+    assert c["event"].name in ("INTERNAL_TRANSFER", "UNKNOWN") \
+        and c["status"] in ("INFERRED", "UNKNOWN"), \
+        "undeclared savings wording is a WEAK hint: it parks, it never posts as interest"
+    fr = next(e for e in REGISTRY if e.name == "FEE_REVERSAL")
+    assert fr.posting["inflow"] == ["Bank", "Bank charges"], \
+        "a fee reversal is a cost recovery, never income"
+
+
 def t_obligation_engine():
     """Founder's ruling: accounting follows the OBLIGATION LIFECYCLE, never the payment
     instrument. A liability is recognised ONLY when the obligation was observably
@@ -778,7 +833,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_fer_detectors_reconstruct, t_fer_pipeline_end_to_end,
          t_enricher_heals_with_context, t_vendor_facets_which_amazon,
          t_obligation_engine, t_ias16_context_gate, t_mesh_evidence_ladder,
-         t_mesh_quarantine_tombstones]
+         t_bank_protocol_router, t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

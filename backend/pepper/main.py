@@ -11,6 +11,7 @@
     py backend/pepper/main.py suspense                          open (unproven) bank lines
     py backend/pepper/main.py resolve <bank_id> <EVENT|Acct>    reclassify a suspense item
     py backend/pepper/main.py register [out.csv]                per-transaction register (chains)
+    py backend/pepper/main.py reconcile <statement>             balance PROOF + gap explanation
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
     py backend/pepper/main.py mesh-confirm <ckey>               human-confirm -> PROVEN + locked
@@ -144,6 +145,21 @@ def main(argv):
         print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
         for w in s.get("event_lint", []):
             print("  event-registry lint:  %s" % w)
+    elif cmd == "reconcile":
+        r = p.reconcile(args[0])
+        print("RECONCILIATION %s — %s" % ("PROVED" if r["proved"] else "GAP FOUND",
+                                          r["equation"]))
+        print("  statement: %d rows, open %s -> close %s (movement %s)"
+              % (r["rows"], r["statement_open"], r["statement_close"],
+                 r["statement_movement"]))
+        g = r["gap"]
+        print("  bank-side not in books: %d rows, %s" % (g["bank_side_not_in_books"]["count"],
+                                                         g["bank_side_not_in_books"]["amount"]))
+        for d, desc, amt in g["bank_side_not_in_books"]["examples"]:
+            print("      %s  %-30s %s" % (d, desc, amt))
+        print("  book-side not in bank: %s | duplicates in file: %d | balance breaks: %d"
+              % (g["book_side_not_in_bank"], g["duplicate_source_rows"],
+                 g["source_balance_breaks"]))
     elif cmd == "register":
         out = args[0] if args else os.path.join(ROOT, "books", "transaction_register.csv")
         n = p.transaction_register(out)

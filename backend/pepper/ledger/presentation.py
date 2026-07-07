@@ -31,14 +31,17 @@ STATUTORY = {
     "Selling and marketing": "Selling and distribution expenses",
     "Distribution": "Selling and distribution expenses",
     "Administration": "Administrative expenses",
+    "Finance costs": "Finance costs",          # IAS 1.82(b): its own face line
     # by-nature residuals, until allocated by function:
     "Staff costs": "Administrative expenses",
     "Bank charges": "Administrative expenses",
     "Depreciation": "Administrative expenses",
 }
 MGMT_ORDER = ["Cost of sales", "Research and development", "Selling and marketing",
-              "Distribution", "Administration", "Staff costs", "Bank charges", "Depreciation"]
-BELOW_GROSS = ["Research and development", "Selling and distribution expenses", "Administrative expenses"]
+              "Distribution", "Administration", "Staff costs", "Bank charges",
+              "Finance costs", "Depreciation"]
+BELOW_GROSS = ["Research and development", "Selling and distribution expenses",
+               "Administrative expenses", "Finance costs"]
 
 
 def _bal(ledger, account):
