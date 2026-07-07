@@ -298,6 +298,8 @@ class Pepper:
         k = self.mind.resolve(desc)
         if k:
             prof = dict(k["profile"])
+            self.mind.corroborate(k["ckey"])           # one more consistent sighting on
+                                                       # the identity-evidence ladder
             # HEAL-ON-ENCOUNTER: a mesh record stuck at business_type=unknown gets a
             # fresh, context-aware enrichment whenever it is seen again — the mesh was
             # write-once before, which fossilised 429 unknown profiles
@@ -593,10 +595,14 @@ class Pepper:
         for kind, detail in self.immune.review(cp, amt, ess, dt):
             self._flag(bank_id, cp, kind, detail, amt)
         self.immune.record(cp, amt, ess, dt)
-        # confidence x materiality gate: material amount on LLM-only vendor evidence
-        if amt >= self.cfg.review_threshold and src == "deepseek":
-            self._flag(bank_id, cp, "llm_evidence_material",
-                       "material amount rests on LLM-sourced vendor facts — verify", amt)
+        # confidence x materiality gate: a material amount on a merely-INFERRED vendor
+        # identity flags for review; a CORROBORATED or PROVEN identity has EARNED trust
+        if amt >= self.cfg.review_threshold:
+            k = self.mind.resolve(desc)
+            vtier = (self.mind.evidence(k["ckey"]) if k else {}) or {}
+            if vtier.get("tier", "INFERRED") == "INFERRED":
+                self._flag(bank_id, cp, "llm_evidence_material",
+                           "material amount on an INFERRED vendor identity — verify", amt)
         lib = self._lib_lookup(desc)
         if lib and lib.get("default_function"):
             profile["default_function"] = lib["default_function"]

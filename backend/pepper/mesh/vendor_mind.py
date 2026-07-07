@@ -112,6 +112,26 @@ def looks_personal(desc):
     return not any(t.lower() in _BIZ for t in w)
 
 
+# Vendor-identity evidence ladder (same vocabulary as FER events): an LLM claim is
+# INFERRED; repeat sightings and independent sources CORROBORATE it; sustained,
+# enriched consistency PROVES it — and a proven identity is LOCKED (immutable, never
+# re-enriched, exempt from the material-review gate).
+V_TIERS = ("INFERRED", "CORROBORATED", "PROVEN")
+
+
+def _default_evidence(source):
+    src = (source or "unknown").split("-")[0]
+    if src == "library":                       # curated cross-tenant seed: born proven
+        return {"tier": "PROVEN", "sightings": 1, "locked": True, "sources": ["library"]}
+    if src == "person":
+        return {"tier": "CORROBORATED", "sightings": 1, "locked": False,
+                "sources": ["name-shape"]}
+    if src == "learner":                       # served only when shadow-trusted already
+        return {"tier": "CORROBORATED", "sightings": 1, "locked": False,
+                "sources": ["learner-trusted"]}
+    return {"tier": "INFERRED", "sightings": 1, "locked": False, "sources": [src]}
+
+
 class VendorMind:
     def __init__(self, path):
         self.path = path
@@ -175,11 +195,15 @@ class VendorMind:
         existing = self.by_ckey.get(ckey)
         if existing:
             rec, merged = existing, True
+            new_alias = sig and sig != ckey and sig not in self.alias
+            # a fresh raw VARIANT resolving to the same identity is strong corroboration
+            self.corroborate(ckey, "alias-variant" if new_alias else "sighting")
         else:
             rid = "REL-%06X" % (int.from_bytes(ckey.encode(), "big") % 0xFFFFFF)
             rec = {"type": "vendor", "ckey": ckey, "relationship_id": rid,
                    "canonical_name": canonical_name, "profile": profile,
-                   "source": source, "ts": datetime.now(timezone.utc).isoformat()}
+                   "source": source, "evidence": _default_evidence(source),
+                   "ts": datetime.now(timezone.utc).isoformat()}
             self.by_ckey[ckey] = rec
             self._append(rec)
             merged = False
@@ -191,16 +215,75 @@ class VendorMind:
         out["merged"] = merged
         return out
 
+    # ---------------- the identity evidence ladder ----------------
+    def evidence(self, ckey):
+        rec = self.by_ckey.get(ckey)
+        if rec is None:
+            return None
+        if "evidence" not in rec:                        # legacy record: infer from source
+            rec["evidence"] = _default_evidence(rec.get("source"))
+        return rec["evidence"]
+
+    def corroborate(self, ckey, source="sighting"):
+        """One more consistent observation of this identity. Tier transitions are
+        DETERMINISTIC: >=3 sightings or a 2nd independent source -> CORROBORATED;
+        >=8 sightings while ENRICHED -> PROVEN + LOCKED. The record is re-appended
+        (append-only, last wins) only when the tier changes."""
+        ev = self.evidence(ckey)
+        if ev is None or ev.get("locked"):
+            return ev and ev["tier"]
+        rec = self.by_ckey[ckey]
+        ev["sightings"] = ev.get("sightings", 1) + 1
+        srcs = ev.setdefault("sources", [])
+        if source != "sighting" and source not in srcs and len(srcs) < 6:
+            srcs.append(source)                         # frequency is not independence:
+                                                        # plain sightings never count as
+                                                        # a second SOURCE
+        old = ev["tier"]
+        enriched = (rec.get("profile") or {}).get("business_type") not in (None, "", "unknown")
+        if ev["tier"] == "INFERRED" and (ev["sightings"] >= 3 or len(srcs) >= 2):
+            ev["tier"] = "CORROBORATED"
+        if ev["tier"] == "CORROBORATED" and ev["sightings"] >= 8 and enriched:
+            ev["tier"] = "PROVEN"
+            ev["locked"] = True
+        if ev["tier"] != old:
+            rec["ts"] = datetime.now(timezone.utc).isoformat()
+            self._append(rec)
+        return ev["tier"]
+
+    def confirm(self, ckey, by="user"):
+        """Human confirmation: instant PROVEN + LOCKED (the founder's word outranks
+        any statistic). Chained into the mesh file like every other change."""
+        ev = self.evidence(ckey)
+        if ev is None:
+            return None
+        ev["tier"], ev["locked"] = "PROVEN", True
+        if "human:" + by not in ev.setdefault("sources", []):
+            ev["sources"].append("human:" + by)
+        rec = self.by_ckey[ckey]
+        rec["ts"] = datetime.now(timezone.utc).isoformat()
+        self._append(rec)
+        return ev["tier"]
+
     def alias_count(self, ckey):
         return sum(1 for v in self.alias.values() if v == ckey)
 
     def update_profile(self, ckey, profile, source):
         """The mesh HEALS: replace a vendor's profile with richer evidence (e.g. a
         record stuck at business_type=unknown finally enriched). Append-only — the new
-        record supersedes on load (last wins), the old one stays as history."""
+        record supersedes on load (last wins), the old one stays as history.
+
+        A PROVEN identity is LOCKED: canonical_name/business_type may not change —
+        only ADDITIVE knowledge (new facets, sells) with the same identity passes."""
         rec = self.by_ckey.get(ckey)
         if rec is None:
             return None
+        if (rec.get("evidence") or {}).get("locked"):
+            old_p = rec.get("profile") or {}
+            same = (profile.get("canonical_name") in (None, rec.get("canonical_name")) and
+                    profile.get("business_type") in (None, old_p.get("business_type")))
+            if not same:
+                return None
         new = dict(rec)
         new["profile"] = dict(profile)
         new["canonical_name"] = profile.get("canonical_name") or rec.get("canonical_name")
@@ -235,8 +318,14 @@ class VendorMind:
             tokens.setdefault(ck.split(" ")[0], []).append(ck)
         collisions = {t: ks for t, ks in tokens.items() if len(ks) > 1}
         fan = sorted(((self.alias_count(ck), ck) for ck in self.by_ckey), reverse=True)
+        tiers = {}
+        for ck in self.by_ckey:
+            t = (self.evidence(ck) or {}).get("tier", "INFERRED")
+            tiers[t] = tiers.get(t, 0) + 1
         return {"vendors": len(self.by_ckey), "aliases": len(self.alias),
-                "corrupt_lines": self.corrupt,
+                "corrupt_lines": self.corrupt, "tiers": tiers,
+                "locked": sum(1 for ck in self.by_ckey
+                              if (self.evidence(ck) or {}).get("locked")),
                 "orphan_aliases": orphan_aliases, "person_vendors": person_vendors,
                 "unenriched": unenriched, "token_collisions": collisions,
                 "top_alias_fanout": [(ck, n) for n, ck in fan[:10] if n]}

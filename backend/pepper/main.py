@@ -13,6 +13,7 @@
     py backend/pepper/main.py register [out.csv]                per-transaction register (chains)
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
+    py backend/pepper/main.py mesh-confirm <ckey>               human-confirm -> PROVEN + locked
     py backend/pepper/main.py secure-keys                       encrypt API keys (DPAPI store)
 
 State persists under the_mind/ and books/ — every run continues the same books.
@@ -147,6 +148,9 @@ def main(argv):
         out = args[0] if args else os.path.join(ROOT, "books", "transaction_register.csv")
         n = p.transaction_register(out)
         print("full per-transaction register -> %s (%d transactions)" % (out, n))
+    elif cmd == "mesh-confirm":
+        t = p.mind.confirm(args[0])
+        print("%s -> %s (locked)" % (args[0], t) if t else "unknown vendor: %s" % args[0])
     elif cmd == "mesh-heal":
         limit = int(args[0]) if args else 25
         if p.client is None:
@@ -192,6 +196,9 @@ def main(argv):
         rep = p.learner.report()
         print("VENDOR MESH — %d vendors, %d aliases | learner: %d observations, %d trusted"
               % (lint["vendors"], lint["aliases"], rep["observations"], len(rep["trusted"])))
+        print("  identity evidence: %s | locked (immutable): %d"
+              % (" | ".join("%s %d" % kv for kv in sorted(lint["tiers"].items())),
+                 lint["locked"]))
         print("  learned IAS 16 cache: %d verdicts (%d corrupt line(s) skipped, %d poison refused)"
               % (len(p.ias16_cache.by_sig), p.ias16_cache.corrupt, p.ias16_cache.refused))
         if lint["top_alias_fanout"]:

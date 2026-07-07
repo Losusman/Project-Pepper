@@ -705,6 +705,53 @@ def t_obligation_engine():
         "register items never cross-contaminate the controls"
 
 
+def t_mesh_evidence_ladder():
+    """Vendor identity earns trust the same way events do: INFERRED (one LLM claim) ->
+    CORROBORATED (repeat sightings / independent source) -> PROVEN (sustained,
+    enriched) -> LOCKED: immutable identity, exempt from re-enrichment and the
+    material-review gate. Human confirmation outranks statistics."""
+    d = tempfile.mkdtemp()
+    path = os.path.join(d, "vm.jsonl")
+    mind = vm.VendorMind(path)
+    mind.register("MYSTERY CO 77", "Mystery Co", {"canonical_name": "Mystery Co",
+                                                  "business_type": "unknown", "sells": []},
+                  "deepseek")
+    ck = "mystery"
+    assert mind.evidence(ck)["tier"] == "INFERRED" and not mind.evidence(ck)["locked"]
+    mind.corroborate(ck)
+    assert mind.evidence(ck)["tier"] == "INFERRED"
+    mind.corroborate(ck)                                # 3rd sighting -> corroborated
+    assert mind.evidence(ck)["tier"] == "CORROBORATED"
+    for _ in range(10):                                 # unenriched can NEVER be proven
+        mind.corroborate(ck)
+    assert mind.evidence(ck)["tier"] == "CORROBORATED", \
+        "no proof without an enriched identity"
+    mind.update_profile(ck, {"canonical_name": "Mystery Co",
+                             "business_type": "stationery shop", "sells": ["paper"]},
+                        "deepseek-heal")
+    mind.corroborate(ck)                                # enriched + >=8 sightings -> PROVEN
+    ev = mind.evidence(ck)
+    assert ev["tier"] == "PROVEN" and ev["locked"]
+    mind2 = vm.VendorMind(path)                         # tier change persisted (last wins)
+    assert mind2.evidence(ck)["tier"] == "PROVEN" and mind2.evidence(ck)["locked"]
+    assert mind2.update_profile(ck, {"canonical_name": "Mystery Co",
+                                     "business_type": "casino"}, "deepseek-heal") is None, \
+        "a PROVEN identity is LOCKED against re-writing"
+    assert mind2.update_profile(ck, {"canonical_name": "Mystery Co",
+                                     "business_type": "stationery shop",
+                                     "facets": {"online": {"product_line": "web shop"}}},
+                                "deepseek-facet") is not None, \
+        "additive knowledge (facets) still lands on a locked identity"
+    mind2.register("AWS EMEA", "AWS", {"canonical_name": "AWS",
+                                       "business_type": "cloud"}, "library")
+    assert mind2.evidence("aws")["tier"] == "PROVEN" and mind2.evidence("aws")["locked"], \
+        "the curated library is born proven"
+    mind2.register("NEW SHOP 1", "New Shop", {"canonical_name": "New Shop",
+                                              "business_type": "unknown"}, "deepseek")
+    assert mind2.confirm("new shop") == "PROVEN", "the founder's word outranks statistics"
+    assert vm.VendorMind(path).evidence("new shop")["locked"]
+
+
 def t_mesh_quarantine_tombstones():
     d = tempfile.mkdtemp()
     path = os.path.join(d, "vm.jsonl")
@@ -730,7 +777,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_fer_normalizer_dialects, t_fer_event_registry_dynamic,
          t_fer_detectors_reconstruct, t_fer_pipeline_end_to_end,
          t_enricher_heals_with_context, t_vendor_facets_which_amazon,
-         t_obligation_engine, t_ias16_context_gate, t_mesh_quarantine_tombstones]
+         t_obligation_engine, t_ias16_context_gate, t_mesh_evidence_ladder,
+         t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0
