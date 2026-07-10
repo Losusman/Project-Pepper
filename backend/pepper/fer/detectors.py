@@ -52,13 +52,15 @@ class Reconstructor:
     {event, status, evidence, missing, detail} where `event` is the Event object."""
 
     def __init__(self, registry, *, own_accounts=(), payout_providers=(),
-                 settle_probe=None, merchant_probe=None, history_probe=None):
+                 settle_probe=None, merchant_probe=None, history_probe=None,
+                 receivable_probe=None):
         self.by_name = {e.name: e for e in registry if e.enabled}
         self.own_accounts = [a.lower() for a in own_accounts]
         self.providers = [p.lower() for p in payout_providers]
         self.settle_probe = settle_probe or (lambda txn: None)      # -> open-item match
         self.merchant_probe = merchant_probe or (lambda txn: None)  # -> "mesh"|"library"|None
         self.history_probe = history_probe or (lambda cp: [])       # -> [(date, amount)]
+        self.receivable_probe = receivable_probe or (lambda txn: None)  # -> open receivable
 
     # ---------- phase 1: bank-protocol detectors (NO mesh, NO probes*) ----------
     # (*) the single exception: a pattern-only fee consults the merchant probe as a
@@ -156,6 +158,15 @@ class Reconstructor:
         return None
 
     # ---------- phase 2: counterparty detectors (probes allowed) ----------
+    def _customer_settlement(self, txn):
+        if txn.direction != "inflow":
+            return None
+        m = self.receivable_probe(txn)
+        if m is not None:
+            return "PROVEN", ["receivable:%s" % (getattr(m, "invoice_no", "") or
+                                                 getattr(m, "item_id", "open-item"))], [], m
+        return None
+
     def _supplier_settlement(self, txn):
         if txn.direction != "outflow":
             return None
@@ -262,6 +273,7 @@ class Reconstructor:
             return bank_best
 
         # PHASE 2 — counterparty events (mesh/library/subledger probes allowed)
+        add("CUSTOMER_RECEIPT", self._customer_settlement(txn))
         add("SUPPLIER_SETTLEMENT", self._supplier_settlement(txn))
         add("OWNER_CONTRIBUTION", self._owner(txn))
         add("REVENUE_PAYOUT", self._revenue_payout(txn))

@@ -23,8 +23,8 @@ from ..governance import audit_log as al
 
 
 class ChainedLedger(de.Ledger):
-    def __init__(self, coa, path, secret=None):
-        super().__init__(coa)
+    def __init__(self, coa, path, secret=None, contra=()):
+        super().__init__(coa, contra=contra)
         self.path = path
         self.secret = secret
         self.head = al.GENESIS

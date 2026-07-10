@@ -15,10 +15,19 @@ from decimal import Decimal
 
 ZERO = Decimal("0.00")
 
+# THE NORMAL BALANCE (founder's bookkeeping rulebook): assets & expenses live in
+# debit; liabilities, equity & income live in credit. Increases post ON the normal
+# side, decreases against it — and an account whose BALANCE sits against its normal
+# side is a bookkeeping smell unless it is a declared CONTRA account (Accumulated
+# depreciation, Sales returns, Discounts allowed, Drawings...), whose whole job is
+# to run against its family's side.
+NORMAL = {"asset": "dr", "expense": "dr", "liability": "cr", "equity": "cr", "income": "cr"}
+
 
 class Ledger:
-    def __init__(self, coa):
+    def __init__(self, coa, contra=()):
         self.coa = coa                                  # account -> type (asset/liability/equity/income/expense)
+        self.contra = set(contra)                       # accounts that run AGAINST their family
         self.journal = []
         self.bal = {a: ZERO for a in coa}
 
@@ -37,6 +46,26 @@ class Ledger:
 
     def balance(self, account):
         return self.bal[account]
+
+    def normal_side(self, account):
+        side = NORMAL[self.coa[account]]
+        if account in self.contra:
+            side = "cr" if side == "dr" else "dr"
+        return side
+
+    def abnormal_balances(self, exempt=()):
+        """Accounts whose BALANCE sits against their normal side — a net-CREDIT expense
+        (refunds exceeding the cost?), a net-DEBIT income. Contra accounts are judged
+        against their FLIPPED side; `exempt` covers legitimate swingers (Suspense; Bank,
+        which may overdraw)."""
+        out = []
+        for acc, b in self.bal.items():
+            if b == 0 or acc in exempt:
+                continue
+            side = self.normal_side(acc)
+            if (side == "dr" and b < 0) or (side == "cr" and b > 0):
+                out.append((acc, b))
+        return out
 
     def total(self, *types):
         return sum((b for a, b in self.bal.items() if self.coa[a] in types), ZERO)

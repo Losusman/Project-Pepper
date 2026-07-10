@@ -821,6 +821,198 @@ def t_mesh_quarantine_tombstones():
     assert "save change" in mind2.quarantined
 
 
+def t_bookkeeping_rulebook():
+    """Founder's basics: entries balance (multi-leg too); every account has a NORMAL
+    side; contra accounts legitimately run flipped; a balance sitting against its
+    normal side is flagged; net revenue is presented after returns and discounts."""
+    coa = {"Bank": "asset", "Administration": "expense", "Revenue": "income",
+           "Sales returns": "income", "Discounts allowed": "income",
+           "Accumulated depreciation": "asset", "Trade payables": "liability",
+           "Cost of sales": "expense", "Other Income": "income"}
+    led = de.Ledger(coa, contra=("Sales returns", "Discounts allowed",
+                                 "Accumulated depreciation"))
+    led.post("2026-07-08", "3-leg entry", ("Administration", D(70), "dr"),
+             ("Bank", D(50), "cr"), ("Trade payables", D(20), "cr"))
+    try:
+        led.post("2026-07-08", "bad", ("Administration", D(10), "dr"),
+                 ("Bank", D(9), "cr"), ("Trade payables", D(2), "cr"))
+        assert False, "unbalanced multi-leg entry was accepted"
+    except ValueError:
+        pass
+    assert led.normal_side("Administration") == "dr" and led.normal_side("Revenue") == "cr"
+    assert led.normal_side("Trade payables") == "cr" and led.normal_side("Bank") == "dr"
+    assert led.normal_side("Sales returns") == "dr", "contra-revenue is debit-normal"
+    assert led.normal_side("Accumulated depreciation") == "cr", "contra-asset is credit-normal"
+    led.post("2026-07-08", "over-refund", ("Bank", D(100), "dr"),
+             ("Administration", D(100), "cr"))          # expense now NET CREDIT: a smell
+    ab = dict(led.abnormal_balances(exempt=("Bank",)))
+    assert ab.get("Administration") == D(-30), "a net-credit expense must be flagged"
+    led.post("2026-07-08", "depreciation", ("Cost of sales", D(15), "dr"),
+             ("Accumulated depreciation", D(15), "cr"))
+    assert "Accumulated depreciation" not in dict(led.abnormal_balances(exempt=("Bank",))), \
+        "a declared contra on its flipped side is NORMAL"
+    led.post("2026-07-08", "sale", ("Bank", D(500), "dr"), ("Revenue", D(500), "cr"))
+    led.post("2026-07-08", "return", ("Sales returns", D(40), "dr"), ("Bank", D(40), "cr"))
+    led.post("2026-07-08", "discount", ("Discounts allowed", D(10), "dr"),
+             ("Bank", D(10), "cr"))
+    rev, cos, gross, below, op, oth = pr.statutory_pnl(led)
+    assert rev == D(450), "P&L revenue is NET of returns and discounts: 500-40-10"
+
+
+def t_reversal_and_deferred_revenue():
+    """Founder's rules live in the pipeline: a money-back guarantee DEFERS revenue
+    until the obligation is finished; corrections are chained REVERSALS (never
+    deletes); only customer events may credit Revenue (purity)."""
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps(
+        {"revenue_guarantee_days": 30, "payout_providers": ["stripe"],
+         "own_accounts": ["savings pot"]}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TOPUP,2026-07-01,Owner funding,founder capital,1000\n"
+                 "TRANSFER,2026-07-02,Stripe payout,stripe payout jul,500\n"
+                 "CARD,2026-07-03,AWS,aws cloud hosting jul,-30\n")
+    p.ingest_statement(feed)
+    assert p.ledger.balance("Revenue") == D(0), \
+        "guarantee window open -> NO revenue recognised yet"
+    assert p.ledger.balance("Deferred revenue") == D(-500), \
+        "the unfinished obligation is a LIABILITY (credit balance)"
+    assert all(ok for _, ok, _ in p.verify()), "deferral ties register to GL"
+    r = p.close("2026-08-15", anchor_external=False)    # guarantee lapsed 2026-08-01
+    assert p.ledger.balance("Deferred revenue") == D(0) \
+        and p.ledger.balance("Revenue") == D(-500), \
+        "obligation finished -> Dr Deferred revenue / Cr Revenue"
+    # corrections: reverse, never cancel
+    aws_bid = next(ev["bank_id"] for ev in p.events_log.records()
+                   if "AWS" in ev.get("desc", ""))
+    n_before = len(p.ledger.journal)
+    p.reverse_entry(aws_bid, "founder correction: duplicate charge")
+    assert len(p.ledger.journal) == n_before + 1, "reversal ADDS an entry, deletes nothing"
+    assert p.ledger.balance("Cost of sales") == D(0), \
+        "expense reduced by CREDIT via reversal"
+    assert all(ok for _, ok, _ in p.verify()), "chains + invariants intact after reversal"
+    # revenue purity: a rogue credit to Revenue from a non-customer route is caught
+    did = "roguedid00001"
+    p.ledger.begin(did)
+    p.ledger.post("2026-08-16", "PPE sold — wrongly into Revenue",
+                  ("Bank", D(10), "dr"), ("Revenue", D(10), "cr"))
+    p._log(decision_id=did, ref="rogue1", route="expense", standard="—",
+           paragraph="test", detail="rogue")
+    checks = {n: ok for n, ok, _ in p.verify()}
+    assert not checks["Revenue purity (only customer events credit Revenue)"], \
+        "selling PPE through Revenue must be CAUGHT (belongs in Other Income)"
+    p.reverse_entry("rogue1", "reclass: disposal gain is Other Income, not turnover")
+    checks = {n: ok for n, ok, _ in p.verify()}
+    assert checks["Revenue purity (only customer events credit Revenue)"], \
+        "a chained reversal cleanses the rogue credit"
+
+
+def t_ifrs15_five_step_engine():
+    """The Revenue Contract Engine: five steps on CONTRACTS (never bank credits) —
+    scope gate, 15.9 criteria halt, allocation 15.73-75, over-time vs point-in-time
+    recognition, contract liability (15.106), receivable (15.108), and the processor
+    case with the advisor's exact numbers: £100 gross, £3 fee, £97 payout."""
+    from backend.pepper.revenue import ifrs15 as rev
+    ok, why = rev.scope_gate("INTEREST_EARNED")
+    assert not ok and "IFRS 9" in why, "bank interest is never IFRS 15 revenue"
+    assert rev.scope_gate("OWNER_CONTRIBUTION")[0] is False
+    assert rev.scope_gate(None, "customer")[0] is True
+    parts = rev.allocate(D(100), [{"standalone_selling_price": 1},
+                                  {"standalone_selling_price": 1},
+                                  {"standalone_selling_price": 1}])
+    assert sum(parts) == D(100) and parts[-1] == D("33.34"), \
+        "relative-SSP allocation always sums exactly (15.73-75)"
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps(
+        {"payout_providers": ["stripe"], "own_accounts": ["savings pot"]}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    base = {"approved": True, "rights_identifiable": True, "payment_terms": True,
+            "commercial_substance": True, "collection_probable": True,
+            "contract_date": "2026-07-10", "currency": "GBP"}
+    contracts = [
+        dict(base, contract_id="C1", customer_id="Till Cust", contract_value=50,
+             settlement="immediate_cash", satisfaction_pattern="point_in_time",
+             obligations=[{"obligation_id": "PO", "satisfaction_pattern": "point_in_time",
+                           "satisfied_date": "2026-07-10", "standalone_selling_price": 50}]),
+        dict(base, contract_id="C2", customer_id="Acme Ltd", contract_value=1000,
+             settlement="invoice",
+             obligations=[{"obligation_id": "PO1", "satisfaction_pattern": "point_in_time",
+                           "satisfied_date": "2026-07-10", "standalone_selling_price": 1000}]),
+        dict(base, contract_id="C3", customer_id="Globex Ltd", contract_value=1200,
+             settlement="advance_cash",
+             obligations=[{"obligation_id": "SAAS", "satisfaction_pattern": "over_time",
+                           "start_date": "2026-07-01", "end_date": "2027-06-30",
+                           "standalone_selling_price": 1200}]),
+        dict(base, contract_id="C4", customer_id="Stripe Cust", contract_value=100,
+             settlement="processor", processor_fee=3,
+             obligations=[{"obligation_id": "SALE", "satisfaction_pattern": "point_in_time",
+                           "satisfied_date": "2026-07-10", "standalone_selling_price": 100}]),
+        dict(base, contract_id="C5", customer_id="Vague Co", contract_value=999,
+             payment_terms=False),
+        dict(base, contract_id="C6", customer_id="Initech", contract_value=1200,
+             settlement="invoice",
+             obligations=[{"obligation_id": "PO-A", "satisfaction_pattern": "point_in_time",
+                           "satisfied_date": "2026-07-10", "standalone_selling_price": 1000},
+                          {"obligation_id": "PO-B", "satisfaction_pattern": "over_time",
+                           "start_date": "2026-07-01", "end_date": "2026-08-31",
+                           "standalone_selling_price": 200}]),
+    ]
+    cpath = os.path.join(root, "contracts.json")
+    _write(cpath, json.dumps(contracts))
+    s = p.capture_contracts(cpath)
+    assert s == {"captured": 5, "halted": 1, "duplicate": 0}
+    assert "C5" in p.halts and "payment_terms" in p.halts["C5"]["ask"], \
+        "a 15.9 criterion miss HALTS with the exact question — no revenue assumed"
+    assert p.ledger.balance("Revenue") == D(-2150), \
+        "recognised NOW = satisfied point-in-time only: 50+1000+100+1000"
+    assert p.ledger.balance("Deferred revenue") == D(-1400), \
+        "unearned = contract liabilities: 1200 SaaS + 200 support (15.106)"
+    assert p.ledger.balance("Trade receivables") == D(3400), \
+        "invoice/advance receivables: 1000 + 1200 + 1200 (15.108)"
+    assert p.ledger.balance("Processor clearing") == D(97) \
+        and p.ledger.balance("Payment processing fees") == D(3), \
+        "gross £100 revenue, £3 fee EXPENSED — never a revenue reduction (15.47)"
+    assert p.capture_contracts(cpath)["duplicate"] == 6, "idempotent capture"
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TOPUP,2026-07-10,Owner funding,founder capital,5000\n"
+                 "TRANSFER,2026-07-11,ACME LTD,pays C2-PO1,1000\n"
+                 "TRANSFER,2026-07-11,GLOBEX LTD,pays C3-SAAS,1200\n"
+                 "TRANSFER,2026-07-11,INITECH,pays C6-PO-A,1000\n"
+                 "TRANSFER,2026-07-11,INITECH,pays C6-PO-B,200\n"
+                 "TRANSFER,2026-07-12,Stripe payout,stripe payout,97\n")
+    fs = p.ingest_statement(feed)
+    assert fs.get("CUSTOMER_RECEIPT", 0) == 4, "receipts settle receivables (15.108)"
+    assert fs.get("REVENUE_PAYOUT", 0) == 1
+    assert p.ledger.balance("Trade receivables") == D(0)
+    assert p.ledger.balance("Processor clearing") == D(0), \
+        "the payout SETTLED clearing — it did not create revenue"
+    assert p.ledger.balance("Revenue") == D(-2150), "cash arrival changed NO revenue"
+    r = p.close("2026-07-31", anchor_external=False)
+    assert r["seal"]
+    assert p.ledger.balance("Revenue") == D(-2350), \
+        "July releases: 100 SaaS + 100 support recognised AS satisfied (15.31/35)"
+    assert p.ledger.balance("Deferred revenue") == D(-1200)
+    assert all(ok for _, ok, _ in p.verify()), "all invariants incl. purity + controls"
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -833,7 +1025,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_fer_detectors_reconstruct, t_fer_pipeline_end_to_end,
          t_enricher_heals_with_context, t_vendor_facets_which_amazon,
          t_obligation_engine, t_ias16_context_gate, t_mesh_evidence_ladder,
-         t_bank_protocol_router, t_mesh_quarantine_tombstones]
+         t_bank_protocol_router, t_bookkeeping_rulebook, t_reversal_and_deferred_revenue,
+         t_ifrs15_five_step_engine, t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

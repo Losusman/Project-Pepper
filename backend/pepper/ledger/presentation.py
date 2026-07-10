@@ -27,6 +27,7 @@ ZERO = Decimal("0.00")
 # management GL expense account -> IAS 1.103 statutory caption
 STATUTORY = {
     "Cost of sales": "Cost of sales",
+    "Payment processing fees": "Cost of sales",
     "Research and development": "Research and development",
     "Selling and marketing": "Selling and distribution expenses",
     "Distribution": "Selling and distribution expenses",
@@ -63,8 +64,10 @@ def management_pnl(ledger):
 
 def statutory_pnl(ledger):
     """IAS 1.103 by-function face, rolled up from the same ledger. Returns (revenue,
-    cost_of_sales, gross, [(caption, amount)], operating, other_income)."""
-    rev = -_bal(ledger, "Revenue")
+    cost_of_sales, gross, [(caption, amount)], operating, other_income). Revenue is
+    presented NET of its contra accounts (sales returns, discounts allowed)."""
+    rev = (-_bal(ledger, "Revenue") - _bal(ledger, "Sales returns")
+           - _bal(ledger, "Discounts allowed"))
     caps = {}
     for acc, t in ledger.coa.items():
         if t == "expense" and ledger.balance(acc) != 0:

@@ -33,6 +33,16 @@ class TemporalRegister:
     def has_source(self, source):
         return any(l["source"] == source for l in self.legs)
 
+    def add_on(self, source, on_date, amount, dr, cr, memo=""):
+        """Register ONE future leg on a specific date (idempotent by source) — e.g. a
+        deferred-revenue release when a money-back-guarantee window closes."""
+        if self.has_source(source):
+            return 0
+        self.legs.append({"source": source, "date": on_date[:10], "dr": dr, "cr": cr,
+                          "amount": str(_money(amount)), "memo": memo, "posted": False})
+        self._save()
+        return 1
+
     def add_monthly(self, source, start_date, months, total, dr, cr, memo=""):
         """Register `months` straight-line legs from start_date's month. Re-registering
         the same source is a no-op (idempotent), so re-ingesting a feed is safe."""

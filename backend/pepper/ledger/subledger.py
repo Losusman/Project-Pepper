@@ -161,6 +161,45 @@ class CounterpartySubledger:
         self._save()
         return ghost
 
+    # ---------------- the RECEIVABLE side (IFRS 15: performance before cash) ----------------
+    def open_receivable(self, ledger, *, counterparty_id, account, gross, ifrs_classification,
+                        created_by_rule, invoice_no="", invoice_date="", due_date=""):
+        """An issued customer invoice OPENS a receivable — the unconditional right to
+        consideration (IFRS 15.108): Dr Trade receivables / Cr `account` (Revenue when
+        the obligation is satisfied; Deferred revenue when payment is due before
+        performance, IFRS 15.106)."""
+        gross = money(gross)
+        if invoice_no and any(i.invoice_no == invoice_no and i.counterparty_id == counterparty_id
+                              and i.entry_type == "RECEIVABLE" for i in self.items):
+            return next(i for i in self.items if i.invoice_no == invoice_no
+                        and i.counterparty_id == counterparty_id and i.entry_type == "RECEIVABLE")
+        item = OpenItem(counterparty_id=counterparty_id, entry_type="RECEIVABLE",
+                        original_amount=str(gross), outstanding_amount=str(gross), account=account,
+                        ifrs_classification=ifrs_classification, created_by_rule=created_by_rule,
+                        invoice_no=invoice_no, invoice_date=invoice_date,
+                        due_date=due_date or self._default_due(invoice_date), status="OPEN")
+        self.items.append(item)
+        ledger.post(invoice_date or due_date, "Customer invoice %s %s" % (invoice_no, counterparty_id),
+                    ("Trade receivables", gross, "dr"), (account, gross, "cr"))
+        self._save()
+        return item
+
+    def match_open_receivable(self, counterparty_id, amount, when, desc):
+        """The open receivable this bank RECEIPT would settle (or None) — no posting."""
+        return self._match(counterparty_id, money(amount), when, desc, None, kind="RECEIVABLE")
+
+    def settle_receivable(self, ledger, item, amount, when, bank_id):
+        """Customer cash extinguishes the receivable: Dr Bank / Cr Trade receivables."""
+        amount = money(amount)
+        pay = min(amount, item.out())
+        item.outstanding_amount = str(item.out() - pay)
+        item.settlement_history.append({"bank_id": bank_id, "date": when, "amount": str(pay)})
+        item.status = "CLOSED" if item.out() == ZERO else "PARTIALLY_SETTLED"
+        ledger.post(when, "Receipt %s %s" % (item.invoice_no or item.item_id, item.counterparty_id),
+                    ("Bank", pay, "dr"), ("Trade receivables", pay, "cr"))
+        self._save()
+        return pay
+
     def book_ghost_receivable(self, ledger, *, counterparty_id, amount, when, desc, bank_id,
                               account, ifrs_classification, created_by_rule):
         """RECEIVABLE mirror of cash-to-ghost — a receipt whose receivable was never
@@ -180,15 +219,17 @@ class CounterpartySubledger:
         return ghost
 
     # ---------------- matching ----------------
-    def _open(self, cp):
-        return [i for i in self.items if i.counterparty_id == cp and i.status in ("OPEN", "PARTIALLY_SETTLED")]
+    def _open(self, cp, kind="PAYABLE"):
+        return [i for i in self.items if i.counterparty_id == cp and i.entry_type == kind
+                and i.status in ("OPEN", "PARTIALLY_SETTLED")]
 
-    def _match(self, cp, amount, when, desc, matcher):
+    def _match(self, cp, amount, when, desc, matcher, kind="PAYABLE"):
         low = (desc or "").lower()
         for it in self.items:                                        # 1. invoice number anywhere (globally unique)
-            if it.status in ("OPEN", "PARTIALLY_SETTLED") and it.invoice_no and it.invoice_no.lower() in low:
+            if it.entry_type == kind and it.status in ("OPEN", "PARTIALLY_SETTLED") \
+                    and it.invoice_no and it.invoice_no.lower() in low:
                 return it
-        cands = self._open(cp)                                        # 2. amount (+ date) within this counterparty
+        cands = self._open(cp, kind)                                  # 2. amount (+ date) within this counterparty
         exact = [it for it in cands if abs(it.out() - amount) <= Decimal("0.05")]
         if len(exact) == 1:
             return exact[0]

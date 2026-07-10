@@ -1,6 +1,7 @@
 """Pepper CLI — run the bookkeeper as a system.
 
     py backend/pepper/main.py invoices samples/invoices.json    Path 1: open payables
+    py backend/pepper/main.py contracts <contracts.json>        Path 3: IFRS 15 five-step engine
     py backend/pepper/main.py ingest samples/statement_2026Q1.csv
     py backend/pepper/main.py close [YYYY-MM-DD]                temporal tick + invariants
     py backend/pepper/main.py statements [YYYY-MM-DD]
@@ -12,6 +13,7 @@
     py backend/pepper/main.py resolve <bank_id> <EVENT|Acct>    reclassify a suspense item
     py backend/pepper/main.py register [out.csv]                per-transaction register (chains)
     py backend/pepper/main.py reconcile <statement>             balance PROOF + gap explanation
+    py backend/pepper/main.py reverse <ref> [reason]            mirror-entry correction (no deletes)
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
     py backend/pepper/main.py mesh-confirm <ckey>               human-confirm -> PROVEN + locked
@@ -145,6 +147,11 @@ def main(argv):
         print("  %-22s %d open question(s)" % ("halts", len(s["halts"])))
         for w in s.get("event_lint", []):
             print("  event-registry lint:  %s" % w)
+    elif cmd == "contracts":
+        print(json.dumps(p.capture_contracts(args[0]), indent=1))
+    elif cmd == "reverse":
+        did = p.reverse_entry(args[0], " ".join(args[1:]) or "founder correction")
+        print("reversed under decision %s — original entry untouched, both chained" % did)
     elif cmd == "reconcile":
         r = p.reconcile(args[0])
         print("RECONCILIATION %s — %s" % ("PROVED" if r["proved"] else "GAP FOUND",

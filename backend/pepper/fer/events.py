@@ -57,7 +57,7 @@ class Event:
 
 
 _FM = re.compile(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", re.S)
-_HANDLERS = ("simple", "purchase", "settle", "refund", "suspense")
+_HANDLERS = ("simple", "purchase", "settle", "settle_receivable", "refund", "suspense")
 
 
 def _parse(content):

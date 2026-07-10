@@ -33,11 +33,12 @@ def assess(event_name, rail, *, settles_open_item=False):
     Returns the settlement model dict recorded on the event chain."""
     m = {"created": False, "outstanding": False, "settlement": "immediate",
          "instrument": rail, "side": None, "recognize": False}
-    if settles_open_item or event_name == "SUPPLIER_SETTLEMENT":
+    if settles_open_item or event_name in ("SUPPLIER_SETTLEMENT", "CUSTOMER_RECEIPT"):
         # the obligation was OBSERVED outstanding (a captured invoice opened it);
-        # this bank line extinguishes the recognised liability
+        # this bank line extinguishes the recognised liability / receivable
         m.update(created=True, outstanding=True, settlement="deferred",
-                 side="payable", recognize=True)
+                 side="receivable" if event_name == "CUSTOMER_RECEIPT" else "payable",
+                 recognize=True)
     elif event_name == "MERCHANT_PURCHASE":
         # obligation created (on pull rails the service even preceded the charge) but
         # settled at the moment it became observable -> no recognisable liability

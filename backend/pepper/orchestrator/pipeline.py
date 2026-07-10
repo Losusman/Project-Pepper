@@ -20,7 +20,7 @@ import hashlib
 import json
 import os
 import uuid
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 
 from ..ledger import subledger as sl
@@ -47,6 +47,7 @@ from ..fer import events as fev
 from ..fer import detectors as fdet
 from ..fer import obligation as fob
 from ..fer import reconciliation as frec
+from ..revenue import ifrs15 as rev
 from .. import config as cfg_mod
 
 ZERO = Decimal("0.00")
@@ -58,14 +59,33 @@ COA = {
     "Other own accounts": "asset",        # material items BLOCK the close
     "Petty cash": "asset",
     "Trade receivables": "asset",
+    "Contract asset": "asset",                     # IFRS 15.107 (performance before right)
+    "Processor clearing": "asset",                 # Stripe et al: gross sale -> fee -> payout
+    "Allowance for doubtful debts": "asset",       # contra-asset (ECL-ready)
     "Trade payables": "liability",
+    "Deferred revenue": "liability",               # obligation not yet satisfied (IFRS 15)
     "Owner's funding": "equity", "Retained earnings": "equity",
+    "Owner's drawings": "equity",                  # contra-equity
     "Revenue": "income", "Other Income": "income",
-    "Cost of sales": "expense", "Research and development": "expense",
+    "Sales returns": "income",                     # contra-revenue (debit-normal)
+    "Discounts allowed": "income",                 # contra-revenue (debit-normal)
+    "Discounts received": "income",
+    "Cost of sales": "expense", "Payment processing fees": "expense",
+    "Research and development": "expense",
     "Selling and marketing": "expense", "Distribution": "expense",
     "Administration": "expense", "Staff costs": "expense",
     "Bank charges": "expense", "Finance costs": "expense", "Depreciation": "expense",
 }
+# CONTRA accounts (founder's rulebook): they deliberately run AGAINST their family's
+# normal side — returns and discounts are debit-normal income, accumulated
+# depreciation is credit-normal asset, drawings are debit-normal equity.
+CONTRA = ("Accumulated depreciation", "Sales returns", "Discounts allowed",
+          "Allowance for doubtful debts", "Owner's drawings")
+NB_EXEMPT = ("Suspense", "Bank")          # legitimate swingers: parking / overdraft
+# Revenue purity: ONLY customer events may credit Revenue — a SaaS selling its own
+# PPE books a gain in Other Income, never turnover. Routes allowed to touch it:
+REVENUE_ROUTES = {"revenue_payout", "revenue", "close_tick", "reversal",
+                  "suspense_resolved", "invoice_open", "contract", "customer_receipt"}
 GOODS = ("manufactur", "retail", "electronics", "hardware", "furniture", "equipment",
          "wholesale", "distributor", "goods", "appliance", "computer")
 SERVICE = ("software", "saas", "cloud", "hosting", "technology", "coworking", "telecom",
@@ -101,7 +121,7 @@ class Pepper:
                                 **self.cfg.policy)    # client accounting-policy elections
         self.secret = crypto.get_secret(root)
         self.ledger = posting.ChainedLedger(COA, os.path.join(bk, "journal.jsonl"),
-                                            secret=self.secret)
+                                            secret=self.secret, contra=CONTRA)
         self.sub = sl.CounterpartySubledger(os.path.join(tm, "subledger.json"))
         self.register = sch.TemporalRegister(os.path.join(tm, "temporal_register.json"))
         self.mind = vm.VendorMind(os.path.join(tm, "vendor_mind.jsonl"))
@@ -165,6 +185,8 @@ class Pepper:
             payout_providers=self.cfg.payout_providers,
             settle_probe=lambda t: self.sub.match_open(self._cp(t.description), t.magnitude,
                                                        t.date, t.reference, self.matcher),
+            receivable_probe=lambda t: self.sub.match_open_receivable(
+                self._cp(t.description), t.magnitude, t.date, t.reference),
             merchant_probe=self._merchant_probe,
             history_probe=lambda cp: self.immune.state.get(cp, {}).get("recent", []))
         self._paths = {"processed": os.path.join(bk, "processed.json"),
@@ -180,6 +202,7 @@ class Pepper:
         self.answers = self._load(self._paths["answers"], {})
         self.deferred = self._load(self._paths["deferred"], [])     # legacy (pre-FER) display
         self.suspense = self._load(self._paths["suspense"], {})
+        self.contracts = rev.ContractRegistry(os.path.join(bk, "revenue_contracts.json"))
         self.enrich_failures = 0                       # per-run counter (status shows it)
 
     # ---------- state helpers ----------
@@ -392,6 +415,96 @@ class Pepper:
             opened.append(item.item_id)
         return {"invoices": len(invoices), "opened_or_matched": len(opened)}
 
+    # ---------- Path 3: customer contracts (IFRS 15 — the Revenue Contract Engine) ----------
+    def capture_contracts(self, path):
+        """The five-step model runs HERE — on contracts with customers, never on bank
+        credits (founder's ruling). Per contract: scope gate (15.5) -> the five 15.9
+        criteria (any miss HALTS with the exact question) -> obligations (15.22) ->
+        price (15.47, fee never reduces it) -> allocation (15.73-75) -> recognition
+        plan (15.31/35/38). Invoice/advance contracts open a RECEIVABLE (15.108) so
+        the later bank credit settles via CUSTOMER_RECEIPT — cash can never double-
+        count; unearned amounts sit in Deferred revenue (contract liability,
+        15.106/109) and release through the Temporal Register at close."""
+        with open(path, encoding="utf-8") as fh:
+            contracts = json.load(fh)
+        summary = {"captured": 0, "halted": 0, "duplicate": 0}
+        for c in contracts:
+            cid = c.get("contract_id", "?")
+            _, new = self.contracts.add(c)
+            if not new:
+                summary["duplicate"] += 1
+                continue
+            ok, why = rev.scope_gate(c.get("event"), c.get("counterparty_kind"))
+            if not ok:
+                self._flag(cid, c.get("customer_id", "?"), "ifrs15_scope", why,
+                           c.get("contract_value"))
+                summary["halted"] += 1
+                continue
+            plan = rev.recognition_plan(c)
+            if not plan["ok"]:
+                self.halts[cid] = {"desc": "contract %s" % cid,
+                                   "counterparty": c.get("customer_id", ""),
+                                   "missing": plan["missing"], "ask": plan["ask"]}
+                self._save("halts", self.halts)
+                self._flag(cid, c.get("customer_id", "?"), "ifrs15_criteria", plan["ask"],
+                           c.get("contract_value"))
+                summary["halted"] += 1
+                continue
+            self._post_contract(c, plan)
+            summary["captured"] += 1
+        return summary
+
+    def _post_contract(self, c, plan):
+        did = uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
+        cid = c["contract_id"]
+        cp = self._cp(c.get("customer_id") or cid)
+        when = (c.get("contract_date") or str(date.today()))[:10]
+        settlement = c.get("settlement", "invoice")
+        price, fee = plan["price"], plan["fee"]
+        recognise_now, defer = ZERO, ZERO
+        for row in plan["plan"]:
+            if row["pattern"] == "point_in_time" and row["schedule"][0][0] <= when:
+                recognise_now += row["amount"]          # control already transferred
+            else:
+                defer += row["amount"]                  # contract liability + releases
+                for d_, a_ in row["schedule"]:
+                    self.register.add_on("rev:%s:%s:%s" % (cid, row["obligation"], d_),
+                                         d_, a_, "Deferred revenue", "Revenue",
+                                         "IFRS 15.31 %s %s" % (cid, row["obligation"]))
+        if settlement in ("invoice", "advance_cash"):
+            for row in plan["plan"]:
+                satisfied = row["pattern"] == "point_in_time" and row["schedule"][0][0] <= when
+                self.sub.open_receivable(
+                    self.ledger, counterparty_id=cp,
+                    account="Revenue" if satisfied else "Deferred revenue",
+                    gross=row["amount"], ifrs_classification="IFRS_15",
+                    created_by_rule=row["citation"],
+                    invoice_no="%s-%s" % (cid, row["obligation"]), invoice_date=when)
+        elif settlement == "processor":
+            legs = [("Processor clearing", price, "dr")]
+            if recognise_now:
+                legs.append(("Revenue", recognise_now, "cr"))
+            if defer:
+                legs.append(("Deferred revenue", defer, "cr"))
+            self.ledger.post(when, "Contract %s gross via processor" % cid, *legs)
+            if fee:
+                self.ledger.post(when, "Processor fee %s" % cid,
+                                 ("Payment processing fees", fee, "dr"),
+                                 ("Processor clearing", fee, "cr"))
+        else:                                           # immediate_cash: money at the till
+            legs = [("Bank", price, "dr")]
+            if recognise_now:
+                legs.append(("Revenue", recognise_now, "cr"))
+            if defer:
+                legs.append(("Deferred revenue", defer, "cr"))
+            self.ledger.post(when, "Contract %s settled immediately" % cid, *legs)
+        self._log(decision_id=did, ref=cid, route="contract", standard="IFRS 15",
+                  paragraph="; ".join(sorted({r["citation"] for r in plan["plan"]}))
+                  + " | " + settlement,
+                  detail="%s %s: price %s, now %s, deferred %s, fee %s"
+                  % (c.get("customer_id", ""), cid, price, recognise_now, defer, fee))
+
     # ---------- Path 2: the bank feed (FER: normalize -> reconstruct -> account) ----------
     @staticmethod
     def _cp(desc):
@@ -451,6 +564,15 @@ class Pepper:
                       detail="settles %s (%s)" % (m.invoice_no or m.item_id,
                                                   self._cp(txn.description)))
             return e.name
+        if e.handler == "settle_receivable" and cand["detail"] is not None:
+            m = cand["detail"]
+            self.sub.settle_receivable(self.ledger, m, txn.magnitude, txn.date, txn.bank_id)
+            self._log(decision_id=did, ref=txn.bank_id, route="customer_receipt",
+                      standard="IFRS 15", paragraph="IFRS 15.108 (receivable settled)",
+                      event=e.name, event_hash=erec["hash"],
+                      detail="settles %s (%s)" % (m.invoice_no or m.item_id,
+                                                  self._cp(txn.description)))
+            return e.name
         if e.handler == "purchase":
             return self._handle_purchase(txn, did)
         if e.handler == "refund" and ok_tier:
@@ -462,12 +584,36 @@ class Pepper:
             if pair:
                 dr, cr = pair
                 if e.via == "receivables" and txn.direction == "inflow":
+                    # PROCESSOR CLEARING FIRST (IFRS 15.47): if gross sales are already
+                    # recognised through the clearing account, this payout merely
+                    # SETTLES it — revenue was never the bank receipt
+                    clearing = self.ledger.balance("Processor clearing")
+                    if clearing > 0:
+                        self.ledger.post(txn.date, "Payout settles clearing " + txn.description[:24],
+                                         ("Bank", txn.magnitude, "dr"),
+                                         ("Processor clearing", txn.magnitude, "cr"))
+                        self._log(decision_id=did, ref=txn.bank_id, route="revenue_payout",
+                                  standard="IFRS 15", paragraph="settles processor clearing "
+                                  "(gross revenue already recognised, fee already expensed)",
+                                  event=e.name, event_hash=erec["hash"], detail=txn.description)
+                        return e.name
                     # customer money: post DIRECT (no receivable was observably
-                    # outstanding) but keep the counterparty item in the register
+                    # outstanding) but keep the counterparty item in the register.
+                    # MONEY-BACK GUARANTEE (founder's rule): while the refund window
+                    # is open the obligation is NOT finished — credit Deferred revenue
+                    # and schedule the release for when the guarantee lapses
+                    acct, gdays = cr, int(self.cfg.revenue_guarantee_days or 0)
+                    if gdays > 0 and cr == "Revenue":
+                        acct = "Deferred revenue"
+                        rel = (date.fromisoformat(txn.date)
+                               + timedelta(days=gdays)).isoformat()
+                        self.register.add_on("defrev:" + txn.bank_id, rel, txn.magnitude,
+                                             "Deferred revenue", "Revenue",
+                                             "guarantee lapsed: %s" % txn.description[:26])
                     self.sub.book_ghost_receivable(
                         self.ledger, counterparty_id=self._cp(txn.description),
                         amount=txn.magnitude, when=txn.date, desc=txn.description,
-                        bank_id=txn.bank_id, account=cr, ifrs_classification="IFRS_15",
+                        bank_id=txn.bank_id, account=acct, ifrs_classification="IFRS_15",
                         created_by_rule="FER " + e.id)
                 else:
                     self.ledger.post(txn.date, txn.description, (dr, txn.magnitude, "dr"),
@@ -733,6 +879,16 @@ class Pepper:
         material = [i for i in open_items
                     if abs(Decimal(i["amount"])) >= self.cfg.review_threshold]
         ok_events, n_events, bad_ev = self.events_log.verify()
+        abnormal = self.ledger.abnormal_balances(exempt=NB_EXEMPT)
+        recs = list(self.decisions.records() or [])
+        reversed_ids = {r.get("reverses") for r in recs if r.get("route") == "reversal"}
+        rogue = sorted({r.get("route", "?") for r in recs
+                        if r.get("decision_id") and r.get("route") not in REVENUE_ROUTES
+                        and r.get("hash") not in reversed_ids
+                        and any(acc == "Revenue" and side == "cr"
+                                for acc, amt, side in (r.get("journal") or []))})
+        gl_defrev = -self.ledger.balance("Deferred revenue")
+        reg_defrev = self.register.outstanding(cr="Revenue")
         return [
             ("Trial balance ties (Dr == Cr)", tdr == tcr, "%s vs %s" % (tdr, tcr)),
             ("Sum of all balances == 0", total == ZERO, str(total)),
@@ -757,7 +913,41 @@ class Pepper:
             ("No material unresolved suspense (close gate)", not material,
              "%d open, %d material (>= %s)" % (len(open_items), len(material),
                                                self.cfg.review_threshold)),
+            ("Normal balances respected (contras declared)", not abnormal,
+             ", ".join("%s %s" % a for a in abnormal[:4]) or "every account on its side"),
+            ("Revenue purity (only customer events credit Revenue)", not rogue,
+             ("rogue routes: " + ", ".join(rogue))[:90] if rogue else "clean"),
+            ("Register deferred release == GL Deferred revenue", reg_defrev == gl_defrev,
+             "%s vs %s" % (reg_defrev, gl_defrev)),
         ]
+
+    # ---------- corrections: NEVER cancel — REVERSE (founder's rulebook) ----------
+    def reverse_entry(self, ref, reason, when=None):
+        """A posted entry is immutable — a correction is a NEW, chained, mirror-image
+        entry that references the original. Expenses reduce by CREDIT via reversal,
+        income by DEBIT via reversal; history is never edited or deleted. The decision
+        record carries `reverses=<original hash>`, so the audit trail reads: posted,
+        then reversed, by whom, why."""
+        src = None
+        for r in self.decisions.records() or []:
+            if r.get("decision_id") and r.get("journal") and \
+                    ref in (r.get("ref"), r.get("decision_id"), r.get("hash")):
+                src = r
+        if src is None:
+            raise KeyError("no posted decision found for %s" % ref)
+        if src.get("route") == "reversal":
+            raise ValueError("refusing to reverse a reversal — post afresh instead")
+        did = uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
+        when = str(when or date.today())[:10]
+        lines = [(acc, money(Decimal(str(amt))), "cr" if side == "dr" else "dr")
+                 for acc, amt, side in src["journal"]]
+        self.ledger.post(when, ("REVERSAL of %s" % (src.get("detail") or src.get("ref")))[:60],
+                         *lines)
+        self._log(decision_id=did, ref=src.get("ref", ""), route="reversal", standard="—",
+                  paragraph=("reverses %s — %s" % (src.get("hash", "")[:16], reason))[:120],
+                  reverses=src.get("hash"), detail=reason)
+        return did
 
     # ---------- the reconciliation PROOF ----------
     def reconcile(self, statement_path):
