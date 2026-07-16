@@ -1174,6 +1174,70 @@ def t_stripe_oauth_connector():
     shutil.rmtree(root, ignore_errors=True)
 
 
+def t_paypal_processor_driver():
+    """A new processor is a DRIVER, not a rewrite: PayPal rides the same sync engine,
+    lands in its OWN clearing account (gaps stay attributable), and its point-in-time
+    sales recognise immediately (no period visible — the email triangle adds that)."""
+    import shutil
+    from backend.pepper.processors import base as pbase
+    from backend.pepper.processors.paypal import PayPalDriver
+
+    class FakePayPal:
+        calls = 0
+
+        def transactions(self, start, end):
+            yield {"transaction_info": {
+                       "transaction_id": "PP1", "transaction_event_code": "T0006",
+                       "transaction_status": "S",
+                       "transaction_amount": {"value": "120.00", "currency_code": "GBP"},
+                       "fee_amount": {"value": "-4.20"},
+                       "transaction_initiation_date": "2026-07-05T10:00:00Z"},
+                   "payer_info": {"email_address": "zed@example.com",
+                                  "payer_name": {"alternate_full_name": "Zed Ltd"}}}
+            yield {"transaction_info": {
+                       "transaction_id": "PP2", "transaction_event_code": "T0403",
+                       "transaction_status": "S",
+                       "transaction_amount": {"value": "-115.80", "currency_code": "GBP"},
+                       "transaction_initiation_date": "2026-07-06T10:00:00Z"},
+                   "payer_info": {}}
+
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16"),
+                os.path.join("principles", "ifrs15")):
+        src = os.path.join(ROOT, "the_mind", sub)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps(
+        {"payout_providers": ["stripe", "paypal"], "payout_to_clearing": True,
+         "own_accounts": ["savings pot"]}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    r = pbase.sync(p, PayPalDriver(FakePayPal(), "2026-07-01", "2026-07-31"))
+    assert r["processor"] == "paypal" and r["contracts_derived"] == 1 and r["captured"] == 1
+    assert p.ledger.balance("Revenue") == D(-120), \
+        "no period visible -> point-in-time, recognised now (15.38)"
+    assert p.ledger.balance("Payment processing fees") == D("4.20")
+    assert p.ledger.balance("PayPal clearing") == D("115.80"), \
+        "gross less fee waits in PAYPAL's own clearing"
+    assert p.ledger.balance("Processor clearing") == D(0), \
+        "Stripe's clearing untouched — gaps stay attributable per processor"
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TRANSFER,2026-07-06,PAYPAL TRANSFER,withdrawal,115.80\n")
+    s = p.ingest_statement(feed)
+    assert s["REVENUE_PAYOUT"] == 1
+    assert p.ledger.balance("PayPal clearing") == D(0), \
+        "the withdrawal meets its itemization at zero, in the right clearing"
+    r2 = pbase.sync(p, PayPalDriver(FakePayPal(), "2026-07-01", "2026-07-31"))
+    assert r2["duplicate"] == 1 and r2["payouts_matched"] == 1, "idempotent + matched"
+    checks = {n: ok for n, ok, _ in p.verify()}
+    assert checks["Revenue purity (only customer events credit Revenue)"]
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1188,7 +1252,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_obligation_engine, t_ias16_context_gate, t_mesh_evidence_ladder,
          t_bank_protocol_router, t_bookkeeping_rulebook, t_reversal_and_deferred_revenue,
          t_ifrs15_five_step_engine, t_stripe_batch_itemization,
-         t_stripe_oauth_connector, t_mesh_quarantine_tombstones]
+         t_stripe_oauth_connector, t_paypal_processor_driver,
+         t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

@@ -60,7 +60,9 @@ COA = {
     "Petty cash": "asset",
     "Trade receivables": "asset",
     "Contract asset": "asset",                     # IFRS 15.107 (performance before right)
-    "Processor clearing": "asset",                 # Stripe et al: gross sale -> fee -> payout
+    "Processor clearing": "asset",                 # Stripe: gross sale -> fee -> payout
+    "PayPal clearing": "asset",                    # one clearing PER processor: a recon
+                                                   # gap stays attributable
     "Allowance for doubtful debts": "asset",       # contra-asset (ECL-ready)
     "Trade payables": "liability",
     "Deferred revenue": "liability",               # obligation not yet satisfied (IFRS 15)
@@ -86,6 +88,7 @@ NB_EXEMPT = ("Suspense", "Bank")          # legitimate swingers: parking / overd
 # PPE books a gain in Other Income, never turnover. Routes allowed to touch it:
 REVENUE_ROUTES = {"revenue_payout", "revenue", "close_tick", "reversal",
                   "suspense_resolved", "invoice_open", "contract", "customer_receipt"}
+CLEARING_BY_PROVIDER = {"paypal": "PayPal clearing"}   # default: Processor clearing
 GOODS = ("manufactur", "retail", "electronics", "hardware", "furniture", "equipment",
          "wholesale", "distributor", "goods", "appliance", "computer")
 SERVICE = ("software", "saas", "cloud", "hosting", "technology", "coworking", "telecom",
@@ -482,7 +485,8 @@ class Pepper:
                     created_by_rule=row["citation"],
                     invoice_no="%s-%s" % (cid, row["obligation"]), invoice_date=when)
         elif settlement == "processor":
-            legs = [("Processor clearing", price, "dr")]
+            clr = c.get("clearing_account", "Processor clearing")
+            legs = [(clr, price, "dr")]
             if recognise_now:
                 legs.append(("Revenue", recognise_now, "cr"))
             if defer:
@@ -491,7 +495,7 @@ class Pepper:
             if fee:
                 self.ledger.post(when, "Processor fee %s" % cid,
                                  ("Payment processing fees", fee, "dr"),
-                                 ("Processor clearing", fee, "cr"))
+                                 (clr, fee, "cr"))
         else:                                           # immediate_cash: money at the till
             legs = [("Bank", price, "dr")]
             if recognise_now:
@@ -586,8 +590,11 @@ class Pepper:
                 if e.via == "receivables" and txn.direction == "inflow":
                     # PROCESSOR CLEARING FIRST (IFRS 15.47): if gross sales are already
                     # recognised through the clearing account, this payout merely
-                    # SETTLES it — revenue was never the bank receipt
-                    clearing = self.ledger.balance("Processor clearing")
+                    # SETTLES it — revenue was never the bank receipt. Clearing is
+                    # PER PROCESSOR (PayPal vs Stripe gaps stay attributable).
+                    clr = next((acct for prov, acct in CLEARING_BY_PROVIDER.items()
+                                if prov in txn.description.lower()), "Processor clearing")
+                    clearing = self.ledger.balance(clr)
                     if clearing > 0 or self.cfg.payout_to_clearing:
                         # gross already itemized -> this payout SETTLES clearing; or
                         # payout arrived FIRST (founder's batch ruling): PARK it in
@@ -595,7 +602,7 @@ class Pepper:
                         # customers must never be guessed into Revenue
                         self.ledger.post(txn.date, "Payout settles clearing " + txn.description[:24],
                                          ("Bank", txn.magnitude, "dr"),
-                                         ("Processor clearing", txn.magnitude, "cr"))
+                                         (clr, txn.magnitude, "cr"))
                         if clearing <= 0:
                             self._flag(txn.bank_id, self._cp(txn.description),
                                        "unidentified_batch",

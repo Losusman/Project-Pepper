@@ -15,6 +15,7 @@
     py backend/pepper/main.py reconcile <statement>             balance PROOF + gap explanation
     py backend/pepper/main.py reverse <ref> [reason]            mirror-entry correction (no deletes)
     py backend/pepper/main.py stripe-sync [tenant]              itemize processor batches (IFRS 15)
+    py backend/pepper/main.py paypal-sync [start] [end]         itemize PayPal (own clearing)
     py backend/pepper/main.py serve [port]                      OAuth + webhook surface (behind TLS)
     py backend/pepper/main.py stripe-disconnect [tenant]        deauthorize a connection
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
@@ -168,6 +169,22 @@ def main(argv):
                               base_url=p.cfg.base_url or "https://localhost",
                               secret=p.secret)
         print(json.dumps(conn.disconnect(args[0] if args else "default")))
+    elif cmd == "paypal-sync":
+        from backend.pepper.governance import crypto
+        from backend.pepper.processors import base as pbase
+        from backend.pepper.processors.paypal import PayPalClient, PayPalDriver
+        cid_, sec_ = crypto.get_api_key(ROOT, "paypal_id"), crypto.get_api_key(ROOT, "paypal_secret")
+        if not (cid_ and sec_):
+            print("no PayPal credentials — save your REST app id/secret as\n"
+                  "'PayPal Client ID.txt' + 'PayPal Secret.txt', then run secure-keys")
+            return 1
+        from datetime import date as _d, timedelta as _td
+        start = args[0] if args else (_d.today() - _td(days=31)).isoformat()
+        end = args[1] if len(args) > 1 else _d.today().isoformat()
+        env = getattr(p.cfg, "paypal_env", "live")
+        r = pbase.sync(p, PayPalDriver(PayPalClient(cid_, sec_, env=env), start, end))
+        for k, v in r.items():
+            print("  %-28s %s" % (k, v))
     elif cmd == "stripe-sync":
         from backend.pepper.governance import crypto
         from backend.pepper.processors import stripe_client as sc, stripe_sync as ss

@@ -21,7 +21,10 @@ _KEYS_FILE = ".pepper.keys"
 _KEY_SOURCES = {"deepseek": "API Key.txt", "openai": "Open AI Key.txt",
                 "stripe": "Stripe Key.txt",             # RESTRICTED read-only key (rk_...)
                 "stripe_platform": "Stripe Platform Secret.txt",   # Connect OAuth exchange
-                "stripe_webhook": "Stripe Webhook Secret.txt"}     # whsec_... signature key
+                "stripe_webhook": "Stripe Webhook Secret.txt",     # whsec_... signature key
+                "paypal_id": "PayPal Client ID.txt",
+                "paypal_secret": "PayPal Secret.txt",
+                "email_webhook": "Email Webhook Secret.txt"}       # inbound-mail signatures
 
 
 def dpapi_available():

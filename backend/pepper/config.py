@@ -22,6 +22,7 @@ _DEFAULTS = {
     "capitalisation_floor": 250,
     "base_url": "",                       # deployed origin, e.g. https://app.pepper.uk
     "stripe_client_id": "",               # Connect platform id (ca_...) — public, not a secret
+    "paypal_env": "live",                 # or "sandbox" for PayPal developer testing
     "payout_to_clearing": False,          # batch payouts PARK in Processor clearing even
                                           # before itemization (Stripe-connected tenants)
     "revenue_guarantee_days": 0,          # money-back window: >0 defers revenue until
@@ -42,6 +43,7 @@ class Settings:
     payout_to_clearing: bool = False
     base_url: str = ""
     stripe_client_id: str = ""
+    paypal_env: str = "live"
     own_accounts: list = field(default_factory=lambda: list(_DEFAULTS["own_accounts"]))
     payout_providers: list = field(default_factory=lambda: list(_DEFAULTS["payout_providers"]))
     policy: dict = field(default_factory=lambda: dict(_DEFAULTS["policy"]))  # immaterial)
@@ -65,6 +67,7 @@ def load(root):
                     payout_to_clearing=bool(cfg["payout_to_clearing"]),
                     base_url=str(cfg["base_url"]),
                     stripe_client_id=str(cfg["stripe_client_id"]),
+                    paypal_env=str(cfg["paypal_env"]),
                     own_accounts=[str(a) for a in cfg["own_accounts"]],
                     payout_providers=[str(p) for p in cfg["payout_providers"]],
                     policy=cfg["policy"])
