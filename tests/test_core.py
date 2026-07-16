@@ -1408,6 +1408,92 @@ def t_corroboration_triangle():
     assert all(ok for _, ok, _ in p.verify())
 
 
+def t_whatsapp_suspense_loop():
+    """The accountant in your pocket: Pepper asks about a parked item on WhatsApp,
+    the owner taps an option, the books clear — under the safety rules: whitelist
+    options only, right sender only, material needs YES, free text records but never
+    posts, expiry, idempotency, everything chained."""
+    import shutil
+    from backend.pepper.messaging import whatsapp as wa
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps(
+        {"own_accounts": ["savings pot"], "whatsapp_recipient": "4477000111",
+         "whatsapp_phone_number_id": "555"}))
+    _write(os.path.join(root, "WhatsApp Token.txt"), "wa_token_test")
+    _write(os.path.join(root, "WhatsApp App Secret.txt"), "app_secret_test")
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TOPUP,2026-07-01,Owner funding,founder capital,1000\n"
+                 "TRANSFER,2026-07-15,R LAWRENCE 77,ref 77,-200\n"
+                 "TRANSFER,2026-07-16,MYSTERY WIRE 88,ref 88,-900\n")
+    p.ingest_statement(feed)
+    small = next(b for b, i in p.suspense.items() if i["amount"] == "-200.00")
+    big = next(b for b, i in p.suspense.items() if i["amount"] == "-900.00")
+
+    sent = []
+    conn = wa.WhatsAppConnector(root, phone_number_id="555",
+                                transport=lambda url, payload, tok: sent.append(payload))
+    r = conn.ask(p, small, "4477000111")
+    assert r["ok"] and "INTERNAL_TRANSFER" in r["options"]
+    qid = r["question_id"]
+    rows = sent[0]["interactive"]["action"]["sections"][0]["rows"]
+    assert any(row["id"].endswith("|OTHER") for row in rows) and len(rows) <= 10
+    assert "R LAWRENCE" in sent[0]["interactive"]["body"]["text"]
+
+    import secrets as _s
+
+    def tap(q, choice, frm="4477000111", mid=None):
+        return conn.handle_reply(p, {"id": mid or ("m" + _s.token_hex(4)),
+                                     "from": frm, "list_reply_id": "%s|%s" % (q, choice)})
+
+    assert tap(qid, "INTERNAL_TRANSFER", frm="999999999")["error"] == "wrong_sender", \
+        "a reply must come from the phone the question went to"
+    assert tap(qid, "NOT_AN_OFFERED_EVENT")["error"] == "choice_not_offered", \
+        "the whitelist IS the safety model — a tap cannot invent a target"
+    out = tap(qid, "INTERNAL_TRANSFER")
+    assert out["action"] == "resolved", "immaterial + whitelisted tap -> books clear"
+    assert p.suspense[small]["state"] == "resolved" \
+        and p.ledger.balance("Other own accounts") == D(200)
+    assert not tap(qid, "INTERNAL_TRANSFER")["ok"], "a question is single-use"
+
+    r2 = conn.ask(p, big, "4477000111")
+    q2 = r2["question_id"]
+    out = tap(q2, "INTERNAL_TRANSFER")
+    assert out["action"] == "confirmation_requested", "material needs a second YES"
+    assert p.suspense[big]["state"] == "open", "nothing posts before the YES"
+    note = conn.handle_reply(p, {"id": "mfree1", "from": "4477000111",
+                                 "text": "actually let me check"})
+    assert note["action"] == "confirmation_cancelled"
+    out = tap(q2, "INTERNAL_TRANSFER", mid="m-again")
+    assert out["action"] == "confirmation_requested"
+    yes = conn.handle_reply(p, {"id": "myes", "from": "4477000111", "text": "YES"})
+    assert yes["action"] == "resolved" and p.suspense[big]["state"] == "resolved"
+    assert conn.handle_reply(p, {"id": "myes", "from": "4477000111",
+                                 "text": "YES"})["action"] == "duplicate_ignored"
+    chain = [e.get("event") for e in p.events_log.records()]
+    assert "SUSPENSE_QUESTION_SENT" in chain and "HUMAN_SUSPENSE_ANSWER" in chain, \
+        "the conversation is part of the audit spine"
+    assert all(ok for _, ok, _ in p.verify())
+    payload = b'{"entry":[]}'
+    import hashlib as hl
+    import hmac as hm
+    sig = "sha256=" + hm.new(b"app_secret_test", payload, hl.sha256).hexdigest()
+    assert wa.verify_signature(payload, sig, "app_secret_test")
+    assert not wa.verify_signature(payload, "sha256=deadbeef", "app_secret_test")
+    assert wa.challenge({"hub.mode": "subscribe", "hub.verify_token": "v1",
+                         "hub.challenge": "12345"}, "v1") == "12345"
+    assert wa.challenge({"hub.mode": "subscribe", "hub.verify_token": "WRONG",
+                         "hub.challenge": "12345"}, "v1") is None
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1424,7 +1510,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_ifrs15_five_step_engine, t_stripe_batch_itemization,
          t_stripe_oauth_connector, t_paypal_processor_driver, t_email_in_spine,
          t_corroboration_triangle, t_key_fails_closed_on_foreign_runtime,
-         t_mesh_quarantine_tombstones]
+         t_whatsapp_suspense_loop, t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

@@ -25,6 +25,9 @@ _DEFAULTS = {
     "paypal_env": "live",                 # or "sandbox" for PayPal developer testing
     "inbound_email_domain": "",           # e.g. in.pepper.app (MX -> inbound provider)
     "own_domains": [],                    # sender domains that mean OUR outbound invoices
+    "whatsapp_phone_number_id": "",       # Meta Cloud API sender id
+    "whatsapp_recipient": "",             # the owner's phone (suspense questions go here)
+    "whatsapp_verify_token": "",          # webhook GET-verification token (you invent it)
     "payout_to_clearing": False,          # batch payouts PARK in Processor clearing even
                                           # before itemization (Stripe-connected tenants)
     "revenue_guarantee_days": 0,          # money-back window: >0 defers revenue until
@@ -48,6 +51,9 @@ class Settings:
     paypal_env: str = "live"
     inbound_email_domain: str = ""
     own_domains: list = field(default_factory=list)
+    whatsapp_phone_number_id: str = ""
+    whatsapp_recipient: str = ""
+    whatsapp_verify_token: str = ""
     own_accounts: list = field(default_factory=lambda: list(_DEFAULTS["own_accounts"]))
     payout_providers: list = field(default_factory=lambda: list(_DEFAULTS["payout_providers"]))
     policy: dict = field(default_factory=lambda: dict(_DEFAULTS["policy"]))  # immaterial)
@@ -74,6 +80,9 @@ def load(root):
                     paypal_env=str(cfg["paypal_env"]),
                     inbound_email_domain=str(cfg["inbound_email_domain"]),
                     own_domains=[str(d) for d in cfg["own_domains"]],
+                    whatsapp_phone_number_id=str(cfg["whatsapp_phone_number_id"]),
+                    whatsapp_recipient=str(cfg["whatsapp_recipient"]),
+                    whatsapp_verify_token=str(cfg["whatsapp_verify_token"]),
                     own_accounts=[str(a) for a in cfg["own_accounts"]],
                     payout_providers=[str(p) for p in cfg["payout_providers"]],
                     policy=cfg["policy"])

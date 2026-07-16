@@ -73,6 +73,14 @@ def make_handler(connector, pepper_factory):
                 else:
                     self._send(400, "<h2>Connection failed.</h2><p>%s</p>"
                                % r.get("error", "unknown"))
+            elif url.path == "/webhooks/whatsapp":
+                from ..messaging import whatsapp as wa
+                p = pepper_factory()
+                echo = wa.challenge(q, p.cfg.whatsapp_verify_token or "unset")
+                if echo is None:
+                    self._send(403, "verification failed")
+                else:
+                    self._send(200, echo, "text/plain")
             elif url.path == "/integrations/stripe/status":
                 rec = connector.connections.get(q.get("tenant", "default"))
                 safe = {k: v for k, v in (rec or {}).items() if "sealed" not in k}
@@ -94,6 +102,22 @@ def make_handler(connector, pepper_factory):
                         if rec.get("status") == "connected":
                             _run_sync(pepper_factory, connector, tenant)
                 self._send(200, json.dumps({"received": True}), "application/json")
+            elif self.path == "/webhooks/whatsapp":
+                from ..messaging import whatsapp as wa
+                from ..governance import crypto
+                p = pepper_factory()
+                app_secret = crypto.get_api_key(p.root, "whatsapp_app_secret")
+                if not wa.verify_signature(payload,
+                                           self.headers.get("X-Hub-Signature-256", ""),
+                                           app_secret or ""):
+                    self._send(403, json.dumps({"error": "bad_signature"}),
+                               "application/json")     # fail CLOSED
+                    return
+                conn = wa.WhatsAppConnector(p.root,
+                                            phone_number_id=p.cfg.whatsapp_phone_number_id)
+                with _LOCK:
+                    r = conn.handle_webhook(p, payload)
+                self._send(200, json.dumps(r, default=str), "application/json")
             elif self.path == "/webhooks/email":
                 from ..ingestion import email_in
                 from ..governance import crypto

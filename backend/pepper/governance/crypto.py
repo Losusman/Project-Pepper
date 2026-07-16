@@ -24,7 +24,9 @@ _KEY_SOURCES = {"deepseek": "API Key.txt", "openai": "Open AI Key.txt",
                 "stripe_webhook": "Stripe Webhook Secret.txt",     # whsec_... signature key
                 "paypal_id": "PayPal Client ID.txt",
                 "paypal_secret": "PayPal Secret.txt",
-                "email_webhook": "Email Webhook Secret.txt"}       # inbound-mail signatures
+                "email_webhook": "Email Webhook Secret.txt",       # inbound-mail signatures
+                "whatsapp_token": "WhatsApp Token.txt",            # Cloud API access token
+                "whatsapp_app_secret": "WhatsApp App Secret.txt"}  # webhook signatures
 
 
 def dpapi_available():

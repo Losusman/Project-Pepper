@@ -20,6 +20,8 @@
     py backend/pepper/main.py email-in <msg.json>               feed one email (test/manual)
     py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
     py backend/pepper/main.py corroborate                       run the evidence triangle
+    py backend/pepper/main.py ask-suspense <bank_id|--all-material> [phone]   WhatsApp ask
+    py backend/pepper/main.py messaging-status                  question states
     py backend/pepper/main.py serve [port]                      OAuth + webhook surface (behind TLS)
     py backend/pepper/main.py stripe-disconnect [tenant]        deauthorize a connection
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
@@ -190,6 +192,24 @@ def main(argv):
                               base_url=p.cfg.base_url or "https://localhost",
                               secret=p.secret)
         print(json.dumps(conn.disconnect(args[0] if args else "default")))
+    elif cmd == "ask-suspense":
+        from backend.pepper.messaging.whatsapp import WhatsAppConnector
+        conn = WhatsAppConnector(ROOT, phone_number_id=p.cfg.whatsapp_phone_number_id)
+        phone = (args[1] if len(args) > 1 else p.cfg.whatsapp_recipient)
+        if not (p.cfg.whatsapp_phone_number_id and phone):
+            print("set whatsapp_phone_number_id + whatsapp_recipient in config first")
+            return 1
+        targets = [args[0]] if args and args[0] != "--all-material" else \
+            [b for b, i in p.suspense.items() if i.get("state") == "open"
+             and abs(float(i["amount"])) >= float(p.cfg.review_threshold)]
+        for bid in targets:
+            print(bid, json.dumps(conn.ask(p, bid, phone), default=str))
+    elif cmd == "messaging-status":
+        from backend.pepper.messaging.whatsapp import WhatsAppConnector
+        conn = WhatsAppConnector(ROOT, phone_number_id=p.cfg.whatsapp_phone_number_id)
+        for qid, q in sorted(conn.questions.items(), key=lambda kv: kv[1]["created"]):
+            print("  %s %s %-16s %s -> %s" % (qid, q["created"][:16], q["status"],
+                                              q["bank_id"][:10], q.get("answer", "")))
     elif cmd == "corroborate":
         from backend.pepper.revenue import corroborate
         print(json.dumps(corroborate.match(p), indent=1, default=str))

@@ -65,3 +65,4 @@ books/email_drafts.jsonl
 # real bank exports / client data live in data/ (already ignored)
 /*.xlsx
 Sample dataset*.txt
+books/messaging_questions.jsonl

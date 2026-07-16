@@ -1,0 +1,265 @@
+"""WhatsApp suspense loop — the accountant in your pocket (founder's design).
+
+    suspense item -> Pepper asks on WhatsApp (interactive list) -> owner taps an
+    option -> [material: confirm step] -> resolve_suspense() -> chains record the
+    human answer -> books clear
+
+SAFETY RULES (non-negotiable, enforced structurally):
+    - a reply can ONLY select from options PRE-REGISTERED on the question record;
+      free text is recorded as evidence and never posts anything
+    - the reply must come from the phone the question was sent to
+    - questions are single-use and expire (default 48h)
+    - material amounts require a second YES confirmation
+    - inbound webhooks are signature-verified (X-Hub-Signature-256, app secret),
+      constant-time, idempotent by message id
+    - messages carry minimal data: amount, date, a short description — nothing else
+
+Meta Cloud API: outbound POST graph.facebook.com/v20.0/<phone_number_id>/messages
+(Bearer token from the key store); inbound webhook GET hub.challenge verification
++ POST message events. The founder's dashboard half: Meta app + WABA, phone number
+id, access token ("WhatsApp Token.txt"), app secret ("WhatsApp App Secret.txt"),
+webhook URL = https://<base_url>/webhooks/whatsapp with the configured verify token.
+"""
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import time
+import urllib.request
+
+from ..governance import crypto
+
+GRAPH = "https://graph.facebook.com/v20.0"
+EXPIRY_HOURS = 48
+MAX_OPTIONS = 9                                        # + OTHER = 10 list rows (Meta max)
+
+
+def _http_json(url, payload, bearer):
+    req = urllib.request.Request(
+        url, data=json.dumps(payload).encode(),
+        headers={"Authorization": "Bearer " + bearer,
+                 "Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def verify_signature(payload, sig_header, app_secret):
+    """X-Hub-Signature-256: sha256=<hmac over raw body with the app secret>."""
+    if not (sig_header or "").startswith("sha256=") or not app_secret:
+        return False
+    body = payload if isinstance(payload, bytes) else payload.encode("utf-8")
+    want = hmac.new(app_secret.encode(), body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(want, sig_header[7:])
+
+
+def challenge(params, verify_token):
+    """Meta's GET verification handshake: echo hub.challenge iff the token matches."""
+    if params.get("hub.mode") == "subscribe" \
+            and params.get("hub.verify_token") == verify_token:
+        return params.get("hub.challenge", "")
+    return None
+
+
+def _mask(phone):
+    p = str(phone or "")
+    return p[:4] + "***" + p[-3:] if len(p) > 7 else "***"
+
+
+class WhatsAppConnector:
+    def __init__(self, root, *, phone_number_id, transport=None):
+        self.root = root
+        self.phone_number_id = phone_number_id
+        self.transport = transport or _http_json
+        bk = os.path.join(root, "books")
+        os.makedirs(bk, exist_ok=True)
+        self._qpath = os.path.join(bk, "messaging_questions.jsonl")
+        self.questions = {}
+        self._seen_msgs = set()
+        if os.path.exists(self._qpath):
+            with open(self._qpath, encoding="utf-8") as fh:
+                for line in fh:
+                    try:
+                        q = json.loads(line)
+                        self.questions[q["question_id"]] = q     # last state wins
+                    except Exception:
+                        continue
+
+    def _save_q(self, q):
+        self.questions[q["question_id"]] = q
+        with open(self._qpath, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(q, default=str) + "\n")
+
+    # ---- the question ----
+    @staticmethod
+    def build_options(pepper, item):
+        """Resolution targets the owner may choose — ONLY events whose posting fits
+        the item's direction (plus the suspected event first). The whitelist IS the
+        safety model: a tap can never reach an account the registry doesn't allow."""
+        outflow = str(item.get("amount", "")).startswith("-")
+        want = "outflow" if outflow else "inflow"
+        opts, seen = [], set()
+
+        def add(name):
+            if name and name not in seen:
+                seen.add(name)
+                opts.append(name)
+
+        add(item.get("event") if item.get("event") not in ("UNKNOWN",) else None)
+        preferred = ("INTERNAL_TRANSFER", "SAVINGS_ROUNDUP", "SALARY_PAYMENT",
+                     "LOAN_REPAYMENT", "CREDIT_CARD_PAYMENT") if outflow else \
+                    ("INTERNAL_TRANSFER", "OWNER_CONTRIBUTION", "REVENUE_PAYOUT",
+                     "FEE_REVERSAL", "CASH_DEPOSIT")
+        by_name = {e.name: e for e in pepper.registry if e.enabled}
+        for name in preferred:
+            e = by_name.get(name)
+            if e and (e.handler != "simple" or e.posting.get(want)):
+                add(name)
+        return opts[:MAX_OPTIONS]
+
+    def ask(self, pepper, bank_id, to_phone):
+        item = pepper.suspense.get(bank_id)
+        if not item or item.get("state") != "open":
+            return {"ok": False, "error": "no_open_suspense_item"}
+        qid = "q" + secrets.token_hex(5)
+        options = self.build_options(pepper, item)
+        rows = [{"id": "%s|%s" % (qid, name),
+                 "title": name.replace("_", " ").title()[:24]} for name in options]
+        rows.append({"id": "%s|OTHER" % qid, "title": "Something else (explain)"})
+        body = ("Pepper found %s on %s\n\"%s\"\nWhat was this?"
+                % (item["amount"], item["date"], item["desc"][:32]))
+        payload = {"messaging_product": "whatsapp", "to": to_phone,
+                   "type": "interactive",
+                   "interactive": {"type": "list", "body": {"text": body},
+                                   "action": {"button": "Choose",
+                                              "sections": [{"title": "It was...",
+                                                            "rows": rows}]}}}
+        token = crypto.get_api_key(self.root, "whatsapp_token")
+        if not token:
+            return {"ok": False, "error": "whatsapp_token_not_configured"}
+        try:
+            self.transport("%s/%s/messages" % (GRAPH, self.phone_number_id),
+                           payload, token)
+        except Exception as e:
+            return {"ok": False, "error": "send_failed:" + type(e).__name__}
+        material = abs(float(item["amount"])) >= float(pepper.cfg.review_threshold)
+        q = {"question_id": qid, "bank_id": bank_id, "recipient": str(to_phone),
+             "status": "sent", "options": options, "material": material,
+             "created": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+             "expires_at": time.time() + EXPIRY_HOURS * 3600, "notes": []}
+        self._save_q(q)
+        pepper.events_log.append({"event": "SUSPENSE_QUESTION_SENT", "bank_id": bank_id,
+                                  "channel": "whatsapp", "question": qid,
+                                  "to": _mask(to_phone)})
+        return {"ok": True, "question_id": qid, "options": options + ["OTHER"]}
+
+    # ---- the reply ----
+    def _confirm_msg(self, to_phone, q, choice):
+        token = crypto.get_api_key(self.root, "whatsapp_token")
+        body = ("Confirm: post %s (%s) as %s? Reply YES to confirm."
+                % (q["bank_id"][:8], q.get("amount_hint", "material amount"),
+                   choice.replace("_", " ").title()))
+        self.transport("%s/%s/messages" % (GRAPH, self.phone_number_id),
+                       {"messaging_product": "whatsapp", "to": to_phone,
+                        "type": "text", "text": {"body": body}}, token)
+
+    def _resolve(self, pepper, q, choice, actor):
+        pepper.events_log.append({"event": "HUMAN_SUSPENSE_ANSWER",
+                                  "bank_id": q["bank_id"], "channel": "whatsapp",
+                                  "answer": choice, "actor": "user:" + _mask(actor),
+                                  "question": q["question_id"],
+                                  "evidence_tier": "HUMAN_CONFIRMED"})
+        try:
+            pepper.resolve_suspense(q["bank_id"], choice)
+        except (KeyError, ValueError) as e:
+            q["status"] = "failed:" + type(e).__name__
+            self._save_q(q)
+            return {"ok": False, "error": str(e)[:80]}
+        q["status"] = "resolved"
+        q["answer"] = choice
+        self._save_q(q)
+        return {"ok": True, "action": "resolved", "bank_id": q["bank_id"],
+                "as": choice}
+
+    def handle_reply(self, pepper, msg):
+        """One inbound message (already signature-verified): {id, from, list_reply_id
+        | text}. Every rule from the safety list is enforced HERE."""
+        mid = msg.get("id")
+        if mid in self._seen_msgs:
+            return {"ok": True, "action": "duplicate_ignored"}
+        self._seen_msgs.add(mid)
+        sender = str(msg.get("from", ""))
+        reply_id, text = msg.get("list_reply_id"), (msg.get("text") or "").strip()
+
+        if reply_id and "|" in reply_id:
+            qid, choice = reply_id.split("|", 1)
+            q = self.questions.get(qid)
+            if not q:
+                return {"ok": False, "error": "unknown_question"}
+            if sender[-9:] != q["recipient"][-9:]:
+                return {"ok": False, "error": "wrong_sender"}
+            if q["status"] not in ("sent",):
+                return {"ok": False, "error": "question_" + q["status"]}
+            if time.time() > q["expires_at"]:
+                q["status"] = "expired"
+                self._save_q(q)
+                return {"ok": False, "error": "expired"}
+            if choice == "OTHER":
+                q["status"] = "needs_detail"
+                self._save_q(q)
+                return {"ok": True, "action": "awaiting_free_text",
+                        "note": "free text will be RECORDED, never posted"}
+            if choice not in q["options"]:
+                return {"ok": False, "error": "choice_not_offered"}   # whitelist only
+            if q["material"]:
+                q["status"] = "pending_confirm"
+                q["pending_choice"] = choice
+                self._save_q(q)
+                self._confirm_msg(sender, q, choice)
+                return {"ok": True, "action": "confirmation_requested"}
+            return self._resolve(pepper, q, choice, sender)
+
+        if text:                                       # free text: evidence, never action
+            open_qs = [q for q in self.questions.values()
+                       if q["recipient"][-9:] == sender[-9:]
+                       and q["status"] in ("sent", "needs_detail", "pending_confirm")]
+            if not open_qs:
+                return {"ok": True, "action": "no_open_question"}
+            q = sorted(open_qs, key=lambda x: x["created"])[-1]
+            if q["status"] == "pending_confirm":
+                if text.upper() == "YES":
+                    return self._resolve(pepper, q, q["pending_choice"], sender)
+                q["status"] = "sent"                   # anything else cancels the confirm
+                q.pop("pending_choice", None)
+                self._save_q(q)
+                return {"ok": True, "action": "confirmation_cancelled"}
+            q["notes"].append(text[:200])
+            self._save_q(q)
+            pepper.events_log.append({"event": "HUMAN_SUSPENSE_NOTE",
+                                      "bank_id": q["bank_id"], "channel": "whatsapp",
+                                      "note": text[:200], "actor": "user:" + _mask(sender)})
+            return {"ok": True, "action": "note_recorded",
+                    "note": "recorded as evidence; nothing posted"}
+        return {"ok": True, "action": "ignored"}
+
+    def handle_webhook(self, pepper, payload):
+        """Meta webhook body -> route every message through handle_reply."""
+        try:
+            ev = json.loads(payload if isinstance(payload, str)
+                            else payload.decode("utf-8"))
+        except Exception:
+            return {"ok": False, "error": "bad_payload"}
+        results = []
+        for entry in ev.get("entry", []):
+            for ch in entry.get("changes", []):
+                for m in (ch.get("value", {}).get("messages") or []):
+                    msg = {"id": m.get("id"), "from": m.get("from")}
+                    inter = m.get("interactive") or {}
+                    if inter.get("type") == "list_reply":
+                        msg["list_reply_id"] = inter["list_reply"].get("id")
+                    elif inter.get("type") == "button_reply":
+                        msg["list_reply_id"] = inter["button_reply"].get("id")
+                    elif m.get("type") == "text":
+                        msg["text"] = (m.get("text") or {}).get("body", "")
+                    results.append(self.handle_reply(pepper, msg))
+        return {"ok": True, "handled": len(results), "results": results}
