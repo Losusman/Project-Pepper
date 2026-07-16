@@ -14,7 +14,9 @@
     py backend/pepper/main.py register [out.csv]                per-transaction register (chains)
     py backend/pepper/main.py reconcile <statement>             balance PROOF + gap explanation
     py backend/pepper/main.py reverse <ref> [reason]            mirror-entry correction (no deletes)
-    py backend/pepper/main.py stripe-sync                       itemize processor batches (IFRS 15)
+    py backend/pepper/main.py stripe-sync [tenant]              itemize processor batches (IFRS 15)
+    py backend/pepper/main.py serve [port]                      OAuth + webhook surface (behind TLS)
+    py backend/pepper/main.py stripe-disconnect [tenant]        deauthorize a connection
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
     py backend/pepper/main.py mesh-confirm <ckey>               human-confirm -> PROVEN + locked
@@ -150,9 +152,36 @@ def main(argv):
             print("  event-registry lint:  %s" % w)
     elif cmd == "contracts":
         print(json.dumps(p.capture_contracts(args[0]), indent=1))
+    elif cmd == "serve":
+        from backend.pepper.processors.stripe_oauth import OAuthConnector
+        from backend.pepper.web import oauth_server
+        if not (p.cfg.stripe_client_id and p.cfg.base_url):
+            print("set base_url and stripe_client_id in pepper.config.json first")
+            return 1
+        conn = OAuthConnector(ROOT, client_id=p.cfg.stripe_client_id,
+                              base_url=p.cfg.base_url, secret=p.secret)
+        oauth_server.serve(conn, lambda: Pepper(ROOT),
+                           int(args[0]) if args else 8788)
+    elif cmd == "stripe-disconnect":
+        from backend.pepper.processors.stripe_oauth import OAuthConnector
+        conn = OAuthConnector(ROOT, client_id=p.cfg.stripe_client_id,
+                              base_url=p.cfg.base_url or "https://localhost",
+                              secret=p.secret)
+        print(json.dumps(conn.disconnect(args[0] if args else "default")))
     elif cmd == "stripe-sync":
         from backend.pepper.governance import crypto
         from backend.pepper.processors import stripe_client as sc, stripe_sync as ss
+        from backend.pepper.processors.stripe_oauth import OAuthConnector
+        conn = OAuthConnector(ROOT, client_id=p.cfg.stripe_client_id or "ca_none",
+                              base_url=p.cfg.base_url or "https://localhost",
+                              secret=p.secret)
+        oauth_client = conn.client_for(args[0] if args else "default")
+        if oauth_client is not None:                    # OAuth connection wins
+            r = ss.sync(p, oauth_client)
+            conn.mark_synced(args[0] if args else "default")
+            for k, v in r.items():
+                print("  %-22s %s" % (k, v))
+            return 0
         key = crypto.get_api_key(ROOT, "stripe")
         if not key:
             print("no Stripe key — create a RESTRICTED READ-ONLY key (rk_...) in the "

@@ -19,7 +19,9 @@ import os
 _SECRET_FILE = ".pepper.secret"
 _KEYS_FILE = ".pepper.keys"
 _KEY_SOURCES = {"deepseek": "API Key.txt", "openai": "Open AI Key.txt",
-                "stripe": "Stripe Key.txt"}   # a RESTRICTED read-only key (rk_...)
+                "stripe": "Stripe Key.txt",             # RESTRICTED read-only key (rk_...)
+                "stripe_platform": "Stripe Platform Secret.txt",   # Connect OAuth exchange
+                "stripe_webhook": "Stripe Webhook Secret.txt"}     # whsec_... signature key
 
 
 def dpapi_available():
@@ -118,3 +120,41 @@ def secure_keys(root):
     with open(os.path.join(root, _KEYS_FILE), "w", encoding="utf-8") as fh:
         json.dump(store, fh, indent=1)
     return imported
+
+
+# ---- portable sealing (OAuth tokens at rest; works on the deployed Linux box) ----
+# DPAPI is Windows-only, so sealed records use sound stdlib primitives instead:
+# encrypt-then-MAC with an HMAC-SHA256 counter keystream and a fresh 16-byte nonce
+# per record. Key = the Pepper root secret (env PEPPER_HMAC_KEY in production).
+import hashlib as _hl
+import hmac as _hmac
+import secrets as _secrets
+
+
+def _keystream(secret, nonce, n):
+    out = b""
+    counter = 0
+    while len(out) < n:
+        out += _hmac.new(secret, b"seal|" + nonce + counter.to_bytes(8, "big"),
+                         _hl.sha256).digest()
+        counter += 1
+    return out[:n]
+
+
+def seal(text, secret):
+    """text (str) -> base64 token: nonce || ciphertext || tag. Never logs plaintext."""
+    data = text.encode("utf-8")
+    nonce = _secrets.token_bytes(16)
+    ct = bytes(a ^ b for a, b in zip(data, _keystream(secret, nonce, len(data))))
+    tag = _hmac.new(secret, b"tag|" + nonce + ct, _hl.sha256).digest()
+    return base64.b64encode(nonce + ct + tag).decode()
+
+
+def unseal(token, secret):
+    """Verify the tag (constant-time) then decrypt. Raises ValueError on tamper."""
+    raw = base64.b64decode(token)
+    nonce, ct, tag = raw[:16], raw[16:-32], raw[-32:]
+    want = _hmac.new(secret, b"tag|" + nonce + ct, _hl.sha256).digest()
+    if not _hmac.compare_digest(want, tag):
+        raise ValueError("sealed token failed integrity check")
+    return bytes(a ^ b for a, b in zip(ct, _keystream(secret, nonce, len(ct)))).decode("utf-8")

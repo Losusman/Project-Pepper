@@ -52,3 +52,7 @@ frontview.html
 
 # generated test reports (rebuild with the runner scripts)
 output/
+
+# OAuth connections & states (sealed tokens — never commit)
+books/stripe_connections.jsonl
+books/oauth_states.json

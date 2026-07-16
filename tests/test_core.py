@@ -1106,6 +1106,74 @@ def t_stripe_batch_itemization():
         "July close: X earns 50 (1 of 12), Y earns 50 — per-customer recognition"
 
 
+def t_stripe_oauth_connector():
+    """Pepper's half of Connect OAuth: single-use CSRF states, sealed tokens (never
+    plaintext on disk), user-denial handled, deauthorization webhook revokes, and the
+    whole surface refuses to leak secret material."""
+    import shutil
+    from backend.pepper.processors.stripe_oauth import OAuthConnector
+    from backend.pepper.ingestion.webhooks import verify_stripe_signature
+    import hashlib as hl
+    import hmac as hm
+    import time as tm
+    root = tempfile.mkdtemp()
+    secret = b"t" * 32
+    calls = []
+
+    def transport(url, form, bearer=None):
+        calls.append((url, dict(form)))
+        if "deauthorize" in url:
+            return {"stripe_user_id": form["stripe_user_id"]}
+        assert form["grant_type"] == "authorization_code"
+        assert form["client_secret"] == "sk_platform_secret"
+        return {"stripe_user_id": "acct_42", "livemode": False,
+                "access_token": "sk_oauth_token_ABC", "refresh_token": "rt_XYZ"}
+
+    _write(os.path.join(root, "Stripe Platform Secret.txt"), "sk_platform_secret")
+    _write(os.path.join(root, "Stripe Webhook Secret.txt"), "whsec_shhh")
+    conn = OAuthConnector(root, client_id="ca_pepper", base_url="https://app.pepper.uk",
+                          secret=secret, transport=transport)
+    url = conn.authorize_url("tenant-1")
+    assert "client_id=ca_pepper" in url and "state=" in url \
+        and "redirect_uri=https%3A%2F%2Fapp.pepper.uk%2Fintegrations%2Fstripe%2Fcallback" in url
+    state = dict(p.split("=", 1) for p in url.split("?", 1)[1].split("&"))["state"]
+    assert not conn.handle_callback({"code": "c", "state": "forged"})["ok"], \
+        "a forged state must be rejected (CSRF)"
+    denied = conn.handle_callback({"state": conn.mint_state("tenant-1"),
+                                   "error": "access_denied"})
+    assert not denied["ok"] and denied["error"] == "access_denied"
+    r = conn.handle_callback({"code": "auth_code_1", "state": state})
+    assert r["ok"] and r["stripe_account_id"] == "acct_42" and "token" not in json.dumps(r)
+    assert not conn.handle_callback({"code": "auth_code_1", "state": state})["ok"], \
+        "a state is SINGLE-USE — replay must fail"
+    disk = open(os.path.join(root, "books", "stripe_connections.jsonl"),
+                encoding="utf-8").read()
+    assert "sk_oauth_token_ABC" not in disk and "rt_XYZ" not in disk, \
+        "tokens are SEALED at rest — plaintext never touches disk"
+    client = conn.client_for("tenant-1")
+    assert client is not None and client._key == "sk_oauth_token_ABC", \
+        "the unsealed token drives the read-only client"
+    conn2 = OAuthConnector(root, client_id="ca_pepper", base_url="https://app.pepper.uk",
+                           secret=secret, transport=transport)
+    assert conn2.connections["tenant-1"]["status"] == "connected", "connection persists"
+    payload = json.dumps({"type": "account.application.deauthorized",
+                          "account": "acct_42"})
+    ts = str(int(tm.time()))
+    sig = "t=%s,v1=%s" % (ts, hm.new(b"whsec_shhh", ("%s.%s" % (ts, payload)).encode(),
+                                     hl.sha256).hexdigest())
+    assert not conn2.handle_webhook(payload, "t=%s,v1=deadbeef" % ts)["ok"], \
+        "a bad signature is refused"
+    r = conn2.handle_webhook(payload, sig)
+    assert r["ok"] and r["action"] == "revoked" and r["tenant"] == "tenant-1"
+    assert conn2.connections["tenant-1"]["status"] == "revoked"
+    assert conn2.client_for("tenant-1") is None, "a revoked connection serves nothing"
+    payload2 = json.dumps({"type": "payout.paid", "data": {}})
+    sig2 = "t=%s,v1=%s" % (ts, hm.new(b"whsec_shhh", ("%s.%s" % (ts, payload2)).encode(),
+                                      hl.sha256).hexdigest())
+    assert conn2.handle_webhook(payload2, sig2)["action"] == "sync"
+    shutil.rmtree(root, ignore_errors=True)
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1120,7 +1188,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_obligation_engine, t_ias16_context_gate, t_mesh_evidence_ladder,
          t_bank_protocol_router, t_bookkeeping_rulebook, t_reversal_and_deferred_revenue,
          t_ifrs15_five_step_engine, t_stripe_batch_itemization,
-         t_mesh_quarantine_tombstones]
+         t_stripe_oauth_connector, t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0
