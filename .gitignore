@@ -59,3 +59,9 @@ books/oauth_states.json
 books/email_addresses.json
 books/email_raw.jsonl
 books/email_drafts.jsonl
+
+# exported root key (delete after storing in password manager)
+.pepper.secret.hex
+# real bank exports / client data live in data/ (already ignored)
+/*.xlsx
+Sample dataset*.txt

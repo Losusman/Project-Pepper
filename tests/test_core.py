@@ -1316,6 +1316,37 @@ def t_email_in_spine():
                                     secret), "bad inbound signature fails CLOSED"
 
 
+def t_key_fails_closed_on_foreign_runtime():
+    """A DPAPI blob this runtime cannot open must FAIL CLOSED with the recovery
+    path — never pass through as if it were the key (a silent wrong key would make
+    intact chains look broken). PEPPER_HMAC_KEY always wins."""
+    root = tempfile.mkdtemp()
+    with open(os.path.join(root, ".pepper.secret"), "wb") as fh:
+        fh.write(bytes.fromhex("01000000d08c9ddf") + b"\x00" * 40)   # foreign DPAPI blob
+    saved = os.environ.pop("PEPPER_HMAC_KEY", None)
+    try:
+        try:
+            crypto.load_secret_strict(root)
+            assert False, "foreign blob must not decrypt/pass through"
+        except crypto.KeyUnavailableError as e:
+            assert "key-export" in str(e), "the error carries the remedy"
+        os.environ["PEPPER_HMAC_KEY"] = "ab" * 32
+        assert crypto.load_secret_strict(root) == bytes.fromhex("ab" * 32), \
+            "the env key is the portable recovery path"
+    finally:
+        if saved is not None:
+            os.environ["PEPPER_HMAC_KEY"] = saved
+        else:
+            os.environ.pop("PEPPER_HMAC_KEY", None)
+    root2 = tempfile.mkdtemp()
+    os.environ["PEPPER_HMAC_KEY"] = saved or ("cd" * 32)
+    out = crypto.export_secret(root2)
+    hexed = open(out, encoding="utf-8").read().strip()
+    assert bytes.fromhex(hexed) == crypto.load_secret_strict(root2), \
+        "export writes the exact key as hex (to a gitignored file, never printed)"
+    os.remove(out)
+
+
 def t_corroboration_triangle():
     """Three witnesses, one truth: a material email draft auto-captures when the
     processor confirms the same sale; the bank settling the receivable makes it
@@ -1392,7 +1423,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_bank_protocol_router, t_bookkeeping_rulebook, t_reversal_and_deferred_revenue,
          t_ifrs15_five_step_engine, t_stripe_batch_itemization,
          t_stripe_oauth_connector, t_paypal_processor_driver, t_email_in_spine,
-         t_corroboration_triangle, t_mesh_quarantine_tombstones]
+         t_corroboration_triangle, t_key_fails_closed_on_foreign_runtime,
+         t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

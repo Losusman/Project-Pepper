@@ -26,6 +26,8 @@
     py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
     py backend/pepper/main.py mesh-confirm <ckey>               human-confirm -> PROVEN + locked
     py backend/pepper/main.py secure-keys                       encrypt API keys (DPAPI store)
+    py backend/pepper/main.py key-export [file]                 root key -> hex file (move runtimes)
+    py backend/pepper/main.py key-import <hexfile>              re-protect key on this machine
 
 State persists under the_mind/ and books/ — every run continues the same books.
 The journal + decision log are HMAC hash chains; close SEALS the books and anchors the
@@ -127,7 +129,22 @@ def main(argv):
         print(__doc__)
         return 0
     cmd, args = argv[0], argv[1:]
-    p = Pepper(ROOT)
+    from backend.pepper.governance import crypto as _crypto
+    if cmd == "key-export":
+        out = _crypto.export_secret(ROOT, args[0] if args else None)
+        print("root key written to %s (hex, gitignored)." % out)
+        print("Store it in your password manager, set PEPPER_HMAC_KEY on other "
+              "runtimes,\nthen DELETE the file. It was not printed and will not be.")
+        return 0
+    if cmd == "key-import":
+        n = _crypto.import_secret(ROOT, args[0])
+        print("root key (%d bytes) re-protected for THIS machine -> .pepper.secret" % n)
+        return 0
+    try:
+        p = Pepper(ROOT)
+    except _crypto.KeyUnavailableError as e:
+        print("BLOCKED: %s" % e)
+        return 2
     if cmd == "invoices":
         print(json.dumps(p.capture_invoices(args[0]), indent=1))
     elif cmd == "ingest":

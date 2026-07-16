@@ -71,19 +71,10 @@ def secret_mode(root):
 
 
 def get_secret(root):
-    """The HMAC root key protecting every chain. Never printed, never committed."""
-    env = os.environ.get("PEPPER_HMAC_KEY")
-    if env:
-        return bytes.fromhex(env) if all(c in "0123456789abcdefABCDEF" for c in env) \
-            else env.encode()
-    path = os.path.join(root, _SECRET_FILE)
-    if os.path.exists(path):
-        with open(path, "rb") as fh:
-            return decrypt(fh.read())
-    key = os.urandom(32)
-    with open(path, "wb") as fh:
-        fh.write(encrypt(key))
-    return key
+    """The HMAC root key protecting every chain. Never printed, never committed.
+    FAIL-CLOSED: a foreign runtime that cannot decrypt the DPAPI blob gets a
+    KeyUnavailableError with the recovery path — never a silent wrong key."""
+    return load_secret_strict(root)
 
 
 def _load_store(root):
@@ -161,3 +152,63 @@ def unseal(token, secret):
     if not _hmac.compare_digest(want, tag):
         raise ValueError("sealed token failed integrity check")
     return bytes(a ^ b for a, b in zip(ct, _keystream(secret, nonce, len(ct)))).decode("utf-8")
+
+
+class KeyUnavailableError(RuntimeError):
+    """The root secret exists but THIS runtime cannot decrypt it (DPAPI is bound to
+    the original Windows account). Carries the remedy, not just the failure."""
+
+
+_DPAPI_MAGIC = bytes.fromhex("01000000d08c9ddf")
+
+
+def load_secret_strict(root):
+    """get_secret with FAIL-CLOSED semantics for foreign runtimes. Order:
+    PEPPER_HMAC_KEY env -> decrypt .pepper.secret -> create new. A DPAPI blob this
+    machine/user cannot open raises KeyUnavailableError with the recovery path —
+    it is NEVER passed through as if it were the key (silent wrong-key would make
+    intact chains look broken)."""
+    env = os.environ.get("PEPPER_HMAC_KEY")
+    if env:
+        return bytes.fromhex(env) if all(c in "0123456789abcdefABCDEF" for c in env) \
+            else env.encode()
+    path = os.path.join(root, _SECRET_FILE)
+    remedy = ("this runtime cannot decrypt .pepper.secret (DPAPI is bound to the "
+              "original Windows account).\nRecovery: on the ORIGINAL machine run "
+              "`py backend/pepper/main.py key-export`, store the hex in your "
+              "password manager,\nthen here set PEPPER_HMAC_KEY=<hex> (or run "
+              "key-import <file>).")
+    if os.path.exists(path):
+        with open(path, "rb") as fh:
+            blob = fh.read()
+        if blob.startswith(_DPAPI_MAGIC) and not dpapi_available():
+            raise KeyUnavailableError(remedy)
+        try:
+            return decrypt(blob)
+        except OSError:
+            raise KeyUnavailableError(remedy)
+    key = os.urandom(32)
+    with open(path, "wb") as fh:
+        fh.write(encrypt(key))
+    return key
+
+
+def export_secret(root, out_path=None):
+    """Write the root key as hex to a file (NEVER printed, never logged). Store it
+    in a password manager, set it as PEPPER_HMAC_KEY on other runtimes, then DELETE
+    the file. The file is gitignored either way."""
+    key = load_secret_strict(root)
+    out_path = out_path or os.path.join(root, ".pepper.secret.hex")
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(key.hex())
+    return out_path
+
+
+def import_secret(root, hex_path):
+    """Recreate .pepper.secret on THIS machine from an exported hex file — the blob
+    is re-protected with THIS runtime's DPAPI (or plain-file mode off Windows)."""
+    with open(hex_path, encoding="utf-8") as fh:
+        key = bytes.fromhex(fh.read().strip())
+    with open(os.path.join(root, _SECRET_FILE), "wb") as fh:
+        fh.write(encrypt(key))
+    return len(key)

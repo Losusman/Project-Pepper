@@ -34,7 +34,9 @@ os.environ.setdefault("PEPPER_HMAC_KEY", "live-test-3-sandbox-key")
 LIVE = "--live" in sys.argv
 REPORT_ONLY = "--report-only" in sys.argv      # rebuild the report from the sandbox's
 SANDBOX = os.path.join(ROOT, "output", "live_test3_root")   # DURABLE chains, no ingest
-DATASET = os.path.join(ROOT, "openbanktransaction.xlsx")   # test 2's dataset, now xlsx +
+DATASET = next((c for c in (os.path.join(ROOT, "data", "openbanktransaction.xlsx"),
+                            os.path.join(ROOT, "openbanktransaction.xlsx"))
+                if os.path.exists(c)), os.path.join(ROOT, "data", "openbanktransaction.xlsx"))   # test 2's dataset, now xlsx +
                                                            # Location Country, 8.3k rows
 
 if not REPORT_ONLY:
