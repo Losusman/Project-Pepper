@@ -16,6 +16,9 @@
     py backend/pepper/main.py reverse <ref> [reason]            mirror-entry correction (no deletes)
     py backend/pepper/main.py stripe-sync [tenant]              itemize processor batches (IFRS 15)
     py backend/pepper/main.py paypal-sync [start] [end]         itemize PayPal (own clearing)
+    py backend/pepper/main.py email-mint [tenant]               unique invoice-in address
+    py backend/pepper/main.py email-in <msg.json>               feed one email (test/manual)
+    py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
     py backend/pepper/main.py serve [port]                      OAuth + webhook surface (behind TLS)
     py backend/pepper/main.py stripe-disconnect [tenant]        deauthorize a connection
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
@@ -169,6 +172,23 @@ def main(argv):
                               base_url=p.cfg.base_url or "https://localhost",
                               secret=p.secret)
         print(json.dumps(conn.disconnect(args[0] if args else "default")))
+    elif cmd == "email-mint":
+        from backend.pepper.ingestion.email_in import AddressRegistry
+        reg = AddressRegistry(os.path.join(ROOT, "books", "email_addresses.json"),
+                              p.cfg.inbound_email_domain or "in.invalid")
+        addr = reg.mint(args[0] if args else "default")
+        print("unique invoice address minted: %s" % addr)
+        print("BCC it on outbound invoices; forward supplier invoices to it")
+    elif cmd == "email-in":
+        from backend.pepper.ingestion import email_in
+        with open(args[0], encoding="utf-8") as fh:
+            msg = json.load(fh)
+        print(json.dumps(email_in.handle_email(p, msg), indent=1, default=str))
+    elif cmd == "email-confirm":
+        from backend.pepper.ingestion import email_in
+        overrides = dict(kv.split("=", 1) for kv in args[1:])
+        print(json.dumps(email_in.confirm_draft(p, args[0], overrides),
+                         indent=1, default=str))
     elif cmd == "paypal-sync":
         from backend.pepper.governance import crypto
         from backend.pepper.processors import base as pbase

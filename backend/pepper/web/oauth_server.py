@@ -82,20 +82,44 @@ def make_handler(connector, pepper_factory):
                 self._send(404, "not found")
 
         def do_POST(self):
-            if self.path != "/webhooks/stripe":
-                self._send(404, "not found")
-                return
             length = int(self.headers.get("Content-Length", 0) or 0)
             payload = self.rfile.read(min(length, 1_000_000))
-            r = connector.handle_webhook(payload, self.headers.get("Stripe-Signature", ""))
-            if not r.get("ok"):
-                self._send(400, json.dumps(r), "application/json")
-                return
-            if r.get("action") == "sync":
-                for tenant, rec in connector.connections.items():
-                    if rec.get("status") == "connected":
-                        _run_sync(pepper_factory, connector, tenant)
-            self._send(200, json.dumps({"received": True}), "application/json")
+            if self.path == "/webhooks/stripe":
+                r = connector.handle_webhook(payload, self.headers.get("Stripe-Signature", ""))
+                if not r.get("ok"):
+                    self._send(400, json.dumps(r), "application/json")
+                    return
+                if r.get("action") == "sync":
+                    for tenant, rec in connector.connections.items():
+                        if rec.get("status") == "connected":
+                            _run_sync(pepper_factory, connector, tenant)
+                self._send(200, json.dumps({"received": True}), "application/json")
+            elif self.path == "/webhooks/email":
+                from ..ingestion import email_in
+                from ..governance import crypto
+                p = pepper_factory()
+                whsec = crypto.get_api_key(p.root, "email_webhook")
+                if not email_in.verify_svix(payload, dict(self.headers), whsec or ""):
+                    self._send(400, json.dumps({"error": "bad_signature"}),
+                               "application/json")     # fail CLOSED, always
+                    return
+                try:
+                    ev = json.loads(payload.decode("utf-8"))
+                    d = ev.get("data", ev)
+                    to = d.get("to")
+                    msg = {"message_id": d.get("message_id") or d.get("email_id")
+                           or ev.get("id"),
+                           "to": (to[0] if isinstance(to, list) else to) or "",
+                           "sender": d.get("from") or "",
+                           "subject": d.get("subject") or "",
+                           "text": d.get("text") or d.get("plain") or ""}
+                    with _LOCK:
+                        r = email_in.handle_email(p, msg)
+                except Exception as e:
+                    r = {"ok": False, "error": type(e).__name__}
+                self._send(200 if r.get("ok") else 400, json.dumps(r), "application/json")
+            else:
+                self._send(404, "not found")
     return Handler
 
 

@@ -56,3 +56,6 @@ output/
 # OAuth connections & states (sealed tokens — never commit)
 books/stripe_connections.jsonl
 books/oauth_states.json
+books/email_addresses.json
+books/email_raw.jsonl
+books/email_drafts.jsonl

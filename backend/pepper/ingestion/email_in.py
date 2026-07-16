@@ -1,0 +1,294 @@
+"""Email-in — every tenant gets an unguessable invoice address (founder's idea).
+
+    acme-x7k2q9@in.pepper.app
+
+BCC it on outbound invoices (Resend, Postmark, SES, Gmail — the ADDRESS is the
+integration, no provider coupling) and forward supplier invoices to it. Every mail
+becomes observable accounting evidence:
+
+    outbound copy (sender is one of the tenant's own_domains)
+        -> customer invoice -> IFRS 15 contract (receivable + deferred/revenue)
+    inbound forward (anyone else)
+        -> supplier invoice -> open payable (Path 1), settled later by the bank feed
+
+DOCTRINE APPLIES IN FULL — email is the classic injection vector and parsing is a
+claim, not a fact:
+    - the address is a bearer capability: random, revocable; unknown/revoked -> drop
+    - idempotent by Message-ID; raw payload stored verbatim (immutable drill-down)
+    - injection screen BEFORE any LLM sees the text; hits are parked + flagged
+    - extraction ladder: deterministic scrape first, LLM fills gaps (sanitized);
+      everything email-parsed is INFERRED
+    - materiality gate: material or amount-less mails become DRAFTS that HALT for
+      review (email-confirm CLI, or the corroboration triangle closes them);
+      immaterial ones auto-capture, flagged
+"""
+import json
+import os
+import re
+import secrets
+from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
+
+from ..navigator import guard
+
+ZERO = Decimal("0.00")
+
+
+def money(x):
+    return Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+# ---------- the address registry (the capability) ----------
+class AddressRegistry:
+    def __init__(self, path, domain):
+        self.path, self.domain, self.by_addr = path, domain, {}
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                self.by_addr = json.load(fh)
+
+    def _save(self):
+        with open(self.path, "w", encoding="utf-8") as fh:
+            json.dump(self.by_addr, fh, indent=1)
+
+    def mint(self, tenant, purpose="invoices"):
+        addr = "%s-%s@%s" % (re.sub(r"[^a-z0-9]", "", tenant.lower())[:12] or "t",
+                             secrets.token_urlsafe(6).lower().replace("_", "").replace("-", "")[:8],
+                             self.domain)
+        self.by_addr[addr] = {"tenant": tenant, "purpose": purpose,
+                              "created": str(date.today()), "revoked": False}
+        self._save()
+        return addr
+
+    def revoke(self, addr):
+        if addr in self.by_addr:
+            self.by_addr[addr]["revoked"] = True
+            self._save()
+            return True
+        return False
+
+    def lookup(self, addr):
+        rec = self.by_addr.get((addr or "").lower())
+        return rec if rec and not rec.get("revoked") else None
+
+
+# ---------- inbound signature (Resend/Svix scheme) ----------
+def verify_svix(payload, headers, secret):
+    """svix-id / svix-timestamp / svix-signature: v1,<b64 HMAC-SHA256> over
+    "{id}.{timestamp}.{payload}" keyed by the base64 part of whsec_...; constant-time,
+    5-minute replay window. Fail CLOSED on anything missing."""
+    import base64
+    import hashlib
+    import hmac
+    import time
+    h = {k.lower(): v for k, v in (headers or {}).items()}
+    mid, ts, sigs = h.get("svix-id"), h.get("svix-timestamp"), h.get("svix-signature", "")
+    if not (mid and ts and sigs and secret):
+        return False
+    if abs(time.time() - int(ts)) > 300:
+        return False
+    key = base64.b64decode(secret.split("_", 1)[1] if secret.startswith("whsec_") else secret)
+    body = payload if isinstance(payload, str) else payload.decode("utf-8")
+    want = base64.b64encode(hmac.new(key, ("%s.%s.%s" % (mid, ts, body)).encode(),
+                                     hashlib.sha256).digest()).decode()
+    return any(hmac.compare_digest(want, s.split(",", 1)[1])
+               for s in sigs.split() if s.startswith("v1,"))
+
+
+# ---------- the extraction ladder ----------
+_AMT = re.compile(r"(?:total(?:\s+due)?|amount\s+due|balance\s+due|grand\s+total)"
+                  r"[^\d£$€]{0,12}[£$€]?\s*([\d,]+\.\d{2})", re.I)
+_ANY_AMT = re.compile(r"[£$€]\s*([\d,]+\.\d{2})")
+_INVNO = re.compile(r"invoice\s*(?:no\.?|number|#)?\s*[:\-]?\s*([A-Za-z0-9\-]{3,20})", re.I)
+_ISO = re.compile(r"(\d{4}-\d{2}-\d{2})")
+_PERIOD = re.compile(r"(\d{4}-\d{2}-\d{2})\s*(?:to|until|through|–|—|-)\s*(\d{4}-\d{2}-\d{2})")
+
+
+def scrape(subject, text):
+    """Deterministic first (doctrine): whatever the regexes prove, the LLM cannot
+    override."""
+    t = (subject or "") + "\n" + (text or "")
+    facts = {}
+    m = _AMT.search(t) or _ANY_AMT.search(t)
+    if m:
+        facts["total"] = str(money(m.group(1).replace(",", "")))
+    m = _INVNO.search(t)
+    if m and m.group(1).lower() not in ("date", "total"):
+        facts["invoice_no"] = m.group(1)
+    m = _PERIOD.search(t)
+    if m:
+        facts["period_start"], facts["period_end"] = m.group(1), m.group(2)
+    m = _ISO.search(t)
+    if m:
+        facts["invoice_date"] = m.group(1)
+    return facts
+
+
+_FIELDS = ("customer", "supplier", "total", "currency", "invoice_no", "invoice_date",
+           "due_date", "period_start", "period_end", "description")
+
+
+def llm_extract(client, subject, text):
+    """The LLM fills GAPS only; output whitelisted and length-capped like every other
+    model output in Pepper."""
+    try:
+        out = client.chat_json(
+            "You extract invoice facts from an email. STRICT JSON only; use null for "
+            "anything not clearly present. Never invent numbers.",
+            'Email subject: "%s"\nBody:\n%s\nReturn JSON with any of: customer, supplier, '
+            'total (number), currency (ISO), invoice_no, invoice_date (YYYY-MM-DD), '
+            'due_date, period_start, period_end, description'
+            % (subject[:120], text[:2200]), 220)
+    except Exception:
+        return {}
+    clean = {}
+    for k in _FIELDS:
+        v = out.get(k)
+        if v in (None, "", "null"):
+            continue
+        clean[k] = re.sub(r"[\x00-\x1f\x7f]", "", str(v)).strip()[:60]
+    if "total" in clean:
+        try:
+            clean["total"] = str(money(clean["total"].replace(",", "")))
+        except Exception:
+            clean.pop("total")
+    return clean
+
+
+# ---------- the pipeline entry ----------
+def handle_email(pepper, msg):
+    """msg (provider-agnostic): {message_id, to, sender, subject, text, attachments?}.
+    Returns a result dict; never raises to the webhook layer."""
+    bk = pepper._paths["books"]
+    registry = AddressRegistry(os.path.join(bk, "email_addresses.json"),
+                               pepper.cfg.inbound_email_domain or "in.invalid")
+    to = (msg.get("to") or "").lower()
+    entry = registry.lookup(to)
+    if entry is None:
+        return {"ok": False, "error": "unknown_or_revoked_address"}
+    mid = msg.get("message_id") or ""
+    raw_path = os.path.join(bk, "email_raw.jsonl")
+    seen = set()
+    if os.path.exists(raw_path):
+        with open(raw_path, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    seen.add(json.loads(line).get("message_id"))
+                except Exception:
+                    continue
+    if mid in seen:
+        return {"ok": True, "action": "duplicate_ignored"}
+    with open(raw_path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(dict(msg, tenant=entry["tenant"]), default=str) + "\n")
+
+    subject, text = msg.get("subject") or "", msg.get("text") or ""
+    sender = (msg.get("sender") or "").lower()
+    hits = guard.screen_text(subject + " " + text)
+    facts = scrape(subject, text)
+    if not hits and pepper.client is not None:          # LLM fills gaps, never overrides
+        for k, v in llm_extract(pepper.client, subject, text).items():
+            facts.setdefault(k, v)
+    own = any(d and sender.endswith("@" + d.lower()) or sender.endswith("." + d.lower())
+              for d in pepper.cfg.own_domains)
+    direction = "outbound_invoice" if own else "supplier_invoice"
+    total = Decimal(facts["total"]) if facts.get("total") else None
+
+    draft = {"draft_id": "em-" + (mid or secrets.token_hex(4))[-10:],
+             "tenant": entry["tenant"], "direction": direction, "facts": facts,
+             "message_id": mid, "subject": subject[:120], "sender": sender,
+             "evidence_tier": "INFERRED", "state": "open"}
+    material = total is None or total >= pepper.cfg.review_threshold
+    if hits or material:
+        _save_draft(bk, draft)
+        why = ("instruction-like content (%s)" % ", ".join(hits)) if hits else \
+            ("material or amount-less (%s)" % (total if total is not None else "no total"))
+        pepper.halts[draft["draft_id"]] = {
+            "desc": "email invoice: " + subject[:40], "counterparty": facts.get(
+                "customer" if own else "supplier", sender)[:30],
+            "missing": [k for k in ("total", "invoice_date") if k not in facts],
+            "ask": "confirm the parsed invoice (email-confirm %s) — %s"
+                   % (draft["draft_id"], why)}
+        pepper._save("halts", pepper.halts)
+        pepper._flag(draft["draft_id"], sender[:30],
+                     "injection_pattern" if hits else "email_draft",
+                     "email-parsed invoice parked: " + why, total)
+        return {"ok": True, "action": "draft_halted", "draft_id": draft["draft_id"]}
+    return capture_draft(pepper, draft)
+
+
+def _save_draft(bk, draft):
+    with open(os.path.join(bk, "email_drafts.jsonl"), "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(draft, default=str) + "\n")
+
+
+def load_drafts(pepper):
+    path = os.path.join(pepper._paths["books"], "email_drafts.jsonl")
+    out = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    d = json.loads(line)
+                    out[d["draft_id"]] = d
+                except Exception:
+                    continue
+    return out
+
+
+def capture_draft(pepper, draft, source="email"):
+    """Turn parsed facts into books through the EXISTING paths — never a third one."""
+    facts = draft["facts"]
+    bk = pepper._paths["books"]
+    total = facts.get("total")
+    if not total:
+        return {"ok": False, "error": "no_total"}
+    when = facts.get("invoice_date") or str(date.today())
+    if draft["direction"] == "outbound_invoice":
+        ob = {"obligation_id": "PO-1", "type": "invoiced_service",
+              "standalone_selling_price": total}
+        if facts.get("period_start") and facts.get("period_end"):
+            ob.update(satisfaction_pattern="over_time",
+                      start_date=facts["period_start"], end_date=facts["period_end"])
+        else:
+            ob.update(satisfaction_pattern="point_in_time", satisfied_date=when)
+        contract = {"contract_id": "email:" + (facts.get("invoice_no") or draft["draft_id"]),
+                    "customer_id": facts.get("customer", "email customer")[:60],
+                    "contract_date": when, "contract_value": total,
+                    "currency": facts.get("currency", "GBP"), "settlement": "invoice",
+                    "approved": True, "rights_identifiable": True, "payment_terms": True,
+                    "commercial_substance": True, "collection_probable": True,
+                    "obligations": [ob], "source": source,
+                    "evidence_tier": draft.get("evidence_tier", "INFERRED")}
+        path = os.path.join(bk, "email_contract_%s.json" % draft["draft_id"])
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump([contract], fh, default=str)
+        r = pepper.capture_contracts(path)
+        os.remove(path)
+        return {"ok": True, "action": "contract_captured", **r}
+    inv = [{"counterparty": facts.get("supplier", draft.get("sender", "supplier"))[:40],
+            "vendor": facts.get("supplier", "")[:40],
+            "description": facts.get("description", draft.get("subject", "invoice"))[:80],
+            "gross": total, "invoice_no": facts.get("invoice_no", draft["draft_id"]),
+            "invoice_date": when, "due_date": facts.get("due_date", "")}]
+    path = os.path.join(bk, "email_invoice_%s.json" % draft["draft_id"])
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(inv, fh, default=str)
+    r = pepper.capture_invoices(path)
+    os.remove(path)
+    return {"ok": True, "action": "payable_opened", **r}
+
+
+def confirm_draft(pepper, draft_id, overrides=None):
+    """The founder's word: apply overrides, capture, close the halt."""
+    drafts = load_drafts(pepper)
+    d = drafts.get(draft_id)
+    if not d or d.get("state") != "open":
+        return {"ok": False, "error": "no_open_draft"}
+    d["facts"].update(overrides or {})
+    d["evidence_tier"] = "CORROBORATED"                 # human confirmation
+    r = capture_draft(pepper, d, source="email+human")
+    if r.get("ok"):
+        d["state"] = "captured"
+        _save_draft(pepper._paths["books"], d)          # append-only: last state wins
+        pepper.halts.pop(draft_id, None)
+        pepper._save("halts", pepper.halts)
+    return r
