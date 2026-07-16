@@ -19,6 +19,7 @@
     py backend/pepper/main.py email-mint [tenant]               unique invoice-in address
     py backend/pepper/main.py email-in <msg.json>               feed one email (test/manual)
     py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
+    py backend/pepper/main.py corroborate                       run the evidence triangle
     py backend/pepper/main.py serve [port]                      OAuth + webhook surface (behind TLS)
     py backend/pepper/main.py stripe-disconnect [tenant]        deauthorize a connection
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
@@ -172,6 +173,9 @@ def main(argv):
                               base_url=p.cfg.base_url or "https://localhost",
                               secret=p.secret)
         print(json.dumps(conn.disconnect(args[0] if args else "default")))
+    elif cmd == "corroborate":
+        from backend.pepper.revenue import corroborate
+        print(json.dumps(corroborate.match(p), indent=1, default=str))
     elif cmd == "email-mint":
         from backend.pepper.ingestion.email_in import AddressRegistry
         reg = AddressRegistry(os.path.join(ROOT, "books", "email_addresses.json"),

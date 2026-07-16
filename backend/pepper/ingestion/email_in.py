@@ -97,6 +97,8 @@ def verify_svix(payload, headers, secret):
 # ---------- the extraction ladder ----------
 _AMT = re.compile(r"(?:total(?:\s+due)?|amount\s+due|balance\s+due|grand\s+total)"
                   r"[^\d£$€]{0,12}[£$€]?\s*([\d,]+\.\d{2})", re.I)
+_BILLTO = re.compile(r"bill(?:ed)?\s+to[:\-]?\s*([^\n\r]{2,60})", re.I)
+_SUBJ_FOR = re.compile(r"\bfor\s+([A-Za-z][\w&.\- ]{2,40})\s*$")
 _ANY_AMT = re.compile(r"[£$€]\s*([\d,]+\.\d{2})")
 _INVNO = re.compile(r"invoice\s*(?:no\.?|number|#)?\s*[:\-]?\s*([A-Za-z0-9\-]{3,20})", re.I)
 _ISO = re.compile(r"(\d{4}-\d{2}-\d{2})")
@@ -120,6 +122,9 @@ def scrape(subject, text):
     m = _ISO.search(t)
     if m:
         facts["invoice_date"] = m.group(1)
+    m = _BILLTO.search(t) or _SUBJ_FOR.search(subject or "")
+    if m:                                              # the counterparty is what lets the
+        facts["customer"] = m.group(1).strip()[:60]    # bank receipt find its receivable
     return facts
 
 

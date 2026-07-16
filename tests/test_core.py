@@ -1316,6 +1316,67 @@ def t_email_in_spine():
                                     secret), "bad inbound signature fails CLOSED"
 
 
+def t_corroboration_triangle():
+    """Three witnesses, one truth: a material email draft auto-captures when the
+    processor confirms the same sale; the bank settling the receivable makes it
+    PROVEN; every upgrade lands on the event chain."""
+    import shutil
+    from backend.pepper.ingestion import email_in
+    from backend.pepper.revenue import corroborate
+    from backend.pepper.processors.base import _Jsonl
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16"),
+                os.path.join("principles", "ifrs15")):
+        src = os.path.join(ROOT, "the_mind", sub)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps(
+        {"inbound_email_domain": "in.pepper.test", "own_domains": ["acme.io"],
+         "own_accounts": ["savings pot"]}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    reg = email_in.AddressRegistry(os.path.join(root, "books", "email_addresses.json"),
+                                   "in.pepper.test")
+    addr = reg.mint("acme")
+    r = email_in.handle_email(p, {
+        "message_id": "mx1", "to": addr, "sender": "billing@acme.io",
+        "subject": "Invoice INV-3001 for Globex",
+        "text": "Bill To: Globex Ltd\nInvoice No: INV-3001\nTotal due: £1,900.00\n"
+                "Date: 2026-07-02"})
+    assert r["action"] == "draft_halted", "witness 1 alone (email) is a CLAIM"
+    did = r["draft_id"]
+    rep = corroborate.match(p)
+    assert did in rep["unmatched_drafts"], "no second witness yet — stays halted"
+    txns = _Jsonl(os.path.join(root, "books", "processor_txns.jsonl"))
+    txns.upsert({"id": "in_G1", "object_type": "invoice", "processor": "stripe",
+                 "customer": "Globex Ltd", "amount_paid": "1900.00",
+                 "created": "2026-07-03"})
+    rep = corroborate.match(p)
+    assert did in rep["auto_captured"], \
+        "witness 2 (processor) agrees -> the draft captures ITSELF"
+    assert did not in p.halts, "the founder's queue empties itself"
+    cid = "email:INV-3001"
+    assert p.contracts.by_id[cid]["evidence_tier"] == "CORROBORATED"
+    assert p.ledger.balance("Trade receivables") == D(1900)
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TRANSFER,2026-07-10,GLOBEX LTD,pays INV-3001,1900\n")
+    s = p.ingest_statement(feed)
+    assert s.get("CUSTOMER_RECEIPT") == 1, "witness 3: the bank settles the receivable"
+    rep = corroborate.match(p)
+    assert cid in rep["proven"] and p.contracts.by_id[cid]["evidence_tier"] == "PROVEN"
+    upgrades = [e for e in p.events_log.records()
+                if e.get("event") == "EVIDENCE_UPGRADED"]
+    assert len(upgrades) >= 2, "every tier change is CHAINED (claimed->corroborated->proven)"
+    rep2 = corroborate.match(p)
+    assert not rep2["auto_captured"] and not rep2["proven"], "idempotent re-run"
+    assert all(ok for _, ok, _ in p.verify())
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1331,7 +1392,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_bank_protocol_router, t_bookkeeping_rulebook, t_reversal_and_deferred_revenue,
          t_ifrs15_five_step_engine, t_stripe_batch_itemization,
          t_stripe_oauth_connector, t_paypal_processor_driver, t_email_in_spine,
-         t_mesh_quarantine_tombstones]
+         t_corroboration_triangle, t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0
