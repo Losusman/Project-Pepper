@@ -1013,6 +1013,99 @@ def t_ifrs15_five_step_engine():
     assert all(ok for _, ok, _ in p.verify()), "all invariants incl. purity + controls"
 
 
+class _FakeStripe:
+    """Founder's exact batch problem as fixtures: X pays ANNUAL (600), Y pays MONTHLY
+    (50), Stripe takes fees, one payout lands in the bank — indistinguishable there."""
+    calls = 0
+
+    @staticmethod
+    def _ep(iso):
+        from datetime import datetime, timezone
+        return int(datetime.fromisoformat(iso + "T12:00:00+00:00").timestamp())
+
+    def customers(self):
+        yield {"id": "cus_X", "name": "Xavier Ltd", "email": "x@x.com"}
+        yield {"id": "cus_Y", "name": "Yonder Co", "email": "y@y.com"}
+
+    def invoices(self):
+        yield {"id": "in_X1", "customer": "cus_X", "charge": "ch_X1", "currency": "gbp",
+               "amount_paid": 60000, "tax": 0, "created": self._ep("2026-07-01"),
+               "status_transitions": {"paid_at": self._ep("2026-07-01")},
+               "lines": {"data": [{"period": {"start": self._ep("2026-07-01"),
+                                              "end": self._ep("2027-06-30")}}]}}
+        yield {"id": "in_Y1", "customer": "cus_Y", "charge": "ch_Y1", "currency": "gbp",
+               "amount_paid": 5000, "tax": 0, "created": self._ep("2026-07-01"),
+               "status_transitions": {"paid_at": self._ep("2026-07-01")},
+               "lines": {"data": [{"period": {"start": self._ep("2026-07-01"),
+                                              "end": self._ep("2026-07-31")}}]}}
+
+    def charges(self):
+        yield {"id": "ch_X1", "invoice": "in_X1", "paid": True, "refunded": False}
+        yield {"id": "ch_Y1", "invoice": "in_Y1", "paid": True, "refunded": False}
+
+    def balance_transactions(self, payout=None, **p):
+        yield {"id": "txn_1", "type": "charge", "source": "ch_X1", "amount": 60000,
+               "fee": 1800, "net": 58200, "currency": "gbp",
+               "created": self._ep("2026-07-01")}
+        yield {"id": "txn_2", "type": "charge", "source": "ch_Y1", "amount": 5000,
+               "fee": 150, "net": 4850, "currency": "gbp",
+               "created": self._ep("2026-07-01")}
+
+    def payouts(self):
+        yield {"id": "po_1", "amount": 63050, "arrival_date": self._ep("2026-07-03"),
+               "status": "paid"}
+
+
+def t_stripe_batch_itemization():
+    """The batch problem, solved end to end: the bank sees ONE payout of 630.50; the
+    itemized truth (X annual -> 12-month schedule, Y monthly, fees) comes from the
+    processor sync, and the two meet in Processor clearing at exactly zero."""
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16"),
+                os.path.join("principles", "ifrs15")):
+        src = os.path.join(ROOT, "the_mind", sub)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps(
+        {"payout_providers": ["stripe"], "payout_to_clearing": True,
+         "own_accounts": ["savings pot"]}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    from backend.pepper.processors import stripe_sync as ss
+    p = Pepper(root, use_llm=False)
+    r = ss.sync(p, _FakeStripe())
+    assert r["contracts_derived"] == 2 and r["captured"] == 2
+    assert p.ledger.balance("Deferred revenue") == D(-650), \
+        "both invoices billed in advance: ALL revenue deferred per customer"
+    assert p.ledger.balance("Payment processing fees") == D("19.50")
+    assert p.ledger.balance("Processor clearing") == D("630.50"), \
+        "gross 650 less fees 19.50 awaiting the payout"
+    assert p.register.outstanding(cr="Revenue") == D(650), \
+        "X: 12 monthly releases; Y: 1 — schedules per CUSTOMER, not per batch"
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TRANSFER,2026-07-03,STRIPE PAYOUT,po_1 batch,630.50\n")
+    s = p.ingest_statement(feed)
+    assert s["REVENUE_PAYOUT"] == 1
+    assert p.ledger.balance("Processor clearing") == D(0), \
+        "the batch and its itemization MEET at zero"
+    assert p.ledger.balance("Revenue") == D(0), "the payout itself is never revenue"
+    r2 = ss.sync(p, _FakeStripe())                      # idempotent re-sync
+    assert r2["duplicate"] == 2 and p.ledger.balance("Processor clearing") == D(0), \
+        "re-sync changes nothing (idempotent by Stripe id)"
+    assert r2["payouts_matched"] == 1, "payout po_1 matched to the bank line"
+    checks = {n: ok for n, ok, _ in p.verify()}
+    assert checks["Revenue purity (only customer events credit Revenue)"]
+    assert checks["Register deferred release == GL Deferred revenue"]
+    r3 = p.close("2026-07-31", anchor_external=False)
+    assert p.ledger.balance("Revenue") == D(-100), \
+        "July close: X earns 50 (1 of 12), Y earns 50 — per-customer recognition"
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1026,7 +1119,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_enricher_heals_with_context, t_vendor_facets_which_amazon,
          t_obligation_engine, t_ias16_context_gate, t_mesh_evidence_ladder,
          t_bank_protocol_router, t_bookkeeping_rulebook, t_reversal_and_deferred_revenue,
-         t_ifrs15_five_step_engine, t_mesh_quarantine_tombstones]
+         t_ifrs15_five_step_engine, t_stripe_batch_itemization,
+         t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0

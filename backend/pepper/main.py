@@ -14,6 +14,7 @@
     py backend/pepper/main.py register [out.csv]                per-transaction register (chains)
     py backend/pepper/main.py reconcile <statement>             balance PROOF + gap explanation
     py backend/pepper/main.py reverse <ref> [reason]            mirror-entry correction (no deletes)
+    py backend/pepper/main.py stripe-sync                       itemize processor batches (IFRS 15)
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
     py backend/pepper/main.py mesh-confirm <ckey>               human-confirm -> PROVEN + locked
@@ -149,6 +150,19 @@ def main(argv):
             print("  event-registry lint:  %s" % w)
     elif cmd == "contracts":
         print(json.dumps(p.capture_contracts(args[0]), indent=1))
+    elif cmd == "stripe-sync":
+        from backend.pepper.governance import crypto
+        from backend.pepper.processors import stripe_client as sc, stripe_sync as ss
+        key = crypto.get_api_key(ROOT, "stripe")
+        if not key:
+            print("no Stripe key — create a RESTRICTED READ-ONLY key (rk_...) in the "
+                  "Stripe dashboard,\nsave it as 'Stripe Key.txt' at the project root, "
+                  "then run: py backend/pepper/main.py secure-keys")
+            return 1
+        r = ss.sync(p, sc.StripeClient(key))
+        for k, v in r.items():
+            print("  %-22s %s" % (k, v))
+        print("itemized truth captured — batch payouts now explain themselves")
     elif cmd == "reverse":
         did = p.reverse_entry(args[0], " ".join(args[1:]) or "founder correction")
         print("reversed under decision %s — original entry untouched, both chained" % did)

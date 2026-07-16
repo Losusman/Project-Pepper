@@ -20,6 +20,8 @@ _DEFAULTS = {
     "ppe_life_months": 36,
     "review_threshold": 500,
     "capitalisation_floor": 250,
+    "payout_to_clearing": False,          # batch payouts PARK in Processor clearing even
+                                          # before itemization (Stripe-connected tenants)
     "revenue_guarantee_days": 0,          # money-back window: >0 defers revenue until
     "own_accounts": ["savings pot", "vault", "reserve"],   # the obligation is finished
     "payout_providers": ["stripe"],                        # declared once, proven forever
@@ -35,6 +37,7 @@ class Settings:
     review_threshold: Decimal = Decimal("500")
     capitalisation_floor: Decimal = Decimal("250")   # below this: expense (IAS 8.8 —
     revenue_guarantee_days: int = 0
+    payout_to_clearing: bool = False
     own_accounts: list = field(default_factory=lambda: list(_DEFAULTS["own_accounts"]))
     payout_providers: list = field(default_factory=lambda: list(_DEFAULTS["payout_providers"]))
     policy: dict = field(default_factory=lambda: dict(_DEFAULTS["policy"]))  # immaterial)
@@ -55,6 +58,7 @@ def load(root):
                     review_threshold=Decimal(str(cfg["review_threshold"])),
                     capitalisation_floor=Decimal(str(cfg["capitalisation_floor"])),
                     revenue_guarantee_days=int(cfg["revenue_guarantee_days"]),
+                    payout_to_clearing=bool(cfg["payout_to_clearing"]),
                     own_accounts=[str(a) for a in cfg["own_accounts"]],
                     payout_providers=[str(p) for p in cfg["payout_providers"]],
                     policy=cfg["policy"])

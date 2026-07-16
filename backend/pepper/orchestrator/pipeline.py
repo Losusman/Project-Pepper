@@ -588,13 +588,22 @@ class Pepper:
                     # recognised through the clearing account, this payout merely
                     # SETTLES it — revenue was never the bank receipt
                     clearing = self.ledger.balance("Processor clearing")
-                    if clearing > 0:
+                    if clearing > 0 or self.cfg.payout_to_clearing:
+                        # gross already itemized -> this payout SETTLES clearing; or
+                        # payout arrived FIRST (founder's batch ruling): PARK it in
+                        # clearing as an unidentified batch — a payout of 5 mixed
+                        # customers must never be guessed into Revenue
                         self.ledger.post(txn.date, "Payout settles clearing " + txn.description[:24],
                                          ("Bank", txn.magnitude, "dr"),
                                          ("Processor clearing", txn.magnitude, "cr"))
+                        if clearing <= 0:
+                            self._flag(txn.bank_id, self._cp(txn.description),
+                                       "unidentified_batch",
+                                       "processor batch parked in clearing — run stripe-sync "
+                                       "to itemize per customer", txn.magnitude)
                         self._log(decision_id=did, ref=txn.bank_id, route="revenue_payout",
                                   standard="IFRS 15", paragraph="settles processor clearing "
-                                  "(gross revenue already recognised, fee already expensed)",
+                                  "(itemized gross drives revenue, never the batch)",
                                   event=e.name, event_hash=erec["hash"], detail=txn.description)
                         return e.name
                     # customer money: post DIRECT (no receivable was observably

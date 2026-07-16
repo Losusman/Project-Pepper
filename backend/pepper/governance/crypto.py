@@ -18,7 +18,8 @@ import os
 
 _SECRET_FILE = ".pepper.secret"
 _KEYS_FILE = ".pepper.keys"
-_KEY_SOURCES = {"deepseek": "API Key.txt", "openai": "Open AI Key.txt"}
+_KEY_SOURCES = {"deepseek": "API Key.txt", "openai": "Open AI Key.txt",
+                "stripe": "Stripe Key.txt"}   # a RESTRICTED read-only key (rk_...)
 
 
 def dpapi_available():
