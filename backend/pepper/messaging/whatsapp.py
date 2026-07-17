@@ -141,6 +141,7 @@ class WhatsAppConnector:
         rows.append({"id": "%s|OTHER" % qid, "title": evidence.label("OTHER")[:24]})
         body = ("Pepper found %s on %s\n\"%s\"\nWhat was this?"
                 % (item["amount"], item["date"], item["desc"][:32]))
+        body = evidence.draft_question(pepper, item, body)   # DeepSeek WORDS, never decides
         payload = {"messaging_product": "whatsapp", "to": to_phone,
                    "type": "interactive",
                    "interactive": {"type": "list", "body": {"text": body},
@@ -299,6 +300,44 @@ class WhatsAppConnector:
                 q.pop("pending_choice", None)
                 self._save_q(q)
                 return {"ok": True, "action": "confirmation_cancelled"}
+            # free text on an OPEN question: DeepSeek may READ it into the whitelist,
+            # but the interpreted candidate ALWAYS comes back as a YES-confirmation —
+            # the model narrows, only the deterministic tap/YES ever posts
+            from ..navigator import guard as _guard
+            if q["status"] == "sent" and not _guard.screen_text(text):
+                choice, why = evidence.interpret_reply(pepper, q, text)
+                if choice not in ("UNSURE",):
+                    evidence.chain(pepper, "HUMAN_ANSWER_INTERPRETED",
+                                   bank_id=q["bank_id"], channel="whatsapp",
+                                   text=text[:120], interpreted_as=choice, why=why,
+                                   actor="user:" + _mask(sender),
+                                   evidence_tier="INFERRED")
+                    ok, reason = evidence.authorize(pepper, sender, choice,
+                                                    q.get("amount", "0"))
+                    if not ok:
+                        return self._escalate(pepper, q, choice, sender, reason)
+                    kind, target = evidence.resolver_action(pepper, choice)
+                    if kind == "resolve":
+                        q["status"] = "pending_confirm"
+                        q["pending_choice"] = choice
+                        q["pending_target"] = target
+                        q["notes"].append(text[:200])
+                        self._save_q(q)
+                        token = crypto.get_api_key(self.root, "whatsapp_token")
+                        if token:
+                            try:
+                                self.transport(
+                                    "%s/%s/messages" % (GRAPH, self.phone_number_id),
+                                    {"messaging_product": "whatsapp", "to": sender,
+                                     "type": "text",
+                                     "text": {"body": "Sounds like %s (%s). Reply YES "
+                                                      "to confirm."
+                                                      % (evidence.label(choice), why)}},
+                                    token)
+                            except Exception:
+                                pass
+                        return {"ok": True, "action": "interpretation_offered",
+                                "interpreted_as": choice}
             q["notes"].append(text[:200])
             self._save_q(q)
             pepper.events_log.append({"event": "HUMAN_SUSPENSE_NOTE",

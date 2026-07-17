@@ -19,6 +19,7 @@ by channel:
 If `evidence_users` is empty, the capture falls back to recipient-match-only (the
 single-founder mode); configuring even one user switches to strict role authority.
 """
+import json
 
 RESERVED = ("PERSONAL", "SUPPLIER_PAYMENT", "NOT_SURE", "OTHER")
 MAX_OPTIONS = 8                                        # + reserved rows <= 10 (list cap)
@@ -110,3 +111,63 @@ def chain(pepper, event, **fields):
     rec.update(fields)
     pepper.events_log.append(rec)
     return rec
+
+
+# ---- the LLM at the conversation boundary (DeepSeek) ----------------------------
+# Doctrine: the model may WORD the question and READ the answer; it may never
+# CHOOSE the action. Facts are engine-written, options are engine-whitelisted, an
+# interpreted answer always comes back as a YES-confirmation — the deterministic
+# tap posts, the model never does.
+
+def draft_question(pepper, item, fact_body):
+    """One warm contextual sentence UNDER the engine's fact line. The facts are
+    deterministic and cannot be hallucinated; the model only adds humanity. Any
+    failure -> the plain template."""
+    if pepper.client is None:
+        return fact_body
+    try:
+        k = pepper.mind.resolve(item.get("desc", ""))
+        known = (k["profile"].get("business_type", "") if k else "") or "unknown"
+        out = pepper.client.chat_json(
+            "You help a bookkeeper ask a business owner ONE short friendly question "
+            "on WhatsApp. STRICT JSON only. Never state amounts, dates or names — "
+            "they are already shown. No emojis, no greetings, max 140 chars.",
+            'Item: %s on %s, description "%s", our best guess: %s, counterparty '
+            'known as: %s.\nReturn JSON: {"sentence": one helpful sentence asking '
+            'what this was}' % (item.get("amount"), item.get("date"),
+                                str(item.get("desc", ""))[:32],
+                                item.get("event", "unknown"), known), 90)
+        import re as _re
+        extra = _re.sub(r"[\x00-\x1f\x7f]", "", str(out.get("sentence", ""))).strip()[:180]
+        if extra:
+            return fact_body + "\n" + extra
+    except Exception:
+        pass
+    return fact_body
+
+
+def interpret_reply(pepper, question, text):
+    """Map free text INTO the question's whitelist — or UNSURE. The returned choice
+    is only ever a CANDIDATE: the caller must route it through the confirmation
+    flow; it can never post by itself. Returns (choice, why)."""
+    if pepper.client is None:
+        return "UNSURE", "no interpreter available"
+    opts = list(question.get("options", []))
+    try:
+        out = pepper.client.chat_json(
+            "You map a business owner's reply to EXACTLY one allowed answer. STRICT "
+            "JSON only. If the reply does not clearly match one allowed answer, use "
+            "UNSURE. Never invent an answer outside the list.",
+            'The owner was asked what a bank item was ("%s", %s).\nAllowed answers: '
+            '%s\nOwner replied: "%s"\nReturn JSON: {"choice": one allowed answer or '
+            '"UNSURE", "why": max 10 words}'
+            % (str(question.get("bank_id", ""))[:10], question.get("amount", "?"),
+               json.dumps(opts), str(text)[:300]), 80)
+        choice = str(out.get("choice", "UNSURE")).upper().replace(" ", "_")
+        if choice not in opts:
+            choice = "UNSURE"
+        return choice, str(out.get("why", ""))[:120]
+    except Exception:
+        return "UNSURE", "interpreter unavailable"
+
+
