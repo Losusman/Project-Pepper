@@ -37,12 +37,32 @@ MAX_OPTIONS = 9                                        # + OTHER = 10 list rows 
 
 
 def _http_json(url, payload, bearer):
+    """POST JSON; on an API error return Meta's error body instead of raising —
+    'recipient not in allowed list' and 'token expired' must reach the founder's
+    terminal readable, not as a bare HTTPError (live-test lesson, pre-empted)."""
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode(),
         headers={"Authorization": "Bearer " + bearer,
                  "Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        try:
+            return json.loads(e.read().decode())
+        except Exception:
+            return {"error": {"message": "HTTP %d" % e.code, "code": e.code}}
+
+
+def api_error(resp):
+    """Meta's error message from a response dict, or None if the send succeeded."""
+    if isinstance(resp, dict) and resp.get("error"):
+        err = resp["error"]
+        return "%s (code %s%s)" % (err.get("message", "unknown"), err.get("code", "?"),
+                                   ", " + err["error_data"]["details"]
+                                   if isinstance(err.get("error_data"), dict)
+                                   and err["error_data"].get("details") else "")
+    return None
 
 
 def verify_signature(payload, sig_header, app_secret):
@@ -65,6 +85,24 @@ def challenge(params, verify_token):
 def _mask(phone):
     p = str(phone or "")
     return p[:4] + "***" + p[-3:] if len(p) > 7 else "***"
+
+
+def send_test(root, phone_number_id, to_phone, transport=None):
+    """Preflight: one plain text message, full API response surfaced. The FIRST live
+    probe — before any suspense question — so setup errors are readable."""
+    token = crypto.get_api_key(root, "whatsapp_token")
+    if not token:
+        return {"ok": False, "error": "no WhatsApp Token.txt / key-store entry"}
+    t = transport or _http_json
+    resp = t("%s/%s/messages" % (GRAPH, phone_number_id),
+             {"messaging_product": "whatsapp", "to": to_phone, "type": "text",
+              "text": {"body": "Pepper live test — reply anything to open the "
+                               "session, then run ask-suspense."}}, token)
+    err = api_error(resp)
+    if err:
+        return {"ok": False, "error": err}
+    msgs = resp.get("messages") or [{}]
+    return {"ok": True, "message_id": msgs[0].get("id", "?"), "to": _mask(to_phone)}
 
 
 class WhatsAppConnector:
@@ -113,10 +151,13 @@ class WhatsAppConnector:
         if not token:
             return {"ok": False, "error": "whatsapp_token_not_configured"}
         try:
-            self.transport("%s/%s/messages" % (GRAPH, self.phone_number_id),
-                           payload, token)
+            resp = self.transport("%s/%s/messages" % (GRAPH, self.phone_number_id),
+                                  payload, token)
         except Exception as e:
             return {"ok": False, "error": "send_failed:" + type(e).__name__}
+        err = api_error(resp)
+        if err:
+            return {"ok": False, "error": "api: " + err}
         material = abs(float(item["amount"])) >= float(pepper.cfg.review_threshold)
         q = {"question_id": qid, "bank_id": bank_id, "recipient": str(to_phone),
              "status": "sent", "options": options, "material": material,

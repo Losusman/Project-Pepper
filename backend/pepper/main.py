@@ -20,6 +20,7 @@
     py backend/pepper/main.py email-in <msg.json>               feed one email (test/manual)
     py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
     py backend/pepper/main.py corroborate                       run the evidence triangle
+    py backend/pepper/main.py whatsapp-test [phone]             preflight + first live message
     py backend/pepper/main.py ask-suspense <bank_id|--all-material> [phone]   WhatsApp ask
     py backend/pepper/main.py messaging-status                  question states
     py backend/pepper/main.py serve [port]                      OAuth + webhook surface (behind TLS)
@@ -192,6 +193,28 @@ def main(argv):
                               base_url=p.cfg.base_url or "https://localhost",
                               secret=p.secret)
         print(json.dumps(conn.disconnect(args[0] if args else "default")))
+    elif cmd == "whatsapp-test":
+        from backend.pepper.messaging import whatsapp as wa
+        phone = args[0] if args else p.cfg.whatsapp_recipient
+        missing = [k for k, v in
+                   (("whatsapp_phone_number_id", p.cfg.whatsapp_phone_number_id),
+                    ("recipient (arg or config)", phone),
+                    ("whatsapp_verify_token", p.cfg.whatsapp_verify_token)) if not v]
+        from backend.pepper.governance import crypto as _c
+        if not _c.get_api_key(ROOT, "whatsapp_token"):
+            missing.append("WhatsApp Token.txt")
+        if not _c.get_api_key(ROOT, "whatsapp_app_secret"):
+            missing.append("WhatsApp App Secret.txt (webhook signatures)")
+        if missing:
+            print("preflight incomplete — missing: " + ", ".join(missing))
+            if "whatsapp_verify_token" in " ".join(missing) or "App Secret" in " ".join(missing):
+                print("(send can still work; webhook verification needs them)")
+        if p.cfg.whatsapp_phone_number_id and phone:
+            r = wa.send_test(ROOT, p.cfg.whatsapp_phone_number_id, phone)
+            print(json.dumps(r, indent=1))
+            if r.get("ok"):
+                print("check your phone. Reply anything to open the 24h session, "
+                      "then: py backend/pepper/main.py ask-suspense --all-material")
     elif cmd == "ask-suspense":
         from backend.pepper.messaging.whatsapp import WhatsAppConnector
         conn = WhatsAppConnector(ROOT, phone_number_id=p.cfg.whatsapp_phone_number_id)
