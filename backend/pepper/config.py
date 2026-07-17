@@ -28,6 +28,10 @@ _DEFAULTS = {
     "whatsapp_phone_number_id": "",       # Meta Cloud API sender id
     "whatsapp_recipient": "",             # the owner's phone (suspense questions go here)
     "whatsapp_verify_token": "",          # webhook GET-verification token (you invent it)
+    "whatsapp_escalation_recipient": "",  # accountant/admin phone for refused answers
+    "personal_spend_account": "Owner's drawings",   # PERSONAL answers post here (policy)
+    "evidence_users": [],                 # [{phone, role, can_resolve[], materiality_limit}]
+                                          # empty = founder mode (recipient-match only)
     "payout_to_clearing": False,          # batch payouts PARK in Processor clearing even
                                           # before itemization (Stripe-connected tenants)
     "revenue_guarantee_days": 0,          # money-back window: >0 defers revenue until
@@ -54,6 +58,9 @@ class Settings:
     whatsapp_phone_number_id: str = ""
     whatsapp_recipient: str = ""
     whatsapp_verify_token: str = ""
+    whatsapp_escalation_recipient: str = ""
+    personal_spend_account: str = "Owner's drawings"
+    evidence_users: list = field(default_factory=list)
     own_accounts: list = field(default_factory=lambda: list(_DEFAULTS["own_accounts"]))
     payout_providers: list = field(default_factory=lambda: list(_DEFAULTS["payout_providers"]))
     policy: dict = field(default_factory=lambda: dict(_DEFAULTS["policy"]))  # immaterial)
@@ -83,6 +90,9 @@ def load(root):
                     whatsapp_phone_number_id=str(cfg["whatsapp_phone_number_id"]),
                     whatsapp_recipient=str(cfg["whatsapp_recipient"]),
                     whatsapp_verify_token=str(cfg["whatsapp_verify_token"]),
+                    whatsapp_escalation_recipient=str(cfg["whatsapp_escalation_recipient"]),
+                    personal_spend_account=str(cfg["personal_spend_account"]),
+                    evidence_users=[dict(u) for u in cfg["evidence_users"]],
                     own_accounts=[str(a) for a in cfg["own_accounts"]],
                     payout_providers=[str(p) for p in cfg["payout_providers"]],
                     policy=cfg["policy"])

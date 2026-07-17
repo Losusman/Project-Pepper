@@ -29,6 +29,7 @@ import time
 import urllib.request
 
 from ..governance import crypto
+from . import evidence
 
 GRAPH = "https://graph.facebook.com/v20.0"
 EXPIRY_HOURS = 48
@@ -90,42 +91,16 @@ class WhatsAppConnector:
         with open(self._qpath, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(q, default=str) + "\n")
 
-    # ---- the question ----
-    @staticmethod
-    def build_options(pepper, item):
-        """Resolution targets the owner may choose — ONLY events whose posting fits
-        the item's direction (plus the suspected event first). The whitelist IS the
-        safety model: a tap can never reach an account the registry doesn't allow."""
-        outflow = str(item.get("amount", "")).startswith("-")
-        want = "outflow" if outflow else "inflow"
-        opts, seen = [], set()
-
-        def add(name):
-            if name and name not in seen:
-                seen.add(name)
-                opts.append(name)
-
-        add(item.get("event") if item.get("event") not in ("UNKNOWN",) else None)
-        preferred = ("INTERNAL_TRANSFER", "SAVINGS_ROUNDUP", "SALARY_PAYMENT",
-                     "LOAN_REPAYMENT", "CREDIT_CARD_PAYMENT") if outflow else \
-                    ("INTERNAL_TRANSFER", "OWNER_CONTRIBUTION", "REVENUE_PAYOUT",
-                     "FEE_REVERSAL", "CASH_DEPOSIT")
-        by_name = {e.name: e for e in pepper.registry if e.enabled}
-        for name in preferred:
-            e = by_name.get(name)
-            if e and (e.handler != "simple" or e.posting.get(want)):
-                add(name)
-        return opts[:MAX_OPTIONS]
-
+    # ---- the question (options come from the CHANNEL-AGNOSTIC evidence core) ----
     def ask(self, pepper, bank_id, to_phone):
         item = pepper.suspense.get(bank_id)
         if not item or item.get("state") != "open":
             return {"ok": False, "error": "no_open_suspense_item"}
         qid = "q" + secrets.token_hex(5)
-        options = self.build_options(pepper, item)
+        options = evidence.build_options(pepper, item)
         rows = [{"id": "%s|%s" % (qid, name),
-                 "title": name.replace("_", " ").title()[:24]} for name in options]
-        rows.append({"id": "%s|OTHER" % qid, "title": "Something else (explain)"})
+                 "title": evidence.label(name)[:24]} for name in options]
+        rows.append({"id": "%s|OTHER" % qid, "title": evidence.label("OTHER")[:24]})
         body = ("Pepper found %s on %s\n\"%s\"\nWhat was this?"
                 % (item["amount"], item["date"], item["desc"][:32]))
         payload = {"messaging_product": "whatsapp", "to": to_phone,
@@ -145,6 +120,7 @@ class WhatsAppConnector:
         material = abs(float(item["amount"])) >= float(pepper.cfg.review_threshold)
         q = {"question_id": qid, "bank_id": bank_id, "recipient": str(to_phone),
              "status": "sent", "options": options, "material": material,
+             "amount": item["amount"],
              "created": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
              "expires_at": time.time() + EXPIRY_HOURS * 3600, "notes": []}
         self._save_q(q)
@@ -163,14 +139,13 @@ class WhatsAppConnector:
                        {"messaging_product": "whatsapp", "to": to_phone,
                         "type": "text", "text": {"body": body}}, token)
 
-    def _resolve(self, pepper, q, choice, actor):
-        pepper.events_log.append({"event": "HUMAN_SUSPENSE_ANSWER",
-                                  "bank_id": q["bank_id"], "channel": "whatsapp",
-                                  "answer": choice, "actor": "user:" + _mask(actor),
-                                  "question": q["question_id"],
-                                  "evidence_tier": "HUMAN_CONFIRMED"})
+    def _resolve(self, pepper, q, choice, actor, target=None):
+        evidence.chain(pepper, "HUMAN_SUSPENSE_ANSWER", bank_id=q["bank_id"],
+                       channel="whatsapp", answer=choice,
+                       actor="user:" + _mask(actor), question=q["question_id"],
+                       evidence_tier="HUMAN_CONFIRMED")
         try:
-            pepper.resolve_suspense(q["bank_id"], choice)
+            pepper.resolve_suspense(q["bank_id"], target or choice)
         except (KeyError, ValueError) as e:
             q["status"] = "failed:" + type(e).__name__
             self._save_q(q)
@@ -179,7 +154,31 @@ class WhatsAppConnector:
         q["answer"] = choice
         self._save_q(q)
         return {"ok": True, "action": "resolved", "bank_id": q["bank_id"],
-                "as": choice}
+                "as": target or choice}
+
+    def _escalate(self, pepper, q, choice, actor, reason):
+        """A refused answer never posts and never disappears: chained, marked, and
+        pushed to the escalation contact if one is configured."""
+        evidence.chain(pepper, "HUMAN_ANSWER_REJECTED", bank_id=q["bank_id"],
+                       channel="whatsapp", answer=choice, reason=reason,
+                       actor="user:" + _mask(actor), question=q["question_id"])
+        q["status"] = "escalated:" + reason
+        self._save_q(q)
+        esc = pepper.cfg.whatsapp_escalation_recipient
+        token = crypto.get_api_key(self.root, "whatsapp_token")
+        if esc and token:
+            try:
+                self.transport("%s/%s/messages" % (GRAPH, self.phone_number_id),
+                               {"messaging_product": "whatsapp", "to": esc,
+                                "type": "text",
+                                "text": {"body": "Escalation: %s on %s answered '%s' "
+                                                 "(%s). Review in Pepper."
+                                                 % (_mask(actor), q["bank_id"][:10],
+                                                    evidence.label(choice), reason)}},
+                               token)
+            except Exception:
+                pass
+        return {"ok": False, "action": "escalated", "error": reason}
 
     def handle_reply(self, pepper, msg):
         """One inbound message (already signature-verified): {id, from, list_reply_id
@@ -211,13 +210,38 @@ class WhatsAppConnector:
                         "note": "free text will be RECORDED, never posted"}
             if choice not in q["options"]:
                 return {"ok": False, "error": "choice_not_offered"}   # whitelist only
+            ok, why = evidence.authorize(pepper, sender, choice, q.get("amount", "0"))
+            if not ok:                                  # role authority (advisor rule 3)
+                return self._escalate(pepper, q, choice, sender, why)
+            kind, target = evidence.resolver_action(pepper, choice)
+            if kind == "park":                          # NOT SURE: honesty preserved
+                q["status"] = "answered_parked"
+                self._save_q(q)
+                evidence.chain(pepper, "HUMAN_SUSPENSE_NOTE", bank_id=q["bank_id"],
+                               channel="whatsapp", note="owner not sure — stays parked",
+                               actor="user:" + _mask(sender))
+                return {"ok": True, "action": "kept_parked"}
+            if kind == "followup":                      # SUPPLIER: which supplier?
+                q["status"] = "needs_detail"
+                q["followup"] = choice
+                self._save_q(q)
+                token = crypto.get_api_key(self.root, "whatsapp_token")
+                if token:
+                    try:
+                        self.transport("%s/%s/messages" % (GRAPH, self.phone_number_id),
+                                       {"messaging_product": "whatsapp", "to": sender,
+                                        "type": "text", "text": {"body": target}}, token)
+                    except Exception:
+                        pass
+                return {"ok": True, "action": "followup_requested"}
             if q["material"]:
                 q["status"] = "pending_confirm"
                 q["pending_choice"] = choice
+                q["pending_target"] = target
                 self._save_q(q)
                 self._confirm_msg(sender, q, choice)
                 return {"ok": True, "action": "confirmation_requested"}
-            return self._resolve(pepper, q, choice, sender)
+            return self._resolve(pepper, q, choice, sender, target=target)
 
         if text:                                       # free text: evidence, never action
             open_qs = [q for q in self.questions.values()
@@ -228,7 +252,8 @@ class WhatsAppConnector:
             q = sorted(open_qs, key=lambda x: x["created"])[-1]
             if q["status"] == "pending_confirm":
                 if text.upper() == "YES":
-                    return self._resolve(pepper, q, q["pending_choice"], sender)
+                    return self._resolve(pepper, q, q["pending_choice"], sender,
+                                         target=q.get("pending_target"))
                 q["status"] = "sent"                   # anything else cancels the confirm
                 q.pop("pending_choice", None)
                 self._save_q(q)

@@ -1494,6 +1494,85 @@ def t_whatsapp_suspense_loop():
                          "hub.challenge": "12345"}, "v1") is None
 
 
+def t_human_evidence_rules():
+    """Human Evidence Capture core: role authority (can_resolve + materiality limits
+    -> ESCALATED, chained, admin notified), PERSONAL -> drawings per policy,
+    SUPPLIER -> follow-up records the name but posts nothing, NOT SURE keeps the
+    park. The channel never reaches the ledger except through approved resolvers."""
+    import shutil
+    from backend.pepper.messaging import whatsapp as wa
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps(
+        {"own_accounts": ["savings pot"], "whatsapp_phone_number_id": "555",
+         "whatsapp_escalation_recipient": "4479999000",
+         "evidence_users": [
+             {"phone": "4477000111", "role": "owner", "can_resolve": ["*"],
+              "materiality_limit": 500},
+             {"phone": "4477000222", "role": "junior",
+              "can_resolve": ["INTERNAL_TRANSFER"], "materiality_limit": 100}]}))
+    _write(os.path.join(root, "WhatsApp Token.txt"), "wa_token_test")
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TOPUP,2026-07-01,Owner funding,founder capital,5000\n"
+                 "TRANSFER,2026-07-10,WIRE A 11,a,-120\n"
+                 "TRANSFER,2026-07-11,WIRE B 22,b,-80\n"
+                 "TRANSFER,2026-07-12,WIRE C 33,c,-60\n"
+                 "TRANSFER,2026-07-13,WIRE D 44,d,-200\n"
+                 "TRANSFER,2026-07-14,WIRE E 55,e,-900\n")
+    p.ingest_statement(feed)
+    by_amt = {i["amount"]: b for b, i in p.suspense.items()}
+    sent = []
+    conn = wa.WhatsAppConnector(root, phone_number_id="555",
+                                transport=lambda url, pl, tok: sent.append(pl))
+
+    def tap(q, choice, frm):
+        return conn.handle_reply(p, {"id": "m" + q + choice[:4] + frm[-3:],
+                                     "from": frm, "list_reply_id": "%s|%s" % (q, choice)})
+
+    q1 = conn.ask(p, by_amt["-120.00"], "4477000111")["question_id"]
+    assert "PERSONAL" in conn.questions[q1]["options"] \
+        and "NOT_SURE" in conn.questions[q1]["options"]
+    assert tap(q1, "PERSONAL", "4477000111")["action"] == "resolved"
+    assert p.ledger.balance("Owner's drawings") == D(120), \
+        "PERSONAL posts to the policy drawings account (contra-equity, debit)"
+    q2 = conn.ask(p, by_amt["-200.00"], "4477000222")["question_id"]
+    out = tap(q2, "PERSONAL", "4477000222")
+    assert out["action"] == "escalated" and out["error"] == "outside_role_authority"
+    assert p.suspense[by_amt["-200.00"]]["state"] == "open", "escalated never posts"
+    assert any(pl.get("to") == "4479999000" for pl in sent), \
+        "the accountant hears about every refusal"
+    q3 = conn.ask(p, by_amt["-900.00"], "4477000111")["question_id"]
+    out = tap(q3, "INTERNAL_TRANSFER", "4477000111")
+    assert out["action"] == "escalated" and out["error"] == "above_materiality_limit", \
+        "even the owner has a channel-side limit (fat fingers cost money)"
+    q4 = conn.ask(p, by_amt["-80.00"], "4477000111")["question_id"]
+    assert tap(q4, "SUPPLIER_PAYMENT", "4477000111")["action"] == "followup_requested"
+    note = conn.handle_reply(p, {"id": "mnote1", "from": "4477000111",
+                                 "text": "HostCo Ltd"})
+    assert note["action"] == "note_recorded" \
+        and p.suspense[by_amt["-80.00"]]["state"] == "open", \
+        "the supplier NAME is evidence; the accountant posts the payable"
+    q5 = conn.ask(p, by_amt["-60.00"], "4477000111")["question_id"]
+    assert tap(q5, "NOT_SURE", "4477000111")["action"] == "kept_parked"
+    assert p.suspense[by_amt["-60.00"]]["state"] == "open"
+    chain = [e.get("event") for e in p.events_log.records()]
+    assert "HUMAN_ANSWER_REJECTED" in chain and "HUMAN_SUSPENSE_ANSWER" in chain
+    checks = {n: ok for n, ok, _ in p.verify()}
+    gate = "No material unresolved suspense (close gate)"
+    assert not checks[gate], \
+        "the ESCALATED material item still blocks the close — escalation is not a bypass"
+    assert all(ok for n, ok in checks.items() if n != gate), \
+        "every other invariant stays green"
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1510,7 +1589,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_ifrs15_five_step_engine, t_stripe_batch_itemization,
          t_stripe_oauth_connector, t_paypal_processor_driver, t_email_in_spine,
          t_corroboration_triangle, t_key_fails_closed_on_foreign_runtime,
-         t_whatsapp_suspense_loop, t_mesh_quarantine_tombstones]
+         t_whatsapp_suspense_loop, t_human_evidence_rules,
+         t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0
