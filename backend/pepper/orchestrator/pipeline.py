@@ -149,9 +149,9 @@ class Pepper:
             self.lib = json.load(fh)["vendors"]
         self.client = None
         if use_llm:
-            try:
-                self.client = llm.DeepSeekClient(api_key=crypto.get_api_key(root, "deepseek"))
-            except Exception:
+            try:                                       # provider from config `llm` block:
+                self.client = llm.make_client(root, self.cfg)   # deepseek (default) or
+            except Exception:                          # any OpenAI-compatible local model
                 self.client = None
         try:
             self.matcher = smx.from_openai(cc.load_principles(),

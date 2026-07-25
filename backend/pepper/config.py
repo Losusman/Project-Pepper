@@ -33,6 +33,8 @@ _DEFAULTS = {
     "personal_spend_account": "Owner's drawings",   # PERSONAL answers post here (policy)
     "evidence_users": [],                 # [{phone, role, can_resolve[], materiality_limit}]
                                           # empty = founder mode (recipient-match only)
+    "llm": {"provider": "deepseek"},      # or openai-compatible {base_url, model, ...}
+    "llm_shadow": {},                     # candidate model for model-shadow evaluation
     "payout_to_clearing": False,          # batch payouts PARK in Processor clearing even
                                           # before itemization (Stripe-connected tenants)
     "revenue_guarantee_days": 0,          # money-back window: >0 defers revenue until
@@ -63,6 +65,8 @@ class Settings:
     whatsapp_escalation_recipient: str = ""
     personal_spend_account: str = "Owner's drawings"
     evidence_users: list = field(default_factory=list)
+    llm: dict = field(default_factory=lambda: {"provider": "deepseek"})
+    llm_shadow: dict = field(default_factory=dict)
     own_accounts: list = field(default_factory=lambda: list(_DEFAULTS["own_accounts"]))
     payout_providers: list = field(default_factory=lambda: list(_DEFAULTS["payout_providers"]))
     policy: dict = field(default_factory=lambda: dict(_DEFAULTS["policy"]))  # immaterial)
@@ -96,6 +100,7 @@ def load(root):
                     whatsapp_escalation_recipient=str(cfg["whatsapp_escalation_recipient"]),
                     personal_spend_account=str(cfg["personal_spend_account"]),
                     evidence_users=[dict(u) for u in cfg["evidence_users"]],
+                    llm=dict(cfg["llm"]), llm_shadow=dict(cfg["llm_shadow"]),
                     own_accounts=[str(a) for a in cfg["own_accounts"]],
                     payout_providers=[str(p) for p in cfg["payout_providers"]],
                     policy=cfg["policy"])

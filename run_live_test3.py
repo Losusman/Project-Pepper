@@ -41,6 +41,20 @@ DATASET = next((c for c in (os.path.join(ROOT, "data", "openbanktransaction.xlsx
 
 if not REPORT_ONLY:
     if os.path.exists(SANDBOX):
+        # LEARNED DATA IS AN ASSET (scar: an offline rerun once wiped the live run's
+        # 421 enrichments + 251 facets): archive the stores before any wipe
+        import time as _t
+        arch = os.path.join(ROOT, "output", "archives",
+                            "live_test3_" + _t.strftime("%Y%m%d-%H%M%S"))
+        os.makedirs(arch, exist_ok=True)
+        for rel in ("the_mind/navigation_log.jsonl", "the_mind/vendor_mind.jsonl",
+                    "the_mind/cost_function_learned.jsonl",
+                    "the_mind/principles/ias16/_learned.jsonl",
+                    "the_mind/principles/ias38/_learned.jsonl",
+                    "books/decisions.jsonl", "books/events.jsonl"):
+            src = os.path.join(SANDBOX, rel)
+            if os.path.exists(src):
+                shutil.copy(src, os.path.join(arch, rel.replace("/", "__")))
         shutil.rmtree(SANDBOX)
     tm = os.path.join(SANDBOX, "the_mind")
     os.makedirs(tm)

@@ -1725,6 +1725,70 @@ def t_ias38_intangibles():
     assert all(ok for _, ok, _ in p.verify())
 
 
+def t_llm_provider_abstraction():
+    """Step 1 of the open-model plan: one client, many providers. Defaults preserve
+    DeepSeek byte for byte; an openai-compatible block points the SAME client at a
+    local endpoint; the anti-slop guard and fence-proof parsing hold for ALL."""
+    from backend.pepper.navigator import llm_client as llm
+    c = llm.DeepSeekClient(api_key="k")
+    assert c.url == llm.DEEPSEEK_URL and c.model == "deepseek-chat" \
+        and c.supports_json_mode, "default = today's behaviour"
+    c = llm.DeepSeekClient(api_key="x", model="llama3.1:8b",
+                           base_url="http://127.0.0.1:11434/v1",
+                           supports_json_mode=False)
+    assert c.url == "http://127.0.0.1:11434/v1/chat/completions"
+    assert llm.DeepSeekClient._parse_json('{"a": 1}') == {"a": 1}
+    assert llm.DeepSeekClient._parse_json(
+        'Here is the JSON you asked for:\n```json\n{"a": 2}\n```\nHope it helps!'
+    ) == {"a": 2}, "fences and conversational slop are stripped structurally"
+    assert "_raw" in llm.DeepSeekClient._parse_json("no json here")
+
+    class Cfg:
+        llm = {"provider": "openai-compatible", "base_url": "http://127.0.0.1:11434/v1",
+               "model": "qwen2.5:7b"}
+    c = llm.make_client(tempfile.mkdtemp(), Cfg())
+    assert c.model == "qwen2.5:7b" and "11434" in c.url and not c.supports_json_mode
+    cfg = cfg_mod.load(tempfile.mkdtemp())
+    assert cfg.llm == {"provider": "deepseek"} and cfg.llm_shadow == {}, \
+        "config defaults change nothing"
+
+
+def t_model_eval_corpus():
+    """Step 0: the judge is frozen from the durable stores — every accepted LLM
+    answer with provenance, per task, human-confirmed outranking model-only."""
+    from backend.pepper.navigator import model_eval
+    import shutil
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(os.path.join(tm, "principles", "ias16"))
+    _write(os.path.join(tm, "navigation_log.jsonl"), "\n".join([
+        json.dumps({"raw": "AMZN MKTP", "source": "api",
+                    "output": {"canonical_name": "Amazon", "business_type": "e-commerce",
+                               "sells": ["goods"]}}),
+        json.dumps({"raw": "LOCAL CAFE", "source": "mesh",
+                    "output": {"canonical_name": "Local Cafe"}}),
+    ]) + "\n")
+    _write(os.path.join(tm, "vendor_mind.jsonl"), json.dumps(
+        {"type": "vendor", "ckey": "amazon", "canonical_name": "Amazon",
+         "profile": {"business_type": "e-commerce",
+                     "facets": {"prime": {"product_line": "subscription"}}}}) + "\n")
+    _write(os.path.join(tm, "cost_function_learned.jsonl"), json.dumps(
+        {"key": "e|r|general", "vendor": "Acme", "essence": "general",
+         "function": "administrative", "source": "deepseek"}) + "\n")
+    _write(os.path.join(tm, "principles", "ias16", "_learned.jsonl"), json.dumps(
+        {"sig": "office desk", "raw": "Office desk", "effect": "CAPITALISE",
+         "driver": "IAS16.07", "source": "deepseek"}) + "\n")
+    r = model_eval.build(root)
+    assert r["by_task"] == {"vendor_enrich": 1, "facet": 1, "function_classify": 1,
+                            "ias16_refine": 1}, \
+        "one item per store; mesh-sourced nav rows excluded (not LLM answers)"
+    rows = [json.loads(l) for l in open(r["path"], encoding="utf-8")]
+    assert all(row["reference_tier"] == "MODEL_ACCEPTED" and row["source_ref"]
+               for row in rows), "every item carries provenance"
+    r2 = model_eval.build(root)
+    assert r2["total"] == r["total"], "regenerable identically"
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1743,6 +1807,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_corroboration_triangle, t_key_fails_closed_on_foreign_runtime,
          t_whatsapp_suspense_loop, t_human_evidence_rules,
          t_llm_conversation_boundary, t_ias38_intangibles,
+         t_llm_provider_abstraction, t_model_eval_corpus,
          t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":

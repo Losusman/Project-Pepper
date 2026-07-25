@@ -20,6 +20,7 @@
     py backend/pepper/main.py email-in <msg.json>               feed one email (test/manual)
     py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
     py backend/pepper/main.py corroborate                       run the evidence triangle
+    py backend/pepper/main.py model-eval [out.jsonl]            freeze the per-task eval corpus
     py backend/pepper/main.py whatsapp-test [phone]             preflight + first live message
     py backend/pepper/main.py ask-suspense <bank_id|--all-material> [phone]   WhatsApp ask
     py backend/pepper/main.py messaging-status                  question states
@@ -193,6 +194,17 @@ def main(argv):
                               base_url=p.cfg.base_url or "https://localhost",
                               secret=p.secret)
         print(json.dumps(conn.disconnect(args[0] if args else "default")))
+    elif cmd == "model-eval":
+        from backend.pepper.navigator import model_eval
+        extras = [a for a in args if os.path.isdir(a)]
+        default_sandbox = os.path.join(ROOT, "output", "live_test3_root")
+        if not extras and os.path.isdir(default_sandbox):
+            extras = [default_sandbox]                 # the richest corpus lives there
+        r = model_eval.build(ROOT, None, extra_roots=extras)
+        print("eval set frozen -> %s (%d items, %d roots)" % (r["path"], r["total"],
+                                                              1 + len(extras)))
+        for task, n in sorted(r["by_task"].items(), key=lambda kv: -kv[1]):
+            print("  %-20s %d" % (task, n))
     elif cmd == "whatsapp-test":
         from backend.pepper.messaging import whatsapp as wa
         phone = args[0] if args else p.cfg.whatsapp_recipient
