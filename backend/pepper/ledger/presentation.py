@@ -37,6 +37,7 @@ STATUTORY = {
     "Staff costs": "Administrative expenses",
     "Bank charges": "Administrative expenses",
     "Depreciation": "Administrative expenses",
+    "Amortisation": "Administrative expenses",
 }
 MGMT_ORDER = ["Cost of sales", "Research and development", "Selling and marketing",
               "Distribution", "Administration", "Staff costs", "Bank charges",

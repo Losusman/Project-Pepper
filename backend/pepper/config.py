@@ -18,6 +18,7 @@ _DEFAULTS = {
                "subscriptions; no physical inventory."),
     "functional_currency": "GBP",
     "ppe_life_months": 36,
+    "intangible_life_months": 36,         # default finite life for amortisation (38.97)
     "review_threshold": 500,
     "capitalisation_floor": 250,
     "base_url": "",                       # deployed origin, e.g. https://app.pepper.uk
@@ -46,6 +47,7 @@ class Settings:
     entity: str = _DEFAULTS["entity"]
     functional_currency: str = "GBP"
     ppe_life_months: int = 36
+    intangible_life_months: int = 36
     review_threshold: Decimal = Decimal("500")
     capitalisation_floor: Decimal = Decimal("250")   # below this: expense (IAS 8.8 —
     revenue_guarantee_days: int = 0
@@ -78,6 +80,7 @@ def load(root):
     return Settings(entity=str(cfg["entity"]),
                     functional_currency=str(cfg["functional_currency"]),
                     ppe_life_months=int(cfg["ppe_life_months"]),
+                    intangible_life_months=int(cfg["intangible_life_months"]),
                     review_threshold=Decimal(str(cfg["review_threshold"])),
                     capitalisation_floor=Decimal(str(cfg["capitalisation_floor"])),
                     revenue_guarantee_days=int(cfg["revenue_guarantee_days"]),

@@ -54,7 +54,8 @@ ZERO = Decimal("0.00")
 
 COA = {
     "Bank": "asset", "PPE": "asset", "Accumulated depreciation": "asset",
-    "Intangible assets": "asset", "Prepayments": "asset",
+    "Intangible assets": "asset", "Accumulated amortisation": "asset",
+    "Prepayments": "asset",
     "Suspense": "asset",                  # FER parking: unproven events live here, visibly;
     "Other own accounts": "asset",        # material items BLOCK the close
     "Petty cash": "asset",
@@ -77,12 +78,13 @@ COA = {
     "Selling and marketing": "expense", "Distribution": "expense",
     "Administration": "expense", "Staff costs": "expense",
     "Bank charges": "expense", "Finance costs": "expense", "Depreciation": "expense",
+    "Amortisation": "expense",
 }
 # CONTRA accounts (founder's rulebook): they deliberately run AGAINST their family's
 # normal side — returns and discounts are debit-normal income, accumulated
 # depreciation is credit-normal asset, drawings are debit-normal equity.
-CONTRA = ("Accumulated depreciation", "Sales returns", "Discounts allowed",
-          "Allowance for doubtful debts", "Owner's drawings")
+CONTRA = ("Accumulated depreciation", "Accumulated amortisation", "Sales returns",
+          "Discounts allowed", "Allowance for doubtful debts", "Owner's drawings")
 NB_EXEMPT = ("Suspense", "Bank")          # legitimate swingers: parking / overdraft
 # Revenue purity: ONLY customer events may credit Revenue — a SaaS selling its own
 # PPE books a gain in Other Income, never turnover. Routes allowed to touch it:
@@ -138,6 +140,9 @@ class Pepper:
         self.prepay = pp.PrepaymentModule(self.catalogue)
         self.ppbook = pp.PrepaymentBook(os.path.join(tm, "prepayment_book.json"))
         self.ias16 = pm.load_principles(os.path.join(tm, "principles", "ias16"))
+        p38 = os.path.join(tm, "principles", "ias38")
+        self.ias38 = pm.load_principles(p38) if os.path.isdir(p38) else []
+        self.ias38_cache = pm.LearnedCache(os.path.join(p38, "_learned.jsonl"))
         self.decisions = al.DecisionLog(os.path.join(bk, "decisions.jsonl"), secret=self.secret)
         self.pack = al.knowledge_pack_version(os.path.join(tm, "principles"))
         with open(os.path.join(tm, "global_vendor_library.json"), encoding="utf-8") as fh:
@@ -370,6 +375,27 @@ class Pepper:
         s = (p.get("business_type", "") + " " + " ".join(p.get("sells", []))).lower()
         return False if any(g in s for g in GOODS) else any(h in s for h in SERVICE)
 
+    def _ias38_decide(self, ref, amt, profile=None):
+        """IAS 38 ladder (word-for-word pack): triggers -> learned cache -> refiner on
+        intangible hints. NOT_IN_SCOPE (internally generated brands/goodwill 38.48/63)
+        and EXPENSE (research 38.54, start-up/training 38.69) refuse; development
+        (38.57) returns a six-criteria ASK — the founder demonstrates, never the
+        engine. Returns (capitalise, driver, source)."""
+        if not self.ias38 or amt < self.cfg.capitalisation_floor:
+            return False, None, "floor"
+        refiner = None
+        if self.client is not None and pm.intangible_hints(ref):
+            p = profile or {}
+            vline = "%s (%s)" % (p.get("canonical_name", "unknown"),
+                                 p.get("business_type", "unknown"))
+            refiner = pm.deepseek_refiner(self.client, context=vline, standard="IAS 38")
+        d = pm.decide(ref, self.ias38, cache=self.ias38_cache, refiner=refiner)
+        if d["effect"] == "CAPITALISE":
+            return True, d.get("driver") or "IAS 38.21", d.get("source", "deterministic")
+        if d.get("driver") == "IAS38.57":
+            return False, "IAS38.57", "six-criteria-ask"
+        return False, d.get("driver"), d.get("source", "deterministic")
+
     def _ias16_decide(self, ref, amt, profile=None):
         """IAS 16 recognition, full ladder: materiality floor -> deterministic triggers ->
         learned cache -> DeepSeek refiner (only on capex signals; carries the ENRICHED
@@ -389,7 +415,10 @@ class Pepper:
         d = pm.decide(ref, self.ias16, cache=self.ias16_cache, refiner=refiner)
         if d["effect"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
             return True, d.get("driver") or "IAS 16.7", d.get("source", "deterministic")
-        if d.get("source") == "ask":                        # no trigger matched at all
+        if d.get("source") == "ask" and not pm.intangible_hints(ref):
+            # the semantic rung judges MEANING, not tangibility — intangible-flavoured
+            # text (licences, development, research) must reach the IAS 38 ladder, not
+            # be cosine-matched into PPE (caught live: 'App development sprint' -> 16.09)
             sm = self.ias16_sem.match(ref)
             if sm and sm["function"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
                 return True, sm["id"], "semantic(%.2f)" % sm.get("score", 0)
@@ -788,6 +817,28 @@ class Pepper:
                       paragraph=driver or "IAS 16.7", rejections=kr.get("rejections", []),
                       detail="%s [%s]" % (ref, dsource))
             return "capitalise"
+        # 2b': IAS 38 intangibles (word-for-word pack): licences/patents/domains
+        # capitalise + amortise; research is ALWAYS expense; development spend flags
+        # the six-criteria question for the founder — never auto-capitalised
+        icap, idriver, isrc = self._ias38_decide(ref, amt, profile)
+        if icap:
+            self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt,
+                                desc=ref, bank_id=bank_id, account="Intangible assets",
+                                ifrs_classification="IAS_38_INTANGIBLE",
+                                created_by_rule=idriver or "IAS 38.21")
+            self.register.add_monthly("amort:" + bank_id, dt,
+                                      self.cfg.intangible_life_months, amt,
+                                      "Amortisation", "Accumulated amortisation",
+                                      "amortisation %s" % ref[:28])
+            self._log(decision_id=did, ref=bank_id, route="capitalise_intangible",
+                      standard="IAS 38", paragraph=idriver or "IAS 38.21",
+                      rejections=kr.get("rejections", []),
+                      detail="%s [%s]" % (ref, isrc))
+            return "capitalise_intangible"
+        if isrc == "six-criteria-ask":
+            self._flag(bank_id, cp, "ias38_development",
+                       "development spend expensed pending IAS 38.57 — capitalise ONLY "
+                       "if you demonstrate all six criteria (reverse + recapture)", amt)
         # 2c: prepayment (multi-period plan) -> release legs on the Temporal Register
         info = self.prepay.identify(sig, profile.get("canonical_name", desc), amt,
                                     self.cfg.functional_currency, None)

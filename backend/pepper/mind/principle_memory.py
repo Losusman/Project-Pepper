@@ -209,7 +209,17 @@ def capex_hints(text):
     return bool(_CAPEX_HINTS.search(text or ""))
 
 
-def deepseek_refiner(client, context=None):
+_INTANGIBLE_HINTS = re.compile(
+    r"\b(licen[cs]e|patent|trademark|copyright|domain|franchise|website|app dev\w*|"
+    r"intellectual property|ip right|software licen[cs]e|development (project|sprint|phase)|"
+    r"research)\b", re.I)
+
+
+def intangible_hints(text):
+    return bool(_INTANGIBLE_HINTS.search(text or ""))
+
+
+def deepseek_refiner(client, context=None, standard="IAS 16"):
     """Build the online disambiguation rung: a refiner closure over an injected chat
     client (provider-agnostic — anything with chat_json(system, user, max_tokens)).
     `context` carries the ENRICHED VENDOR ("easyJet (airline; sells flights)") so the
@@ -217,17 +227,19 @@ def deepseek_refiner(client, context=None):
     context-free refiner will call a flight booking PPE. Returns a verdict {effect,
     driver, citations, source}. On failure the verdict is ASK with an error-tagged
     source — decide() will neither trust nor RECORD it."""
+    tag = standard.replace(" ", "")
     def refine(task_text, principles):
         user = (f'Purchase description: "{task_text}"\n'
                 + (f"Vendor context: {context}\n" if context else "")
-                + 'Apply IAS 16 (Property, Plant and Equipment). A purchase FROM a '
-                'travel, hospitality, transport, food, retail-consumables or similar '
-                'consumption vendor is almost never PPE — prefer NOT_IN_SCOPE or '
-                'EXPENSE there. Return STRICT JSON: '
-                '{"effect": one of CAPITALISE|EXPENSE|NOT_IN_SCOPE|CAPITALISE_REPLACEMENT|ASK, '
-                '"driver": "IAS16.xx", "citations": ["IAS16.xx"]}')
+                + f'Apply {standard}. A purchase FROM a travel, hospitality, transport, '
+                'food, retail-consumables or similar consumption vendor is almost never '
+                'a capital asset — prefer NOT_IN_SCOPE or EXPENSE there. Return STRICT '
+                'JSON: {"effect": one of CAPITALISE|EXPENSE|NOT_IN_SCOPE|'
+                'CAPITALISE_REPLACEMENT|ASK, '
+                f'"driver": "{tag}.xx", "citations": ["{tag}.xx"]}}')
         try:
-            r = client.chat_json("IAS 16 PPE classifier. STRICT JSON only.", user, max_tokens=120)
+            r = client.chat_json(f"{standard} classifier. STRICT JSON only.",
+                                 user, max_tokens=120)
             effect = str(r.get("effect", "ASK")).upper()
             if effect not in AUTHORITATIVE + ("ASK",):
                 effect = "ASK"

@@ -34,6 +34,10 @@ class F(str, Enum):
     CONTRACT_TERM_MONTHS = "contract_term_months"      # int
     DISCOUNT_RATE = "discount_rate"                    # Decimal
     PAYMENT_PER_MONTH = "payment_per_month"            # Decimal  periodic lease payment
+    GENERATION = "generation"                          # acquired|internal (IAS 38.51+)
+    PHASE = "phase"                                    # research|development (IAS 38.52)
+    DEV_CRITERIA_MET = "dev_criteria_met"              # bool  ALL SIX of IAS 38.57?
+    INDEFINITE_LIFE = "indefinite_life"                # bool  no foreseeable limit (38.88)
 
 
 @dataclass
@@ -182,10 +186,49 @@ class IAS38(Standard):
         if (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) <= 12: return "IAS 38 — benefit <= 12 months -> expense"
         return "does not meet the IAS 38 definition"
     def required_facts(self):
-        return [F.TANGIBLE, F.CONTROL_OBTAINED, F.BENEFIT_PERIOD_MONTHS, F.CONSIDERATION]
+        return [F.TANGIBLE, F.CONTROL_OBTAINED, F.BENEFIT_PERIOD_MONTHS, F.CONSIDERATION,
+                F.GENERATION]
     def recognise(self, fb, policy):
-        return {"layer": "recognition", "effect": "CAPITALISE", "account": "Intangible assets", "paragraph": "IAS 38.21",
-                "narrative": "identifiable non-monetary asset without physical substance, controlled, benefit > 12 months"}
+        if fb.get(F.GENERATION) == "internal":
+            if fb.get(F.PHASE) == "research":
+                return {"layer": "recognition", "effect": "EXPENSE", "account": None,
+                        "paragraph": "IAS 38.54",
+                        "narrative": "no intangible asset arising from research shall be "
+                                     "recognised — expensed when incurred"}
+            if fb.get(F.DEV_CRITERIA_MET) is not True:
+                return {"layer": "recognition", "effect": "EXPENSE", "account": None,
+                        "paragraph": "IAS 38.57",
+                        "narrative": "development is recognised if and only if ALL SIX "
+                                     "criteria are demonstrated — not demonstrated, so "
+                                     "expensed (and 38.71: never reinstated later)"}
+            return {"layer": "recognition", "effect": "CAPITALISE",
+                    "account": "Intangible assets", "paragraph": "IAS 38.57",
+                    "narrative": "development phase with all six criteria demonstrated "
+                                 "-> capitalise"}
+        return {"layer": "recognition", "effect": "CAPITALISE",
+                "account": "Intangible assets", "paragraph": "IAS 38.21/25",
+                "narrative": "separately acquired: the price paid reflects the "
+                             "probability of benefits — recognition criteria satisfied"}
+    def measure(self, fb, policy):
+        if fb.get(F.INDEFINITE_LIFE) is True:
+            return {"layer": "measurement", "basis": "cost (IAS 38.74)",
+                    "amortisation": "none — indefinite useful life (IAS 38.107)",
+                    "note": "annual impairment test under IAS 36 (IAS 38.108)",
+                    "paragraph": "IAS 38.107"}
+        months = fb.get(F.BENEFIT_PERIOD_MONTHS) or 0
+        out = {"layer": "measurement", "basis": "cost (IAS 38.74)",
+               "paragraph": "IAS 38.97"}
+        if months and fb.get(F.CONSIDERATION) is not None:
+            out["monthly_amortisation"] = str(
+                (Decimal(str(fb.get(F.CONSIDERATION))) / months).quantize(Decimal("0.01")))
+            out["narrative"] = ("straight-line over %d months from availability for use "
+                                "(IAS 38.97)") % months
+        return out
+    def disclose(self, fb, policy):
+        return {"layer": "disclosure", "paragraph": "IAS 38.118/126",
+                "narrative": "useful lives/amortisation, reconciliation of carrying "
+                             "amount; aggregate research and development expenditure "
+                             "expensed in the period"}
 
 
 class IFRS16(Standard):

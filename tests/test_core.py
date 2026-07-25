@@ -1650,6 +1650,81 @@ def t_llm_conversation_boundary():
     assert p.suspense[bid2]["state"] == "open"
 
 
+def t_ias38_intangibles():
+    """IAS 38 word-for-word: separately acquired capitalises (38.25); research is
+    ALWAYS expense (38.54); internally generated brands/lists NEVER (38.48/63);
+    development needs all six criteria demonstrated (38.57) — the engine asks,
+    never guesses; finite lives amortise (38.97), indefinite don't (38.107)."""
+    import shutil
+    ias38 = pm.load_principles(os.path.join(ROOT, "the_mind", "principles", "ias38"))
+    assert len(ias38) >= 10
+    d = pm.decide("Trademark licence acquisition for product", ias38)
+    assert d["effect"] == "CAPITALISE" and d["driver"] == "IAS38.25"
+    d = pm.decide("Market research consultancy phase 1", ias38)
+    assert d["effect"] == "EXPENSE" and d["driver"] == "IAS38.54", "research ALWAYS expenses"
+    d = pm.decide("Customer list build campaign", ias38)
+    assert d["effect"] == "NOT_IN_SCOPE" and d["driver"] == "IAS38.48", \
+        "internally generated lists are NEVER recognised"
+    d = pm.decide("Staff training on new platform", ias38)
+    assert d["effect"] == "EXPENSE" and d["driver"] == "IAS38.69"
+    d = pm.decide("App development sprint 4", ias38)
+    assert d["effect"] == "ASK" and d["driver"] == "IAS38.57", \
+        "six criteria are a human demonstration, never an engine guess"
+
+    fb = ck.FactBase().put(F.TANGIBLE, False).put(F.CONTROL_OBTAINED, True) \
+        .put(F.IS_LEASE, False).put(F.PURPOSE, "own_use") \
+        .put(F.BENEFIT_PERIOD_MONTHS, 24).put(F.CONSIDERATION, D(1200)) \
+        .put(F.GENERATION, "acquired")
+    r = ck.reason(fb)
+    assert r["participants"] == ["IAS 38"]
+    rec = next(x for x in r["decisions"] if x["layer"] == "recognition")
+    assert rec["effect"] == "CAPITALISE" and rec["account"] == "Intangible assets"
+    m = next(x for x in r["decisions"] if x["layer"] == "measurement")
+    assert m["monthly_amortisation"] == "50.00", "1200 over 24 months (38.97)"
+    fb.put(F.GENERATION, "internal").put(F.PHASE, "research")
+    rec = next(x for x in ck.reason(fb)["decisions"] if x["layer"] == "recognition")
+    assert rec["effect"] == "EXPENSE" and rec["paragraph"] == "IAS 38.54"
+    fb.put(F.PHASE, "development")
+    rec = next(x for x in ck.reason(fb)["decisions"] if x["layer"] == "recognition")
+    assert rec["effect"] == "EXPENSE" and rec["paragraph"] == "IAS 38.57", \
+        "criteria not demonstrated -> expense, never reinstated (38.71)"
+    fb.put(F.DEV_CRITERIA_MET, True)
+    rec = next(x for x in ck.reason(fb)["decisions"] if x["layer"] == "recognition")
+    assert rec["effect"] == "CAPITALISE", "all six demonstrated -> capitalise"
+    fb.put(F.INDEFINITE_LIFE, True)
+    m = next(x for x in ck.reason(fb)["decisions"] if x["layer"] == "measurement")
+    assert "not" in m["amortisation"] or "none" in m["amortisation"], \
+        "indefinite life is NOT amortised (38.107)"
+
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16"),
+                os.path.join("principles", "ias38")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps(
+        {"own_accounts": ["savings pot"]}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "TOPUP,2026-07-01,Owner funding,founder capital,5000\n"
+                 "CARD,2026-07-02,IP REGISTRY LTD,Trademark licence acquisition,-900\n"
+                 "CARD,2026-07-03,DEVSHOP LTD,App development sprint 4,-700\n")
+    s = p.ingest_statement(feed)
+    assert s.get("capitalise_intangible") == 1
+    assert p.ledger.balance("Intangible assets") == D(900), \
+        "acquired trademark licence -> intangible asset"
+    assert p.register.outstanding(cr="Accumulated amortisation") == D(900), \
+        "amortisation scheduled over the configured life (38.97)"
+    assert s.get("expense", 0) >= 1, "development EXPENSED pending the six criteria"
+    flags = open(os.path.join(root, "books", "review.jsonl"), encoding="utf-8").read()
+    assert "ias38_development" in flags, "the six-criteria question reaches the founder"
+    assert all(ok for _, ok, _ in p.verify())
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1667,7 +1742,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_stripe_oauth_connector, t_paypal_processor_driver, t_email_in_spine,
          t_corroboration_triangle, t_key_fails_closed_on_foreign_runtime,
          t_whatsapp_suspense_loop, t_human_evidence_rules,
-         t_llm_conversation_boundary, t_mesh_quarantine_tombstones]
+         t_llm_conversation_boundary, t_ias38_intangibles,
+         t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
     failed = 0
