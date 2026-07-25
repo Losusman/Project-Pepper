@@ -187,6 +187,7 @@ class LearnedCache:
             "effect": verdict["effect"], "driver": verdict.get("driver"),
             "citations": verdict.get("citations", []),
             "source": verdict.get("source", "llm"),
+            "provenance": verdict.get("provenance"),
             "ts": datetime.now(timezone.utc).isoformat(),
         }
         self.by_sig[sig] = rec
@@ -243,8 +244,11 @@ def deepseek_refiner(client, context=None, standard="IAS 16"):
             effect = str(r.get("effect", "ASK")).upper()
             if effect not in AUTHORITATIVE + ("ASK",):
                 effect = "ASK"
-            return {"effect": effect, "driver": r.get("driver"),
-                    "citations": r.get("citations", []), "source": "deepseek"}
+            v = {"effect": effect, "driver": r.get("driver"),
+                 "citations": r.get("citations", []), "source": "deepseek"}
+            if hasattr(client, "provenance"):
+                v["provenance"] = client.provenance()
+            return v
         except Exception as e:
             return {"effect": "ASK", "driver": None, "citations": [],
                     "source": "deepseek_error:" + type(e).__name__}

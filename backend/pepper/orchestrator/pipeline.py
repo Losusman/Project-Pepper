@@ -149,9 +149,10 @@ class Pepper:
             self.lib = json.load(fh)["vendors"]
         self.client = None
         if use_llm:
-            try:                                       # provider from config `llm` block:
-                self.client = llm.make_client(root, self.cfg)   # deepseek (default) or
-            except Exception:                          # any OpenAI-compatible local model
+            try:                                       # THE SWITCHBOARD: DeepSeek primary,
+                from ..navigator import switchboard as _sb   # local lanes only by earned
+                self.client = _sb.Switchboard(root, self.cfg)  # licence, sensitive fails
+            except Exception:                          # closed — see navigator/switchboard
                 self.client = None
         try:
             self.matcher = smx.from_openai(cc.load_principles(),
@@ -187,6 +188,8 @@ class Pepper:
         self.event_lint = fev.lint(self.registry, COA)
         self.events_log = al.DecisionLog(os.path.join(bk, "events.jsonl"),   # SEPARATE chain
                                          secret=self.secret)                 # (founder ruling)
+        if self.client is not None and hasattr(self.client, "events_log"):
+            self.client.events_log = self.events_log   # route activations get chained
         self.recon = fdet.Reconstructor(
             self.registry,
             own_accounts=self.cfg.own_accounts,
@@ -251,6 +254,12 @@ class Pepper:
         sig = vm.raw_signature(desc)
         return self.lib.get(sig) or self.lib.get(sig.split(" ")[0] if sig else "")
 
+    def llm(self, task):
+        """The task-tagged lane onto the Switchboard. Test fakes (no .lane) pass
+        through untagged — clients stay dumb, discipline stays in one place."""
+        c = self.client
+        return c.lane(task) if hasattr(c, "lane") else c
+
     @staticmethod
     def _unenriched(profile):
         return (profile or {}).get("business_type") in (None, "", "unknown")
@@ -275,7 +284,7 @@ class Pepper:
                 ("country: " + ctx["country"]) if ctx.get("country") else "",
                 ("paid by: " + str(ctx["rail"]).replace("_", " ")) if ctx.get("rail") else "",
                 ("amount: %s" % ctx["amount"]) if ctx.get("amount") is not None else "") if h)
-            out = self.client.chat_json(
+            out = self.llm("vendor_enrich").chat_json(
                 "You identify the MERCHANT behind a bank-statement string. STRICT JSON "
                 "only. Use the context given; never invent one. If the string is NOT a "
                 "real merchant (a bank fee, an internal transfer or savings sweep, a "
@@ -307,7 +316,7 @@ class Pepper:
         if self.client is not None and allow_llm and not self._unenriched(profile) \
                 and len(facets) < 12:                  # facet cap: noise can't explode it
             try:
-                out = self.client.chat_json(
+                out = self.llm("facet").chat_json(
                     "You identify which PRODUCT LINE of a known vendor a bank descriptor "
                     "refers to. STRICT JSON only. Do not invent.",
                     'Vendor: "%s" (%s). Descriptor: "%s"%s.\nWhich product line is this? '
@@ -320,8 +329,11 @@ class Pepper:
                 data = guard.sanitize_facet(out)
                 if data.get("product_line"):
                     facets[facet] = data
-                    self.mind.update_profile(k["ckey"], {**(k.get("profile") or {}),
-                                                         "facets": facets}, "deepseek-facet")
+                    lane = self.llm("facet")
+                    self.mind.update_profile(
+                        k["ckey"], {**(k.get("profile") or {}), "facets": facets},
+                        "deepseek-facet",
+                        provenance=lane.provenance() if hasattr(lane, "provenance") else None)
             except Exception:
                 self.enrich_failures += 1
         return facet, data
@@ -340,8 +352,10 @@ class Pepper:
                 try:
                     better = self._enrich_fn(ctx)(desc)
                     if not self._unenriched(better):
-                        healed = self.mind.update_profile(k["ckey"], {**prof, **better},
-                                                          "deepseek-heal")
+                        lane = self.llm("vendor_enrich")
+                        healed = self.mind.update_profile(
+                            k["ckey"], {**prof, **better}, "deepseek-heal",
+                            provenance=lane.provenance() if hasattr(lane, "provenance") else None)
                         if healed:
                             return dict(healed["profile"]), k["relationship_id"], "deepseek"
                 except Exception:
@@ -388,7 +402,7 @@ class Pepper:
             p = profile or {}
             vline = "%s (%s)" % (p.get("canonical_name", "unknown"),
                                  p.get("business_type", "unknown"))
-            refiner = pm.deepseek_refiner(self.client, context=vline, standard="IAS 38")
+            refiner = pm.deepseek_refiner(self.llm("ias38_refine"), context=vline, standard="IAS 38")
         d = pm.decide(ref, self.ias38, cache=self.ias38_cache, refiner=refiner)
         if d["effect"] == "CAPITALISE":
             return True, d.get("driver") or "IAS 38.21", d.get("source", "deterministic")
@@ -411,7 +425,7 @@ class Pepper:
                                    p.get("business_type", "unknown"),
                                    ("; sells " + ", ".join(p.get("sells", [])[:3]))
                                    if p.get("sells") else "")
-            refiner = pm.deepseek_refiner(self.client, context=vline)
+            refiner = pm.deepseek_refiner(self.llm("ias16_refine"), context=vline)
         d = pm.decide(ref, self.ias16, cache=self.ias16_cache, refiner=refiner)
         if d["effect"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
             return True, d.get("driver") or "IAS 16.7", d.get("source", "deterministic")
@@ -858,7 +872,8 @@ class Pepper:
             return "prepaid"
         # 2d: expense now (cash-to-ghost keeps the bank reconciliation complete)
         fn, how = cc.classify(rid, ref, profile, self.cfg.entity, self.fcache,
-                              self.client if not hits else None, semantic=self.matcher,
+                              self.llm("function_classify") if not hits else None,
+                              semantic=self.matcher,
                               facet=facet)
         ess = cc.essence(ref)
         if ess == "general" and facet and facet != "core":

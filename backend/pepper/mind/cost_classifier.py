@@ -184,10 +184,12 @@ class FunctionCache:
                            old["function"], old["source"] + "+migrated", old.get("reason", ""))
         return rec
 
-    def put(self, key, rel, ess, vendor, function, source, reason=""):
+    def put(self, key, rel, ess, vendor, function, source, reason="", provenance=None):
         rec = {"key": key, "rel": rel, "essence": ess, "vendor": vendor,
                "function": function, "source": source, "reason": reason,
                "ts": datetime.now(timezone.utc).isoformat()}
+        if provenance:
+            rec["provenance"] = provenance             # which brain taught this, and when
         self.by_key[key] = rec
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
         with open(self.path, "a", encoding="utf-8") as fh:
@@ -260,5 +262,6 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
         cache.put(key, rel_id, ess, canon, df, "library")
         return df, "library"
     fn, reason = deepseek_function(headline, ess, vendor_profile, entity, client)
-    cache.put(key, rel_id, ess, canon, fn, "deepseek", reason)
+    prov = client.provenance() if hasattr(client, "provenance") else None
+    cache.put(key, rel_id, ess, canon, fn, "deepseek", reason, provenance=prov)
     return fn, "deepseek"

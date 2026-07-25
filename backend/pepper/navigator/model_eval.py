@@ -14,6 +14,12 @@ Tasks harvested:
     invoice_extract    books/email_drafts.jsonl (email facts, human-confirmed first)
     reply_interpret    books/messaging_questions.jsonl (answered questions)
 
+FIDELITY MATTERS. Production never asks the refiner a context-free question — it
+carries the ENRICHED VENDOR ("easyJet (airline; sells flights)"), because live test
+#3 proved a context-free refiner calls a flight booking PPE. So the corpus rebuilds
+that same context line from the mesh at harvest time; a replay without it grades the
+harness, not the model.
+
 Output: one JSONL, `{task, input, expected, reference_tier, source_ref}` per line.
 Read-only over the stores; regenerable identically at any time.
 """
@@ -56,10 +62,35 @@ def build(root, out_path=None, extra_roots=()):
     return {"path": out_path, "total": len(rows), "by_task": summary}
 
 
+def _vendor_context(root):
+    """(context_for_raw_string, context_for_canonical_name) — the vendor line exactly
+    as pipeline._ias16_decide/_ias38_decide build it, recovered from the mesh."""
+    from ..mesh import vendor_mind as vm
+    mind = vm.VendorMind(os.path.join(root, "the_mind", "vendor_mind.jsonl"))
+
+    def line(prof):
+        sells = ("; sells " + ", ".join(prof.get("sells", [])[:3])) if prof.get("sells") else ""
+        return "%s (%s%s)" % (prof.get("canonical_name", "unknown"),
+                              prof.get("business_type", "unknown"), sells)
+
+    def for_raw(raw):
+        k = mind.resolve(raw or "")
+        return line(k["profile"] if k else {})     # unresolvable -> "unknown (unknown)",
+                                                   # exactly what an empty profile yields
+    by_name = {}
+    for rec in mind.by_ckey.values():
+        prof = rec.get("profile") or {}
+        name = prof.get("canonical_name") or rec.get("canonical_name")
+        if name:
+            by_name[str(name).lower()] = prof
+    return for_raw, (lambda name: line(by_name.get(str(name or "").lower()) or {}))
+
+
 def _harvest(root):
     tm = os.path.join(root, "the_mind")
     bk = os.path.join(root, "books")
     rows = []
+    ctx_for_raw, ctx_for_name = _vendor_context(root)
 
     for r in _lines(os.path.join(tm, "navigation_log.jsonl")):
         if r.get("source") in ("api", "api_shadow") and r.get("raw") and \
@@ -88,18 +119,26 @@ def _harvest(root):
         if "refiner unavailable" in str(r.get("reason", "")):
             continue                                   # offline FALLBACK, not a model
         if str(r.get("source", "")).startswith("deepseek") and r.get("function"):
+            from ..mind.cost_classifier import FUNCTIONS
             rows.append({"task": "function_classify",
                          "input": {"vendor": r.get("vendor"),
-                                   "essence": r.get("essence")},
+                                   "essence": r.get("essence"),
+                                   "vendor_context": ctx_for_name(r.get("vendor"))},
                          "expected": {"function": r["function"]},
-                         "reference_tier": "MODEL_ACCEPTED",
+                         # answers in a RETIRED vocabulary ("g_and_a", "sales_marketing")
+                         # predate the IAS 1 function set: audited apart, never scored —
+                         # a candidate must be judged against current doctrine
+                         "reference_tier": "MODEL_ACCEPTED"
+                         if r["function"] in FUNCTIONS else "LEGACY",
                          "source_ref": "fcache:" + str(r.get("key", ""))[:40]})
 
     for std in ("ias16", "ias38"):
         for r in _lines(os.path.join(tm, "principles", std, "_learned.jsonl")):
             if str(r.get("source", "")).startswith("deepseek") and r.get("effect"):
+                raw = r.get("raw", r.get("sig"))
                 rows.append({"task": std + "_refine",
-                             "input": {"description": r.get("raw", r.get("sig"))},
+                             "input": {"description": raw,
+                                       "vendor_context": ctx_for_raw(raw)},
                              "expected": {"effect": r["effect"],
                                           "driver": r.get("driver")},
                              "reference_tier": "MODEL_ACCEPTED",

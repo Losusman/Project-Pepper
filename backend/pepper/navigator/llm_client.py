@@ -14,6 +14,15 @@ import urllib.request
 
 DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
 
+# DeepSeek retired `deepseek-chat` (the API now answers 400: "supported API model
+# names are deepseek-v4-pro or deepseek-v4-flash"). The v4 models THINK by default —
+# they spend completion tokens on reasoning_content before emitting content, so
+# Pepper's deliberately tight budgets (80-220 tokens) truncated every answer into
+# junk. Pepper's LLM is a CLERK doing narrow extraction, not a deliberator: thinking
+# is disabled by default, which restores the old economics (30 vs 123 tokens on the
+# same probe) and keeps every existing max_tokens correct.
+DEEPSEEK_MODEL = "deepseek-v4-flash"
+
 
 def _read_key(key_path, attempts=4):
     """Robust read — OneDrive Files-On-Demand can leave the file dehydrated, so a
@@ -46,14 +55,15 @@ class DeepSeekClient:
     to ANY compatible endpoint — DeepSeek by default, Ollama/vLLM/llama.cpp at a
     local base_url for the open-model path. One client, many providers."""
 
-    def __init__(self, key_path=None, model="deepseek-chat", api_key=None,
-                 base_url=None, supports_json_mode=True):
+    def __init__(self, key_path=None, model=DEEPSEEK_MODEL, api_key=None,
+                 base_url=None, supports_json_mode=True, thinking=None):
         self._key = api_key or (_read_key(key_path) if key_path else "local")
         self.model = model
         self.url = (base_url.rstrip("/") + "/chat/completions") if base_url \
             else DEEPSEEK_URL
         self.supports_json_mode = supports_json_mode
-        self.calls = 0
+        self.thinking = thinking          # None = never send the key (foreign servers
+        self.calls = 0                    # 400 on unknown fields); False = disabled
         self.tokens_in = 0
         self.tokens_out = 0
 
@@ -79,6 +89,8 @@ class DeepSeekClient:
                 "temperature": 0, "max_tokens": max_tokens}
         if self.supports_json_mode:                     # some local servers reject it
             body["response_format"] = {"type": "json_object"}
+        if self.thinking is not None:
+            body["thinking"] = {"type": "enabled" if self.thinking else "disabled"}
         req = urllib.request.Request(
             self.url, data=json.dumps(body).encode("utf-8"), method="POST",
             headers={"Authorization": f"Bearer {self._key}",
@@ -90,11 +102,23 @@ class DeepSeekClient:
         usage = data.get("usage") or {}
         self.tokens_in += usage.get("prompt_tokens", 0) or 0
         self.tokens_out += usage.get("completion_tokens", 0) or 0
-        return self._parse_json(data["choices"][0]["message"]["content"])
+        choice = data["choices"][0]
+        out = self._parse_json(choice["message"].get("content") or "")
+        if "_raw" in out and choice.get("finish_reason") == "length":
+            # A TRUNCATED answer is a failure, not knowledge. Pepper has the scar:
+            # silently-parsed junk fossilises in the learned stores. Raise, so the
+            # switchboard fails over and the callsite's deterministic fallback runs.
+            raise ValueError("model output truncated at max_tokens=%d (model %s)"
+                             % (max_tokens, self.model))
+        return out
+
+    # Published cache-miss rates for the RETIRED deepseek-chat; v4 pricing is not yet
+    # confirmed, so this figure is indicative only — update both numbers together.
+    RATE_IN_PER_M, RATE_OUT_PER_M = 0.27, 1.10
 
     def cost_estimate_usd(self):
-        """Approximate (deepseek-chat cache-miss rates ~ $0.27/M in, $1.10/M out)."""
-        return self.tokens_in / 1e6 * 0.27 + self.tokens_out / 1e6 * 1.10
+        return (self.tokens_in / 1e6 * self.RATE_IN_PER_M
+                + self.tokens_out / 1e6 * self.RATE_OUT_PER_M)
 
 
 def make_client(root, cfg):
@@ -103,6 +127,8 @@ def make_client(root, cfg):
     client at Ollama/vLLM/anything:
 
         "llm": {"provider": "deepseek"}                              (default)
+        "llm": {"provider": "deepseek", "model": "deepseek-v4-pro",
+                "thinking": true}                    (deliberation, wider budgets)
         "llm": {"provider": "openai-compatible",
                 "base_url": "http://127.0.0.1:11434/v1",
                 "model": "llama3.1:8b", "key_name": "",
@@ -113,7 +139,8 @@ def make_client(root, cfg):
     provider = block.get("provider", "deepseek")
     if provider == "deepseek":
         return DeepSeekClient(api_key=crypto.get_api_key(root, "deepseek"),
-                              model=block.get("model", "deepseek-chat"))
+                              model=block.get("model", DEEPSEEK_MODEL),
+                              thinking=bool(block.get("thinking", False)))
     key = crypto.get_api_key(root, block["key_name"]) if block.get("key_name") else "local"
     return DeepSeekClient(api_key=key or "local",
                           model=block.get("model", "llama3.1:8b"),

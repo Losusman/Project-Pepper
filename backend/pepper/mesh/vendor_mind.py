@@ -268,7 +268,7 @@ class VendorMind:
     def alias_count(self, ckey):
         return sum(1 for v in self.alias.values() if v == ckey)
 
-    def update_profile(self, ckey, profile, source):
+    def update_profile(self, ckey, profile, source, provenance=None):
         """The mesh HEALS: replace a vendor's profile with richer evidence (e.g. a
         record stuck at business_type=unknown finally enriched). Append-only — the new
         record supersedes on load (last wins), the old one stays as history.
@@ -288,6 +288,8 @@ class VendorMind:
         new["profile"] = dict(profile)
         new["canonical_name"] = profile.get("canonical_name") or rec.get("canonical_name")
         new["source"] = source
+        if provenance:
+            new["provenance"] = provenance
         new["ts"] = datetime.now(timezone.utc).isoformat()
         self.by_ckey[ckey] = new
         self._append(new)

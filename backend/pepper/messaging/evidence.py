@@ -128,7 +128,8 @@ def draft_question(pepper, item, fact_body):
     try:
         k = pepper.mind.resolve(item.get("desc", ""))
         known = (k["profile"].get("business_type", "") if k else "") or "unknown"
-        out = pepper.client.chat_json(
+        lane = pepper.llm("question_word") if hasattr(pepper, "llm") else pepper.client
+        out = lane.chat_json(
             "You help a bookkeeper ask a business owner ONE short friendly question "
             "on WhatsApp. STRICT JSON only. Never state amounts, dates or names — "
             "they are already shown. No emojis, no greetings, max 140 chars.",
@@ -154,7 +155,8 @@ def interpret_reply(pepper, question, text):
         return "UNSURE", "no interpreter available"
     opts = list(question.get("options", []))
     try:
-        out = pepper.client.chat_json(
+        lane = pepper.llm("reply_interpret") if hasattr(pepper, "llm") else pepper.client
+        out = lane.chat_json(
             "You map a business owner's reply to EXACTLY one allowed answer. STRICT "
             "JSON only. If the reply does not clearly match one allowed answer, use "
             "UNSURE. Never invent an answer outside the list.",

@@ -1730,18 +1730,54 @@ def t_llm_provider_abstraction():
     DeepSeek byte for byte; an openai-compatible block points the SAME client at a
     local endpoint; the anti-slop guard and fence-proof parsing hold for ALL."""
     from backend.pepper.navigator import llm_client as llm
-    c = llm.DeepSeekClient(api_key="k")
-    assert c.url == llm.DEEPSEEK_URL and c.model == "deepseek-chat" \
-        and c.supports_json_mode, "default = today's behaviour"
+    c = llm.make_client(tempfile.mkdtemp(), type("C", (), {"llm": {}})())
+    assert c.url == llm.DEEPSEEK_URL and c.model == llm.DEEPSEEK_MODEL \
+        and c.supports_json_mode
+    assert c.model.startswith("deepseek-v4"), "deepseek-chat was RETIRED (API 400s)"
+    assert c.thinking is False, \
+        "the clerk does not deliberate: v4 reasoning would eat the token budget"
     c = llm.DeepSeekClient(api_key="x", model="llama3.1:8b",
                            base_url="http://127.0.0.1:11434/v1",
                            supports_json_mode=False)
     assert c.url == "http://127.0.0.1:11434/v1/chat/completions"
+    assert c.thinking is None, "never send a DeepSeek-only field to a foreign server"
     assert llm.DeepSeekClient._parse_json('{"a": 1}') == {"a": 1}
     assert llm.DeepSeekClient._parse_json(
         'Here is the JSON you asked for:\n```json\n{"a": 2}\n```\nHope it helps!'
     ) == {"a": 2}, "fences and conversational slop are stripped structurally"
     assert "_raw" in llm.DeepSeekClient._parse_json("no json here")
+
+    # a TRUNCATED answer is a failure, not knowledge — it must raise, never fossilise
+    import urllib.request as _u
+    body = {"choices": [{"finish_reason": "length",
+                         "message": {"content": '{"function": '}}], "usage": {}}
+    sent = {}
+
+    class _Resp:
+        def read(self):
+            return json.dumps(body).encode()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    real = _u.urlopen
+    _u.urlopen = lambda req, timeout=None: (sent.update(json.loads(req.data)), _Resp())[1]
+    try:
+        try:
+            llm.DeepSeekClient(api_key="k", thinking=False).chat_json("s", "u", 90)
+            assert False, "truncated JSON must not be served as an answer"
+        except ValueError as e:
+            assert "truncated" in str(e)
+        assert sent["thinking"] == {"type": "disabled"} and sent["max_tokens"] == 90
+        body["choices"][0]["finish_reason"] = "stop"
+        body["choices"][0]["message"]["content"] = '{"function": "selling"}'
+        assert llm.DeepSeekClient(api_key="k", thinking=False).chat_json(
+            "s", "u") == {"function": "selling"}
+    finally:
+        _u.urlopen = real
 
     class Cfg:
         llm = {"provider": "openai-compatible", "base_url": "http://127.0.0.1:11434/v1",
@@ -1789,6 +1825,233 @@ def t_model_eval_corpus():
     assert r2["total"] == r["total"], "regenerable identically"
 
 
+class _Board:
+    """A cfg stub for the switchboard (only the LLM fields are read)."""
+
+    def __init__(self, **kw):
+        self.llm = {"provider": "deepseek"}
+        self.llm_shadow, self.llm_tasks, self.llm_force_primary = {}, {}, False
+        self.entity = "a SaaS startup"
+        self.__dict__.update(kw)
+
+
+class _Model:
+    def __init__(self, model="m", answer=None, fail=False):
+        self.model, self.answer, self.fail, self.calls = model, answer or {"ok": 1}, fail, 0
+
+    def chat_json(self, system, user, max_tokens=300):
+        self.calls += 1
+        if self.fail:
+            raise RuntimeError("model down")
+        return dict(self.answer)
+
+
+def _cleared(root, *tasks):
+    """Write the routing LICENSE — the only thing that can move a lane off DeepSeek."""
+    os.makedirs(os.path.join(root, "books"), exist_ok=True)
+    _write(os.path.join(root, "books", "model_shadow_report.json"), json.dumps(
+        {"generated_at": "2026-07-25T00:00:00Z",
+         "tasks": {t: {"cleared": True, "agreement_pct": 99.0, "n": 400} for t in tasks}}))
+
+
+def t_llm_switchboard():
+    """Steps 2/4/5: DeepSeek is the default mind, local models hold narrow EARNED
+    licenses, and private text fails CLOSED rather than crossing to the cloud."""
+    import time as _t
+    from backend.pepper.navigator import switchboard as swb
+
+    # 1. config ALONE cannot move a lane — without shadow evidence it stays primary
+    root = tempfile.mkdtemp()
+    prim, loc = _Model("deepseek-chat"), _Model("llama3.1:8b")
+    b = swb.Switchboard(root, _Board(llm_tasks={"function_classify": "local"}),
+                        primary=prim, local=loc)
+    b.lane("function_classify").chat_json("s", "u")
+    assert (prim.calls, loc.calls) == (1, 0) and any("WITHOUT shadow evidence" in w
+                                                     for w in b.warnings)
+
+    # 2. with the license the lane moves, provenance is structured, route is CHAINED
+    root = tempfile.mkdtemp()
+    _cleared(root, "function_classify")
+    prim, loc, log = _Model("deepseek-chat"), _Model("llama3.1:8b"), []
+    b = swb.Switchboard(root, _Board(llm_tasks={"function_classify": "local"}),
+                        events_log=log, primary=prim, local=loc)
+    b._health = (_t.time(), True)
+    lane = b.lane("function_classify")
+    lane.chat_json("s", "u")
+    lane.chat_json("s", "u2")
+    assert (prim.calls, loc.calls) == (0, 2)
+    p = lane.provenance()
+    assert p["provider"] == "local" and p["model"] == "llama3.1:8b" \
+        and p["task"] == "function_classify" and p["mode"] == "local" and p["at"]
+    assert [r["event"] for r in log] == ["LLM_ROUTE_ACTIVE"], "chained once per session"
+
+    # 3. an UNTAGGED call, and any unlicensed task, still go to DeepSeek
+    b.chat_json("s", "u")
+    b.lane("ias16_refine").chat_json("s", "u")
+    assert prim.calls == 2 and b.calls == 4, "aggregates sum both providers"
+
+    # 4. SENSITIVE + local down = FAIL CLOSED (never a silent hop to the cloud)
+    root = tempfile.mkdtemp()
+    _cleared(root, "reply_interpret")
+    prim, loc = _Model("deepseek-chat"), _Model("llama3.1:8b")
+    b = swb.Switchboard(root, _Board(llm_tasks={"reply_interpret": "local"}),
+                        primary=prim, local=loc)
+    b._health = (_t.time(), False)
+    try:
+        b.lane("reply_interpret").chat_json("s", "private text")
+        assert False, "sensitive task must not proceed with the local lane down"
+    except ConnectionError:
+        pass
+    assert prim.calls == 0, "private text never reached DeepSeek"
+
+    # ... and the same holds when the local model is UP but throws mid-call
+    b._health = (_t.time(), True)
+    b.local = _Model("llama3.1:8b", fail=True)
+    try:
+        b.lane("reply_interpret").chat_json("s", "private text")
+        assert False, "sensitive failure must propagate to the deterministic fallback"
+    except RuntimeError:
+        pass
+    assert prim.calls == 0
+
+    # 5. a QUALITY task may fall back to the cloud; and the cloud may fall back to a
+    #    PROVEN local model (one retry first)
+    root = tempfile.mkdtemp()
+    _cleared(root, "vendor_enrich", "facet")          # both PROVEN; only one is routed
+    prim, loc = _Model("deepseek-chat"), _Model("llama3.1:8b", fail=True)
+    b = swb.Switchboard(root, _Board(llm_tasks={"vendor_enrich": "local"}),
+                        primary=prim, local=loc)
+    b._health = (_t.time(), True)
+    b.lane("vendor_enrich").chat_json("s", "u")
+    assert (loc.calls, prim.calls) == (1, 1), "quality lane degrades to primary"
+    # the reverse direction: DeepSeek down -> one retry -> a PROVEN local model catches
+    b.primary, b.local = _Model("deepseek-chat", fail=True), _Model("llama3.1:8b")
+    out = b.lane("facet").chat_json("s", "u")
+    assert out and b.primary.calls == 2 and b.local.calls == 1, "retry, then proven local"
+    assert b.last_provenance["mode"] == "fallback"
+    # ...but only for a PROVEN task: an unlicensed lane raises instead of improvising
+    b.primary.calls = 0
+    try:
+        b.lane("ias38_refine").chat_json("s", "u")
+        assert False, "no license, no fallback"
+    except RuntimeError:
+        pass
+    assert b.local.calls == 1, "the local model was not consulted without evidence"
+
+    # 6. the kill switch overrides every license
+    b2 = swb.Switchboard(root, _Board(llm_tasks={"vendor_enrich": "local"},
+                                      llm_force_primary=True),
+                         primary=_Model("deepseek-chat"), local=_Model("llama3.1:8b"))
+    b2._health = (_t.time(), True)
+    b2.lane("vendor_enrich").chat_json("s", "u")
+    assert (b2.primary.calls, b2.local.calls) == (1, 0)
+    assert b2.status()["routes"]["vendor_enrich"]["honored"] == "primary"
+
+
+def t_model_shadow_report():
+    """Step 1: a candidate earns its license on Pepper's OWN history — replayed
+    through the production prompts, scored per task, abstentions counted as safe."""
+    from backend.pepper.navigator import model_shadow, switchboard as swb
+    root = tempfile.mkdtemp()
+    os.makedirs(os.path.join(root, "books"))
+    _write(os.path.join(root, "books", "model_eval_set.jsonl"), "\n".join([
+        json.dumps({"task": "ias16_refine", "input": {"description": "Office desk"},
+                    "expected": {"effect": "CAPITALISE"},
+                    "reference_tier": "HUMAN_CONFIRMED", "source_ref": "ias16:desk"}),
+        json.dumps({"task": "ias16_refine", "input": {"description": "Boiler repair"},
+                    "expected": {"effect": "EXPENSE"},
+                    "reference_tier": "MODEL_ACCEPTED", "source_ref": "ias16:boiler"}),
+        json.dumps({"task": "ias16_refine", "input": {"description": "Odd thing"},
+                    "expected": {"effect": "EXPENSE"},
+                    "reference_tier": "MODEL_ACCEPTED", "source_ref": "ias16:odd"}),
+        json.dumps({"task": "function_classify",
+                    "input": {"vendor": "Acme Hosting", "essence": "hosting"},
+                    "expected": {"function": "cost_of_sales"},
+                    "reference_tier": "MODEL_ACCEPTED", "source_ref": "fcache:x"}),
+    ]) + "\n")
+
+    class Q:
+        model = "llama3.1:8b"
+
+        def __init__(self, answers):
+            self.answers, self.calls = list(answers), 0
+
+        def chat_json(self, system, user, max_tokens=300):
+            self.calls += 1
+            return dict(self.answers.pop(0)) if self.answers else {}
+
+    r = model_shadow.run(root, _Board(), client=Q([
+        {"effect": "CAPITALISE", "driver": "IAS16.07"},   # matches the human record
+        {"effect": "CAPITALISE"},                          # contradicts an old model row
+        {"effect": "ASK"},                                 # honest abstention
+        {"function": "cost_of_sales"},
+    ]))
+    t = r["tasks"]["ias16_refine"]
+    assert (t["n"], t["agree"], t["disagree"], t["safe"], t["label"]) == (3, 1, 1, 1, 0)
+    assert t["agreement_pct"] == 50.0, "abstentions are excluded, not counted as wrong"
+    assert t["by_tier"]["HUMAN_CONFIRMED"] == {"n": 1, "agree": 1} and \
+        t["by_tier"]["MODEL_ACCEPTED"]["n"] == 2, "gold and model-accepted judged apart"
+    assert t["floor"] == swb.FLOORS["quality"] and not t["cleared"]
+    assert r["tasks"]["function_classify"]["agreement_pct"] == 100.0 and \
+        not r["tasks"]["function_classify"]["cleared"], \
+        "100%% on one sample is not a license — MIN_SAMPLES stands"
+    assert len(r["disagreement_samples"]) == 1 and r["shadow_model"] == "llama3.1:8b"
+
+    saved = json.load(open(os.path.join(root, "books", "model_shadow_report.json"),
+                           encoding="utf-8"))
+    assert saved["tasks"]["ias16_refine"]["cleared"] is False and saved["min_samples"] == 200
+    # and the report the Switchboard reads is exactly this file
+    b = swb.Switchboard(root, _Board(llm_tasks={"ias16_refine": "local"}),
+                        primary=_Model(), local=_Model())
+    assert b._route("ias16_refine") == "primary", "an unclear report grants nothing"
+
+
+def t_provenance_on_learned_records():
+    """Step 6: `source: deepseek` is no longer enough. Every durable thing a model
+    teaches Pepper carries WHICH brain taught it, on WHICH task, in WHICH mode."""
+    prov = {"provider": "local", "model": "llama3.1:8b", "task": "function_classify",
+            "mode": "local", "at": "2026-07-25T10:00:00Z"}
+
+    class Lane(_FakeLLM):
+        def provenance(self):
+            return dict(prov)
+
+    root = tempfile.mkdtemp()
+    # function cache — written through the real classify() ladder, LLM last resort
+    cache = cc.FunctionCache(os.path.join(root, "the_mind", "cost_function_learned.jsonl"))
+    fn, src = cc.classify("v1", "zzz opaque item", {"canonical_name": "Zzz"}, "e",
+                          cache, Lane({"function": "administrative", "reason": "r"}))
+    assert (fn, src) == ("administrative", "deepseek")
+    rec = [json.loads(l) for l in open(cache.path, encoding="utf-8")][-1]
+    assert rec["provenance"] == prov, "the learned function knows which brain taught it"
+
+    # IAS principle caches — the refiner attaches, the cache stores
+    lc = pm.LearnedCache(os.path.join(root, "the_mind", "principles", "ias16",
+                                      "_learned.jsonl"))
+    verdict = pm.deepseek_refiner(Lane({"effect": "CAPITALISE", "driver": "IAS16.07",
+                                        "citations": ["IAS 16.7"]}))("Office desk", [])
+    assert verdict["provenance"] == prov
+    assert lc.record("office desk", "Office desk", verdict)["provenance"] == prov
+    assert pm.LearnedCache(lc.path).get("office desk")["provenance"] == prov, "survives reload"
+
+    # the mesh
+    mind = vm.VendorMind(os.path.join(root, "the_mind", "vendor_mind.jsonl"))
+    r = mind.register("ACME LTD", "Acme", {"canonical_name": "Acme",
+                                            "business_type": "saas"}, "deepseek")
+    healed = mind.update_profile(r["ckey"], {"canonical_name": "Acme",
+                                             "business_type": "software"},
+                                 "deepseek-heal", provenance=prov)
+    assert healed["provenance"] == prov and healed["source"] == "deepseek-heal"
+    assert vm.VendorMind(mind.path).by_ckey[r["ckey"]]["profile"]["business_type"] == "software"
+
+    # a plain client (no lane) still works — provenance is simply absent, never faked
+    cache2 = cc.FunctionCache(os.path.join(root, "the_mind", "f2.jsonl"))
+    cc.classify("v2", "zzz opaque item", {"canonical_name": "Zzz"}, "e", cache2,
+                _FakeLLM({"function": "selling", "reason": "r"}))
+    assert "provenance" not in [json.loads(l) for l in open(cache2.path,
+                                                            encoding="utf-8")][-1]
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_decision_chain_tamper_evident, t_presentation_reconciles,
@@ -1807,7 +2070,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_corroboration_triangle, t_key_fails_closed_on_foreign_runtime,
          t_whatsapp_suspense_loop, t_human_evidence_rules,
          t_llm_conversation_boundary, t_ias38_intangibles,
-         t_llm_provider_abstraction, t_model_eval_corpus,
+         t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
+         t_model_shadow_report, t_provenance_on_learned_records,
          t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":

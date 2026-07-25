@@ -190,7 +190,8 @@ def handle_email(pepper, msg):
     hits = guard.screen_text(subject + " " + text)
     facts = scrape(subject, text)
     if not hits and pepper.client is not None:          # LLM fills gaps, never overrides
-        for k, v in llm_extract(pepper.client, subject, text).items():
+        lane = pepper.llm("invoice_extract") if hasattr(pepper, "llm") else pepper.client
+        for k, v in llm_extract(lane, subject, text).items():
             facts.setdefault(k, v)
     own = any(d and sender.endswith("@" + d.lower()) or sender.endswith("." + d.lower())
               for d in pepper.cfg.own_domains)

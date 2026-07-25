@@ -21,6 +21,8 @@
     py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
     py backend/pepper/main.py corroborate                       run the evidence triangle
     py backend/pepper/main.py model-eval [out.jsonl]            freeze the per-task eval corpus
+    py backend/pepper/main.py model-shadow [limit]              replay eval set on the shadow model
+    py backend/pepper/main.py llm-status                        switchboard routing + evidence state
     py backend/pepper/main.py whatsapp-test [phone]             preflight + first live message
     py backend/pepper/main.py ask-suspense <bank_id|--all-material> [phone]   WhatsApp ask
     py backend/pepper/main.py messaging-status                  question states
@@ -205,6 +207,26 @@ def main(argv):
                                                               1 + len(extras)))
         for task, n in sorted(r["by_task"].items(), key=lambda kv: -kv[1]):
             print("  %-20s %d" % (task, n))
+    elif cmd == "model-shadow":
+        from backend.pepper.navigator import model_shadow
+        limit = int(args[0]) if args and args[0].isdigit() else 0
+        r = model_shadow.run(ROOT, p.cfg, limit=limit)
+        print("shadow report -> %s  (model %s, %d calls)" % (
+            r["path"], r.get("shadow_model", "?"), r.get("shadow_calls", 0)))
+        for task, t in sorted(r["tasks"].items()):
+            print("  %-18s n=%-4d agree=%-4d label=%-3d safe=%-3d WRONG=%-3d err=%-2d "
+                  "legacy=%-3d -> decision %5.1f%% (strict %5.1f%%)  %s"
+                  % (task, t["n"], t["agree"], t["label"], t["safe"], t["disagree"],
+                     t["error"], t["legacy"], t["agreement_pct"], t["strict_pct"],
+                     "CLEARED" if t["cleared"] else "not cleared"))
+    elif cmd == "llm-status":
+        c = p.client
+        if c is None:
+            print("no LLM configured (offline mode)")
+        elif hasattr(c, "status"):
+            print(json.dumps(c.status(), indent=1))
+        else:
+            print("plain client: %s" % getattr(c, "model", type(c).__name__))
     elif cmd == "whatsapp-test":
         from backend.pepper.messaging import whatsapp as wa
         phone = args[0] if args else p.cfg.whatsapp_recipient
