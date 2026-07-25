@@ -62,6 +62,11 @@ def build(root, out_path=None, extra_roots=()):
     return {"path": out_path, "total": len(rows), "by_task": summary}
 
 
+# Enough to clear MIN_SAMPLES with headroom; past that, more of the same bank strings
+# buys nothing but shadow-run minutes.
+QUESTION_CAP = 260
+
+
 def _vendor_context(root):
     """(context_for_raw_string, context_for_canonical_name) — the vendor line exactly
     as pipeline._ias16_decide/_ias38_decide build it, recovered from the mesh."""
@@ -77,20 +82,26 @@ def _vendor_context(root):
         k = mind.resolve(raw or "")
         return line(k["profile"] if k else {})     # unresolvable -> "unknown (unknown)",
                                                    # exactly what an empty profile yields
+    def known_for_raw(raw):
+        """Just the business_type — what draft_question passes as `known`."""
+        k = mind.resolve(raw or "")
+        return (k["profile"].get("business_type", "") if k else "") or None
+
     by_name = {}
     for rec in mind.by_ckey.values():
         prof = rec.get("profile") or {}
         name = prof.get("canonical_name") or rec.get("canonical_name")
         if name:
             by_name[str(name).lower()] = prof
-    return for_raw, (lambda name: line(by_name.get(str(name or "").lower()) or {}))
+    return (for_raw, (lambda name: line(by_name.get(str(name or "").lower()) or {})),
+            known_for_raw)
 
 
 def _harvest(root):
     tm = os.path.join(root, "the_mind")
     bk = os.path.join(root, "books")
     rows = []
-    ctx_for_raw, ctx_for_name = _vendor_context(root)
+    ctx_for_raw, ctx_for_name, mind_resolve = _vendor_context(root)
 
     for r in _lines(os.path.join(tm, "navigation_log.jsonl")):
         if r.get("source") in ("api", "api_shadow") and r.get("raw") and \
@@ -157,6 +168,38 @@ def _harvest(root):
                          "reference_tier": "HUMAN_CONFIRMED"
                          if d.get("state") == "captured" else "MODEL_ACCEPTED",
                          "source_ref": "email:" + str(d.get("draft_id"))})
+
+    # question_word has nothing to AGREE with — there is no correct sentence. What the
+    # lane needs is INPUTS, and real parked items are the honest source: the model is
+    # scored on whether it obeys the constraints the callsite promised the owner.
+    qw, seen_desc = [], set()
+    susp = os.path.join(bk, "suspense.json")
+    if os.path.exists(susp):
+        try:
+            with open(susp, encoding="utf-8") as fh:
+                parked = json.load(fh)
+        except Exception:
+            parked = {}
+        for bank_id, item in (parked.items() if isinstance(parked, dict)
+                              else enumerate(parked)):
+            desc = str(item.get("desc") or "").strip()
+            key = (desc.lower(), str(item.get("amount")))
+            if not desc or key in seen_desc:
+                continue        # every DISTINCT parked item is a distinct question —
+                                # production asks about each one on its own
+            seen_desc.add(key)
+            k = mind_resolve(desc)
+            qw.append({"task": "question_word",
+                       "input": {"item": {"amount": item.get("amount"),
+                                          "date": item.get("date"), "desc": desc,
+                                          "event": item.get("event", "UNKNOWN")},
+                                 "known": k or "unknown"},
+                       "expected": {"compliance": True},
+                       "reference_tier": "CONSTRAINT",
+                       "source_ref": "suspense:" + str(bank_id)[:16]})
+            if len(qw) >= QUESTION_CAP:
+                break
+    rows.extend(qw)
 
     seen_q = {}
     for r in _lines(os.path.join(bk, "messaging_questions.jsonl")):

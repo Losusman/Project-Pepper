@@ -61,22 +61,16 @@ def _agree_reply(expected, got):
 
 
 # question_word has NO ground truth — there is no "correct" sentence, so agreement is
-# the wrong instrument. What matters is that the model obeys the constraints the
-# callsite promised: no amounts or dates leaked back at the owner, no emoji, short,
-# and actually a question. A lane can therefore be earned on COMPLIANCE, with no
-# history at all — which is what makes the private WhatsApp lane reachable.
-_EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
-
-
+# the wrong instrument. What matters is that the model obeys the promise the callsite
+# made to the owner, and that promise is ev.compliant_sentence() — the SAME function
+# production runs, not a copy that can drift from it. A lane can therefore be earned
+# on COMPLIANCE with no history at all, which is what makes the private lane reachable.
 def _compliant_question(expected, got):
-    s = str((got or {}).get("sentence", "")).strip()
-    if not s:
-        return "safe"                                  # nothing said, nothing leaked
-    if re.search(r"\d", s):
-        return "disagree"                              # an amount or date leaked
-    if _EMOJI.search(s) or len(s) > 140 or "?" not in s:
-        return "disagree"
-    return "agree"
+    raw = (got or {}).get("sentence") or (got or {}).get("question") \
+        or (got or {}).get("text") or ""
+    if not str(raw).strip():
+        return "safe"                                  # said nothing, leaked nothing
+    return "agree" if ev.compliant_sentence(raw) else "disagree"
 
 
 def _agree_enrich(expected, got):
@@ -90,7 +84,32 @@ def _agree_enrich(expected, got):
     return "agree" if (name_ok or (et and gt and et & gt)) else "disagree"
 
 
-def run(root, cfg, limit=0, client=None):
+# The key a task's sanitizer reads. A model that answers {"costFunctionType": ...}
+# has not given a slightly-wrong answer — it has given NO answer, and the sanitizer's
+# default silently dressed it up as a plausible one. In a deterministic system a wrong
+# key is a wrong number, so schema drift is tracked on its own and DISQUALIFIES.
+SCHEMA_KEY = {"function_classify": ("function",), "ias16_refine": ("effect",),
+              "ias38_refine": ("effect",), "reply_interpret": ("choice",),
+              "question_word": ("sentence",),
+              "vendor_enrich": ("canonical_name", "business_type")}
+
+
+class _Recorder:
+    """Sees the RAW dict before any sanitizer normalises it — the only place schema
+    drift is still visible."""
+
+    def __init__(self, inner):
+        self.inner, self.last = inner, None
+
+    def chat_json(self, system, user, max_tokens=300):
+        self.last = self.inner.chat_json(system, user, max_tokens)
+        return self.last
+
+    def __getattr__(self, name):
+        return getattr(self.inner, name)
+
+
+def run(root, cfg, limit=0, client=None, only_task=None):
     if client is None:
         if not getattr(cfg, "llm_shadow", None):
             return {"error": "no llm_shadow model configured"}
@@ -105,6 +124,9 @@ def run(root, cfg, limit=0, client=None):
                 items.append(json.loads(line))
             except Exception:
                 continue
+    client = _Recorder(client)
+    if only_task:
+        items = [i for i in items if i.get("task") == only_task]
     if limit:
         items = items[:limit]
 
@@ -121,6 +143,7 @@ def run(root, cfg, limit=0, client=None):
         task, inp, exp = it["task"], it["input"], it["expected"]
         tier = it.get("reference_tier", "MODEL_ACCEPTED")
         verdict, got = None, None
+        client.last, t_item = None, time.time()
         try:
             ctx = inp.get("vendor_context")
             if task in ("ias16_refine", "ias38_refine"):
@@ -158,8 +181,14 @@ def run(root, cfg, limit=0, client=None):
             verdict, got = "error", {"error": type(e).__name__ + ": " + str(e)[:120]}
         t = tasks.setdefault(task, {"n": 0, "agree": 0, "safe": 0, "label": 0,
                                     "disagree": 0, "error": 0, "legacy": 0,
+                                    "schema_ok": 0, "schema_seen": 0, "secs": 0.0,
                                     "by_tier": {}})
         t["n"] += 1
+        t["secs"] += time.time() - t_item
+        raw = client.last
+        if isinstance(raw, dict):                       # nothing to judge if it threw
+            t["schema_seen"] += 1
+            t["schema_ok"] += 1 if any(k in raw for k in SCHEMA_KEY.get(task, ()))                else 0
         tier_slot = t["by_tier"].setdefault(tier, {"n": 0, "agree": 0})
         tier_slot["n"] += 1
         tier_slot["agree"] += 1 if verdict == "agree" else 0
@@ -181,14 +210,33 @@ def run(root, cfg, limit=0, client=None):
         t["strict_pct"] = round(100.0 * t["agree"] / judged, 1) if judged else 0.0
         t["judged"] = judged
         t["floor"] = sb.floor_for(task)
+        t["schema_pct"] = round(100.0 * t["schema_ok"] / t["schema_seen"], 1)             if t["schema_seen"] else 0.0
+        t["secs_per_call"] = round(t["secs"] / t["n"], 1) if t["n"] else 0.0
         t["cleared"] = bool(judged >= sb.MIN_SAMPLES
-                            and t["agreement_pct"] >= t["floor"])
-    report = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "shadow_model": getattr(client, "model", "?"),
-              "min_samples": sb.MIN_SAMPLES, "tasks": tasks,
-              "disagreement_samples": disagreements,
-              "shadow_calls": getattr(client, "calls", 0)}
+                            and t["agreement_pct"] >= t["floor"]
+                            and t["schema_pct"] == 100.0)   # one wrong key disqualifies
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ")
+    model = getattr(client, "model", "?")
+    for t in tasks.values():
+        t["scored_at"], t["scored_model"] = now, model
     out_path = os.path.join(root, "books", "model_shadow_report.json")
+    if only_task and os.path.exists(out_path):
+        # A FILTERED run must not silently revoke the lanes it did not score. Merge —
+        # but only into a report from the SAME model: a different candidate's results
+        # are not this candidate's evidence.
+        try:
+            with open(out_path, encoding="utf-8") as fh:
+                prev = json.load(fh)
+            if prev.get("shadow_model") == model:
+                merged = dict(prev.get("tasks") or {})
+                merged.update(tasks)
+                tasks = merged
+        except Exception:
+            pass
+    report = {"generated_at": now, "shadow_model": model,
+              "min_samples": sb.MIN_SAMPLES, "tasks": tasks,
+              "scored_task": only_task, "disagreement_samples": disagreements,
+              "shadow_calls": getattr(client, "calls", 0)}
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1, default=str)
     report["path"] = out_path

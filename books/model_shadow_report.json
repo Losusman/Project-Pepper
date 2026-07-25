@@ -1,16 +1,19 @@
 {
- "generated_at": "2026-07-25T18:28:19Z",
- "shadow_model": "phi3:mini",
+ "generated_at": "2026-07-25T19:24:46Z",
+ "shadow_model": "qwen2.5:3b",
  "min_samples": 200,
  "tasks": {
   "vendor_enrich": {
    "n": 1,
    "agree": 0,
-   "safe": 0,
+   "safe": 1,
    "label": 0,
-   "disagree": 1,
+   "disagree": 0,
    "error": 0,
    "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 1.3034231662750244,
    "by_tier": {
     "MODEL_ACCEPTED": {
      "n": 1,
@@ -19,54 +22,75 @@
    },
    "agreement_pct": 0.0,
    "strict_pct": 0.0,
-   "judged": 1,
+   "judged": 0,
    "floor": 95.0,
-   "cleared": false
+   "schema_pct": 100.0,
+   "secs_per_call": 1.3,
+   "cleared": false,
+   "scored_at": "2026-07-25T19:24:46Z",
+   "scored_model": "qwen2.5:3b"
   },
   "function_classify": {
-   "n": 3,
-   "agree": 0,
+   "n": 14,
+   "agree": 2,
    "safe": 0,
    "label": 0,
-   "disagree": 2,
+   "disagree": 5,
    "error": 0,
-   "legacy": 1,
+   "legacy": 7,
+   "schema_ok": 14,
+   "schema_seen": 14,
+   "secs": 30.907445907592773,
    "by_tier": {
     "LEGACY": {
-     "n": 1,
+     "n": 7,
      "agree": 0
     },
     "MODEL_ACCEPTED": {
-     "n": 2,
-     "agree": 0
+     "n": 7,
+     "agree": 2
     }
    },
-   "agreement_pct": 0.0,
-   "strict_pct": 0.0,
-   "judged": 2,
+   "agreement_pct": 28.6,
+   "strict_pct": 28.6,
+   "judged": 7,
    "floor": 95.0,
-   "cleared": false
+   "schema_pct": 100.0,
+   "secs_per_call": 2.2,
+   "cleared": false,
+   "scored_at": "2026-07-25T19:24:46Z",
+   "scored_model": "qwen2.5:3b"
+  },
+  "ias16_refine": {
+   "n": 25,
+   "agree": 17,
+   "safe": 0,
+   "label": 8,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 25,
+   "schema_seen": 25,
+   "secs": 71.47893452644348,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 25,
+     "agree": 17
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 68.0,
+   "judged": 25,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.9,
+   "cleared": false,
+   "scored_at": "2026-07-25T19:24:46Z",
+   "scored_model": "qwen2.5:3b"
   }
  },
+ "scored_task": null,
  "disagreement_samples": [
-  {
-   "task": "vendor_enrich",
-   "input": {
-    "raw": "NON-STG TRANS FEE"
-   },
-   "expected": {
-    "canonical_name": "NON-STG TRANS FEE",
-    "business_type": "unknown",
-    "sells": []
-   },
-   "got": {
-    "canonical_name": null,
-    "business_type": "Non-Standard Transaction Fee Service",
-    "sells": []
-   },
-   "reference_tier": "MODEL_ACCEPTED",
-   "source_ref": "nav:2026-07-06T14:46:04"
-  },
   {
    "task": "function_classify",
    "input": {
@@ -94,7 +118,49 @@
    "got": "cost_of_sales",
    "reference_tier": "MODEL_ACCEPTED",
    "source_ref": "fcache:REL-3A4A47|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
   }
  ],
- "shadow_calls": 4
+ "shadow_calls": 40
 }

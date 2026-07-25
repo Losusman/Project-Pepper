@@ -11,7 +11,7 @@
   "llm": {"provider": "deepseek"},
   "llm_shadow": {"provider": "openai-compatible",
                  "base_url": "http://127.0.0.1:11434/v1",
-                 "model": "phi3:mini"},
+                 "model": "qwen2.5:3b"},
   "llm_tasks": {},
   "llm_force_primary": false
 }

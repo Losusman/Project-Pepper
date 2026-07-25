@@ -21,7 +21,7 @@
     py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
     py backend/pepper/main.py corroborate                       run the evidence triangle
     py backend/pepper/main.py model-eval [out.jsonl]            freeze the per-task eval corpus
-    py backend/pepper/main.py model-shadow [limit]              replay eval set on the shadow model
+    py backend/pepper/main.py model-shadow [limit] [task]       replay eval set on the shadow model
     py backend/pepper/main.py llm-status                        switchboard routing + evidence state
     py backend/pepper/main.py whatsapp-test [phone]             preflight + first live message
     py backend/pepper/main.py ask-suspense <bank_id|--all-material> [phone]   WhatsApp ask
@@ -209,15 +209,18 @@ def main(argv):
             print("  %-20s %d" % (task, n))
     elif cmd == "model-shadow":
         from backend.pepper.navigator import model_shadow
-        limit = int(args[0]) if args and args[0].isdigit() else 0
-        r = model_shadow.run(ROOT, p.cfg, limit=limit)
+        limit = next((int(a) for a in args if a.isdigit()), 0)
+        only = next((a for a in args if not a.isdigit()), None)
+        r = model_shadow.run(ROOT, p.cfg, limit=limit, only_task=only)
         print("shadow report -> %s  (model %s, %d calls)" % (
             r["path"], r.get("shadow_model", "?"), r.get("shadow_calls", 0)))
         for task, t in sorted(r["tasks"].items()):
             print("  %-18s n=%-4d agree=%-4d label=%-3d safe=%-3d WRONG=%-3d err=%-2d "
-                  "legacy=%-3d -> decision %5.1f%% (strict %5.1f%%)  %s"
+                  "legacy=%-3d -> decision %5.1f%% (strict %5.1f%%) schema %5.1f%% "
+                  "%4.1fs/call  %s"
                   % (task, t["n"], t["agree"], t["label"], t["safe"], t["disagree"],
                      t["error"], t["legacy"], t["agreement_pct"], t["strict_pct"],
+                     t["schema_pct"], t["secs_per_call"],
                      "CLEARED" if t["cleared"] else "not cleared"))
     elif cmd == "llm-status":
         c = p.client

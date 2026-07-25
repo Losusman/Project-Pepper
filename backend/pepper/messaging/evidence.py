@@ -123,14 +123,35 @@ def chain(pepper, event, **fields):
 # builders — a candidate model must be judged on the question production asks, not on
 # a paraphrase of it (the same lesson the IAS refiner's vendor context taught).
 def question_prompt(item, known):
+    """The amount and the date are deliberately NOT in this prompt. The engine already
+    prints them above the sentence, and a model cannot leak back what it was never
+    given — phi3:mini ignored "never state amounts or dates" and repeated both, which
+    is what small models do with negative instructions. Withholding beats forbidding."""
     return ("You help a bookkeeper ask a business owner ONE short friendly question "
-            "on WhatsApp. STRICT JSON only. Never state amounts, dates or names — "
-            "they are already shown. No emojis, no greetings, max 140 chars.",
-            'Item: %s on %s, description "%s", our best guess: %s, counterparty '
-            'known as: %s.\nReturn JSON: {"sentence": one helpful sentence asking '
-            'what this was}' % (item.get("amount"), item.get("date"),
-                                str(item.get("desc", ""))[:32],
-                                item.get("event", "unknown"), known))
+            "on WhatsApp. STRICT JSON only, key \"sentence\". No numbers, no emojis, "
+            "no greetings, max 140 characters, and it must end with a question mark.",
+            'A bank item we cannot classify: description "%s", our best guess: %s, '
+            'counterparty known as: %s.\nReturn JSON: {"sentence": one helpful '
+            'sentence asking what this was}' % (str(item.get("desc", ""))[:32],
+                                                item.get("event", "unknown"), known))
+
+
+# The promise the callsite made to the owner, enforced as CODE rather than trusted to
+# a prompt — and shared with the shadow harness so a model is scored on exactly the
+# rule production applies.
+_EMOJI = __import__("re").compile("[\U0001F300-\U0001FAFF☀-➿]")
+
+
+def compliant_sentence(text):
+    """The added sentence must be a short, number-free question. Anything else is
+    dropped and the owner gets the plain engine template."""
+    import re as _re
+    s = _re.sub(r"[\x00-\x1f\x7f]", "", str(text or "")).strip()
+    if not s or len(s) > 140 or "?" not in s:
+        return None
+    if _re.search(r"\d", s) or _EMOJI.search(s):
+        return None
+    return s
 
 
 def reply_prompt(question, text):
@@ -156,8 +177,10 @@ def draft_question(pepper, item, fact_body):
         lane = pepper.llm("question_word") if hasattr(pepper, "llm") else pepper.client
         system, user = question_prompt(item, known)
         out = lane.chat_json(system, user, 90)
-        import re as _re
-        extra = _re.sub(r"[\x00-\x1f\x7f]", "", str(out.get("sentence", ""))).strip()[:180]
+        # key drift is normal for small models (phi3 answers "question"): read the
+        # sentence wherever it landed, then hold it to the promise
+        raw = out.get("sentence") or out.get("question") or out.get("text") or ""
+        extra = compliant_sentence(raw)
         if extra:
             return fact_body + "\n" + extra
     except Exception:
