@@ -1863,26 +1863,26 @@ def t_llm_switchboard():
     # 1. config ALONE cannot move a lane — without shadow evidence it stays primary
     root = tempfile.mkdtemp()
     prim, loc = _Model("deepseek-chat"), _Model("llama3.1:8b")
-    b = swb.Switchboard(root, _Board(llm_tasks={"function_classify": "local"}),
+    b = swb.Switchboard(root, _Board(llm_tasks={"invoice_extract": "local"}),
                         primary=prim, local=loc)
-    b.lane("function_classify").chat_json("s", "u")
+    b.lane("invoice_extract").chat_json("s", "u")
     assert (prim.calls, loc.calls) == (1, 0) and any("WITHOUT shadow evidence" in w
                                                      for w in b.warnings)
 
     # 2. with the license the lane moves, provenance is structured, route is CHAINED
     root = tempfile.mkdtemp()
-    _cleared(root, "function_classify")
+    _cleared(root, "invoice_extract")
     prim, loc, log = _Model("deepseek-chat"), _Model("llama3.1:8b"), []
-    b = swb.Switchboard(root, _Board(llm_tasks={"function_classify": "local"}),
+    b = swb.Switchboard(root, _Board(llm_tasks={"invoice_extract": "local"}),
                         events_log=log, primary=prim, local=loc)
     b._health = (_t.time(), True)
-    lane = b.lane("function_classify")
+    lane = b.lane("invoice_extract")
     lane.chat_json("s", "u")
     lane.chat_json("s", "u2")
     assert (prim.calls, loc.calls) == (0, 2)
     p = lane.provenance()
     assert p["provider"] == "local" and p["model"] == "llama3.1:8b" \
-        and p["task"] == "function_classify" and p["mode"] == "local" and p["at"]
+        and p["task"] == "invoice_extract" and p["mode"] == "local" and p["at"]
     assert [r["event"] for r in log] == ["LLM_ROUTE_ACTIVE"], "chained once per session"
 
     # 3. an UNTAGGED call, and any unlicensed task, still go to DeepSeek
@@ -1919,9 +1919,11 @@ def t_llm_switchboard():
     root = tempfile.mkdtemp()
     _cleared(root, "vendor_enrich", "facet")          # both PROVEN; only one is routed
     prim, loc = _Model("deepseek-chat"), _Model("llama3.1:8b", fail=True)
-    b = swb.Switchboard(root, _Board(llm_tasks={"vendor_enrich": "local"}),
+    b = swb.Switchboard(root, _Board(llm_shadow={"class": "generalist"},
+                                     llm_tasks={"vendor_enrich": "local"}),
                         primary=prim, local=loc)
     b._health = (_t.time(), True)
+    assert b.local_class == "generalist", "open-world lanes need a declared generalist"
     b.lane("vendor_enrich").chat_json("s", "u")
     assert (loc.calls, prim.calls) == (1, 1), "quality lane degrades to primary"
     # the reverse direction: DeepSeek down -> one retry -> a PROVEN local model catches
@@ -1938,8 +1940,33 @@ def t_llm_switchboard():
         pass
     assert b.local.calls == 1, "the local model was not consulted without evidence"
 
-    # 6. the kill switch overrides every license
-    b2 = swb.Switchboard(root, _Board(llm_tasks={"vendor_enrich": "local"},
+    # 6. a CLERK model may not be promoted into an expert by a good score. Even with
+    #    a cleared license, open-world work (who is this merchant? does IFRS say
+    #    capitalise?) stays with the primary — that knowledge is not in the prompt.
+    root = tempfile.mkdtemp()
+    _cleared(root, "vendor_enrich", "ias16_refine", "reply_interpret")
+    prim, loc = _Model("deepseek-chat"), _Model("phi3:mini")
+    b3 = swb.Switchboard(root, _Board(llm_shadow={"model": "phi3:mini"},
+                                      llm_tasks={"vendor_enrich": "local",
+                                                 "ias16_refine": "local",
+                                                 "reply_interpret": "local"}),
+                         primary=prim, local=loc)
+    b3._health = (_t.time(), True)
+    assert b3.local_class == "clerk", "a small model is a clerk until declared otherwise"
+    b3.lane("vendor_enrich").chat_json("s", "u")
+    b3.lane("ias16_refine").chat_json("s", "u")
+    assert (prim.calls, loc.calls) == (2, 0) and any("OPEN-WORLD" in w
+                                                     for w in b3.warnings)
+    b3.lane("reply_interpret").chat_json("s", "u")      # closed-world: all in the prompt
+    assert (prim.calls, loc.calls) == (2, 1), "the clerk keeps the clerk work"
+    b3.local_class = "generalist"                        # the founder's declaration...
+    b3.lane("vendor_enrich").chat_json("s", "u")         # ...and only the founder's
+    assert loc.calls == 2
+    assert set(b3.status()["local_eligible_for"]) >= {"vendor_enrich", "reply_interpret"}
+
+    # 7. the kill switch overrides every license
+    b2 = swb.Switchboard(root, _Board(llm_shadow={"class": "generalist"},
+                                      llm_tasks={"vendor_enrich": "local"},
                                       llm_force_primary=True),
                          primary=_Model("deepseek-chat"), local=_Model("llama3.1:8b"))
     b2._health = (_t.time(), True)

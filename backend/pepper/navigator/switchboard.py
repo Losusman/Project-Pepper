@@ -31,6 +31,23 @@ FLOORS = {"sensitive": 85.0, "quality": 95.0}
 MIN_SAMPLES = 200
 REPORT_FILE = os.path.join("books", "model_shadow_report.json")
 
+# The axis that decides what a SMALL model may be trusted with is not sensitivity —
+# it is whether the answer is already IN the prompt.
+#
+#   CLOSED_WORLD  everything needed is in the prompt, the output is whitelisted, and
+#                 failing means UNSURE / a plain template / the deterministic scrape.
+#                 Clerk work: read this text, pick from this list, fill these fields.
+#   OPEN_WORLD    needs knowledge the prompt does not carry — WHO a merchant is in
+#                 the real world, or whether IFRS says capitalise. A 3.8B model does
+#                 not hallucinate less because a report says 96%, and these answers
+#                 land in the balance sheet.
+#
+# Happily the two closed-world lanes are also the private ones, so the work a small
+# local model is actually good at is the same work we most want off the cloud.
+CLOSED_WORLD = ("reply_interpret", "question_word", "invoice_extract")
+OPEN_WORLD = ("vendor_enrich", "facet", "function_classify", "ias16_refine",
+              "ias38_refine")
+
 
 def floor_for(task):
     return FLOORS["sensitive"] if task in SENSITIVE else FLOORS["quality"]
@@ -56,9 +73,13 @@ class Switchboard:
         self.events_log = events_log
         self.primary = primary if primary is not None else llm.make_client(root, cfg)
         self.local = local
-        if self.local is None and getattr(cfg, "llm_shadow", None):
+        shadow = dict(getattr(cfg, "llm_shadow", None) or {})
+        # a small model is a CLERK until it is declared otherwise, and the declaration
+        # is the founder's to make — not something a good score can grant
+        self.local_class = shadow.get("class", "clerk")
+        if self.local is None and shadow:
             try:
-                self.local = llm.make_client(root, type("C", (), {"llm": cfg.llm_shadow})())
+                self.local = llm.make_client(root, type("C", (), {"llm": shadow})())
             except Exception:
                 self.local = None
         self.report = self._load_report()
@@ -126,6 +147,13 @@ class Switchboard:
         self._health = (time.time(), ok)
         return ok
 
+    def eligible(self, task):
+        """Whether the local model's CLASS may hold this lane at all. A clerk model
+        gets closed-world work only; world knowledge and IFRS judgment stay with the
+        primary however good the shadow score looks. Evidence can grant a license —
+        it cannot promote a 3.8B model into an expert."""
+        return True if self.local_class == "generalist" else task in CLOSED_WORLD
+
     def _route(self, task):
         if getattr(self.cfg, "llm_force_primary", False):
             return "primary"
@@ -133,6 +161,11 @@ class Switchboard:
             return "primary"
         if self.local is None:
             self.warnings.append("task %s routed local but no local model configured" % task)
+            return "primary"
+        if not self.eligible(task):
+            self.warnings.append(
+                "task %s is OPEN-WORLD; local model class '%s' is not eligible — "
+                "staying on primary" % (task, self.local_class))
             return "primary"
         if not self._evidence_ok(task):
             self.warnings.append("task %s routed local WITHOUT shadow evidence — "
@@ -193,6 +226,9 @@ class Switchboard:
         tasks = getattr(self.cfg, "llm_tasks", None) or {}
         return {"primary": getattr(self.primary, "model", "?"),
                 "local": getattr(self.local, "model", None) if self.local else None,
+                "local_class": self.local_class,
+                "local_eligible_for": [t for t in CLOSED_WORLD + OPEN_WORLD
+                                       if self.eligible(t)],
                 "force_primary": bool(getattr(self.cfg, "llm_force_primary", False)),
                 "routes": {t: {"requested": v, "honored": self._route(t)}
                            for t, v in tasks.items()},
