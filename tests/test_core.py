@@ -1968,6 +1968,31 @@ def t_model_shadow_report():
                     "input": {"vendor": "Acme Hosting", "essence": "hosting"},
                     "expected": {"function": "cost_of_sales"},
                     "reference_tier": "MODEL_ACCEPTED", "source_ref": "fcache:x"}),
+        json.dumps({"task": "reply_interpret",
+                    "input": {"options": ["INTERNAL_TRANSFER", "PERSONAL", "NOT_SURE"],
+                              "text": "that was me moving my own money"},
+                    "expected": {"choice": "INTERNAL_TRANSFER"},
+                    "reference_tier": "HUMAN_CONFIRMED", "source_ref": "msg:1"}),
+        json.dumps({"task": "reply_interpret",
+                    "input": {"options": ["INTERNAL_TRANSFER", "PERSONAL", "NOT_SURE"],
+                              "text": "no idea sorry"},
+                    "expected": {"choice": "NOT_SURE"},
+                    "reference_tier": "HUMAN_CONFIRMED", "source_ref": "msg:2"}),
+        json.dumps({"task": "reply_interpret",
+                    "input": {"options": ["INTERNAL_TRANSFER", "PERSONAL", "NOT_SURE"],
+                              "text": "it was the rent"},
+                    "expected": {"choice": "PERSONAL"},
+                    "reference_tier": "HUMAN_CONFIRMED", "source_ref": "msg:3"}),
+        json.dumps({"task": "question_word",
+                    "input": {"item": {"amount": "-45.20", "date": "2026-05-03",
+                                       "desc": "SQ *THE COFFEE"}, "known": "cafe"},
+                    "expected": {"compliance": True},
+                    "reference_tier": "CONSTRAINT", "source_ref": "q:1"}),
+        json.dumps({"task": "question_word",
+                    "input": {"item": {"amount": "-45.20", "date": "2026-05-03",
+                                       "desc": "SQ *THE COFFEE"}, "known": "cafe"},
+                    "expected": {"compliance": True},
+                    "reference_tier": "CONSTRAINT", "source_ref": "q:2"}),
     ]) + "\n")
 
     class Q:
@@ -1985,6 +2010,11 @@ def t_model_shadow_report():
         {"effect": "CAPITALISE"},                          # contradicts an old model row
         {"effect": "ASK"},                                 # honest abstention
         {"function": "cost_of_sales"},
+        {"choice": "INTERNAL_TRANSFER"},                   # read the owner correctly
+        {"choice": "UNSURE"},                              # parked, which is SAFE
+        {"choice": "MORTGAGE"},                            # invented: never allowed
+        {"sentence": "Could you tell us what this one was for?"},
+        {"sentence": "Was this the 45.20 coffee run? \U0001F600"},   # leaks an amount
     ]))
     t = r["tasks"]["ias16_refine"]
     assert (t["n"], t["agree"], t["disagree"], t["safe"], t["label"]) == (3, 1, 1, 1, 0)
@@ -1995,7 +2025,17 @@ def t_model_shadow_report():
     assert r["tasks"]["function_classify"]["agreement_pct"] == 100.0 and \
         not r["tasks"]["function_classify"]["cleared"], \
         "100%% on one sample is not a license — MIN_SAMPLES stands"
-    assert len(r["disagreement_samples"]) == 1 and r["shadow_model"] == "llama3.1:8b"
+    # the SENSITIVE lanes: UNSURE is safe, an answer outside the whitelist never is
+    rp = r["tasks"]["reply_interpret"]
+    assert (rp["agree"], rp["safe"], rp["disagree"]) == (1, 1, 1)
+    # ...and question_word is gated on CONSTRAINTS, not on agreeing with history:
+    # there is no "correct" sentence, so the lane is earned by obeying the promise
+    qw = r["tasks"]["question_word"]
+    assert (qw["agree"], qw["disagree"]) == (1, 1), "an amount leaked back = a fail"
+    assert qw["floor"] == swb.FLOORS["sensitive"]
+    assert [d["task"] for d in r["disagreement_samples"]] == \
+        ["ias16_refine", "reply_interpret", "question_word"], "every fail is reviewable"
+    assert r["shadow_model"] == "llama3.1:8b"
 
     saved = json.load(open(os.path.join(root, "books", "model_shadow_report.json"),
                            encoding="utf-8"))

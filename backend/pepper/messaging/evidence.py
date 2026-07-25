@@ -119,6 +119,31 @@ def chain(pepper, event, **fields):
 # interpreted answer always comes back as a YES-confirmation — the deterministic
 # tap posts, the model never does.
 
+# The prompts live HERE, in one place, and the shadow harness replays these exact
+# builders — a candidate model must be judged on the question production asks, not on
+# a paraphrase of it (the same lesson the IAS refiner's vendor context taught).
+def question_prompt(item, known):
+    return ("You help a bookkeeper ask a business owner ONE short friendly question "
+            "on WhatsApp. STRICT JSON only. Never state amounts, dates or names — "
+            "they are already shown. No emojis, no greetings, max 140 chars.",
+            'Item: %s on %s, description "%s", our best guess: %s, counterparty '
+            'known as: %s.\nReturn JSON: {"sentence": one helpful sentence asking '
+            'what this was}' % (item.get("amount"), item.get("date"),
+                                str(item.get("desc", ""))[:32],
+                                item.get("event", "unknown"), known))
+
+
+def reply_prompt(question, text):
+    return ("You map a business owner's reply to EXACTLY one allowed answer. STRICT "
+            "JSON only. If the reply does not clearly match one allowed answer, use "
+            "UNSURE. Never invent an answer outside the list.",
+            'The owner was asked what a bank item was ("%s", %s).\nAllowed answers: '
+            '%s\nOwner replied: "%s"\nReturn JSON: {"choice": one allowed answer or '
+            '"UNSURE", "why": max 10 words}'
+            % (str(question.get("bank_id", ""))[:10], question.get("amount", "?"),
+               json.dumps(list(question.get("options", []))), str(text)[:300]))
+
+
 def draft_question(pepper, item, fact_body):
     """One warm contextual sentence UNDER the engine's fact line. The facts are
     deterministic and cannot be hallucinated; the model only adds humanity. Any
@@ -129,15 +154,8 @@ def draft_question(pepper, item, fact_body):
         k = pepper.mind.resolve(item.get("desc", ""))
         known = (k["profile"].get("business_type", "") if k else "") or "unknown"
         lane = pepper.llm("question_word") if hasattr(pepper, "llm") else pepper.client
-        out = lane.chat_json(
-            "You help a bookkeeper ask a business owner ONE short friendly question "
-            "on WhatsApp. STRICT JSON only. Never state amounts, dates or names — "
-            "they are already shown. No emojis, no greetings, max 140 chars.",
-            'Item: %s on %s, description "%s", our best guess: %s, counterparty '
-            'known as: %s.\nReturn JSON: {"sentence": one helpful sentence asking '
-            'what this was}' % (item.get("amount"), item.get("date"),
-                                str(item.get("desc", ""))[:32],
-                                item.get("event", "unknown"), known), 90)
+        system, user = question_prompt(item, known)
+        out = lane.chat_json(system, user, 90)
         import re as _re
         extra = _re.sub(r"[\x00-\x1f\x7f]", "", str(out.get("sentence", ""))).strip()[:180]
         if extra:
@@ -156,15 +174,8 @@ def interpret_reply(pepper, question, text):
     opts = list(question.get("options", []))
     try:
         lane = pepper.llm("reply_interpret") if hasattr(pepper, "llm") else pepper.client
-        out = lane.chat_json(
-            "You map a business owner's reply to EXACTLY one allowed answer. STRICT "
-            "JSON only. If the reply does not clearly match one allowed answer, use "
-            "UNSURE. Never invent an answer outside the list.",
-            'The owner was asked what a bank item was ("%s", %s).\nAllowed answers: '
-            '%s\nOwner replied: "%s"\nReturn JSON: {"choice": one allowed answer or '
-            '"UNSURE", "why": max 10 words}'
-            % (str(question.get("bank_id", ""))[:10], question.get("amount", "?"),
-               json.dumps(opts), str(text)[:300]), 80)
+        system, user = reply_prompt(question, text)
+        out = lane.chat_json(system, user, 80)
         choice = str(out.get("choice", "UNSURE")).upper().replace(" ", "_")
         if choice not in opts:
             choice = "UNSURE"

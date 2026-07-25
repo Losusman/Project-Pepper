@@ -15,10 +15,12 @@ file the Switchboard treats as its routing license (cleared = floor met AND
 n >= MIN_SAMPLES)."""
 import json
 import os
+import re
 import time
 
 from . import llm_client as llm
 from . import switchboard as sb
+from ..messaging import evidence as ev
 from ..mind import principle_memory as pm
 from ..mind import cost_classifier as cc
 
@@ -44,6 +46,37 @@ def _agree_function(expected, got_fn):
     if not got_fn:
         return "safe"
     return "agree" if got_fn == expected.get("function") else "disagree"
+
+
+def _agree_reply(expected, got):
+    """UNSURE is the DESIGNED safe answer (the item stays parked), so it is an
+    abstention, never a wrong answer. Anything outside the whitelist is a fail."""
+    choice = str((got or {}).get("choice", "")).upper().replace(" ", "_")
+    if choice in ("", "UNSURE"):
+        return "safe"
+    if choice not in [str(o).upper() for o in (expected.get("options") or [])] \
+            and expected.get("options"):
+        return "disagree"                              # invented an answer: never ok
+    return "agree" if choice == str(expected.get("choice", "")).upper() else "disagree"
+
+
+# question_word has NO ground truth — there is no "correct" sentence, so agreement is
+# the wrong instrument. What matters is that the model obeys the constraints the
+# callsite promised: no amounts or dates leaked back at the owner, no emoji, short,
+# and actually a question. A lane can therefore be earned on COMPLIANCE, with no
+# history at all — which is what makes the private WhatsApp lane reachable.
+_EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
+
+
+def _compliant_question(expected, got):
+    s = str((got or {}).get("sentence", "")).strip()
+    if not s:
+        return "safe"                                  # nothing said, nothing leaked
+    if re.search(r"\d", s):
+        return "disagree"                              # an amount or date leaked
+    if _EMOJI.search(s) or len(s) > 140 or "?" not in s:
+        return "disagree"
+    return "agree"
 
 
 def _agree_enrich(expected, got):
@@ -102,6 +135,17 @@ def run(root, cfg, limit=0, client=None):
                                                  inp.get("essence", "general"),
                                                  prof, entity, client)
                 verdict = _agree_function(exp, got)
+            elif task == "reply_interpret":
+                system, user = ev.reply_prompt(
+                    {"bank_id": inp.get("bank_id", ""), "amount": inp.get("amount", "?"),
+                     "options": inp.get("options") or []}, inp.get("text", ""))
+                got = client.chat_json(system, user, 80)
+                verdict = _agree_reply({**exp, "options": inp.get("options")}, got)
+            elif task == "question_word":
+                system, user = ev.question_prompt(inp.get("item") or {},
+                                                  inp.get("known", "unknown"))
+                got = client.chat_json(system, user, 90)
+                verdict = _compliant_question(exp, got)
             elif task == "vendor_enrich":
                 got = client.chat_json(
                     "You identify the MERCHANT behind a bank-statement string.",
