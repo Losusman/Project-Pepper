@@ -1,0 +1,447 @@
+{
+ "priority": "P08",
+ "shadow_model": "meta-llama/llama-3.3-70b-instruct",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 1,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 1.5386838912963867,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 0,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.5,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:00:18Z",
+   "scored_model": "meta-llama/llama-3.3-70b-instruct"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 5,
+   "safe": 0,
+   "label": 0,
+   "disagree": 2,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 14,
+   "schema_seen": 14,
+   "secs": 44.74696755409241,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 5
+    }
+   },
+   "agreement_pct": 71.4,
+   "strict_pct": 71.4,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 3.2,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:01:03Z",
+   "scored_model": "meta-llama/llama-3.3-70b-instruct"
+  },
+  "ias16_refine": {
+   "n": 30,
+   "agree": 12,
+   "safe": 1,
+   "label": 11,
+   "disagree": 6,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 30,
+   "schema_seen": 30,
+   "secs": 86.14762282371521,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 30,
+     "agree": 12
+    }
+   },
+   "agreement_pct": 79.3,
+   "strict_pct": 41.4,
+   "judged": 29,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.9,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:02:29Z",
+   "scored_model": "meta-llama/llama-3.3-70b-instruct"
+  },
+  "question_word": {
+   "n": 30,
+   "agree": 11,
+   "safe": 0,
+   "label": 0,
+   "disagree": 18,
+   "error": 1,
+   "legacy": 0,
+   "schema_ok": 29,
+   "schema_seen": 29,
+   "secs": 69.01436686515808,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 30,
+     "agree": 11
+    }
+   },
+   "agreement_pct": 37.9,
+   "strict_pct": 37.9,
+   "judged": 29,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:03:38Z",
+   "scored_model": "meta-llama/llama-3.3-70b-instruct"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "ZYX Analytics Ltd",
+    "essence": "general",
+    "vendor_context": "ZYX Analytics Ltd (Analytics; sells Data analytics services, Business intelligence solutions)"
+   },
+   "expected": {
+    "function": "cost_of_sales"
+   },
+   "got": "r_and_d",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-B0C3E3|general"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "Microsoft 365",
+    "vendor_context": "Microsoft (software; sells software, cloud services, hardware)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.03"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.7",
+    "citations": [
+     "IAS16.7",
+     "IAS16.8"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:microsoft"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "Cables & adapters",
+    "vendor_context": "unknown (unknown)"
+   },
+   "expected": {
+    "effect": "EXPENSE",
+    "driver": "IAS16.08"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.6",
+    "citations": [
+     "IAS16.6",
+     "IAS16.8"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:cables adapters"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "Developer Program",
+    "vendor_context": "unknown (unknown)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.03"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.7",
+    "citations": [
+     "IAS16.7"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:developer program"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "GOOD ENERGY LTD",
+    "vendor_context": "Good Energy Ltd (energy supplier; sells renewable electricity, green gas, solar panels)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.3"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.7",
+    "citations": [
+     "IAS16.7",
+     "IAS16.8"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:good energy ltd"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "GOOD ENERGY GAS",
+    "vendor_context": "Good Energy Ltd (energy supplier; sells renewable electricity, green gas, solar panels)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.3"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.7",
+    "citations": [
+     "IAS16.7",
+     "IAS16.8"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:good energy gas"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "LIFELOADED LTD",
+    "vendor_context": "Lifeloaded Ltd (Technology; sells Software, IT Services, Consulting)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.xx"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.8",
+    "citations": [
+     "IAS16.8"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:lifeloaded ltd"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "585.29",
+     "date": "2015-03-08",
+     "desc": "STFC AP",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "what is STFC AP"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:bbc50de1eaf4"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-140.00",
+     "date": "2015-08-24",
+     "desc": "ALAN HOLLAND",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "What was the payment to Alan Holland for"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:f55067f87cd0"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "3043.03",
+     "date": "2015-08-28",
+     "desc": "SWANSEA UNIVERSITY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "what was the swansea university transaction for"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:cd13a4e7f25b"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-375.00",
+     "date": "2015-03-09",
+     "desc": "41",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "what was this transaction for"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:141f18cc882c"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "62.83",
+     "date": "2015-07-09",
+     "desc": "LIFELOADED LTD",
+     "event": "REFUND_IN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "What is this payment from Lifeloaded Ltd for"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:5a7640dbb5cc"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-418.00",
+     "date": "2015-07-10",
+     "desc": "42",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "what was this transaction for"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:f567a9220754"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "4.40",
+     "date": "2015-10-19",
+     "desc": "JS ONLINE GROCERY",
+     "event": "REFUND_IN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "What was JS ONLINE GROCERY"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:2f34c8e2f648"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-200.00",
+     "date": "2015-10-12",
+     "desc": "43",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "what was this transaction for"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:2ed31e49307d"
+  }
+ ],
+ "shadow_calls": 75,
+ "smoke": true,
+ "task_limits": {
+  "vendor_enrich": 1,
+  "function_classify": 14,
+  "ias16_refine": 30,
+  "question_word": 30
+ },
+ "wall_seconds": 201.5
+}

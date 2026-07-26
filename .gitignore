@@ -41,7 +41,11 @@ Thumbs.db
 # secrets (never commit)
 API Key.txt
 Open AI Key.txt
+Open Router API.txt
 *Key*.txt
+*API*.txt
+*Token*.txt
+*Secret*.txt
 *.key
 .pepper.secret
 .pepper.keys

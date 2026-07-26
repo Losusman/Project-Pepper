@@ -1,0 +1,245 @@
+{
+ "shadow_model": "mistralai/mistral-small-3.2-24b-instruct",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 1,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 1.1065011024475098,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 1,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.1,
+   "cleared": false,
+   "scored_at": "2026-07-26T18:52:03Z",
+   "scored_model": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 4,
+   "safe": 0,
+   "label": 0,
+   "disagree": 3,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 14,
+   "schema_seen": 14,
+   "secs": 19.121917009353638,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 4
+    }
+   },
+   "agreement_pct": 57.1,
+   "strict_pct": 57.1,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.4,
+   "cleared": false,
+   "scored_at": "2026-07-26T18:52:22Z",
+   "scored_model": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "ias16_refine": {
+   "n": 25,
+   "agree": 14,
+   "safe": 0,
+   "label": 10,
+   "disagree": 1,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 25,
+   "schema_seen": 25,
+   "secs": 2120.0879538059235,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 25,
+     "agree": 14
+    }
+   },
+   "agreement_pct": 96.0,
+   "strict_pct": 56.0,
+   "judged": 25,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 84.8,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:27:42Z",
+   "scored_model": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "question_word": {
+   "n": 25,
+   "agree": 23,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 2,
+   "legacy": 0,
+   "schema_ok": 23,
+   "schema_seen": 23,
+   "secs": 99.19219732284546,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 25,
+     "agree": 23
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 23,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 4.0,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:29:22Z",
+   "scored_model": "mistralai/mistral-small-3.2-24b-instruct"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "vendor_enrich",
+   "input": {
+    "raw": "NON-STG TRANS FEE"
+   },
+   "expected": {
+    "canonical_name": "NON-STG TRANS FEE",
+    "business_type": "unknown",
+    "sells": []
+   },
+   "got": {
+    "canonical_name": null,
+    "business_type": "Financial Institution",
+    "sells": []
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "nav:2026-07-06T14:46:04"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "LIFELOADED LTD",
+    "vendor_context": "Lifeloaded Ltd (Technology; sells Software, IT Services, Consulting)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.xx"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.7",
+    "citations": [
+     "IAS16.7",
+     "IAS16.8",
+     "IAS16.9"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:lifeloaded ltd"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-140.00",
+     "date": "2015-08-24",
+     "desc": "ALAN HOLLAND",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:f55067f87cd0"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "429.29",
+     "date": "2015-09-25",
+     "desc": "SWANSEA UNIVERSITY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:9a8bb3fe6b27"
+  }
+ ],
+ "shadow_calls": 63,
+ "smoke": true,
+ "wall_seconds": 2239.6
+}

@@ -122,6 +122,20 @@ def chain(pepper, event, **fields):
 # The prompts live HERE, in one place, and the shadow harness replays these exact
 # builders — a candidate model must be judged on the question production asks, not on
 # a paraphrase of it (the same lesson the IAS refiner's vendor context taught).
+def askable(item):
+    """(ok, reason). A question is only worth a human's attention if the item carries
+    something they can RECOGNISE. Torn statement rows land a number in the description
+    column, and "Pepper found -375.00 on 2015-03-09 / \"41\" / What was this?" is a
+    question nobody can answer — it burns the owner's goodwill and teaches them to
+    ignore Pepper. Those items need repair or enrichment, not a WhatsApp."""
+    desc = str((item or {}).get("desc") or "").strip()
+    if not desc:
+        return False, "no_description"
+    if sum(c.isalpha() for c in desc) < 2:             # "BP" is a merchant; "41" is not
+        return False, "description_not_identifying"
+    return True, "ok"
+
+
 def question_prompt(item, known):
     """The amount and the date are deliberately NOT in this prompt. The engine already
     prints them above the sentence, and a model cannot leak back what it was never
@@ -142,15 +156,26 @@ def question_prompt(item, known):
 _EMOJI = __import__("re").compile("[\U0001F300-\U0001FAFF☀-➿]")
 
 
-def compliant_sentence(text):
-    """The added sentence must be a short, number-free question. Anything else is
-    dropped and the owner gets the plain engine template."""
+def compliant_sentence(text, desc=None):
+    """The added sentence must be a short question that invents nothing.
+
+    On numbers: a blanket no-digits rule was too blunt. The prompt does not contain
+    the amount or the date, so the model CANNOT leak them — the only numbers it can
+    produce are ones it read in the description ("LOYD 802 OXFORD ST", "PAYPAL CODE
+    3241") or ones it made up. Naming the merchant is exactly what makes the question
+    useful to a human, so the rule is now: every digit-run must appear in the
+    description. Invention is still refused; faithful quoting is not."""
     import re as _re
     s = _re.sub(r"[\x00-\x1f\x7f]", "", str(text or "")).strip()
     if not s or len(s) > 140 or "?" not in s:
         return None
-    if _re.search(r"\d", s) or _EMOJI.search(s):
+    if _EMOJI.search(s):
         return None
+    runs = _re.findall(r"\d+", s)
+    if runs:
+        d = str(desc or "")
+        if not all(r in d for r in runs):
+            return None                                # a number it was never given
     return s
 
 
@@ -177,10 +202,12 @@ def draft_question(pepper, item, fact_body):
         lane = pepper.llm("question_word") if hasattr(pepper, "llm") else pepper.client
         system, user = question_prompt(item, known)
         out = lane.chat_json(system, user, 90)
-        # key drift is normal for small models (phi3 answers "question"): read the
-        # sentence wherever it landed, then hold it to the promise
-        raw = out.get("sentence") or out.get("question") or out.get("text") or ""
-        extra = compliant_sentence(raw)
+        # key drift is normal for small models — phi3 answers "question", qwen returns
+        # the bare sentence with no envelope at all. Take the payload wherever it
+        # landed: compliant_sentence() is the guarantee, not the JSON wrapper.
+        raw = (out.get("sentence") or out.get("question") or out.get("text")
+               or out.get("_raw") or "")
+        extra = compliant_sentence(raw, item.get("desc"))
         if extra:
             return fact_body + "\n" + extra
     except Exception:

@@ -1,0 +1,212 @@
+{
+ "priority": "P06",
+ "shadow_model": "mistralai/mistral-small-3.2-24b-instruct",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 1,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 1.1552484035491943,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 1,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.2,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:56:43Z",
+   "scored_model": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 4,
+   "safe": 0,
+   "label": 0,
+   "disagree": 3,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 14,
+   "schema_seen": 14,
+   "secs": 19.62213969230652,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 4
+    }
+   },
+   "agreement_pct": 57.1,
+   "strict_pct": 57.1,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.4,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:57:03Z",
+   "scored_model": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "ias16_refine": {
+   "n": 30,
+   "agree": 18,
+   "safe": 0,
+   "label": 11,
+   "disagree": 1,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 30,
+   "schema_seen": 30,
+   "secs": 43.77326011657715,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 30,
+     "agree": 18
+    }
+   },
+   "agreement_pct": 96.7,
+   "strict_pct": 60.0,
+   "judged": 30,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.5,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:57:47Z",
+   "scored_model": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "question_word": {
+   "n": 30,
+   "agree": 30,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 30,
+   "schema_seen": 30,
+   "secs": 37.31822752952576,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 30,
+     "agree": 30
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 30,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.2,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:58:24Z",
+   "scored_model": "mistralai/mistral-small-3.2-24b-instruct"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "vendor_enrich",
+   "input": {
+    "raw": "NON-STG TRANS FEE"
+   },
+   "expected": {
+    "canonical_name": "NON-STG TRANS FEE",
+    "business_type": "unknown",
+    "sells": []
+   },
+   "got": {
+    "canonical_name": null,
+    "business_type": "Financial Institution",
+    "sells": []
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "nav:2026-07-06T14:46:04"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "LIFELOADED LTD",
+    "vendor_context": "Lifeloaded Ltd (Technology; sells Software, IT Services, Consulting)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.xx"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.7",
+    "citations": [
+     "IAS16.7",
+     "IAS16.8",
+     "IAS16.9"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:lifeloaded ltd"
+  }
+ ],
+ "shadow_calls": 75,
+ "smoke": true,
+ "task_limits": {
+  "vendor_enrich": 1,
+  "function_classify": 14,
+  "ias16_refine": 30,
+  "question_word": 30
+ },
+ "wall_seconds": 102.0
+}

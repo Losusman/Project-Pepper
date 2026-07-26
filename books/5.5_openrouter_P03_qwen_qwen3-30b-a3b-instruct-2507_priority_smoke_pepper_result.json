@@ -1,0 +1,234 @@
+{
+ "priority": "P03",
+ "shadow_model": "qwen/qwen3-30b-a3b-instruct-2507",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 1,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 1.5136139392852783,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 1
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 1,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.5,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:42:03Z",
+   "scored_model": "qwen/qwen3-30b-a3b-instruct-2507"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 1,
+   "safe": 0,
+   "label": 0,
+   "disagree": 6,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 14,
+   "schema_seen": 14,
+   "secs": 17.689337968826294,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 1
+    }
+   },
+   "agreement_pct": 14.3,
+   "strict_pct": 14.3,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:42:21Z",
+   "scored_model": "qwen/qwen3-30b-a3b-instruct-2507"
+  },
+  "ias16_refine": {
+   "n": 30,
+   "agree": 19,
+   "safe": 0,
+   "label": 10,
+   "disagree": 1,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 30,
+   "schema_seen": 30,
+   "secs": 66.09971308708191,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 30,
+     "agree": 19
+    }
+   },
+   "agreement_pct": 96.7,
+   "strict_pct": 63.3,
+   "judged": 30,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.2,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:43:27Z",
+   "scored_model": "qwen/qwen3-30b-a3b-instruct-2507"
+  },
+  "question_word": {
+   "n": 30,
+   "agree": 30,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 30,
+   "schema_seen": 30,
+   "secs": 38.72176766395569,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 30,
+     "agree": 30
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 30,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:44:06Z",
+   "scored_model": "qwen/qwen3-30b-a3b-instruct-2507"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "OpenAI",
+    "essence": "saas_seat",
+    "vendor_context": "OpenAI (AI research; sells AI models, API access, subscriptions)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-DDD1CE|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "selling",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Midjourney",
+    "essence": "saas_seat",
+    "vendor_context": "Midjourney (AI software; sells AI image generation, subscription)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-473FC3|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "ZYX Analytics Ltd",
+    "essence": "general",
+    "vendor_context": "ZYX Analytics Ltd (Analytics; sells Data analytics services, Business intelligence solutions)"
+   },
+   "expected": {
+    "function": "cost_of_sales"
+   },
+   "got": "selling",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-B0C3E3|general"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "Microsoft 365",
+    "vendor_context": "Microsoft (software; sells software, cloud services, hardware)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.03"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.12",
+    "citations": [
+     "IAS16.12"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:microsoft"
+  }
+ ],
+ "shadow_calls": 75,
+ "smoke": true,
+ "task_limits": {
+  "vendor_enrich": 1,
+  "function_classify": 14,
+  "ias16_refine": 30,
+  "question_word": 30
+ },
+ "wall_seconds": 124.1
+}

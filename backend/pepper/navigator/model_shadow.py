@@ -66,11 +66,11 @@ def _agree_reply(expected, got):
 # production runs, not a copy that can drift from it. A lane can therefore be earned
 # on COMPLIANCE with no history at all, which is what makes the private lane reachable.
 def _compliant_question(expected, got):
-    raw = (got or {}).get("sentence") or (got or {}).get("question") \
-        or (got or {}).get("text") or ""
+    g = got or {}
+    raw = g.get("sentence") or g.get("question") or g.get("text") or g.get("_raw") or ""
     if not str(raw).strip():
         return "safe"                                  # said nothing, leaked nothing
-    return "agree" if ev.compliant_sentence(raw) else "disagree"
+    return "agree" if ev.compliant_sentence(raw, (expected or {}).get("_desc")) else "disagree"
 
 
 def _agree_enrich(expected, got):
@@ -88,9 +88,12 @@ def _agree_enrich(expected, got):
 # has not given a slightly-wrong answer — it has given NO answer, and the sanitizer's
 # default silently dressed it up as a plausible one. In a deterministic system a wrong
 # key is a wrong number, so schema drift is tracked on its own and DISQUALIFIES.
+# question_word is the ONE task whose payload is a single free-text string: there is
+# no key to get wrong, and whatever comes back is held to compliant_sentence() before
+# it can reach a human. So a bare sentence counts as an answer there, and only there.
 SCHEMA_KEY = {"function_classify": ("function",), "ias16_refine": ("effect",),
               "ias38_refine": ("effect",), "reply_interpret": ("choice",),
-              "question_word": ("sentence",),
+              "question_word": ("sentence", "question", "text", "_raw"),
               "vendor_enrich": ("canonical_name", "business_type")}
 
 
@@ -109,11 +112,18 @@ class _Recorder:
         return getattr(self.inner, name)
 
 
-def run(root, cfg, limit=0, client=None, only_task=None):
+def run(root, cfg, limit=0, client=None, only_task=None, candidate=None):
     if client is None:
-        if not getattr(cfg, "llm_shadow", None):
-            return {"error": "no llm_shadow model configured"}
-        client = llm.make_client(root, type("C", (), {"llm": cfg.llm_shadow})())
+        block = None
+        if candidate:                                   # a NAMED offline candidate
+            block = (getattr(cfg, "llm_candidates", None) or {}).get(candidate)
+            if not block:
+                return {"error": "no llm_candidates entry named %r" % candidate}
+        else:
+            block = getattr(cfg, "llm_shadow", None)
+        if not block:
+            return {"error": "no shadow model configured (set llm_shadow or pass a candidate)"}
+        client = llm.make_client(root, type("C", (), {"llm": dict(block)})())
     eval_path = os.path.join(root, "books", "model_eval_set.jsonl")
     if not os.path.exists(eval_path):
         return {"error": "run model-eval first (no frozen eval set)"}
@@ -168,7 +178,10 @@ def run(root, cfg, limit=0, client=None, only_task=None):
                 system, user = ev.question_prompt(inp.get("item") or {},
                                                   inp.get("known", "unknown"))
                 got = client.chat_json(system, user, 90)
-                verdict = _compliant_question(exp, got)
+                # the desc travels with the item: production judges the sentence
+                # against the description it was shown, so the judge must too
+                verdict = _compliant_question(
+                    {**exp, "_desc": (inp.get("item") or {}).get("desc", "")}, got)
             elif task == "vendor_enrich":
                 got = client.chat_json(
                     "You identify the MERCHANT behind a bank-statement string.",
@@ -220,17 +233,18 @@ def run(root, cfg, limit=0, client=None, only_task=None):
     for t in tasks.values():
         t["scored_at"], t["scored_model"] = now, model
     out_path = os.path.join(root, "books", "model_shadow_report.json")
-    if only_task and os.path.exists(out_path):
-        # A FILTERED run must not silently revoke the lanes it did not score. Merge —
-        # but only into a report from the SAME model: a different candidate's results
-        # are not this candidate's evidence.
+    if os.path.exists(out_path):
+        # The report is a per-TASK ledger of licenses, each stamped with the model that
+        # earned it. Scoring gemma4 on IAS 16 must not revoke the license qwen earned on
+        # question_word -- so entries for OTHER tasks are always carried forward, and an
+        # entry for a task this run DID score is replaced. Safety comes from the
+        # switchboard checking scored_model, not from refusing to merge.
         try:
             with open(out_path, encoding="utf-8") as fh:
                 prev = json.load(fh)
-            if prev.get("shadow_model") == model:
-                merged = dict(prev.get("tasks") or {})
-                merged.update(tasks)
-                tasks = merged
+            merged = dict(prev.get("tasks") or {})
+            merged.update(tasks)
+            tasks = merged
         except Exception:
             pass
     report = {"generated_at": now, "shadow_model": model,

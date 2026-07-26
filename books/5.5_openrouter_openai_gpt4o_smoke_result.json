@@ -1,0 +1,128 @@
+{
+ "generated_at": "2026-07-26T18:30:16Z",
+ "shadow_model": "openai/gpt-4o",
+ "min_samples": 200,
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 1,
+   "legacy": 0,
+   "schema_ok": 0,
+   "schema_seen": 0,
+   "secs": 0.3408498764038086,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 0,
+   "floor": 95.0,
+   "schema_pct": 0.0,
+   "secs_per_call": 0.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T18:30:16Z",
+   "scored_model": "openai/gpt-4o"
+  },
+  "function_classify": {
+   "n": 7,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 3,
+   "error": 0,
+   "legacy": 4,
+   "schema_ok": 0,
+   "schema_seen": 0,
+   "secs": 1.4533190727233887,
+   "by_tier": {
+    "LEGACY": {
+     "n": 4,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 3,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 3,
+   "floor": 95.0,
+   "schema_pct": 0.0,
+   "secs_per_call": 0.2,
+   "cleared": false,
+   "scored_at": "2026-07-26T18:30:16Z",
+   "scored_model": "openai/gpt-4o"
+  }
+ },
+ "scored_task": null,
+ "disagreement_samples": [
+  {
+   "task": "vendor_enrich",
+   "input": {
+    "raw": "NON-STG TRANS FEE"
+   },
+   "expected": {
+    "canonical_name": "NON-STG TRANS FEE",
+    "business_type": "unknown",
+    "sells": []
+   },
+   "got": {
+    "error": "HTTPError: HTTP Error 401: Unauthorized"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "nav:2026-07-06T14:46:04"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "OpenAI",
+    "essence": "saas_seat",
+    "vendor_context": "OpenAI (AI research; sells AI models, API access, subscriptions)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-DDD1CE|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Anthropic",
+    "essence": "general",
+    "vendor_context": "Anthropic (AI research; sells AI models, API access, research)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-3A4A47|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  }
+ ],
+ "shadow_calls": 0,
+ "path": "C:\\Users\\losus\\AppData\\Local\\Temp\\pepper_shadow_openrouter_gpt4o_smoke\\books\\model_shadow_report.json"
+}

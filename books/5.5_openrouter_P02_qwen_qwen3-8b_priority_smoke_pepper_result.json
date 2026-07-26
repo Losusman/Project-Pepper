@@ -1,0 +1,367 @@
+{
+ "priority": "P02",
+ "shadow_model": "qwen/qwen3-8b",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 1,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 0,
+   "schema_seen": 1,
+   "secs": 9.220181941986084,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 0,
+   "floor": 95.0,
+   "schema_pct": 0.0,
+   "secs_per_call": 9.2,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:30:26Z",
+   "scored_model": "qwen/qwen3-8b"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 7,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 0,
+   "schema_seen": 2,
+   "secs": 207.7022683620453,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 0.0,
+   "secs_per_call": 14.8,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:33:54Z",
+   "scored_model": "qwen/qwen3-8b"
+  },
+  "ias16_refine": {
+   "n": 30,
+   "agree": 0,
+   "safe": 30,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 0,
+   "schema_seen": 6,
+   "secs": 323.41458344459534,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 30,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 0,
+   "floor": 95.0,
+   "schema_pct": 0.0,
+   "secs_per_call": 10.8,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:39:18Z",
+   "scored_model": "qwen/qwen3-8b"
+  },
+  "question_word": {
+   "n": 30,
+   "agree": 20,
+   "safe": 3,
+   "label": 0,
+   "disagree": 0,
+   "error": 7,
+   "legacy": 0,
+   "schema_ok": 20,
+   "schema_seen": 23,
+   "secs": 163.9427318572998,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 30,
+     "agree": 20
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 20,
+   "floor": 85.0,
+   "schema_pct": 87.0,
+   "secs_per_call": 5.5,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:42:02Z",
+   "scored_model": "qwen/qwen3-8b"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "OpenAI",
+    "essence": "saas_seat",
+    "vendor_context": "OpenAI (AI research; sells AI models, API access, subscriptions)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-DDD1CE|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Anthropic",
+    "essence": "general",
+    "vendor_context": "Anthropic (AI research; sells AI models, API access, research)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-3A4A47|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Midjourney",
+    "essence": "saas_seat",
+    "vendor_context": "Midjourney (AI software; sells AI image generation, subscription)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-473FC3|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "ZYX Analytics Ltd",
+    "essence": "general",
+    "vendor_context": "ZYX Analytics Ltd (Analytics; sells Data analytics services, Business intelligence solutions)"
+   },
+   "expected": {
+    "function": "cost_of_sales"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-B0C3E3|general"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "585.29",
+     "date": "2015-03-08",
+     "desc": "STFC AP",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "AttributeError: 'str' object has no attribute 'get'"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:bbc50de1eaf4"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-418.00",
+     "date": "2015-07-10",
+     "desc": "42",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "AttributeError: 'str' object has no attribute 'get'"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:f567a9220754"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-200.00",
+     "date": "2015-10-12",
+     "desc": "43",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "AttributeError: 'str' object has no attribute 'get'"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:2ed31e49307d"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-1100.00",
+     "date": "2016-10-03",
+     "desc": "45",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "AttributeError: 'str' object has no attribute 'get'"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:0e409a701545"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-40.00",
+     "date": "2016-11-04",
+     "desc": "A.MEADOWCROFT",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "AttributeError: 'str' object has no attribute 'get'"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:6cc591fdf6d4"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "3085.64",
+     "date": "2016-04-29",
+     "desc": "SWANSEA UNI - PAY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "AttributeError: 'str' object has no attribute 'get'"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:5b370c2c4503"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-40.00",
+     "date": "2016-06-05",
+     "desc": "JAMES DAVIES",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "AttributeError: 'str' object has no attribute 'get'"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:013334c35669"
+  }
+ ],
+ "shadow_calls": 75,
+ "smoke": true,
+ "task_limits": {
+  "vendor_enrich": 1,
+  "function_classify": 14,
+  "ias16_refine": 30,
+  "question_word": 30
+ },
+ "wall_seconds": 704.4
+}

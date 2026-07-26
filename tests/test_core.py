@@ -1975,6 +1975,32 @@ def t_llm_switchboard():
     assert b2.status()["routes"]["vendor_enrich"]["honored"] == "primary"
 
 
+def t_license_belongs_to_the_model_that_earned_it():
+    """A license is earned by a MODEL, not by a lane. Two ways that could go wrong,
+    both now closed: scoring one task must not revoke another task's license, and a
+    report qwen earned must not authorise whatever model is configured tomorrow."""
+    from backend.pepper.navigator import switchboard as swb
+    root = tempfile.mkdtemp()
+    os.makedirs(os.path.join(root, "books"))
+    _write(os.path.join(root, "books", "model_shadow_report.json"), json.dumps(
+        {"shadow_model": "qwen2.5:3b", "min_samples": 200,
+         "tasks": {"question_word": {"cleared": True, "judged": 260,
+                                     "scored_model": "qwen2.5:3b"}}}))
+
+    board = _Board(llm_tasks={"question_word": "local"},
+                   llm_shadow={"provider": "openai-compatible", "class": "clerk",
+                               "base_url": "http://127.0.0.1:11434/v1"})
+    b = swb.Switchboard(root, board, primary=_Model("deepseek-v4-flash"),
+                        local=_Model("qwen2.5:3b"))
+    assert b._route("question_word") == "local", "the model that earned it may serve"
+
+    # swap the local model: the SAME cleared report must no longer authorise it
+    b2 = swb.Switchboard(root, board, primary=_Model("deepseek-v4-flash"),
+                         local=_Model("some-other-3b"))
+    assert b2._route("question_word") == "primary"
+    assert any("earned by qwen2.5:3b" in w for w in b2.warnings),         "the refusal must say whose license it was"
+
+
 def t_model_shadow_report():
     """Step 1: a candidate earns its license on Pepper's OWN history — replayed
     through the production prompts, scored per task, abstentions counted as safe."""
@@ -2063,6 +2089,27 @@ def t_model_shadow_report():
     assert [d["task"] for d in r["disagreement_samples"]] == \
         ["ias16_refine", "reply_interpret", "question_word"], "every fail is reviewable"
     assert r["shadow_model"] == "llama3.1:8b"
+    assert all(t["schema_pct"] == 100.0 for t in r["tasks"].values()), \
+        "these answers all carried the key the sanitizer reads"
+
+    # SCHEMA DRIFT is a disqualifier, not a wrong answer. phi3:mini answered
+    # {"costFunctionType": ...} and cc.deepseek_function's default quietly turned that
+    # into "administrative" — a plausible-looking answer the model never gave. A model
+    # that misses the key has said NOTHING, and no agreement score redeems it.
+    root2 = tempfile.mkdtemp()
+    os.makedirs(os.path.join(root2, "books"))
+    _write(os.path.join(root2, "books", "model_eval_set.jsonl"), "\n".join(
+        json.dumps({"task": "function_classify",
+                    "input": {"vendor": "Acme Hosting", "essence": "hosting"},
+                    "expected": {"function": "administrative"},
+                    "reference_tier": "MODEL_ACCEPTED", "source_ref": "fcache:%d" % i})
+        for i in range(3)) + "\n")
+    r2 = model_shadow.run(root2, _Board(), client=Q([{"costFunctionType": "administrative"}] * 3))
+    d = r2["tasks"]["function_classify"]
+    assert d["schema_pct"] == 0.0 and not d["cleared"]
+    assert d["agreement_pct"] == 100.0, \
+        "the sanitizer's default agreed with history — which is exactly the trap"
+    assert d["secs_per_call"] >= 0, "latency is evidence in the report, not a stopwatch"
 
     saved = json.load(open(os.path.join(root, "books", "model_shadow_report.json"),
                            encoding="utf-8"))
@@ -2139,6 +2186,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_llm_conversation_boundary, t_ias38_intangibles,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_provenance_on_learned_records,
+         t_license_belongs_to_the_model_that_earned_it,
          t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":

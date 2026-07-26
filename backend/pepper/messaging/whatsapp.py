@@ -134,6 +134,9 @@ class WhatsAppConnector:
         item = pepper.suspense.get(bank_id)
         if not item or item.get("state") != "open":
             return {"ok": False, "error": "no_open_suspense_item"}
+        ok, why = evidence.askable(item)
+        if not ok:                                     # torn rows carry no question a
+            return {"ok": False, "error": why}         # human could possibly answer
         qid = "q" + secrets.token_hex(5)
         options = evidence.build_options(pepper, item)
         rows = [{"id": "%s|%s" % (qid, name),

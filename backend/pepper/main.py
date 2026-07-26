@@ -21,7 +21,7 @@
     py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
     py backend/pepper/main.py corroborate                       run the evidence triangle
     py backend/pepper/main.py model-eval [out.jsonl]            freeze the per-task eval corpus
-    py backend/pepper/main.py model-shadow [limit] [task]       replay eval set on the shadow model
+    py backend/pepper/main.py model-shadow [limit] [task] [candidate]   score a shadow candidate
     py backend/pepper/main.py llm-status                        switchboard routing + evidence state
     py backend/pepper/main.py whatsapp-test [phone]             preflight + first live message
     py backend/pepper/main.py ask-suspense <bank_id|--all-material> [phone]   WhatsApp ask
@@ -210,8 +210,12 @@ def main(argv):
     elif cmd == "model-shadow":
         from backend.pepper.navigator import model_shadow
         limit = next((int(a) for a in args if a.isdigit()), 0)
-        only = next((a for a in args if not a.isdigit()), None)
-        r = model_shadow.run(ROOT, p.cfg, limit=limit, only_task=only)
+        words = [a for a in args if not a.isdigit()]
+        cand = next((w for w in words if w in (p.cfg.llm_candidates or {})), None)
+        only = next((w for w in words if w != cand), None)
+        r = model_shadow.run(ROOT, p.cfg, limit=limit, only_task=only, candidate=cand)
+        if r.get("error"):
+            print("model-shadow: %s" % r["error"]); return 1
         print("shadow report -> %s  (model %s, %d calls)" % (
             r["path"], r.get("shadow_model", "?"), r.get("shadow_calls", 0)))
         for task, t in sorted(r["tasks"].items()):

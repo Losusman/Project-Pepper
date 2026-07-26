@@ -1,0 +1,224 @@
+{
+ "priority": "P10",
+ "shadow_model": "google/gemma-3-27b-it",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 1,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 1.068660020828247,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 1,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.1,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:06:06Z",
+   "scored_model": "google/gemma-3-27b-it"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 3,
+   "safe": 0,
+   "label": 0,
+   "disagree": 4,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 14,
+   "schema_seen": 14,
+   "secs": 22.642036199569702,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 3
+    }
+   },
+   "agreement_pct": 42.9,
+   "strict_pct": 42.9,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.6,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:06:28Z",
+   "scored_model": "google/gemma-3-27b-it"
+  },
+  "ias16_refine": {
+   "n": 30,
+   "agree": 12,
+   "safe": 1,
+   "label": 16,
+   "disagree": 1,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 29,
+   "schema_seen": 29,
+   "secs": 49.84010887145996,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 30,
+     "agree": 12
+    }
+   },
+   "agreement_pct": 96.6,
+   "strict_pct": 41.4,
+   "judged": 29,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.7,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:07:18Z",
+   "scored_model": "google/gemma-3-27b-it"
+  },
+  "question_word": {
+   "n": 30,
+   "agree": 30,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 30,
+   "schema_seen": 30,
+   "secs": 41.97394800186157,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 30,
+     "agree": 30
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 30,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.4,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:08:00Z",
+   "scored_model": "google/gemma-3-27b-it"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "vendor_enrich",
+   "input": {
+    "raw": "NON-STG TRANS FEE"
+   },
+   "expected": {
+    "canonical_name": "NON-STG TRANS FEE",
+    "business_type": "unknown",
+    "sells": []
+   },
+   "got": {
+    "canonical_name": "Bank Fee",
+    "business_type": "Financial Service",
+    "sells": []
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "nav:2026-07-06T14:46:04"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "OpenAI",
+    "essence": "saas_seat",
+    "vendor_context": "OpenAI (AI research; sells AI models, API access, subscriptions)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-DDD1CE|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Anthropic",
+    "essence": "general",
+    "vendor_context": "Anthropic (AI research; sells AI models, API access, research)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-3A4A47|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "ias16_refine",
+   "input": {
+    "description": "LIFELOADED LTD",
+    "vendor_context": "Lifeloaded Ltd (Technology; sells Software, IT Services, Consulting)"
+   },
+   "expected": {
+    "effect": "NOT_IN_SCOPE",
+    "driver": "IAS16.xx"
+   },
+   "got": {
+    "effect": "CAPITALISE",
+    "driver": "IAS16.7",
+    "citations": [
+     "IAS16.7"
+    ],
+    "source": "deepseek"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "ias16:lifeloaded ltd"
+  }
+ ],
+ "shadow_calls": 75,
+ "smoke": true,
+ "task_limits": {
+  "vendor_enrich": 1,
+  "function_classify": 14,
+  "ias16_refine": 30,
+  "question_word": 30
+ },
+ "wall_seconds": 115.6
+}

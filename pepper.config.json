@@ -1,17 +1,42 @@
 {
-  "entity": "ABC Company, an AI/SaaS startup delivering software online as subscriptions; no physical inventory.",
-  "functional_currency": "GBP",
-  "ppe_life_months": 36,
-  "review_threshold": 500,
-  "capitalisation_floor": 250,
-  "own_accounts": ["savings pot", "vault", "reserve"],
-  "payout_providers": ["stripe"],
-  "policy": {"ias16_model": "cost", "ias40_model": "fair_value", "inventory": "FIFO"},
-
-  "llm": {"provider": "deepseek"},
-  "llm_shadow": {"provider": "openai-compatible",
-                 "base_url": "http://127.0.0.1:11434/v1",
-                 "model": "qwen2.5:3b"},
-  "llm_tasks": {},
-  "llm_force_primary": false
+ "entity": "ABC Company, an AI/SaaS startup delivering software online as subscriptions; no physical inventory.",
+ "functional_currency": "GBP",
+ "ppe_life_months": 36,
+ "review_threshold": 500,
+ "capitalisation_floor": 250,
+ "own_accounts": [
+  "savings pot",
+  "vault",
+  "reserve"
+ ],
+ "payout_providers": [
+  "stripe"
+ ],
+ "policy": {
+  "ias16_model": "cost",
+  "ias40_model": "fair_value",
+  "inventory": "FIFO"
+ },
+ "llm": {
+  "provider": "deepseek"
+ },
+ "llm_shadow": {
+  "provider": "openai-compatible",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "model": "qwen2.5:3b",
+  "class": "clerk"
+ },
+ "llm_tasks": {
+  "question_word": "local"
+ },
+ "llm_force_primary": false,
+ "llm_candidates": {
+  "gemma4": {
+   "provider": "openai-compatible",
+   "base_url": "https://openrouter.ai/api/v1",
+   "key_name": "openrouter",
+   "model": "google/gemma-4-26b-a4b-it",
+   "supports_json_mode": false
+  }
+ }
 }

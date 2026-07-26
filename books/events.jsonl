@@ -1,0 +1,1 @@
+{"event": "LLM_ROUTE_ACTIVE", "task": "question_word", "provider": "local", "model": "qwen2.5:3b", "mode": "local", "alg": "hmac-sha256", "prev": "0000000000000000", "hash": "8f28e79079b8c473"}

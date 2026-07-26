@@ -1,0 +1,144 @@
+{
+ "generated_at": "2026-07-26T15:24:57Z",
+ "shadow_model": "qwen2.5:3b",
+ "min_samples": 200,
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 1,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 1.6264376640319824,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 0,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.6,
+   "cleared": false,
+   "scored_at": "2026-07-25T19:32:45Z",
+   "scored_model": "qwen2.5:3b"
+  },
+  "function_classify": {
+   "n": 11,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 5,
+   "error": 0,
+   "legacy": 6,
+   "schema_ok": 11,
+   "schema_seen": 11,
+   "secs": 25.88341188430786,
+   "by_tier": {
+    "LEGACY": {
+     "n": 6,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 5,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 5,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.4,
+   "cleared": false,
+   "scored_at": "2026-07-25T19:32:45Z",
+   "scored_model": "qwen2.5:3b"
+  },
+  "question_word": {
+   "n": 260,
+   "agree": 259,
+   "safe": 0,
+   "label": 0,
+   "disagree": 1,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 260,
+   "schema_seen": 260,
+   "secs": 465.80424332618713,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 260,
+     "agree": 259
+    }
+   },
+   "agreement_pct": 99.6,
+   "strict_pct": 99.6,
+   "judged": 260,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.8,
+   "cleared": true,
+   "scored_at": "2026-07-26T15:24:57Z",
+   "scored_model": "qwen2.5:3b"
+  },
+  "ias16_refine": {
+   "n": 25,
+   "agree": 17,
+   "safe": 0,
+   "label": 8,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 25,
+   "schema_seen": 25,
+   "secs": 61.80929160118103,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 25,
+     "agree": 17
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 68.0,
+   "judged": 25,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.5,
+   "cleared": false,
+   "scored_at": "2026-07-25T19:38:22Z",
+   "scored_model": "qwen2.5:3b"
+  }
+ },
+ "scored_task": "question_word",
+ "disagreement_samples": [
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-220.00",
+     "date": "2021-01-28",
+     "desc": "PATRICIA A S LAW",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "sentence": "What does 'PATRICIA A S LAW' represent in your bank item? Known counterparty is unknown. What type of transaction could it be? Please advise."
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:12fbff46da73"
+  }
+ ],
+ "shadow_calls": 260,
+ "path": ".\\books\\model_shadow_report.json"
+}

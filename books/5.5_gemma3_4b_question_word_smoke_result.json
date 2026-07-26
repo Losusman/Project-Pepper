@@ -1,0 +1,38 @@
+{
+ "generated_at": "2026-07-26T16:50:48Z",
+ "shadow_model": "gemma3:4b",
+ "min_samples": 200,
+ "tasks": {
+  "question_word": {
+   "n": 5,
+   "agree": 5,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 5,
+   "schema_seen": 5,
+   "secs": 41.72274160385132,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 5,
+     "agree": 5
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 5,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 8.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T16:50:48Z",
+   "scored_model": "gemma3:4b"
+  }
+ },
+ "scored_task": "question_word",
+ "disagreement_samples": [],
+ "shadow_calls": 5,
+ "path": "C:\\Users\\losus\\AppData\\Local\\Temp\\pepper_shadow_gemma3_4b_smoke\\books\\model_shadow_report.json"
+}

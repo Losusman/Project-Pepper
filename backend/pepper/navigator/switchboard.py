@@ -126,8 +126,20 @@ class Switchboard:
         return {}
 
     def _evidence_ok(self, task):
+        """A license is earned by a MODEL, not by a lane. Swapping the configured
+        local model must not inherit the previous one's evidence -- otherwise a report
+        qwen earned would silently authorise whatever is configured tomorrow."""
         entry = (self.report.get("tasks") or {}).get(task) or {}
-        return bool(entry.get("cleared"))
+        if not entry.get("cleared"):
+            return False
+        earned_by = entry.get("scored_model") or self.report.get("shadow_model")
+        running = getattr(self.local, "model", None)
+        if earned_by and running and earned_by != running:
+            self.warnings.append(
+                "task %s license was earned by %s but %s is configured — not honored"
+                % (task, earned_by, running))
+            return False
+        return True
 
     def _local_healthy(self):
         if self.local is None:

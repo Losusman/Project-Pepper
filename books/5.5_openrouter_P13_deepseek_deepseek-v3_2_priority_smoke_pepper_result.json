@@ -1,0 +1,185 @@
+{
+ "priority": "P13",
+ "shadow_model": "deepseek/deepseek-v3.2",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 1,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 2.62890625,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 0,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.6,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:12:43Z",
+   "scored_model": "deepseek/deepseek-v3.2"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 3,
+   "safe": 0,
+   "label": 0,
+   "disagree": 4,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 14,
+   "schema_seen": 14,
+   "secs": 53.671210527420044,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 3
+    }
+   },
+   "agreement_pct": 42.9,
+   "strict_pct": 42.9,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 3.8,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:13:37Z",
+   "scored_model": "deepseek/deepseek-v3.2"
+  },
+  "ias16_refine": {
+   "n": 30,
+   "agree": 19,
+   "safe": 3,
+   "label": 8,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 29,
+   "schema_seen": 30,
+   "secs": 400.15278935432434,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 30,
+     "agree": 19
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 70.4,
+   "judged": 27,
+   "floor": 95.0,
+   "schema_pct": 96.7,
+   "secs_per_call": 13.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:20:18Z",
+   "scored_model": "deepseek/deepseek-v3.2"
+  },
+  "question_word": {
+   "n": 30,
+   "agree": 30,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 30,
+   "schema_seen": 30,
+   "secs": 106.14961838722229,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 30,
+     "agree": 30
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 30,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 3.5,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:22:04Z",
+   "scored_model": "deepseek/deepseek-v3.2"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "OpenAI",
+    "essence": "saas_seat",
+    "vendor_context": "OpenAI (AI research; sells AI models, API access, subscriptions)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-DDD1CE|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Midjourney",
+    "essence": "saas_seat",
+    "vendor_context": "Midjourney (AI software; sells AI image generation, subscription)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-473FC3|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  }
+ ],
+ "shadow_calls": 75,
+ "smoke": true,
+ "task_limits": {
+  "vendor_enrich": 1,
+  "function_classify": 14,
+  "ias16_refine": 30,
+  "question_word": 30
+ },
+ "wall_seconds": 562.9
+}

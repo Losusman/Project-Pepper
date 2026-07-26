@@ -1,0 +1,81 @@
+{
+ "generated_at": "2026-07-26T16:06:29Z",
+ "shadow_model": "qwen2.5:3b",
+ "min_samples": 200,
+ "tasks": {
+  "question_word": {
+   "n": 260,
+   "agree": 258,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 2,
+   "legacy": 0,
+   "schema_ok": 258,
+   "schema_seen": 258,
+   "secs": 2556.186974287033,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 260,
+     "agree": 258
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 258,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 9.8,
+   "cleared": true,
+   "scored_at": "2026-07-26T16:06:29Z",
+   "scored_model": "qwen2.5:3b"
+  }
+ },
+ "scored_task": "question_word",
+ "disagreement_samples": [
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "25.00",
+     "date": "2016-11-28",
+     "desc": "MARIANA MILLS",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "TimeoutError: timed out"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:0be480221a2e"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "63.70",
+     "date": "2019-12-27",
+     "desc": "GOOGLE IRELAND",
+     "event": "UNKNOWN"
+    },
+    "known": "technology (multi-product)"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "TimeoutError: timed out"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:b0dc5a4aea87"
+  }
+ ],
+ "shadow_calls": 259,
+ "path": "C:/Users/losus/AppData/Local/Temp/claude/C--Users-losus-OneDrive-Documents-Haiku/d1a1cabd-9625-468a-9b04-5e281fefb1f7/scratchpad\\hh_qwen2.5_3b\\books\\model_shadow_report.json",
+ "candidate": "qwen2.5:3b",
+ "wall_seconds": 2556.4
+}

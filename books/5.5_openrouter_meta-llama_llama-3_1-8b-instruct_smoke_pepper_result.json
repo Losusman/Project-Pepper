@@ -1,0 +1,226 @@
+{
+ "shadow_model": "meta-llama/llama-3.1-8b-instruct",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 1,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 0.856848955154419,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 0,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 0.9,
+   "cleared": false,
+   "scored_at": "2026-07-26T18:49:49Z",
+   "scored_model": "meta-llama/llama-3.1-8b-instruct"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 1,
+   "safe": 0,
+   "label": 0,
+   "disagree": 6,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 10,
+   "schema_seen": 14,
+   "secs": 26.405599355697632,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 1
+    }
+   },
+   "agreement_pct": 14.3,
+   "strict_pct": 14.3,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 71.4,
+   "secs_per_call": 1.9,
+   "cleared": false,
+   "scored_at": "2026-07-26T18:50:15Z",
+   "scored_model": "meta-llama/llama-3.1-8b-instruct"
+  },
+  "ias16_refine": {
+   "n": 25,
+   "agree": 17,
+   "safe": 0,
+   "label": 8,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 25,
+   "schema_seen": 25,
+   "secs": 51.064239501953125,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 25,
+     "agree": 17
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 68.0,
+   "judged": 25,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.0,
+   "cleared": false,
+   "scored_at": "2026-07-26T18:51:06Z",
+   "scored_model": "meta-llama/llama-3.1-8b-instruct"
+  },
+  "question_word": {
+   "n": 25,
+   "agree": 24,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 1,
+   "legacy": 0,
+   "schema_ok": 24,
+   "schema_seen": 24,
+   "secs": 56.04353427886963,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 25,
+     "agree": 24
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 24,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.2,
+   "cleared": false,
+   "scored_at": "2026-07-26T18:52:02Z",
+   "scored_model": "meta-llama/llama-3.1-8b-instruct"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "OpenAI",
+    "essence": "saas_seat",
+    "vendor_context": "OpenAI (AI research; sells AI models, API access, subscriptions)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-DDD1CE|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Anthropic",
+    "essence": "general",
+    "vendor_context": "Anthropic (AI research; sells AI models, API access, research)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-3A4A47|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Midjourney",
+    "essence": "saas_seat",
+    "vendor_context": "Midjourney (AI software; sells AI image generation, subscription)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-473FC3|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-65.00",
+     "date": "2016-02-23",
+     "desc": "A.MEADOWCROFT",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:3263dba7f9e3"
+  }
+ ],
+ "shadow_calls": 64,
+ "smoke": true,
+ "wall_seconds": 134.4
+}

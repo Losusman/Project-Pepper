@@ -1,0 +1,293 @@
+{
+ "priority": "P09",
+ "shadow_model": "google/gemma-3-4b-it",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 1,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 1.4907798767089844,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 1
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 1,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.5,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:03:40Z",
+   "scored_model": "google/gemma-3-4b-it"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 1,
+   "safe": 0,
+   "label": 0,
+   "disagree": 6,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 14,
+   "schema_seen": 14,
+   "secs": 23.997036457061768,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 1
+    }
+   },
+   "agreement_pct": 14.3,
+   "strict_pct": 14.3,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.7,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:04:04Z",
+   "scored_model": "google/gemma-3-4b-it"
+  },
+  "ias16_refine": {
+   "n": 30,
+   "agree": 13,
+   "safe": 0,
+   "label": 17,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 30,
+   "schema_seen": 30,
+   "secs": 57.5271315574646,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 30,
+     "agree": 13
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 43.3,
+   "judged": 30,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 1.9,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:05:01Z",
+   "scored_model": "google/gemma-3-4b-it"
+  },
+  "question_word": {
+   "n": 30,
+   "agree": 26,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 4,
+   "legacy": 0,
+   "schema_ok": 26,
+   "schema_seen": 26,
+   "secs": 63.11016488075256,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 30,
+     "agree": 26
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 26,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 2.1,
+   "cleared": false,
+   "scored_at": "2026-07-26T20:06:05Z",
+   "scored_model": "google/gemma-3-4b-it"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "OpenAI",
+    "essence": "saas_seat",
+    "vendor_context": "OpenAI (AI research; sells AI models, API access, subscriptions)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-DDD1CE|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Anthropic",
+    "essence": "general",
+    "vendor_context": "Anthropic (AI research; sells AI models, API access, research)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-3A4A47|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Midjourney",
+    "essence": "saas_seat",
+    "vendor_context": "Midjourney (AI software; sells AI image generation, subscription)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-473FC3|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "selling",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "cost_of_sales",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "4.40",
+     "date": "2015-10-19",
+     "desc": "JS ONLINE GROCERY",
+     "event": "REFUND_IN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:2f34c8e2f648"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "3064.27",
+     "date": "2015-10-30",
+     "desc": "SWANSEA UNIVERSITY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:a80122f80b10"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "3085.64",
+     "date": "2016-04-29",
+     "desc": "SWANSEA UNI - PAY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:5b370c2c4503"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-240.00",
+     "date": "2016-05-05",
+     "desc": "JAMES DAVIES",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "HTTPError: HTTP Error 429: Too Many Requests"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:0faec7b36e6d"
+  }
+ ],
+ "shadow_calls": 71,
+ "smoke": true,
+ "task_limits": {
+  "vendor_enrich": 1,
+  "function_classify": 14,
+  "ias16_refine": 30,
+  "question_word": 30
+ },
+ "wall_seconds": 146.2
+}

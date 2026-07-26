@@ -15,10 +15,12 @@ import base64
 import ctypes
 import json
 import os
+import re
 
 _SECRET_FILE = ".pepper.secret"
 _KEYS_FILE = ".pepper.keys"
 _KEY_SOURCES = {"deepseek": "API Key.txt", "openai": "Open AI Key.txt",
+                "openrouter": "Open Router API.txt",    # many models, one endpoint
                 "stripe": "Stripe Key.txt",             # RESTRICTED read-only key (rk_...)
                 "stripe_platform": "Stripe Platform Secret.txt",   # Connect OAuth exchange
                 "stripe_webhook": "Stripe Webhook Secret.txt",     # whsec_... signature key
@@ -27,6 +29,25 @@ _KEY_SOURCES = {"deepseek": "API Key.txt", "openai": "Open AI Key.txt",
                 "email_webhook": "Email Webhook Secret.txt",       # inbound-mail signatures
                 "whatsapp_token": "WhatsApp Token.txt",            # Cloud API access token
                 "whatsapp_app_secret": "WhatsApp App Secret.txt"}  # webhook signatures
+
+
+def extract_key(text):
+    """The credential out of a pasted key file. Provider dashboards hand you a code
+    SAMPLE, not a bare key ("Open Router API.txt" arrived as 23 lines of JavaScript
+    with the key on line 3), and storing the whole blob would encrypt a snippet and
+    then send it as a bearer token. One line -> that line; otherwise the first
+    credential-shaped token found."""
+    t = (text or "").strip()
+    if not t:
+        return ""
+    lines = [l.strip() for l in t.splitlines() if l.strip()]
+    if len(lines) == 1:
+        return lines[0]
+    for line in lines:                                  # a bare key on its own line
+        if re.fullmatch(r"[A-Za-z0-9_\-\.]{20,}", line):
+            return line
+    m = re.search(r"\b((?:sk|rk|pk|whsec|xoxb)[-_][A-Za-z0-9_\-\.]{16,})", t)
+    return m.group(1) if m else lines[0]                # embedded in quotes/headers
 
 
 def dpapi_available():
@@ -95,7 +116,7 @@ def get_api_key(root, name):
     src = os.path.join(root, _KEY_SOURCES.get(name, ""))
     if os.path.exists(src):
         with open(src, encoding="utf-8-sig") as fh:
-            k = fh.read().strip()
+            k = extract_key(fh.read())
         return k or None
     return None
 
@@ -108,7 +129,7 @@ def secure_keys(root):
         src = os.path.join(root, fname)
         if os.path.exists(src):
             with open(src, encoding="utf-8-sig") as fh:
-                k = fh.read().strip()
+                k = extract_key(fh.read())
             if k:
                 store[name] = {"dpapi": dpapi_available(),
                                "blob": base64.b64encode(encrypt(k.encode())).decode()}

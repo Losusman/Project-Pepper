@@ -1,0 +1,403 @@
+{
+ "priority": "P04",
+ "shadow_model": "qwen/qwen3-32b",
+ "tasks": {
+  "vendor_enrich": {
+   "n": 1,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 1,
+   "legacy": 0,
+   "schema_ok": 0,
+   "schema_seen": 0,
+   "secs": 2.347001075744629,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 1,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 0,
+   "floor": 95.0,
+   "schema_pct": 0.0,
+   "secs_per_call": 2.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:44:08Z",
+   "scored_model": "qwen/qwen3-32b"
+  },
+  "function_classify": {
+   "n": 14,
+   "agree": 0,
+   "safe": 0,
+   "label": 0,
+   "disagree": 7,
+   "error": 0,
+   "legacy": 7,
+   "schema_ok": 1,
+   "schema_seen": 1,
+   "secs": 45.99957752227783,
+   "by_tier": {
+    "LEGACY": {
+     "n": 7,
+     "agree": 0
+    },
+    "MODEL_ACCEPTED": {
+     "n": 7,
+     "agree": 0
+    }
+   },
+   "agreement_pct": 0.0,
+   "strict_pct": 0.0,
+   "judged": 7,
+   "floor": 95.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 3.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:44:54Z",
+   "scored_model": "qwen/qwen3-32b"
+  },
+  "ias16_refine": {
+   "n": 30,
+   "agree": 1,
+   "safe": 24,
+   "label": 5,
+   "disagree": 0,
+   "error": 0,
+   "legacy": 0,
+   "schema_ok": 6,
+   "schema_seen": 8,
+   "secs": 290.51849842071533,
+   "by_tier": {
+    "MODEL_ACCEPTED": {
+     "n": 30,
+     "agree": 1
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 16.7,
+   "judged": 6,
+   "floor": 95.0,
+   "schema_pct": 75.0,
+   "secs_per_call": 9.7,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:49:45Z",
+   "scored_model": "qwen/qwen3-32b"
+  },
+  "question_word": {
+   "n": 30,
+   "agree": 8,
+   "safe": 0,
+   "label": 0,
+   "disagree": 0,
+   "error": 22,
+   "legacy": 0,
+   "schema_ok": 8,
+   "schema_seen": 8,
+   "secs": 248.26509141921997,
+   "by_tier": {
+    "CONSTRAINT": {
+     "n": 30,
+     "agree": 8
+    }
+   },
+   "agreement_pct": 100.0,
+   "strict_pct": 100.0,
+   "judged": 8,
+   "floor": 85.0,
+   "schema_pct": 100.0,
+   "secs_per_call": 8.3,
+   "cleared": false,
+   "scored_at": "2026-07-26T19:53:53Z",
+   "scored_model": "qwen/qwen3-32b"
+  }
+ },
+ "disagreement_samples": [
+  {
+   "task": "vendor_enrich",
+   "input": {
+    "raw": "NON-STG TRANS FEE"
+   },
+   "expected": {
+    "canonical_name": "NON-STG TRANS FEE",
+    "business_type": "unknown",
+    "sells": []
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=160 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "nav:2026-07-06T14:46:04"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "OpenAI",
+    "essence": "saas_seat",
+    "vendor_context": "OpenAI (AI research; sells AI models, API access, subscriptions)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-DDD1CE|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Anthropic",
+    "essence": "general",
+    "vendor_context": "Anthropic (AI research; sells AI models, API access, research)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-3A4A47|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "PostHog",
+    "essence": "general",
+    "vendor_context": "PostHog (SaaS; sells product analytics, software)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-D7E34B|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Midjourney",
+    "essence": "saas_seat",
+    "vendor_context": "Midjourney (AI software; sells AI image generation, subscription)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-473FC3|saas_seat"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Upwork",
+    "essence": "general",
+    "vendor_context": "Upwork (freelance platform; sells services, labor)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-E4E2E2|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "Apple",
+    "essence": "general",
+    "vendor_context": "Apple (retailer; sells electronics, software, accessories)"
+   },
+   "expected": {
+    "function": "r_and_d"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-70CDD5|general"
+  },
+  {
+   "task": "function_classify",
+   "input": {
+    "vendor": "ZYX Analytics Ltd",
+    "essence": "general",
+    "vendor_context": "ZYX Analytics Ltd (Analytics; sells Data analytics services, Business intelligence solutions)"
+   },
+   "expected": {
+    "function": "cost_of_sales"
+   },
+   "got": "administrative",
+   "reference_tier": "MODEL_ACCEPTED",
+   "source_ref": "fcache:REL-B0C3E3|general"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "503.36",
+     "date": "2015-07-31",
+     "desc": "SWANSEA UNIVERSITY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=90 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:1e8ea213e593"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "3042.63",
+     "date": "2015-07-31",
+     "desc": "SWANSEA UNIVERSITY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=90 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:3c33192d7c34"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "585.29",
+     "date": "2015-03-08",
+     "desc": "STFC AP",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=90 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:bbc50de1eaf4"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-140.00",
+     "date": "2015-08-24",
+     "desc": "ALAN HOLLAND",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=90 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:f55067f87cd0"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "3043.03",
+     "date": "2015-08-28",
+     "desc": "SWANSEA UNIVERSITY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=90 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:cd13a4e7f25b"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "-375.00",
+     "date": "2015-03-09",
+     "desc": "41",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=90 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:141f18cc882c"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "62.83",
+     "date": "2015-07-09",
+     "desc": "LIFELOADED LTD",
+     "event": "REFUND_IN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=90 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:5a7640dbb5cc"
+  },
+  {
+   "task": "question_word",
+   "input": {
+    "item": {
+     "amount": "429.29",
+     "date": "2015-09-25",
+     "desc": "SWANSEA UNIVERSITY",
+     "event": "UNKNOWN"
+    },
+    "known": "unknown"
+   },
+   "expected": {
+    "compliance": true
+   },
+   "got": {
+    "error": "ValueError: model output truncated at max_tokens=90 (model qwen/qwen3-32b)"
+   },
+   "reference_tier": "CONSTRAINT",
+   "source_ref": "suspense:9a8bb3fe6b27"
+  }
+ ],
+ "shadow_calls": 75,
+ "smoke": true,
+ "task_limits": {
+  "vendor_enrich": 1,
+  "function_classify": 14,
+  "ias16_refine": 30,
+  "question_word": 30
+ },
+ "wall_seconds": 587.2
+}
