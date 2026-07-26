@@ -33,6 +33,7 @@ from ..mind import cost_classifier as cc
 from ..mind import principle_memory as pm
 from ..mind import prepayment as pp
 from ..mind import semantic_matcher as smx
+from ..mind import semantic_shadow as ssx
 from ..mesh import vendor_mind as vm
 from ..navigator import llm_client as llm
 from ..navigator import predictive_learner as pl
@@ -162,6 +163,22 @@ class Pepper:
         except Exception:
             self.matcher = smx.SemanticMatcher(cc.load_principles(), smx.HashingEmbedder())
             self.semantic = "hashing"
+        # DUAL-RUN (founder's rule): a candidate embedder runs alongside and is LOGGED,
+        # never obeyed. Production picks from the accumulated log, not from a hunch.
+        self.semantic_shadow = None
+        shadow_cfg = getattr(self.cfg, "semantic_shadow", None) or {}
+        if shadow_cfg.get("model"):
+            try:
+                cand = smx.from_openai(
+                    cc.load_principles(), api_key=shadow_cfg.get("key", "local"),
+                    model=shadow_cfg["model"],
+                    base_url=shadow_cfg.get("base_url", "http://127.0.0.1:11434/v1"),
+                    vector_cache=os.path.join(tm, "rule_vectors_shadow.json"))
+                self.matcher = ssx.ShadowMatcher(
+                    self.matcher, cand, os.path.join(tm, "semantic_shadow.jsonl"), "fn")
+                self.semantic_shadow = shadow_cfg["model"]
+            except Exception:                    # a candidate that will not load must
+                self.semantic_shadow = None      # never stop the books opening
         # semantic rung for the IAS 16 injector: embed the recognition principles so a
         # paraphrase with no trigger word ("ergonomic sitting solution") still finds its rule
         adapted = [{"id": p.id, "function": p.effect, "caption": p.name + " " + p.description,

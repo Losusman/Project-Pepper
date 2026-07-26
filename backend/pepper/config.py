@@ -39,6 +39,9 @@ _DEFAULTS = {
     # reach these: a candidate earns a lane by being SCORED, never by being
     # reachable. Promotion is a separate, deliberate config change.
     "llm_candidates": {},                 # {name: block} — offline scoring only
+    # A candidate EMBEDDER that runs alongside the active one and is only LOGGED.
+    # {"model": "mxbai-embed-large", "base_url": "http://127.0.0.1:11434/v1"}
+    "semantic_shadow": {},
     "llm_tasks": {},                      # {task: "local"} — honored ONLY with shadow evidence
     "llm_force_primary": False,           # kill switch: everything to the primary brain
     "payout_to_clearing": False,          # batch payouts PARK in Processor clearing even
@@ -74,6 +77,7 @@ class Settings:
     llm: dict = field(default_factory=lambda: {"provider": "deepseek"})
     llm_shadow: dict = field(default_factory=dict)
     llm_candidates: dict = field(default_factory=dict)
+    semantic_shadow: dict = field(default_factory=dict)
     llm_tasks: dict = field(default_factory=dict)
     llm_force_primary: bool = False
     own_accounts: list = field(default_factory=lambda: list(_DEFAULTS["own_accounts"]))
@@ -111,6 +115,7 @@ def load(root):
                     evidence_users=[dict(u) for u in cfg["evidence_users"]],
                     llm=dict(cfg["llm"]), llm_shadow=dict(cfg["llm_shadow"]),
                     llm_candidates=dict(cfg["llm_candidates"]),
+                    semantic_shadow=dict(cfg["semantic_shadow"]),
                     llm_tasks=dict(cfg["llm_tasks"]),
                     llm_force_primary=bool(cfg["llm_force_primary"]),
                     own_accounts=[str(a) for a in cfg["own_accounts"]],

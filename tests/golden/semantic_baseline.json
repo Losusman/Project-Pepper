@@ -1,0 +1,4981 @@
+{
+ "counts": {
+  "fn_abstained": 881,
+  "fn_matched": 35,
+  "ias16_abstained": 863,
+  "ias16_matched": 53,
+  "inputs": 916
+ },
+ "embedder": "openai-text-embedding-3-small",
+ "generated_at": "2026-07-26T20:57:37Z",
+ "probe_notes": {
+  "41": "torn statement row -> abstain",
+  "NON-STG TRANS FEE": "bank mechanic -> abstain",
+  "a sit-stand work surface for the design team": "furniture",
+  "annual repainting of the office walls": "must NOT capitalise (servicing)",
+  "bringing the machine into working order on site": "directly attributable",
+  "card processing charges on customer payments": "cost_of_sales",
+  "cold storage unit for the staff kitchen": "appliance/equipment",
+  "compute capacity that keeps the product online": "cost_of_sales",
+  "conference stand to meet prospects": "selling",
+  "engineers building the next release": "r_and_d",
+  "ergonomic sitting solution for the studio": "should reach office furniture",
+  "four-wheeled delivery transport": "vehicle",
+  "headhunter fee for the finance hire": "administrative",
+  "high-resolution display panel": "equipment",
+  "making good the premises after the leak": "repair, not improvement",
+  "moving parcels to the buyer after checkout": "distribution",
+  "paid search placements to win new customers": "selling",
+  "payment received with thanks": "ambiguous -> abstain",
+  "portable computing device for the new starter": "equipment",
+  "powered cutting tool for the workshop": "tool/equipment",
+  "routine servicing of the heating system": "servicing",
+  "swapping the worn compressor for a new one": "component replacement",
+  "the firm's statutory audit": "administrative",
+  "zzzz qqqq xxxx": "noise -> abstain"
+ },
+ "rows": {
+  "*EASTERN AVENUE RE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "*UNIVERSITY OF HOU": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "*VANCOUVER CBC & M": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "101823784": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "13th Element": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "17 E MONROE ST LBB": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "1Password": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.247
+   },
+   "src": "fcache"
+  },
+  "200 DEGREES": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "2160701-KEGHB": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "31K": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "3830824-ONBB1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "41": {
+   "fn": null,
+   "ias16": null,
+   "src": "probe"
+  },
+  "4500 MILES": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "A.MEADOWCROFT": {
+   "fn": null,
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "ABAYOMI ADAMS": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ABN-AMRO": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-overhead",
+    "score": 0.324
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ACTBLUE*BERNIE.SAN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ACTIVATORME": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ADI PRO LEAK LTD": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-professional",
+    "score": 0.303
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AIRBNB * HM9YBKEXN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AIRBNB * HMABB9424": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AIRBNB * HMREJB2DY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AIRMARO G.B I": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ALADDINS BIKES": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ALAN HOLLAND": {
+   "fn": null,
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "ALDI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ALEXANDER BEACH HO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ALHARBI M": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ALICJA ALEXANDER": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMAZON EU AMAZON.C": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON MKTPLACE PM": {
+   "fn": {
+    "function": "selling",
+    "id": "SD-advertising",
+    "score": 0.304
+   },
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.261
+   },
+   "src": "shadow"
+  },
+  "AMAZON SVCS EU-UK": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.271
+   },
+   "src": "shadow"
+  },
+  "AMAZON UK PRIME AM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON UK RETAIL A": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK AMAZO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*0P5YW": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*425LQ": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*6Z8T6": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*7V4G4": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*8L7P1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*921DE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*9S008": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*BZ9XP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*CQ7LW": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*GF4UX": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*HR2BI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*JX79R": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*JX94J": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M005N": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M050B": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M44AQ": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M46EG": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M74IF": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M75IR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M7959": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M83AN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*M83UY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MC22D": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MH023": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MI5QA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MJ513": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MK3GT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MK65X": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MK74Z": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MK9J0": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MM4J6": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MN6LS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MN9V3": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MU384": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MV3ZD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MV8UG": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MW8G9": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MY0NW": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*MZ3T6": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*PR1TB": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*TU7DO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*WS0FS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.CO.UK*Z401P": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMAZON.DE PAYMENTS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMELIA TERESZKIEWI": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMISTAT ISLAND HOS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMISTATISLANDHOSTE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMTRAK  292795": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZ*Amazon.co.uk": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMZ*Dealsdirect247": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMZ*Discounted Cle": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMZ*Globoshop": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMZ*MokenEye-UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMZ*Zeina Foods": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMZ*hzmizimi": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMZ*momox co uk": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "AMZN MKTP UK AMAZO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*M04GF": {
+   "fn": {
+    "function": "selling",
+    "id": "GA-sales-recruit",
+    "score": 0.3
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*M849V": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*MI4CC": {
+   "fn": {
+    "function": "selling",
+    "id": "GA-sales-recruit",
+    "score": 0.305
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*MI4ED": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*MN1H1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*MN36N": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*MW1F6": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*MW4GI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN MKTP UK*MZ4YK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*M2882": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*M635I": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*M85HN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MI3BZ": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MI47S": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MI5RP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MI5TU": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MI93A": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MW0N1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MW1XF": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MW55R": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MW6J9": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MW6U6": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp UK*MW8PN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp US*1363Y": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp US*M74TR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZN Mktp US*MC8CK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZNMKTPLACE AMAZO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AMZNMktplace": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ANATOLIA TURKISH R": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ANDREW MUMBI": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ANMF CREDIT": {
+   "fn": {
+    "function": "administrative",
+    "id": "GA-ecl",
+    "score": 0.312
+   },
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ANOKI LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ANTIGONI ABRAHMS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ANTONY GRICE (PLUM": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "APOLLO BLINDS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ARRIVA MERSEYSIDE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ARRIVA TRAINS WALE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ART VILLA NAUTILUS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ASHA'S": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.239
+   },
+   "src": "shadow"
+  },
+  "ASIANA HYPERMARKET": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ASKCRAIG": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ASPIRE CAFE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ASSURANT INTER LTD": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-insurance",
+    "score": 0.362
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ATHLEAN-X": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ATRIUM JUBILEE 1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AVIVA LIFE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AWS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "AZZURRI RESTAURANT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Acron Czech s.r.o.": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Adobe": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Alegro Setubal-P1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Amazon *Mktplce EU": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon Prime": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon Prime*2S40E": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon Prime*2X250": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon Prime*MM728": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon Prime*MW23K": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon Svcs Europe": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.262
+   },
+   "src": "shadow"
+  },
+  "Amazon UK Marketpl": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon UK Retail": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*072AV": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*1D3K4": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*200PY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2159U": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*228N1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*255B9": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*255RJ": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*257UG": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*259S0": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*284VM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2G6K0": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2G8AO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2P3K6": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2P60A": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2X4DF": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2X6A1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2X7YI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*2Y0SX": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*4L6WG": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*7C4AV": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*7R62C": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*834HJ": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*840ZD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*8J9B3": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*8T0UU": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*AJ1IW": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*BV22U": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*CM96E": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*EE5SK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*EZ8KJ": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*I0899": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*K27LK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*KS7R7": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M23Q2": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M40A6": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M60AR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M60D5": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M62FO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M64R1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M703H": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.255
+   },
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M73C5": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M768X": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M78CB": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*M88N5": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MA0PV": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MF1LV": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MI64R": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MK585": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.251
+   },
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MK602": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MK78E": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MM0OR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MM61F": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MM82L": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MN59F": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MN9ZF": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MO5VX": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MV5U4": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MV7U0": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MW4OW": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*MZ275": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*OS1EB": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*PU3OT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*RJ1R7": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*SE9IM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*ST7ZE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*UK1KA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*VK6IN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*VM9GG": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*W52CT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*W99XU": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*XB9UV": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Amazon.co.uk*XS1VA": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.252
+   },
+   "src": "shadow"
+  },
+  "Amazon.co.uk*Y39VW": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Anthropic": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Apple": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.303
+   },
+   "src": "fcache"
+  },
+  "Apple Store": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.209
+   },
+   "src": "shadow"
+  },
+  "Audible Ltd": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.244
+   },
+   "src": "shadow"
+  },
+  "Audible UK": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.181
+   },
+   "src": "shadow"
+  },
+  "Audible.co.uk": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "B & Q 1213": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "B.COM 2160701-KEGH": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-overhead",
+    "score": 0.349
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BACHATA SUENO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BAMFORD C   ADGD": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "BANCA CARIGE CR GE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BAR BIGO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BARCLAYS UK MTGES": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BEAUFORT PARK HOTE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BELL INN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BIG SLEEP HOTEL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BIOPOINT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BIRMINGHAM INT HOT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BIRMINGHAM NS T/O": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BIRMINGHAM NS TVM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BLAZE PIZZA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BLEND COFFEE HOUSE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BLS*WWWPLEDGEMUSIC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BLUEBIRD WHOLEFOOD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BOOTSKILBURN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BORIS REMOVALS": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "BREKA BAKERY & CAF": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BRITANNIA": {
+   "fn": null,
+   "ias16": {
+    "function": "NO_DEPRECIATION",
+    "id": "IAS16.58",
+    "score": 0.231
+   },
+   "src": "shadow"
+  },
+  "BRITISH GAS TRADIN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BRS WDF MAIN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BT Group": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-overhead",
+    "score": 0.338
+   },
+   "ias16": null,
+   "src": "fcache"
+  },
+  "BUDDY ITALIAN REST": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BUNNEYS BIKES LIMI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "BURGER KING": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Booking.com": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "BookingUK (LTD)": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "British Airways": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.23
+   },
+   "src": "fcache"
+  },
+  "Brontosaurus Vegan": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "C C SWANSEA": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "CAFE CHHINO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CAFE TERRAZZO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CAFFE NERO 650 NOT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CAFFE NERO BIRMING": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CAFFE NERO NOTTING": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CALLE CATALUNA 4": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CANDLES & CO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CAPEWELL WINDOW CL": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "CARDIFF MET EX A/C": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "CARL DAVENPORT": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "CARPETRIGHT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CARTWHEEL COFFEE L": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CASA AEREPORT M": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CASSAL RESTAURANTS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CAVES": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CC SWANSEA C.TAX": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CD BRNO HL.N.": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CELIO 6309": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CHEF EXPRESS S.P.A": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CHINA VISA SERVICE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CINEWORLD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CINEWORLD NOT CP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CITY FLOWERS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CITY PLUMBING SUPP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CLASSIC DOORS AND": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CLKBANK*COM_RGEHNH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CLKBANK*COM_YS2DQ7": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CLOUD9 PURSUITS LT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CLUB LLOYDS WAIVED": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "CO-OP GROUP 010161": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-overhead",
+    "score": 0.344
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CO-OP GROUP 010661": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-overhead",
+    "score": 0.34
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CO-OP GROUP FOOD": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-overhead",
+    "score": 0.314
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "COFFEE NO 1 SWANSE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "COFFEE#1 SWANSEA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "COMFORT INN BIRMIN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CONFETTI CONSTELLA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "COOL FISH RIDES S": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CORGI HOMEPLAN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CORGI HOMEPLAN CA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "COSMIC KITCHEN LIM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "COSTA COFFEE 43038": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "COVIRAN LOS ABRIGO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CROWNE PLAZA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CRYSTAL CLEAR": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "CRYSTAL DRAGON": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "CYCLECHIC LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Cables & adapters": {
+   "fn": null,
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "Caffe Concerto": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Calendly": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Canva": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Costa Coffee": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Cursor": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "DANCE IN TIME BOUT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DANTER ATTRACTIONS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DARCYS RESTAURANT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DB AUTOMATEN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DEBENHAMS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DEEDEES ApS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DELIVEROO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DELIVEROO.CO.UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DELIVEROOCOUK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DELTA AIR   Baggag": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DEPOSIT PROTECTION": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "DERBY MED CAFE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DEZREZ LEGAL LTD": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-legal",
+    "score": 0.302
+   },
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "DHERGANE FARAH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DISCO BOWL NOTTING": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DISNEY STORE NOTTI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DOMINO'S PIZZA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DOSA N CHUTNEY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DOUBLETREE BY HILT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DOUGHNOTTS BAKERY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DPD": {
+   "fn": null,
+   "ias16": {
+    "function": "DERECOGNISE",
+    "id": "IAS16.67",
+    "score": 0.344
+   },
+   "src": "shadow"
+  },
+  "DWR CYMRU W WATER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "DWR CYMRU WELSH WA": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "Deepgram": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "DevTools Ltd": {
+   "fn": {
+    "function": "r_and_d",
+    "id": "RD-build",
+    "score": 0.326
+   },
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Developer Program": {
+   "fn": {
+    "function": "r_and_d",
+    "id": "RD-build",
+    "score": 0.406
+   },
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "DocuSign": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "E JAKUBOWSKA": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "EAST MIDS RAILWAY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASTMIDLANDSCOM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   000EPK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   000EQP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   000EWX": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   000EXG": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   000K38": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   EQWFKG": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   ERB813": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   ESVS7J": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EASYJET   EVXNX8": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EB *REGGEATON WORK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EB *SPEED DATING O": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EB 2021 IEEE CONFE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EC GIFTWARE LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ECOTRICITY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EDWARD HANDS & LEW": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "EMBASSY SUITES BAL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ESAVINGS ACCOUNT": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ESCOBAR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ESTREL FRONT OFFIC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ETSY.COM - AURAGRA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EUROPEAN MOVING": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EXOTICA": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.234
+   },
+   "src": "shadow"
+  },
+  "EXPEDIA 1104152727": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EXPEDIA 1118747955": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EXPEDIA 1126326416": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EXPEDIA 7260559230": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EXPEDIA 7337347949": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EXPEDIA 7347956738": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EXPEDIA 7420654555": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "EXPEDIA 7425718119": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Electrolux plc": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Elenas Patisserie": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ElevenLabs": {
+   "fn": {
+    "function": "r_and_d",
+    "id": "RD-build",
+    "score": 0.313
+   },
+   "ias16": null,
+   "src": "fcache"
+  },
+  "F/FLOW AARHUS UNIV": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "F/FLOW GRINDEYS LL": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "F/FLOW HOWELLS LEG": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "F/FLOW KATHLEEN M": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "F/FLOW KING ABDULL": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "F/FLOW NATWEST BAN": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "F/FLOW UNIVERSITY": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "FALAFEL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "FARM FRESH NOTTING": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "FB EDMUNDS": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "FEELINGS GIFT SHOP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "FGW WEBSALES": {
+   "fn": {
+    "function": "selling",
+    "id": "SD-advertising",
+    "score": 0.334
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "FOREIGN CASH FEE": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-professional",
+    "score": 0.344
+   },
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "FRANCESCO LEONE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "FRESHII - 653": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "FUNKY FUTON CO LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "FUNSTATION": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Figma": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Fiverr": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "GAP US 822": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GHOUSIA FOODS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GODADDY COM EUROPE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GODADDY.COM EUROPE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GOOD ENERGY GAS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GOOD ENERGY LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GOOGLE *YouTube Vi": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GOOGLE IRELAND": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "GRAPE TREE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GREGGS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GREGGS PLC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GRUPO HOTELES PLAY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GWR BRISTOL TM SST": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GWR LON PADD TO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GWR STOKE GIFF SST": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GWR WEBSALES": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.272
+   },
+   "src": "shadow"
+  },
+  "GWR WEBSALES ECOM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GetYourGuide UK Lt": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "GitHub": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "GitHub Copilot Annual": {
+   "fn": null,
+   "ias16": null,
+   "src": "navlog"
+  },
+  "Google": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.253
+   },
+   "src": "fcache"
+  },
+  "H & M": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "H & M  5": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HAMPTON BY HILTON": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HARLANDS": {
+   "fn": null,
+   "ias16": {
+    "function": "NO_DEPRECIATION",
+    "id": "IAS16.58",
+    "score": 0.316
+   },
+   "src": "shadow"
+  },
+  "HARLANDS GROUP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HARTLEYS SANDWICH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HATHWAY HOUSE ACCO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HEAVENLY DESSERTS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HENDON HALL HOTEL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HILTON": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HILTON HOTELS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HILTON HOTELS PALM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HILTON HTL UNIV OF": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HMSHOST AMSTERDAM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HOLIDAY INN EXPRES": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HOLIDAY INN HOUSTO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HOLIDAY INNS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HOLLAND & BARRETT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HOSTEL WORLD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HOTEL PRAGUE CASTL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HOUSTON GEORGE BUS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HOWELLS LEGAL LIMI": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "HOWELLS SOLICITORS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HP INC UK LIMITED": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-facilities",
+    "score": 0.324
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HPI INSTANT INK UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HUI LAU SHAN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HYATT REGENCY PHOE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Hotel on Booking.c": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "HubSpot": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.251
+   },
+   "src": "fcache"
+  },
+  "IBIS BRISTOL TEMPL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IISL CLIENT GBP SE": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.359
+   },
+   "src": "suspense"
+  },
+  "IKEA LTD SHOP ONLI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IKEA ONLINE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "INFORMA UK LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ING BANK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IQRA SWANSEA LIMIT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IRG ADVISORS LLP": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ISTANBUL RESTAURAN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ITALIAN VILLAGE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ITUNES.COM/BILL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *BELLAPAELLA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *BIRD & BLEND T": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *Brontosaurus V": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *EPICURIOSITY L": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *EZY VEGAN LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *Friska Ltd": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *LTD GROUP LIMI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *Nottingham Bik": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *Secret Burger": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *WHITE ROSE TRA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "IZ *Yogaya CIC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Ignore Previous Ltd": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Intuit": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "J B PEARCE LTD": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.317
+   },
+   "src": "shadow"
+  },
+  "J D SPORTS PLC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "JAMES DAVIES": {
+   "fn": null,
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "JAPAN RESTAURANT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "JOE SPENCE": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "JOHN DEMISA": {
+   "fn": null,
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "JS ONLINE GROCERY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "JUBILEE SHOP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "JUBILEE SPAR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "JUMBO SETUBAL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "JUMON": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "JURYS INN EAST MID": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "JetBrains": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "KELLYS CELLARS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KFC NOTTINGHAM": {
+   "fn": null,
+   "ias16": {
+    "function": "EXPENSE",
+    "id": "IAS16.19",
+    "score": 0.219
+   },
+   "src": "shadow"
+  },
+  "KLM FSSC BUD SCHI": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.263
+   },
+   "src": "shadow"
+  },
+  "KLM NETHERLA074821": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KLM UK  074132": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KLM UK  074174": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KLM UK  074341": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KLM UK  074532": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KLM UNITEDKI074822": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KLM UNITEDKI074823": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KLM*REF UGUA8R OPT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "KYLE MCDERMOTT": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "Kaya Food Centre": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Kiehls since 1851": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "L CATATE": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "LAND ROVER SOCIAL": {
+   "fn": null,
+   "ias16": {
+    "function": "NO_DEPRECIATION",
+    "id": "IAS16.58",
+    "score": 0.359
+   },
+   "src": "shadow"
+  },
+  "LAS IGUANAS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LAS IGUANAS - TEMP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LAS IGUNAS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LAURA FOGLIATA": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "LIDL GB  NOTTINGHA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LIDL GB NOTTINGHAM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LIDL NI LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LIFELOADED LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LITTLE WING PIZZER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LOYD 802 OXFORD ST": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "LUL TICKET MACHINE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LUSH RETAIL LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LV LIFE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "LVFS LTD A A/C": {
+   "fn": {
+    "function": "administrative",
+    "id": "GA-ecl",
+    "score": 0.328
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Landlord Ltd": {
+   "fn": null,
+   "ias16": {
+    "function": "NO_DEPRECIATION",
+    "id": "IAS16.58",
+    "score": 0.396
+   },
+   "src": "navlog"
+  },
+  "LinkedIn": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Lush UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "M&S SIMPLY FOOD -": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "M&S SIMPLY FOOD SS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "M&S SIMPLY FOOD-SS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MARIA DONNARUMMA": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MARIANA MILLS": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MARIANA MILLS 13NOV16": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MARK NEAL WINSTEIN": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.23
+   },
+   "src": "suspense"
+  },
+  "MARKS&SPENCER PLC": {
+   "fn": {
+    "function": "selling",
+    "id": "SD-advertising",
+    "score": 0.307
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MASALA JUNCTION": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MCDONALDS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MEDINA CONTINENTAL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MEIA DUZIA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MIAH MA": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MIB AARHUS LUFTHAV": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MIDDLESEX UNIV": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MIDDLESEX UNIV.": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MIDTTRAFIK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MINIPRECO LOIOS 2": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MISS D WU": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MOGAL EXPRESS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MOUNTAIN WAREHOUSE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MOWGLI STREET FOOD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MR IAN ELLIS": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MR J DOME": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MR J LITCHFIELD": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "MS* CASASANTASOFIA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MUANG THAI 9 LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "MUSEUM": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.09",
+    "score": 0.207
+   },
+   "src": "shadow"
+  },
+  "Mailchimp": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Medium": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Meta": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Microsoft": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.324
+   },
+   "src": "fcache"
+  },
+  "Microsoft 365": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.253
+   },
+   "src": "ias16_learned"
+  },
+  "Microsoft 365 Annual": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Midjourney": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Murat food centre": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NAME-CHEAP.COM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NANDOS BULLRING": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NATIONAL MERCH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NATIONAL WESTMINST": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NATWEST BANK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NBX*AT1.SPACE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NCC TRADE CRED NEW": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "NEW STREET HCO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NEWSLINK 16 BOS": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.245
+   },
+   "src": "shadow"
+  },
+  "NH GENOVA CENTRO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NON-STG CASH FEE": {
+   "fn": null,
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "NON-STG TRANS FEE": {
+   "fn": null,
+   "ias16": null,
+   "src": "navlog"
+  },
+  "NOSDA STUDIO HOSTE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NOTTINGHAM CASTLE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NOTTINGHAM WATCH R": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NOTTM CITY COUNC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NS DELFT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "NS SCHIPHOL": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.213
+   },
+   "src": "shadow"
+  },
+  "Namecheap": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Netlify": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "No. Twelve": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Northwind Agency": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Notion": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.291
+   },
+   "src": "fcache"
+  },
+  "O CONNOR CAROL": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "OCTOPUS ENERGY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ODEON": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ODEON UPT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ODEON/BOOKIT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "OLD NAVY 4218": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ONEBELOW": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "OPEN UNIVERSITY": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ORCHARD HOTEL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ORIENTAL MART": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ORIENTAL MART HYDR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "OZAN INTERNATIONAL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "OpenAI": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "P M GREY": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "P PROKURAT": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "PASTIES 4 YOU LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PATRICIA A S LAW": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "PAULINA PIPPEN": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "PAYPAL *CARL DAVIE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PAYPAL *DISC HEALT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PAYPAL *JAKUBSTADT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PAYPAL *VIMEO INC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PAYPAL CODE 3241": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "PAYPAL PAYMENT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PERSIMMON HOMES WE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PETER ALAN RESIDEN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PIE MINISTER": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.241
+   },
+   "src": "shadow"
+  },
+  "PINNACLE VANCOUVER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PIZZA EXPRESS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PIZZAMISU": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PLUS 488": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PLUSNET PLC 0845 1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PLUSNET PLC PAY AC": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "PNET3444685-1": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "POST OFFICE COUNTE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "POST OFFICE SELF S": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "POSTE ITALIANE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "POUNDLAND LTD 1414": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "POUNDLAND LTD 1718": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "POUNDLAND LTD 1726": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "POUNDSTRETCHER 270": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "POUNDSTRETCHER 63": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PP*DOUGHNOTTS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PREMIER INN4401262": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PRET A MANGER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PRICKLY PEAR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PRIMARK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PRINCIPALITY BS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PROSPECT POINT BAR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PUB ON THE POND": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PURE GYM LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Pizza Forum": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "PostHog": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Pret A Manger": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "PureGym Limited": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Q WANG": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "Q WANG   14MAR20": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "QUEENS HOTEL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Quantexa Partners LLP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "R LAWRENCE": {
+   "fn": null,
+   "ias16": {
+    "function": "NO_DEPRECIATION",
+    "id": "IAS16.58",
+    "score": 0.223
+   },
+   "src": "suspense"
+  },
+  "R LAWRENCE  01MAR20": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "R LAWRENCE  02APR22": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "R LAWRENCE  24AUG19": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "R LAWRENCE  25MAY19": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "R LAWRENCE  28APR19": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "R LAWRENCE  29FEB20": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "R LAWRENCE  29MAY21": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "RAC ELECTRICAL CON": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "RADISSON BLU HOTEL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "RAJAH FOOD STORE L": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "RAMSDALE PARK GC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "RECEPCE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "REMUS": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "REMUS MANAGEMENTV2": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "REST JARDIM DAS CE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "RESTAURANTE DA TER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "REVOLUT*7996*": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "REVOLUTION DE CUBA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "RLR-CC.COM 1 88846": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "RMV CONTACT CENTER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ROBERT RECORD": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ROLLS ROYCE LEISUR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ROMA TERMINI SELF": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "RONSONS #102": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ROOT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ROTHERAS /CLI": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "ROTHERAS SOLICITOR": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "RYANAIR   000000": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "RYANAIR   224000": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Reddit": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.216
+   },
+   "src": "fcache"
+  },
+  "Resend": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Royal Mail": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "S.H.S.": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "SAINSBURY S S/MKTS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SAINSBURY'S S/MKT": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.258
+   },
+   "src": "shadow"
+  },
+  "SAINSBURYS - SWANS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SAINSBURYS S/MKT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SAINSBURYS S/MKTS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SALLY GOLDSTONE": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "SANTANDER MORTGAGE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SAVERS - 1207": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SCANDIC AARHUS CIT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SCHIMMELPENNICKHUY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SCHLOSS DAGSTUHL -": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SERGEJS KATACINS": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "SEVERN TRENT WATER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SHAKSHUKA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SHARE DEALINGS LEE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SHAREDEALING HSDL": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "SHARIF AND SONS SU": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SHAWS #0677": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SHEILA SMITH": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "SHREWSBURY STARBUC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SHS": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.35
+   },
+   "src": "suspense"
+  },
+  "SKECHERS PLYMOUTH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SKECHERS-USA #229": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SKETTY SWANSEA": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "SKR*ETHICAL PETS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SKYPE SUBSCRIPTION": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SKYPE.COM/GO/BILL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SLIM CHICKENS NOTT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SOLO GRANO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SOUTHBANK BAR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SP * HOMEDETAIL-UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SPORTSDIRECT 141": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SPORTSDIRECT 195": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SPRINGFIELD DEVELO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SQ *DIVINE COFFEE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SQ *FLOOR & DECOR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SQ *NOTTINGHAM BAC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SQ *TIKI BAR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ST GILES HOTEL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ST PAUL'S BAY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "STARBUCKS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "STARBUCKS CAFE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "STARBUCKS COFFEE C": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "STEWART SCHOFIELD": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "STFC AP": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "SUMMERS IN TIME DA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUMUP  *CODE 34": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUMUP  *HAVANA SAL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUMUP  *LOS TRAVIE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUMUP  *LTP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUMUP  *THE PLANT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUMUP  *TODO LATIN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUPERDRUG STORES P": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUPREME AIRPORT SH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUSU TRADING LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SUTTON COLDFIELD A": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SWANSEA FOOD CENTR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SWANSEA UNI - CATE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SWANSEA UNI - PAY": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "SWANSEA UNIVERSITY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Shop 1/ Fashion Sh": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Shopping Domus Tri": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Slack": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Smith & Co Accountants": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-legal",
+    "score": 0.306
+   },
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Spotify": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Stalida-Malia": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Staples": {
+   "fn": null,
+   "ias16": {
+    "function": "EXPENSE",
+    "id": "IAS16.08",
+    "score": 0.359
+   },
+   "src": "fcache"
+  },
+  "Subway 26377 Corne": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Subway 30392 Lento": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Subway 32610 Midla": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Subway 39497 Victo": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Subway 69392 Belfa": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SumUp  *LTP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "SumUp  *Taxi first": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Supabase": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "T K MAXX": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.09",
+    "score": 0.219
+   },
+   "src": "shadow"
+  },
+  "T4 TEA SALOON": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TALKTALK LIMITED": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TAMBA TAM": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "TAXAS KUNDECENTER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TERRA RESTAURANTE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORE 2960": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORE 3033": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORE 3241": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 4628": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 5244": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 5368": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 5653": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 5660": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 5954": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 5957": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 6213": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 6430": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TESCO STORES 6735": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TETOUAN MHANNEC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TFW RAIL SERVICES": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE ALBANY HOTEL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE BAYVIEW PUB AN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE BIKE HUB": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE BIKE SHOP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE BLIND RABBIT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE BODY SHOP INTL": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE BREWHOUSE ART": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE CALCUTTA CLUB": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE GIANTS BARN CA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE GYM LIMITED": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE GYM LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE HEALTH SHOP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE LANGLEY ARMS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE LITTLE CARPET": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE NED LUDD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE NEW CONTINENTA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE ORGAN GRINDER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE PRINCIPAL MANC": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE RENEWABLE ENER": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE RISE BAKERY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "THE TERRACE CAFE M": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TICKETS 0871220026": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TICKETS08712200260": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TIGERMILK EVENTS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TIMPSON LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TRADING212UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TRAINAWAY APS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TRAVELIUM LLC": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-overhead",
+    "score": 0.311
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TRISTRAMS": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "TRISTRAMS LETTINGS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TROPICAL SUMMER FE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TUI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TURKISH LTD 311058": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TV LICENCE MBP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Tasnack": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "The Body Shop": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "The Corinthian": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "The Speciality Cof": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "TikTok": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Trading212UK": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Trainline": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Typeform": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "U CANTEEN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UBER   *EATS": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.294
+   },
+   "src": "shadow"
+  },
+  "UBER   *TRIP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UBER   TRIP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UBER *TRIP HELP.UB": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UBER TRIP HELP.UBE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UBER* TRIP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UCU B ACCOUNT": {
+   "fn": {
+    "function": "administrative",
+    "id": "GA-ecl",
+    "score": 0.308
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UNII OF BHAM INST": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "UNIOF WARWICK": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "UNION ROOMS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UNITED  016260": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UNITED AIR  016936": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-overhead",
+    "score": 0.304
+   },
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UNIV & COL UNION": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "UNIV OF NOTTINGHAM": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "UNIVERSITY OF EAST": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "UNIVERSITY OF OXFO": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "UPLANDS CHIROPRACT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "URBANZENINSTRUCTOR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Uber": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Upwork": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "V Spot": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "VALLEY MILL LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "VEGAN LAUNCH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "VIETNAMESE STREET": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "VINOTH VINCE": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "VIRGIN MEDIA PYMTS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "VISIT BELFAST": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "VUE BSL LTD": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "Vercel": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Vodafone": {
+   "fn": null,
+   "ias16": {
+    "function": "EXPENSE",
+    "id": "IAS16.12",
+    "score": 0.19
+   },
+   "src": "fcache"
+  },
+  "W DAVIES & SON": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WAGAMAMA BIRMINGHA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WAGAMAMA CARDIFF L": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WAITROSE 833": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WASABI BIRMINGHAM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WATSON & PRATTS": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.228
+   },
+   "src": "shadow"
+  },
+  "WELCOME BREAK-NEWP": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WEST COAST TRAINS": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WH SMITH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WH Smith": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "WHEELHOUSE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WHITE ROSE TRADING": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WHOLEFDS BLH 10091": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WIKIMEDIA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WILKO RETAIL LIMIT": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WILSONOVA 300/8": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WM MORRISONS STORE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WORTH THE WEIGHT L": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WPY*Klaus Mueller": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WPY*PayIt2com Ragh": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.ALLBAMBOOLTD.C": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.COLSTONHALL.OR": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.DEZREZLEGAL.CO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.DOUGHN* DOUGHN": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.DOUGHNOTTSOFFI": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.FATSOMA.COM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.FREEDOM-LEISUR": {
+   "fn": null,
+   "ias16": {
+    "function": "NO_DEPRECIATION",
+    "id": "IAS16.58",
+    "score": 0.233
+   },
+   "src": "shadow"
+  },
+  "WWW.GOODENERGY.CO.": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.HOTSPOTSCHIPHO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.III.CO.UK DE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.ORGANICFRESHFO": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.SO.ENERGY": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WWW.SU.NOTTINGHAM.": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "WeWork": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "Xero": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "YANKEE STORE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "YE OLDE TRIP TO JE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "YEWANDE MARIAN ADE": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "YOLK.": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "YouTube": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "ZARA NOTTINGHAM": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ZARA SWANSEA": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ZINCO LOUNGE": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ZTL*White Rose Tra": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ZURICH": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "ZYX Analytics Ltd": {
+   "fn": null,
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.234
+   },
+   "src": "shadow"
+  },
+  "Zoe Zappa": {
+   "fn": null,
+   "ias16": null,
+   "src": "suspense"
+  },
+  "Zoom": {
+   "fn": null,
+   "ias16": null,
+   "src": "fcache"
+  },
+  "a sit-stand work surface for the design team": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.226
+   },
+   "src": "probe"
+  },
+  "annual repainting of the office walls": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-facilities",
+    "score": 0.328
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "bringing the machine into working order on site": {
+   "fn": null,
+   "ias16": null,
+   "src": "probe"
+  },
+  "card processing charges on customer payments": {
+   "fn": {
+    "function": "cost_of_sales",
+    "id": "COS-payments",
+    "score": 0.445
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "cold storage unit for the staff kitchen": {
+   "fn": null,
+   "ias16": null,
+   "src": "probe"
+  },
+  "compute capacity that keeps the product online": {
+   "fn": {
+    "function": "cost_of_sales",
+    "id": "COS-hosting",
+    "score": 0.395
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "conference stand to meet prospects": {
+   "fn": {
+    "function": "selling",
+    "id": "GA-presale-pilot",
+    "score": 0.322
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "easyHotel Birmingh": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "engineers building the next release": {
+   "fn": {
+    "function": "r_and_d",
+    "id": "RD-build",
+    "score": 0.437
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "ergonomic sitting solution for the studio": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.223
+   },
+   "src": "probe"
+  },
+  "four-wheeled delivery transport": {
+   "fn": {
+    "function": "distribution",
+    "id": "SD-distribution",
+    "score": 0.331
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "headhunter fee for the finance hire": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-professional",
+    "score": 0.424
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "high-resolution display panel": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.289
+   },
+   "src": "probe"
+  },
+  "iCloud+ storage": {
+   "fn": null,
+   "ias16": null,
+   "src": "ias16_learned"
+  },
+  "making good the premises after the leak": {
+   "fn": null,
+   "ias16": null,
+   "src": "probe"
+  },
+  "moving parcels to the buyer after checkout": {
+   "fn": {
+    "function": "distribution",
+    "id": "SD-distribution",
+    "score": 0.469
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "paid search placements to win new customers": {
+   "fn": {
+    "function": "selling",
+    "id": "SD-advertising",
+    "score": 0.439
+   },
+   "ias16": null,
+   "src": "probe"
+  },
+  "payment received with thanks": {
+   "fn": null,
+   "ias16": null,
+   "src": "probe"
+  },
+  "portable computing device for the new starter": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.351
+   },
+   "src": "probe"
+  },
+  "powered cutting tool for the workshop": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.258
+   },
+   "src": "probe"
+  },
+  "routine servicing of the heating system": {
+   "fn": null,
+   "ias16": {
+    "function": "EXPENSE",
+    "id": "IAS16.12",
+    "score": 0.432
+   },
+   "src": "probe"
+  },
+  "swapping the worn compressor for a new one": {
+   "fn": null,
+   "ias16": {
+    "function": "CAPITALISE_REPLACEMENT",
+    "id": "IAS16.13",
+    "score": 0.361
+   },
+   "src": "probe"
+  },
+  "the firm's statutory audit": {
+   "fn": {
+    "function": "administrative",
+    "id": "ADM-legal",
+    "score": 0.335
+   },
+   "ias16": {
+    "function": "NOT_IN_SCOPE",
+    "id": "IAS16.03",
+    "score": 0.319
+   },
+   "src": "probe"
+  },
+  "w1185123616": {
+   "fn": null,
+   "ias16": null,
+   "src": "shadow"
+  },
+  "zzzz qqqq xxxx": {
+   "fn": null,
+   "ias16": null,
+   "src": "probe"
+  }
+ },
+ "thresholds": {
+  "fn": [
+   0.3,
+   0.03
+  ],
+  "ias16": [
+   0.18,
+   0.06
+  ]
+ }
+}

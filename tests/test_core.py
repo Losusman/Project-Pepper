@@ -1975,6 +1975,74 @@ def t_llm_switchboard():
     assert b2.status()["routes"]["vendor_enrich"]["honored"] == "primary"
 
 
+def t_semantic_shadow_never_decides():
+    """The founder's rule for the embedder: run both, obey ONE. A candidate that is
+    broken, slow, absent or confidently wrong must be incapable of changing a posting —
+    the most it can ever do is write a log line."""
+    from backend.pepper.mind import semantic_shadow as ssx
+
+    class M:
+        def __init__(self, out, boom=False):
+            self.out, self.boom, self.calls = out, boom, 0
+            self.threshold, self.margin, self.embedder = 0.18, 0.06, "fake"
+
+        def match(self, text):
+            self.calls += 1
+            if self.boom:
+                raise RuntimeError("candidate is down")
+            return self.out
+
+    root = tempfile.mkdtemp()
+    log = os.path.join(root, "the_mind", "semantic_shadow.jsonl")
+    active = {"id": "IAS16.07", "score": 0.223, "function": "CAPITALISE"}
+
+    # 1. a candidate that DISAGREES cannot change the answer
+    sm = ssx.ShadowMatcher(M(active), M({"id": "IAS16.12", "score": 0.9}), log, "ias16")
+    assert sm.match("ergonomic sitting solution")["id"] == "IAS16.07"
+
+    # 2. a candidate that CRASHES cannot break the rung
+    sm2 = ssx.ShadowMatcher(M(active), M(None, boom=True), log, "ias16")
+    assert sm2.match("anything")["id"] == "IAS16.07" and sm2.shadow_failures == 1
+
+    # 3. the DANGEROUS divergence is named, not averaged away: we abstained (the safety
+    #    behaviour that keeps "annual repainting" off the balance sheet) and it did not
+    assert ssx.verdict(None, {"id": "IAS16.07"}) == "shadow_overconfident"
+    assert ssx.verdict(None, None) == "both_abstained"          # agreement, not a gap
+    assert ssx.verdict({"id": "A"}, None) == "shadow_abstained"  # cautious, not unsafe
+    assert ssx.verdict({"id": "A"}, {"id": "A"}) == "same_rule"
+
+    rep = ssx.report(log, rung="ias16")
+    assert rep["n"] == 2 and rep["errors"] == 1
+    assert rep["verdicts"]["different_rule"] == 1, "the disagreement was recorded"
+
+    # 4. and with NO candidate configured, behaviour is byte-identical to before
+    plain = ssx.ShadowMatcher(M(active), None, log, "ias16")
+    assert plain.match("x") == active and plain.threshold == 0.18
+
+
+def t_semantic_baseline_pins_the_hard_cases():
+    """The two behaviours that lived only in a code comment. Before this, swapping the
+    embedder could have started capitalising annual repainting and 49/49 would still
+    have passed."""
+    path = os.path.join(ROOT, "tests", "golden", "semantic_baseline.json")
+    if not os.path.exists(path):
+        return                                   # baseline not pinned on this checkout
+    with open(path, encoding="utf-8") as fh:
+        b = json.load(fh)
+    rows = b["rows"]
+    assert b["embedder"].startswith("openai-"), "a baseline from the fallback is worthless"
+
+    repaint = rows["annual repainting of the office walls"]
+    assert repaint["ias16"] is None,         "servicing must NOT reach a capitalisation rule — this is the wide-margin guard"
+
+    chair = rows["ergonomic sitting solution for the studio"]
+    assert chair["ias16"] and chair["ias16"]["id"] == "IAS16.07",         "a paraphrase with no trigger word must still find its rule — the rung's purpose"
+
+    # the rung is deliberately conservative: it abstains far more often than it fires
+    c = b["counts"]
+    assert c["ias16_abstained"] > c["ias16_matched"] * 5
+
+
 def t_license_belongs_to_the_model_that_earned_it():
     """A license is earned by a MODEL, not by a lane. Two ways that could go wrong,
     both now closed: scoring one task must not revoke another task's license, and a
@@ -2187,6 +2255,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_provenance_on_learned_records,
          t_license_belongs_to_the_model_that_earned_it,
+         t_semantic_shadow_never_decides, t_semantic_baseline_pins_the_hard_cases,
          t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":
