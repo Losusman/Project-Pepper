@@ -1,0 +1,221 @@
+{
+ "candidate": "mxbai-embed-large",
+ "baseline_embedder": "openai-text-embedding-3-small",
+ "generated_at": "2026-07-26T21:08:50Z",
+ "wall_seconds": 43.0,
+ "rungs": {
+  "fn": {
+   "verdicts": {
+    "both_abstained": 575,
+    "shadow_overconfident": 306,
+    "shadow_abstained": 11,
+    "different_rule": 6,
+    "same_rule": 18
+   },
+   "overall_agreement_pct": 64.7,
+   "rule_agreement_pct": 75.0,
+   "overconfident": 306,
+   "overconfident_score_p50": 0.456,
+   "overconfident_score_max": 0.591,
+   "samples": [
+    {
+     "text": "*UNIVERSITY OF HOU",
+     "candidate_said": {
+      "id": "RD-build",
+      "score": 0.441
+     }
+    },
+    {
+     "text": "A.MEADOWCROFT",
+     "candidate_said": {
+      "id": "GA-ecl",
+      "score": 0.402
+     }
+    },
+    {
+     "text": "ALAN HOLLAND",
+     "candidate_said": {
+      "id": "GA-ecl",
+      "score": 0.389
+     }
+    },
+    {
+     "text": "ALICJA ALEXANDER",
+     "candidate_said": {
+      "id": "ADM-facilities",
+      "score": 0.335
+     }
+    },
+    {
+     "text": "AMAZON.CO.UK",
+     "candidate_said": {
+      "id": "SD-distribution",
+      "score": 0.509
+     }
+    },
+    {
+     "text": "AMAZON.CO.UK*0P5YW",
+     "candidate_said": {
+      "id": "SD-distribution",
+      "score": 0.465
+     }
+    },
+    {
+     "text": "AMAZON.CO.UK*425LQ",
+     "candidate_said": {
+      "id": "SD-distribution",
+      "score": 0.505
+     }
+    },
+    {
+     "text": "AMAZON.CO.UK*8L7P1",
+     "candidate_said": {
+      "id": "SD-distribution",
+      "score": 0.467
+     }
+    },
+    {
+     "text": "AMAZON.CO.UK*921DE",
+     "candidate_said": {
+      "id": "SD-distribution",
+      "score": 0.481
+     }
+    },
+    {
+     "text": "AMAZON.CO.UK*9S008",
+     "candidate_said": {
+      "id": "SD-distribution",
+      "score": 0.453
+     }
+    },
+    {
+     "text": "AMAZON.CO.UK*BZ9XP",
+     "candidate_said": {
+      "id": "SD-distribution",
+      "score": 0.483
+     }
+    },
+    {
+     "text": "AMAZON.CO.UK*CQ7LW",
+     "candidate_said": {
+      "id": "SD-distribution",
+      "score": 0.449
+     }
+    }
+   ]
+  },
+  "ias16": {
+   "verdicts": {
+    "both_abstained": 840,
+    "shadow_abstained": 48,
+    "shadow_overconfident": 23,
+    "same_rule": 5
+   },
+   "overall_agreement_pct": 92.2,
+   "rule_agreement_pct": 100.0,
+   "overconfident": 23,
+   "overconfident_score_p50": 0.49,
+   "overconfident_score_max": 0.579,
+   "samples": [
+    {
+     "text": "AMAZON.CO.UK*MI5QA",
+     "candidate_said": {
+      "id": "IAS16.03",
+      "score": 0.495
+     }
+    },
+    {
+     "text": "CAFFE NERO 650 NOT",
+     "candidate_said": {
+      "id": "IAS16.08",
+      "score": 0.436
+     }
+    },
+    {
+     "text": "CANDLES & CO",
+     "candidate_said": {
+      "id": "IAS16.08",
+      "score": 0.486
+     }
+    },
+    {
+     "text": "CONFETTI CONSTELLA",
+     "candidate_said": {
+      "id": "IAS16.08",
+      "score": 0.43
+     }
+    },
+    {
+     "text": "Calendly",
+     "candidate_said": {
+      "id": "IAS16.08",
+      "score": 0.475
+     }
+    },
+    {
+     "text": "EASYJET   ERB813",
+     "candidate_said": {
+      "id": "IAS16.31",
+      "score": 0.458
+     }
+    },
+    {
+     "text": "HEAVENLY DESSERTS",
+     "candidate_said": {
+      "id": "IAS16.08",
+      "score": 0.393
+     }
+    },
+    {
+     "text": "HOLIDAY INNS",
+     "candidate_said": {
+      "id": "IAS16.08",
+      "score": 0.465
+     }
+    },
+    {
+     "text": "IRG ADVISORS LLP",
+     "candidate_said": {
+      "id": "IAS16.03",
+      "score": 0.496
+     }
+    },
+    {
+     "text": "JS ONLINE GROCERY",
+     "candidate_said": {
+      "id": "IAS16.08",
+      "score": 0.496
+     }
+    },
+    {
+     "text": "JetBrains",
+     "candidate_said": {
+      "id": "IAS16.07",
+      "score": 0.488
+     }
+    },
+    {
+     "text": "NOTTM CITY COUNC",
+     "candidate_said": {
+      "id": "IAS16.19",
+      "score": 0.49
+     }
+    }
+   ]
+  }
+ },
+ "hard_cases": {
+  "annual repainting of the office walls": {
+   "incumbent": null,
+   "candidate": null
+  },
+  "ergonomic sitting solution for the studio": {
+   "incumbent": {
+    "function": "CAPITALISE",
+    "id": "IAS16.07",
+    "score": 0.223
+   },
+   "candidate": null
+  }
+ }
+}
