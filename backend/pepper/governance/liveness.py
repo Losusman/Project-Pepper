@@ -70,7 +70,16 @@ def probe(root):
     sub = _json(P(tm, "subledger.json"), [])
     inception = Counter(i.get("inception_type", "?") for i in sub)
     drafts = _rows(P(bk, "email_drafts.jsonl"))
-    draft_facts = Counter(k for d in drafts for k in (d.get("facts") or {}))
+    # fact_origin records EVERY mail, captured or parked. email_drafts holds only the
+    # PARKED ones, so measuring scrape liveness from it reported three rungs DEAD that
+    # were working perfectly the whole time — the probe was reading a store the happy
+    # path never writes to. A liveness check that lies is worse than none.
+    origins = _rows(P(bk, "fact_origin.jsonl"))
+    by_layer = Counter((k, v) for r in origins for k, v in (r.get("origin") or {}).items())
+    draft_facts = Counter()
+    for (field, layer), n in by_layer.items():
+        if layer == "scrape":
+            draft_facts[field] += n
     shadow = _rows(P(tm, "semantic_shadow.jsonl"))
     shadow_rungs = Counter(r.get("rung", "?") for r in shadow)
 
@@ -98,6 +107,9 @@ def probe(root):
          "_BILLTO / _SUBJ_FOR — same class as _ISO, never yet verified"),
         ("scrape.period", OCCASIONAL, draft_facts.get("period_start", 0),
          "_PERIOD — drives over-time revenue recognition"),
+        ("scrape.llm_fallback", OCCASIONAL,
+         sum(n for (f, lay), n in by_layer.items() if lay == "llm"),
+         "facts the LLM had to supply — a RISING share means a rung is dying"),
         ("email.drafts", OCCASIONAL, len(drafts),
          "the material/parked path; auto-captured mail never lands here"),
 
