@@ -335,10 +335,18 @@ def handle_email(pepper, msg):
         text = (text + "\n" + pdf_text) if text else pdf_text
     hits = guard.screen_text(subject + " " + text)
     facts = scrape(subject, text)
+    # WHICH LAYER produced each fact. Without this a dead deterministic rung is
+    # invisible: _ISO matched nothing on six real invoices and the LLM silently did
+    # 100% of the dates, with nothing to see it by. Attribution turns that from an
+    # audit into a number — a rung that stops contributing becomes a regime change
+    # rather than a silence.
+    origin = {k: "scrape" for k in facts}
     if not hits and pepper.client is not None:          # LLM fills gaps, never overrides
         lane = pepper.llm("invoice_extract") if hasattr(pepper, "llm") else pepper.client
         for k, v in llm_extract(lane, subject, text).items():
-            facts.setdefault(k, v)
+            if k not in facts:
+                facts[k] = v
+                origin[k] = "llm"
     own = any(d and sender.endswith("@" + d.lower()) or sender.endswith("." + d.lower())
               for d in pepper.cfg.own_domains)
     direction = "outbound_invoice" if own else "supplier_invoice"
@@ -348,8 +356,18 @@ def handle_email(pepper, msg):
              "tenant": entry["tenant"], "direction": direction, "facts": facts,
              "message_id": mid, "subject": subject[:120], "sender": sender,
              "evidence_tier": "INFERRED", "state": "open"}
+    draft["facts_origin"] = origin                     # which LAYER produced each fact
     if pdf_meta:                                       # which reader produced the text,
         draft["attachments"] = pdf_meta                # and whether it was DEGRADED
+    # Recorded for EVERY mail, captured or parked. The auto-capture path never writes
+    # to email_drafts.jsonl, which is exactly how the scrape layer's silence stayed
+    # invisible — liveness read an empty store and saw nothing to be alarmed about.
+    try:
+        with open(os.path.join(bk, "fact_origin.jsonl"), "a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"draft_id": draft["draft_id"], "origin": origin,
+                                 "subject": subject[:80]}) + "\n")
+    except Exception:
+        pass
     # An attachment we could not read — or a scan with no text layer — is not an invoice
     # with no total. It is an UNREAD invoice, and it has to be seen, not auto-captured.
     unread = [m for m in pdf_meta if m.get("error") or m.get("note") == "no_text_layer"]

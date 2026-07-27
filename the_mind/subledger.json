@@ -520,5 +520,21 @@
     "was_outstanding": "10.00"
    }
   ]
+ },
+ {
+  "counterparty_id": "Anthropic, PBC",
+  "entry_type": "PAYABLE",
+  "original_amount": "20.00",
+  "outstanding_amount": "20.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "HGYH1R5D-0012",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-07-22",
+  "status": "OPEN",
+  "inception_type": "INVOICE",
+  "item_id": "738c566002b1",
+  "settlement_history": []
  }
 ]

@@ -22,6 +22,7 @@
     py backend/pepper/main.py corroborate                       run the evidence triangle
     py backend/pepper/main.py model-eval [out.jsonl]            freeze the per-task eval corpus
     py backend/pepper/main.py model-shadow [limit] [task] [candidate]   score a shadow candidate
+    py backend/pepper/main.py liveness                          has each component EVER fired?
     py backend/pepper/main.py llm-status                        switchboard routing + evidence state
     py backend/pepper/main.py whatsapp-test [phone]             preflight + first live message
     py backend/pepper/main.py ask-suspense <bank_id|--all-material> [phone]   WhatsApp ask
@@ -226,6 +227,26 @@ def main(argv):
                      t["error"], t["legacy"], t["agreement_pct"], t["strict_pct"],
                      t["schema_pct"], t["secs_per_call"],
                      "CLEARED" if t["cleared"] else "not cleared"))
+    elif cmd == "liveness":
+        from backend.pepper.governance import liveness as lv
+        r = lv.report(ROOT)
+        print("%-30s %-11s %8s  %s" % ("COMPONENT", "EXPECT", "FIRED", "WHAT IT DOES"))
+        print("-" * 104)
+        for name, expect, n, why in r["rows"]:
+            flag = ""
+            if n == 0 and expect in (lv.ALWAYS, lv.EXPECTED):
+                flag = "  <-- DEAD?"
+            elif n == 0 and expect == lv.OCCASIONAL:
+                flag = "  <-- silent"
+            print("%-30s %-11s %8d  %s%s" % (name, expect, n, why[:46], flag))
+        print()
+        if r["dead"]:
+            print("DEAD — expected to fire and never has:")
+            for name, _e, _n, why in r["dead"]:
+                print("  %-28s %s" % (name, why))
+        print("%d components | %d dead | %d silent (occasional, plausible)"
+              % (len(r["rows"]), len(r["dead"]), len(r["quiet"])))
+        return 1 if r["dead"] else 0
     elif cmd == "llm-status":
         c = p.client
         if c is None:

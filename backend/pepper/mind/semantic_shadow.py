@@ -56,6 +56,12 @@ class ShadowMatcher:
     difference and cannot accidentally receive a shadow answer."""
 
     def __init__(self, active, shadow=None, log_path=None, rung="fn", budget_ms=1500):
+        if shadow is active:
+            raise ValueError("shadow matcher cannot be the active matcher")
+        active_emb = getattr(active, "embedder", None)
+        shadow_emb = getattr(shadow, "embedder", None) if shadow is not None else None
+        if shadow is not None and active_emb is not None and shadow_emb is active_emb:
+            raise ValueError("shadow matcher cannot reuse the active embedder instance")
         self.active, self.shadow = active, shadow
         self.log_path, self.rung = log_path, rung
         self.budget_ms = budget_ms
@@ -114,7 +120,11 @@ class ShadowMatcher:
             return
         rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ"), "rung": self.rung,
                "text": str(text)[:160], "active": a, "shadow": s,
-               "verdict": v, "shadow_ms": round(took_ms, 1)}
+               "verdict": v, "shadow_ms": round(took_ms, 1),
+               "active_embedder": getattr(self.active.embedder, "name",
+                                           str(self.active.embedder)),
+               "shadow_embedder": getattr(self.shadow.embedder, "name",
+                                           str(self.shadow.embedder))}
         if err:
             rec["shadow_error"] = err
         os.makedirs(os.path.dirname(self.log_path), exist_ok=True)

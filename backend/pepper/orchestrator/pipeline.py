@@ -42,6 +42,7 @@ from ..governance import audit_log as al
 from ..governance import anchor
 from ..governance import crypto
 from ..navigator import guard
+from ..navigator import prompts as llm_prompts
 from ..agents import immune_system as imm
 from ..fer import normalizer as norm
 from ..fer import events as fev
@@ -198,6 +199,11 @@ class Pepper:
             self.ias16_sem = smx.SemanticMatcher(adapted, embedder=self.matcher.embedder,
                                                  threshold=th, margin=mg,
                                                  vector_cache=os.path.join(tm, "rule_vectors_ias16.json"))
+        except Exception:
+            self.ias16_sem = smx.SemanticMatcher(
+                adapted, smx.HashingEmbedder(), threshold=0.18, margin=0.05)
+
+        try:
             # ...and mirror THIS rung too. `matcher.embedder` is deliberately the ACTIVE
             # one, so building from it silently left ias16 unshadowed — the rung that
             # decides capitalisation was the one never being measured.
@@ -211,13 +217,13 @@ class Pepper:
                 self.ias16_sem = ssx.ShadowMatcher(
                     self.ias16_sem, cand16,
                     os.path.join(tm, "semantic_shadow.jsonl"), "ias16")
-        except Exception:                                # embedding endpoint down must never
-            self.ias16_sem = smx.SemanticMatcher(        # block the books from opening
-                adapted, smx.HashingEmbedder(), threshold=0.18, margin=0.05)
+        except Exception:
+            pass                                         # shadow cannot degrade active
         # the injector's memory: learned cache (poison-proof). The refiner is built
         # PER PURCHASE so it carries the enriched vendor as context (never bare strings)
         self.ias16_cache = pm.LearnedCache(os.path.join(tm, "principles", "ias16", "_learned.jsonl"))
-        self.clerk = ck.ParsingClerk(client=self.client)
+        self.clerk = ck.ParsingClerk(
+            client=self.llm("kernel_fact_extract") if self.client is not None else None)
         self.immune = imm.ImmuneSystem(os.path.join(bk, "immune.json"))
         # ---- FER: Financial Event Reconstruction (rail data -> proven economic events) ----
         self.dialects = norm.load_dialects(os.path.join(tm, "bank_dialects"))
@@ -321,16 +327,8 @@ class Pepper:
                 ("country: " + ctx["country"]) if ctx.get("country") else "",
                 ("paid by: " + str(ctx["rail"]).replace("_", " ")) if ctx.get("rail") else "",
                 ("amount: %s" % ctx["amount"]) if ctx.get("amount") is not None else "") if h)
-            out = self.llm("vendor_enrich").chat_json(
-                "You identify the MERCHANT behind a bank-statement string. STRICT JSON "
-                "only. Use the context given; never invent one. If the string is NOT a "
-                "real merchant (a bank fee, an internal transfer or savings sweep, a "
-                'reference code), return {"canonical_name": null}.',
-                'Bank string: "%s"%s\nReturn JSON exactly like: '
-                '{"canonical_name": "Starbucks", "business_type": "coffee shop chain", '
-                '"sells": ["coffee", "food"], "is_platform": false} — the BRAND, without '
-                "store numbers or city suffixes."
-                % (self._clean(raw), (" (" + hints + ")") if hints else ""), 160)
+            system, user = llm_prompts.vendor_enrich(self._clean(raw), hints)
+            out = self.llm("vendor_enrich").chat_json(system, user, 160)
             clean = guard.sanitize_profile(out)        # whitelist the LLM's output
             return clean if clean.get("canonical_name") else \
                 {"canonical_name": self._clean(raw), "business_type": "unknown", "sells": []}
@@ -353,16 +351,9 @@ class Pepper:
         if self.client is not None and allow_llm and not self._unenriched(profile) \
                 and len(facets) < 12:                  # facet cap: noise can't explode it
             try:
-                out = self.llm("facet").chat_json(
-                    "You identify which PRODUCT LINE of a known vendor a bank descriptor "
-                    "refers to. STRICT JSON only. Do not invent.",
-                    'Vendor: "%s" (%s). Descriptor: "%s"%s.\nWhich product line is this? '
-                    'Return JSON like: {"product_line": "third-party marketplace goods", '
-                    '"sells": ["household goods"]}'
-                    % (profile.get("canonical_name", ""), profile.get("business_type", ""),
-                       self._clean(desc),
-                       (" (country: %s)" % (ctx or {}).get("country")) if (ctx or {}).get("country") else ""),
-                    120)
+                system, user = llm_prompts.facet(
+                    profile, self._clean(desc), (ctx or {}).get("country"))
+                out = self.llm("facet").chat_json(system, user, 120)
                 data = guard.sanitize_facet(out)
                 if data.get("product_line"):
                     facets[facet] = data
