@@ -102,8 +102,92 @@ _AMT = re.compile(r"(?:total(?:\s+due)?|amount\s+due|balance\s+due|grand\s+total
 _BILLTO = re.compile(r"bill(?:ed)?\s+to[:\-]?\s*([^\n\r]{2,60})", re.I)
 _SUBJ_FOR = re.compile(r"\bfor\s+([A-Za-z][\w&.\- ]{2,40})\s*$")
 _ANY_AMT = re.compile(r"[£$€]\s*([\d,]+\.\d{2})")
-_INVNO = re.compile(r"invoice\s*(?:no\.?|number|#)?\s*[:\-]?\s*([A-Za-z0-9\-]{3,20})", re.I)
+# An invoice number is LABELLED and CONTAINS A DIGIT. Both halves were learned from a
+# real Stripe receipt whose body reads "(invoice illustration [https://...])" — the old
+# bare-"invoice" pattern captured "illustration" as the reference for BOTH the Anthropic
+# and Midjourney invoices, which then collided as the decision `ref` and made them
+# indistinguishable when reversing.
+_INVNO_LABELLED = re.compile(
+    r"invoice\s*(?:no\.?|number|num|#)\s*[:\-]?\s*([A-Za-z0-9][A-Za-z0-9/\-]{2,24})", re.I)
+_INVNO_LOOSE = re.compile(
+    r"\binvoice\s*[:\-#]\s*([A-Za-z0-9][A-Za-z0-9/\-]{2,24})", re.I)
+_HAS_DIGIT = re.compile(r"\d")
+_NOT_INVNO = {"illustration", "number", "total", "date", "from", "for", "paid", "due",
+              "summary", "receipt", "details", "history", "amount", "period", "and"}
+
 _ISO = re.compile(r"(\d{4}-\d{2}-\d{2})")
+# Real invoices do not write ISO dates. Not one of six live samples did — they say
+# "July 22, 2026" or "Jun 02, 2026". _ISO alone matched NOTHING, which left the LLM
+# silently doing all the date extraction and inverted the doctrine that the
+# deterministic scrape leads and the model only fills gaps.
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+_MON = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+_D_MDY = re.compile(r"\b%s\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b" % _MON, re.I)
+_D_DMY = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+%s\.?,?\s+(\d{4})\b" % _MON, re.I)
+_D_SLASH = re.compile(r"\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b")
+# A labelled date beats the first date on the page: a period start or a "paid on" is
+# not the invoice date, and posting to the wrong period is a real error.
+_DATE_LABEL = re.compile(
+    r"(?:date\s+of\s+issue|invoice\s+date|date\s+issued|issued\s+on|bill(?:ing)?\s+date"
+    r"|paid\s+on|\bpaid\b|receipt\s+date|payment\s+date)\s*[:\-]?\s*(.{0,32})", re.I)
+
+
+def _iso_from(fragment):
+    """First unambiguous date in a fragment -> YYYY-MM-DD, else None. Ambiguous numeric
+    forms (03/04/2026 — is that March or April?) are REFUSED rather than guessed: a
+    wrong date posts to the wrong period, and the LLM/human path handles it honestly."""
+    if not fragment:
+        return None
+    m = _ISO.search(fragment)
+    if m:
+        return m.group(1)
+    m = _D_MDY.search(fragment)
+    if m:
+        mon, day, year = _MONTHS[m.group(1)[:3].lower()], int(m.group(2)), int(m.group(3))
+        return "%04d-%02d-%02d" % (year, mon, day)
+    m = _D_DMY.search(fragment)
+    if m:
+        day, mon, year = int(m.group(1)), _MONTHS[m.group(2)[:3].lower()], int(m.group(3))
+        return "%04d-%02d-%02d" % (year, mon, day)
+    m = _D_SLASH.search(fragment)
+    if m:
+        a, b, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if a > 12 and b <= 12:                          # unambiguous: a must be the day
+            return "%04d-%02d-%02d" % (year, b, a)
+        return None                                     # ambiguous -> claim nothing
+    return None
+
+
+def find_invoice_date(text):
+    """A LABELLED invoice date, or nothing.
+
+    Deliberately narrow. The unlabelled fallback was tried and REVERTED: a GoDaddy
+    order confirmation contains only "26/12/2026" and "26/12/2025" — both auto-RENEWAL
+    dates — and an unlabelled search picked one as the invoice date with full
+    confidence. Before that it had no date and capture_draft fell back to today, which
+    is an honest unknown rather than a wrong answer. A date drives which PERIOD a cost
+    lands in, so a confident wrong one is worse than none: silence here hands the
+    question to the LLM and the human, which is where an unlabelled date belongs.
+
+    An ISO date is accepted unlabelled — it is machine-written and unambiguous."""
+    for m in _DATE_LABEL.finditer(text or ""):
+        iso = _iso_from(m.group(1))
+        if iso:
+            return iso
+    m = _ISO.search(text or "")
+    return m.group(1) if m else None
+
+
+def find_invoice_no(text):
+    """A labelled reference that contains a digit. Both conditions matter."""
+    for pat in (_INVNO_LABELLED, _INVNO_LOOSE):
+        for m in pat.finditer(text or ""):
+            cand = m.group(1).strip(" -:/")
+            if cand.lower() in _NOT_INVNO or not _HAS_DIGIT.search(cand):
+                continue
+            return cand
+    return None
 _PERIOD = re.compile(r"(\d{4}-\d{2}-\d{2})\s*(?:to|until|through|–|—|-)\s*(\d{4}-\d{2}-\d{2})")
 
 
@@ -115,15 +199,15 @@ def scrape(subject, text):
     m = _AMT.search(t) or _ANY_AMT.search(t)
     if m:
         facts["total"] = str(money(m.group(1).replace(",", "")))
-    m = _INVNO.search(t)
-    if m and m.group(1).lower() not in ("date", "total"):
-        facts["invoice_no"] = m.group(1)
+    ref = find_invoice_no(t)
+    if ref:
+        facts["invoice_no"] = ref
     m = _PERIOD.search(t)
     if m:
         facts["period_start"], facts["period_end"] = m.group(1), m.group(2)
-    m = _ISO.search(t)
-    if m:
-        facts["invoice_date"] = m.group(1)
+    when = find_invoice_date(t)
+    if when:
+        facts["invoice_date"] = when
     m = _BILLTO.search(t) or _SUBJ_FOR.search(subject or "")
     if m:                                              # the counterparty is what lets the
         facts["customer"] = m.group(1).strip()[:60]    # bank receipt find its receivable

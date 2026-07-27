@@ -2043,6 +2043,70 @@ def t_semantic_baseline_pins_the_hard_cases():
     assert c["ias16_abstained"] > c["ias16_matched"] * 5
 
 
+def t_invoice_scrape_precision():
+    """Three bugs that only real supplier emails exposed. Each cost real damage:
+    a wrong reference, a wrong period, and a broken control account."""
+    from backend.pepper.ingestion import email_in as ei
+
+    # 1. A Stripe receipt body literally contains "(invoice illustration [https://...])".
+    #    The old pattern captured "illustration" as the reference for BOTH the Anthropic
+    #    and Midjourney invoices -- which then COLLIDED as the decision ref, so reversing
+    #    by ref would have reversed one twice and the other never.
+    body = ('Receipt from Anthropic, PBC $20.00 Paid July 22, 2026 '
+            '(invoice illustration [https://stripe.com/x])\n'
+            'Invoice\nInvoice number HGYH1R5D-0012\n')
+    assert ei.find_invoice_no(body) == "HGYH1R5D-0012"
+    assert ei.find_invoice_no("please see invoice attached") is None, \
+        "an invoice number is LABELLED and contains a DIGIT — a bare word is not one"
+
+    # 2. Not one of six real invoices used an ISO date; they say "July 22, 2026". _ISO
+    #    matched nothing, so the LLM silently did ALL the date work — inverting the rule
+    #    that the deterministic scrape leads and the model only fills gaps.
+    assert ei.find_invoice_date("Date of issue July 22, 2026") == "2026-07-22"
+    assert ei.find_invoice_date("Paid Jun 02, 2026") == "2026-06-02"
+    assert ei.find_invoice_date("Invoice date 22 July 2026") == "2026-07-22"
+
+    #    ...but breadth here is a trap. A GoDaddy order contains ONLY "26/12/2026" and
+    #    "26/12/2025" — both auto-RENEWAL dates. An unlabelled search picked one as the
+    #    invoice date with full confidence, replacing an honest "unknown" (today) with a
+    #    wrong PERIOD. Unlabelled non-ISO dates are refused on purpose.
+    assert ei.find_invoice_date("your plan auto-renews 26/12/2026") is None
+    assert ei.find_invoice_date("Invoice date 03/04/2026") is None, \
+        "03/04 is March or April depending on the continent — never guess a period"
+    assert ei.find_invoice_date("Invoice date 26/12/2026") == "2026-12-26", \
+        "day > 12 IS unambiguous, and it is labelled"
+
+
+def t_reversal_unwinds_the_subledger_too():
+    """open_invoice creates a journal AND a subledger item. reverse_entry used to undo
+    only the journal, leaving control at 640.74 against a GL of 480.00 — the books were
+    wrong until an invariant happened to fire."""
+    root = tempfile.mkdtemp()
+    p = _fresh_pepper(root) if "_fresh_pepper" in globals() else None
+    if p is None:
+        from backend.pepper.ledger import subledger as sl
+        from backend.pepper.ledger import double_entry as de
+        led = de.Ledger({"Administration": "expense", "Trade payables": "liability"})
+        sub = sl.CounterpartySubledger(os.path.join(root, "sub.json"))
+        item = sub.open_invoice(led, counterparty_id="Acme", account="Administration",
+                                gross=D(100), ifrs_classification="IAS_1_103",
+                                created_by_rule="IAS 1.27", invoice_no="INV-1",
+                                invoice_date="2026-07-22")
+        # a liability carries a CREDIT balance, so the control invariant negates it —
+        # same as pipeline._checks does: gl_pay = -ledger.balance("Trade payables")
+        assert sub.control_balance() == D(100) == -led.balance("Trade payables")
+
+        # a VOID is not a settlement: nobody paid it, so it must never appear in
+        # `payments` as though money moved
+        sub.void(item.item_id, "invoice reversed")
+        assert sub.control_balance() == D(0), "control follows the reversal"
+        rf = sub.rollforward()
+        assert rf["payments"] == D(0), "a void is NOT a payment"
+        assert rf["voided_memo"] == D(100), "but it stays visible, not silently dropped"
+        assert sub.items[0].status == "VOID", "the item stays in the register — nothing is deleted"
+        assert sl.CounterpartySubledger(sub.path).control_balance() == D(0), "survives reload"
+
+
 def t_license_belongs_to_the_model_that_earned_it():
     """A license is earned by a MODEL, not by a lane. Two ways that could go wrong,
     both now closed: scoring one task must not revoke another task's license, and a
@@ -2256,6 +2320,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_model_shadow_report, t_provenance_on_learned_records,
          t_license_belongs_to_the_model_that_earned_it,
          t_semantic_shadow_never_decides, t_semantic_baseline_pins_the_hard_cases,
+         t_invoice_scrape_precision, t_reversal_unwinds_the_subledger_too,
          t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":

@@ -472,8 +472,11 @@ class Pepper:
                 created_by_rule="IAS 1.27 (accrual) / IAS 1.103",
                 invoice_no=inv.get("invoice_no", ""), invoice_date=inv.get("invoice_date", ""),
                 due_date=inv.get("due_date", ""))
+            # the subledger item this decision created — without it a reversal can undo
+            # the journal and silently leave the open item standing, which breaks the
+            # control invariant (found the hard way reversing six test payables)
             self._log(decision_id=did, ref=inv.get("invoice_no", ""), route="invoice_open",
-                      standard="IAS 1", paragraph="IAS 1.27",
+                      standard="IAS 1", paragraph="IAS 1.27", item_id=item.item_id,
                       detail="%s %s" % (inv.get("vendor", ""), inv["description"]))
             opened.append(item.item_id)
         return {"invoices": len(invoices), "opened_or_matched": len(opened)}
@@ -1043,9 +1046,21 @@ class Pepper:
                  for acc, amt, side in src["journal"]]
         self.ledger.post(when, ("REVERSAL of %s" % (src.get("detail") or src.get("ref")))[:60],
                          *lines)
+        # An invoice_open created a subledger item ALONGSIDE its journal lines. Undoing
+        # only the journal leaves the item open and the control balance disagreeing with
+        # the GL — Pepper's own invariant catches it, but the books are wrong until
+        # someone notices. A reversal has to unwind BOTH halves in one breath.
+        voided = None
+        if src.get("item_id"):
+            try:
+                voided = self.sub.void(src["item_id"],
+                                       "invoice reversed (%s) — %s" % (did, reason))
+            except KeyError:
+                voided = None                      # already gone: nothing to unwind
         self._log(decision_id=did, ref=src.get("ref", ""), route="reversal", standard="—",
                   paragraph=("reverses %s — %s" % (src.get("hash", "")[:16], reason))[:120],
-                  reverses=src.get("hash"), detail=reason)
+                  reverses=src.get("hash"), detail=reason,
+                  voided_item=(voided.item_id if voided else None))
         return did
 
     # ---------- the reconciliation PROOF ----------
