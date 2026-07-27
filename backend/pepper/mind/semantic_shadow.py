@@ -73,7 +73,18 @@ class ShadowMatcher:
 
     @property
     def embedder(self):
+        """The ACTIVE embedder. Correct for anyone who wants the deciding one — and a
+        trap for anyone building a SECOND rung from it, which is exactly what
+        pipeline.py did: `ias16_sem` was constructed from `self.matcher.embedder` and so
+        ran on OpenAI even with a shadow configured. The ias16 rung was never shadowed
+        at all, and every ias16 number in the calibration study was offline-only.
+        Use `shadow_embedder` when mirroring a rung."""
         return self.active.embedder
+
+    @property
+    def shadow_embedder(self):
+        """The CANDIDATE's embedder, or None when no candidate is configured."""
+        return getattr(self.shadow, "embedder", None) if self.shadow is not None else None
 
     def search(self, text, k=1):
         return self.active.search(text, k)

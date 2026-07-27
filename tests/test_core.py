@@ -2107,6 +2107,68 @@ def t_reversal_unwinds_the_subledger_too():
         assert sl.CounterpartySubledger(sub.path).control_balance() == D(0), "survives reload"
 
 
+def t_shadow_mirrors_both_rungs():
+    """The ias16 rung — the one that decides CAPITALISATION — was never shadowed.
+
+    ShadowMatcher.embedder deliberately returns the ACTIVE embedder, which is right for
+    a caller who wants the deciding one and a trap for anyone building a SECOND rung
+    from it. pipeline.py did exactly that, so `ias16_sem` ran on OpenAI even with a
+    candidate configured, and an entire calibration study's ias16 numbers were
+    offline-only. `shadow_embedder` is the safe accessor."""
+    from backend.pepper.mind import semantic_shadow as ssx
+
+    class M:
+        def __init__(self, tag):
+            self.embedder = "embedder-" + tag
+            self.threshold, self.margin = 0.18, 0.06
+
+        def match(self, text):
+            return {"id": "R", "score": 0.5}
+
+    active, cand = M("openai"), M("mxbai")
+    sm = ssx.ShadowMatcher(active, cand)
+    assert sm.embedder == "embedder-openai", "the DECIDING embedder stays the active one"
+    assert sm.shadow_embedder == "embedder-mxbai", \
+        "a second rung must be buildable on the CANDIDATE, or it is never measured"
+
+    # with no candidate there is nothing to mirror, and that must be sayable
+    assert ssx.ShadowMatcher(active, None).shadow_embedder is None
+
+
+def t_hard_cases_are_pinned_for_every_embedder():
+    """Two probes, and the acceptance bar they define.
+
+    Both lived only in a code comment, so the shadow's chair case had been FAILING since
+    mxbai was wired in and nothing noticed. They are the definition of "the rung works":
+    a candidate that stops abstaining on servicing, or stops finding the paraphrase, has
+    regressed no matter how good its aggregate agreement looks."""
+    path = os.path.join(ROOT, "tests", "golden", "semantic_baseline.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        b = json.load(fh)
+    rows = b["rows"]
+
+    REPAINT = "annual repainting of the office walls"
+    CHAIR = "ergonomic sitting solution for the studio"
+    assert REPAINT in rows and CHAIR in rows, \
+        "the acceptance bar must stay IN the pinned corpus — a probe that is not " \
+        "recorded cannot be regression-tested"
+
+    assert rows[REPAINT]["ias16"] is None, \
+        "servicing must never reach a capitalisation rule (the wide-margin guard)"
+    assert rows[CHAIR]["ias16"]["id"] == "IAS16.07", \
+        "a paraphrase with no trigger word must still find its rule (the rung's purpose)"
+
+    # An aggregate score cannot stand in for these. The incumbent abstains on ~94% of
+    # inputs, so "abstain on everything" scores ~94% for free — which is how a candidate
+    # that commits on 6 of 916 inputs looked like a 94.4% winner.
+    c = b["counts"]
+    free_score = 100.0 * c["ias16_abstained"] / c["inputs"]
+    assert free_score > 90.0, \
+        "the abstain-everything baseline is this high, so agreement alone proves nothing"
+
+
 def t_license_belongs_to_the_model_that_earned_it():
     """A license is earned by a MODEL, not by a lane. Two ways that could go wrong,
     both now closed: scoring one task must not revoke another task's license, and a
@@ -2321,6 +2383,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_license_belongs_to_the_model_that_earned_it,
          t_semantic_shadow_never_decides, t_semantic_baseline_pins_the_hard_cases,
          t_invoice_scrape_precision, t_reversal_unwinds_the_subledger_too,
+         t_shadow_mirrors_both_rungs, t_hard_cases_are_pinned_for_every_embedder,
          t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":

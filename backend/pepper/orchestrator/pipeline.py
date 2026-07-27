@@ -169,10 +169,17 @@ class Pepper:
         shadow_cfg = getattr(self.cfg, "semantic_shadow", None) or {}
         if shadow_cfg.get("model"):
             try:
+                # A candidate's cosine scale is ITS OWN. Inheriting the incumbent's
+                # thresholds made the shadow log measure scale mismatch rather than
+                # disagreement — 306 of 916 "overconfident" verdicts were the wrong
+                # threshold. Default 0.510/0.050 is where mxbai commits 32 times against
+                # the incumbent's 35: same appetite, so a divergence is a real one.
                 cand = smx.from_openai(
                     cc.load_principles(), api_key=shadow_cfg.get("key", "local"),
                     model=shadow_cfg["model"],
                     base_url=shadow_cfg.get("base_url", "http://127.0.0.1:11434/v1"),
+                    threshold=float(shadow_cfg.get("threshold", 0.510)),
+                    margin=float(shadow_cfg.get("margin", 0.050)),
                     vector_cache=os.path.join(tm, "rule_vectors_shadow.json"))
                 self.matcher = ssx.ShadowMatcher(
                     self.matcher, cand, os.path.join(tm, "semantic_shadow.jsonl"), "fn")
@@ -191,6 +198,19 @@ class Pepper:
             self.ias16_sem = smx.SemanticMatcher(adapted, embedder=self.matcher.embedder,
                                                  threshold=th, margin=mg,
                                                  vector_cache=os.path.join(tm, "rule_vectors_ias16.json"))
+            # ...and mirror THIS rung too. `matcher.embedder` is deliberately the ACTIVE
+            # one, so building from it silently left ias16 unshadowed — the rung that
+            # decides capitalisation was the one never being measured.
+            cand_emb = getattr(self.matcher, "shadow_embedder", None)
+            if cand_emb is not None:
+                cand16 = smx.SemanticMatcher(
+                    adapted, embedder=cand_emb,
+                    threshold=float(shadow_cfg.get("ias16_threshold", th)),
+                    margin=float(shadow_cfg.get("ias16_margin", mg)),
+                    vector_cache=os.path.join(tm, "rule_vectors_shadow_ias16.json"))
+                self.ias16_sem = ssx.ShadowMatcher(
+                    self.ias16_sem, cand16,
+                    os.path.join(tm, "semantic_shadow.jsonl"), "ias16")
         except Exception:                                # embedding endpoint down must never
             self.ias16_sem = smx.SemanticMatcher(        # block the books from opening
                 adapted, smx.HashingEmbedder(), threshold=0.18, margin=0.05)

@@ -38,5 +38,11 @@
    "model": "google/gemma-4-26b-a4b-it",
    "supports_json_mode": false
   }
+ },
+ "semantic_shadow": {
+  "model": "mxbai-embed-large",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "threshold": 0.51,
+  "margin": 0.05
  }
 }
