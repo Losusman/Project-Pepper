@@ -388,5 +388,137 @@
     "amount": "2400.00"
    }
   ]
+ },
+ {
+  "counterparty_id": "PDFAid",
+  "entry_type": "PAYABLE",
+  "original_amount": "39.00",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "em-pdfaid.com",
+  "invoice_date": "2026-05-03",
+  "due_date": "2026-06-30",
+  "status": "VOID",
+  "inception_type": "INVOICE",
+  "item_id": "90b1c913b1ae",
+  "settlement_history": [
+   {
+    "type": "VOID",
+    "reason": "invoice reversed: sample-email end-to-end test run",
+    "was_outstanding": "39.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "donotreply@godaddy.com",
+  "entry_type": "PAYABLE",
+  "original_amount": "72.95",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "3959845725",
+  "invoice_date": "2026-07-27",
+  "due_date": "2026-08-30",
+  "status": "VOID",
+  "inception_type": "INVOICE",
+  "item_id": "0ca312068b6a",
+  "settlement_history": [
+   {
+    "type": "VOID",
+    "reason": "invoice reversed: sample-email end-to-end test run",
+    "was_outstanding": "72.95"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "OpenRouter, Inc",
+  "entry_type": "PAYABLE",
+  "original_amount": "5.80",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "1206-5677",
+  "invoice_date": "2026-07-26",
+  "due_date": "2026-08-30",
+  "status": "VOID",
+  "inception_type": "INVOICE",
+  "item_id": "bfc3ce0ef5fe",
+  "settlement_history": [
+   {
+    "type": "VOID",
+    "reason": "invoice reversed: sample-email end-to-end test run",
+    "was_outstanding": "5.80"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "NordVPN",
+  "entry_type": "PAYABLE",
+  "original_amount": "12.99",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "em--ismtpd-87",
+  "invoice_date": "2026-06-02",
+  "due_date": "2026-07-30",
+  "status": "VOID",
+  "inception_type": "INVOICE",
+  "item_id": "183ad11426c7",
+  "settlement_history": [
+   {
+    "type": "VOID",
+    "reason": "invoice reversed: sample-email end-to-end test run",
+    "was_outstanding": "12.99"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "Anthropic, PBC",
+  "entry_type": "PAYABLE",
+  "original_amount": "20.00",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "illustration",
+  "invoice_date": "2026-07-22",
+  "due_date": "2026-07-22",
+  "status": "VOID",
+  "inception_type": "INVOICE",
+  "item_id": "91a9eaedc05f",
+  "settlement_history": [
+   {
+    "type": "VOID",
+    "reason": "invoice reversed: sample-email end-to-end test run",
+    "was_outstanding": "20.00"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "Midjourney Inc",
+  "entry_type": "PAYABLE",
+  "original_amount": "10.00",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "IAS 1.27 (accrual) / IAS 1.103",
+  "invoice_no": "illustration",
+  "invoice_date": "2026-05-20",
+  "due_date": "2026-05-20",
+  "status": "VOID",
+  "inception_type": "INVOICE",
+  "item_id": "1fb54282ae42",
+  "settlement_history": [
+   {
+    "type": "VOID",
+    "reason": "invoice reversed: sample-email end-to-end test run",
+    "was_outstanding": "10.00"
+   }
+  ]
  }
 ]

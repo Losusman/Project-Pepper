@@ -256,6 +256,28 @@ class CounterpartySubledger:
         return str(eom + timedelta(days=30))                        # EOM + 30 (standard UK terms)
 
     # ---------------- the control invariant ----------------
+    def void(self, item_id, reason):
+        """An open item whose INVOICE was reversed. Not a settlement — nobody paid it —
+        so it must not join settlement_history as if money moved. The item stays in the
+        register (nothing is ever deleted) with outstanding zeroed, which is what makes
+        control_balance() agree with the reversed GL again.
+
+        Pepper's rule is that the GL control is a live roll-up asserted against the
+        register, never plugged; so when reverse_entry() unwinds an invoice_open, the
+        item it created has to be voided in the same breath or the invariant fails —
+        which is exactly how this gap was found."""
+        item = next((i for i in self.items if i.item_id == item_id), None)
+        if item is None:
+            raise KeyError("no open item %s" % item_id)
+        if item.status == "VOID":
+            return item
+        item.settlement_history.append({"type": "VOID", "reason": str(reason)[:160],
+                                        "was_outstanding": item.outstanding_amount})
+        item.outstanding_amount = "0.00"
+        item.status = "VOID"
+        self._save()
+        return item
+
     def control_balance(self):
         return sum((i.out() for i in self.items
                     if i.status in ("OPEN", "PARTIALLY_SETTLED")
@@ -283,12 +305,18 @@ class CounterpartySubledger:
         return buckets
 
     def rollforward(self):
-        raised = sum((money(i.original_amount) for i in self.items if i.inception_type.startswith("INVOICE")), ZERO)
+        raised = sum((money(i.original_amount) for i in self.items
+                      if i.inception_type.startswith("INVOICE") and i.status != "VOID"), ZERO)
+        # A VOID is not a payment — nobody paid it — so it must not land in `payments`
+        # or the roll-forward would report money moving that never did. It leaves via
+        # `raised` instead: the invoice is treated as never validly raised.
         paid = sum((money(h["amount"]) for i in self.items for h in i.settlement_history
-                    if i.status != "GHOST"), ZERO)
+                    if i.status != "GHOST" and h.get("type") != "VOID"), ZERO)
         ghosts = sum((money(i.original_amount) for i in self.items if i.status == "GHOST"), ZERO)
+        voided = sum((money(h["was_outstanding"]) for i in self.items
+                      for h in i.settlement_history if h.get("type") == "VOID"), ZERO)
         return {"invoices_raised": raised, "payments": paid, "closing": self.control_balance(),
-                "direct_purchases_memo": ghosts}
+                "direct_purchases_memo": ghosts, "voided_memo": voided}
 
     def _save(self):
         if self.path:

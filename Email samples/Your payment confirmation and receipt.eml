@@ -1,0 +1,1100 @@
+Delivered-To: losusmanali@gmail.com
+Received: by 2002:a05:616e:e91:b0:768:94d4:17f7 with SMTP id by17csp2579705wdd;
+        Tue, 2 Jun 2026 05:46:04 -0700 (PDT)
+X-Received: by 2002:a05:622a:90:b0:50d:8db0:7abb with SMTP id d75a77b69052e-5173a841d22mr223372531cf.42.1780404364344;
+        Tue, 02 Jun 2026 05:46:04 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1780404364; cv=none;
+        d=google.com; s=arc-20240605;
+        b=XQeDg5L7N1ZetOpkHeP8ccXNiS470t7cz03VAQlzJELQIQi9m3qCyy9JK2+fuhBc9C
+         5xGsTVWmDTqHtI8jwwqmPD+cxPy0ypdeSq53DJjBPVs0qiGAfuGYkCa0cfbJUPQzTrmE
+         AyrFFsPgN51ZnVmGDnU+ep1ifVARufV2nymHhcBh7G01GlrAY5/VW+PVxh7/gv3Qi+Vv
+         ReqYl2hFtdcKT278KiMqxlJpy/GysYsVEf9hMfl+iHQW2P+rU1kkUo0bBq/xTD1FlXGb
+         Q6oCVEuXb3Pnwov1FRVFfQgqKzH+knZJFK+R5W3MAUBaTegQioEuTZFqENdBnOtRa2P9
+         UAOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:reply-to:subject:message-id:mime-version:from:date
+         :dkim-signature:dkim-signature;
+        bh=PABsYPl/wtqWjr8cw7aW3T7twRWOsB2I03OhEultwy8=;
+        fh=13AyHGQFMhw9e7Wp3yAmtMkJZ0SA4gYVd6AORH4RmtY=;
+        b=XsoZEcPPNmA3iOl7XoLrD6OjGCmqlyaIXIv5NqZgZgO5uPYd2iBWElKoj5qFMdxWg4
+         RLA/lcl2USxdFrVHoBrlUf1wMhyA1dab8QfqNfsyk+SCyqB2oEZ00Jw7pBeq5beZexBP
+         +l6c/pQxhL4TrEOFBPzSvAtbl9nn0xbo5PCuExPZ3o/HaEOwIZaBVGfzPtbzpI2Yqe3M
+         aVCqkmEs2J/oSCApFT15C7tjs6Ot5AaNAv8GTAOCJ+MIFdviQKHv/QDSYFMwKnEiuzdv
+         KyY1hUfkSNvEmDm+I46/j4ogYc/ElS98bHkIJkOjh/M2tkSDZx7GCkNollUhQh2PGEzH
+         VpzQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@nordaccount.com header.s=s1 header.b=lRDdX0DG;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b="A/zY6p46";
+       spf=pass (google.com: domain of bounces+15182364-97c6-losusmanali=gmail.com@em4791.nordaccount.com designates 198.21.6.71 as permitted sender) smtp.mailfrom="bounces+15182364-97c6-losusmanali=gmail.com@em4791.nordaccount.com";
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=nordaccount.com
+Return-Path: <bounces+15182364-97c6-losusmanali=gmail.com@em4791.nordaccount.com>
+Received: from o19821671.outbound-mail.sendgrid.net (o19821671.outbound-mail.sendgrid.net. [198.21.6.71])
+        by mx.google.com with ESMTPS id d75a77b69052e-517748be91dsi984381cf.74.2026.06.02.05.46.02
+        for <losusmanali@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 02 Jun 2026 05:46:04 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+15182364-97c6-losusmanali=gmail.com@em4791.nordaccount.com designates 198.21.6.71 as permitted sender) client-ip=198.21.6.71;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@nordaccount.com header.s=s1 header.b=lRDdX0DG;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b="A/zY6p46";
+       spf=pass (google.com: domain of bounces+15182364-97c6-losusmanali=gmail.com@em4791.nordaccount.com designates 198.21.6.71 as permitted sender) smtp.mailfrom="bounces+15182364-97c6-losusmanali=gmail.com@em4791.nordaccount.com";
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=nordaccount.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nordaccount.com;
+	h=content-type:date:from:mime-version:subject:reply-to:to:cc:
+	content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1780404361;
+	bh=PABsYPl/wtqWjr8cw7aW3T7twRWOsB2I03OhEultwy8=;
+	b=lRDdX0DGCoJ7xujvDBDxG1MAQyETGh7/nWsFdy+l/fB0nWbP2C8HAMdRkdYknRxyLwAi
+	PI2DRt46BqLuus0WQ3HiN0xVsiN2MVBRPmu94YHATAbWc8FcPSBnf37QpEwtIkmXm7Wyuu
+	XQqwemznzqxh6ar9GZHdNTOGJpgJ00a7P6KlOqnFEYkOSEaLEwAJtxZ/vIMp2rdVr7fGLk
+	GUhIXJw7xJW87gXVQapumPaVrnYCDso9UsrMnZWipVnQmtmHOsmz42dmaoPPvHkS7OLpH+
+	1aX1dZJHAKEhutsUWZySbafhRTM4FTTAX/4Lbw4HW+msUpWI5h2i7pwpewJWjuLg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:to:cc:
+	content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1780404361;
+	bh=PABsYPl/wtqWjr8cw7aW3T7twRWOsB2I03OhEultwy8=;
+	b=A/zY6p46Oejv9bByuuIUWISFsac3mWA/Mesd2zVX2LeQ1PeEDxUv7dUnLlLSxtjtVg7F
+	AyozQEdnrmb3X+gIKCVDkVX2kU+ZKrusyCB//PoCPGm1eaox73RpfRqGoFKEYXOxXDLhCe
+	KXzOb4W7n++8YrPegT1ENmaKahwiq9C3Q=
+Received: by recvd-6fb85cd669-dzx22 with SMTP id recvd-6fb85cd669-dzx22-1-6A1ED089-9
+	2026-06-02 12:46:01.032229092 +0000 UTC m=+2992436.969767557
+Received: from MTUxODIzNjQ (unknown)
+	by geopod-ismtpd-87 (SG) with HTTP
+	id hSX4yochT9u37UJ3nryIMQ
+	Tue, 02 Jun 2026 12:46:01.015 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=24feea2d753b28d770b0ee6c90d891484214233044c5a9c27937e447ef74
+Date: Tue, 02 Jun 2026 12:46:01 +0000 (UTC)
+From: Nord Account <support@nordaccount.com>
+Mime-Version: 1.0
+Message-ID: <hSX4yochT9u37UJ3nryIMQ@geopod-ismtpd-87>
+Subject: Your payment confirmation and receipt
+Reply-To: no-reply@nordaccount.com
+X-SG-EID: 
+ =?us-ascii?Q?u001=2Eajr7Z1oOTIdGPR2dAnzdr1RSPnfpNIuqJxheJ8WK1vZx2lgj6jCKqOLfn?=
+ =?us-ascii?Q?s=2F+PC1dEHpNyodZ3E0b5j5rP2QLlQUNg048hnJp?=
+ =?us-ascii?Q?iVq5eE9LBGdyP6+Vctf34V+1Dlh9CMpx8l6rq2G?=
+ =?us-ascii?Q?v4ZV75SipAOJx73xkw7W84TArxjTW5wrG+8PphB?=
+ =?us-ascii?Q?UOEyCN0J3SROOZdjQXT23NATKtWUPOJ0GeFpsv0?=
+ =?us-ascii?Q?20fPd3rUAKur+mdz55sugWHuXPYg3IpG858YYW5?= =?us-ascii?Q?yIAv?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BvWHUuzgEP+4XP3LNScohbgGtS9wy3flFrzaw?=
+ =?us-ascii?Q?YUpRmPiiHdMR5jRzmNiO4biyEN8AeUgsNeuPt=2FC?=
+ =?us-ascii?Q?8ZRWOYXJYzrELUYBlyqzUfdmg3BSXn5v+cGHZSm?=
+ =?us-ascii?Q?28F8e3G5T1O+JA1UjowTEK025xG7Xhdfjw2HSTt?=
+ =?us-ascii?Q?vqrN8uydzvWlgykVE1mwyBVp6pm7i0U3rBHUyaU?=
+ =?us-ascii?Q?ruNv1w8kEOlUeuJ=2FFNoKTxDg8Wp375m5kzq2dgA?=
+ =?us-ascii?Q?EvLaGbMG0Ol0Vwdsh4cmDG4=2Fm22rNm5QiFTc9do?=
+ =?us-ascii?Q?NHmWmBSVI0FuPlHDTp0gwIOGiSs9EC4PAyBgSnT?=
+ =?us-ascii?Q?uJTAjJDuZhuQ=3D=3D?=
+To: losusmanali@gmail.com
+X-Entity-ID: u001.g5sS2c+iG9E53idijazJFw==
+
+--24feea2d753b28d770b0ee6c90d891484214233044c5a9c27937e447ef74
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+
+Thanks for your purchase!
+
+We=E2=80=99re glad you=E2=80=99re staying with us.
+
+
+Your subscription includes:                                NordVPN.        =
+=20
+
+
+Item
+
+Price
+
+
+Basic: 1-month subscription
+
+
+ VAT 0% - 0 USD
+
+Total: *12.99 USD*
+
+Payment method: VISA ****8320
+
+Payment date: Jun 02, 2026 12:45:17 PM UTC
+
+Find all the receipts here ( https://c.nordaccount.com/ls/click?upn=3Du001.=
+BGV9G0hjq5wiA0KV8P-2F3v8xySluF612fFPCajClWMFSw3V2gEYor-2BaXOtdJXTw9Ifwaecc1=
+LOBRL1-2FIY12-2BxGQ-3D-3DhSeI_6lL1Q-2FBhpnkG0s07jPmrQXUC1d7ssXMO9AKO5qmyIdJ=
+ru08XUKJUfAo9SpfW-2Bzn5qkmanabbCddfxiZdUCj1bxfrNrKFsIrSvGK4Y5d-2Bx1fAOpURo5=
+D-2BRnWPUzWKIeD0eYdFl684crcBHvGQFavbkDHuPZQmc4xjbrBWv04tUPnxeRZjd45AzA-2BLm=
+tTAFnfyVRA1U5z64khVI96cIeGJBU-2FF6Fj38BYdYcW6BgF914Fkgw27Gzxq1WgvEdLoeFRvJH=
+B9eTYrupRUZBIvSIaq2avSMacJ4sCgf2GU67mIYxn8zbUcH09ljYzPAntgPbR7ADGdFnNzP1In4=
+FBnzdTdEN9CJcV5Tz5h7VQ5o0-2FX6elptQYla2YCMfnOlJIE5v6T6fnJLsIcVnYG0i-2BckWV2=
+0QWBV5B1-2BmlYClz6OeQ62y7qcBrJaAJCqwy5EieEzsyziEiuG7IPEIR8-2BBhGuAOtopnnc34=
+WHMD71kMs8w-2FLq7Qa698D-2F5hCCdo9JzElSXz8jaK2ZK9X5FBgQ7v7Bj0ueg-3D-3D ).
+
+You can manage your subscription (extend it, upgrade it, cancel auto-renewa=
+l) at any time in your Nord Account ( https://c.nordaccount.com/ls/click?up=
+n=3Du001.BGV9G0hjq5wiA0KV8P-2F3v8xySluF612fFPCajClWMFQ9tuoQE8AB80J1BIfd9Fx0=
+iV-m_6lL1Q-2FBhpnkG0s07jPmrQXUC1d7ssXMO9AKO5qmyIdJru08XUKJUfAo9SpfW-2Bzn5qk=
+manabbCddfxiZdUCj1bxfrNrKFsIrSvGK4Y5d-2Bx1fAOpURo5D-2BRnWPUzWKIeD0eYdFl684c=
+rcBHvGQFavbkDHuPZQmc4xjbrBWv04tUPnxeRZjd45AzA-2BLmtTAFnfyVRA1U5z64khVI96cIe=
+GJBU-2FF6Fj38BYdYcW6BgF914Fkgw27Gzxq1WgvEdLoeFRvJHB9eTYrupRUZBIvSIaq2avSMac=
+J4sCgf2GU67mIYxn8zbUcH09ljYzPAntgPbR799LoWzbFrpDu4W7KjGyehJsWQcMGlCHTTgM0p-=
+2Fn5Rqqv4hTNkpT-2FexyIOSG1uRYwi47ylA8S6DU7rNQCkv-2FBBJ5Bd6kheA2MTduKRucqWtG=
+3BGSLkHgsoAD7bvmCDVwq2KCi1fRTijsTg1zW2eQLgA827EQxFhLziwHLh1GRWIlbbLMek6ZxA6=
+sBc3w-2FDkhFYSPv9x89iiSxmL3T7c783g-3D-3D ) by following the instructions he=
+re ( https://c.nordaccount.com/ls/click?upn=3Du001.BGV9G0hjq5wiA0KV8P-2F3vz=
+5hx96JRJjNszYwpTUMyqJpFp5gXIx-2BgAmmicQynbE8a4ttdJ1cLkTOM0ZuRxDqMaAmxhL4My1=
+aXCku4DPjTLrs9Od36q0TkbCLuk5D4CMcMl8boUaS8r7lJP6vrGIerg-3D-3DOZG8_6lL1Q-2FB=
+hpnkG0s07jPmrQXUC1d7ssXMO9AKO5qmyIdJru08XUKJUfAo9SpfW-2Bzn5qkmanabbCddfxiZd=
+UCj1bxfrNrKFsIrSvGK4Y5d-2Bx1fAOpURo5D-2BRnWPUzWKIeD0eYdFl684crcBHvGQFavbkDH=
+uPZQmc4xjbrBWv04tUPnxeRZjd45AzA-2BLmtTAFnfyVRA1U5z64khVI96cIeGJBU-2FF6Fj38B=
+YdYcW6BgF914Fkgw27Gzxq1WgvEdLoeFRvJHB9eTYrupRUZBIvSIaq2avSMacJ4sCgf2GU67mIY=
+xn8zbUcH09ljYzPAntgPbR7kPtkqaBaVMiywY7XOeC4BgUrjI-2F1k6ye1u1-2FkhVUIp0T7lIY=
+hkCBJDh7R5hPr-2F440sT01R-2FNJCBef8s8u2WpaW8Ew0vcBMH3TNwBzvl9IOREYhPenWOMWld=
+zam2Dj9Qs1KuPtA9r5SmgTEw-2Fz972679ChqoxGOqfYDB0SBAA7bi94Ak9bZvWEYa9gQMCSGAJ=
+ohL29lZncOmMUbdCppm3hw-3D-3D ).
+
+=20
+By purchasing your subscription you agreed to our auto-renewal terms ( http=
+s://c.nordaccount.com/ls/click?upn=3Du001.BGV9G0hjq5wiA0KV8P-2F3v8xySluF612=
+fFPCajClWMFQzio7TVdK6aTalrbOpMIaYWb5fQDWSXkxl-2F3FV-2BmKXyEEv1YWUewdXu0GHnf=
+Sr4Eg-3D3NKu_6lL1Q-2FBhpnkG0s07jPmrQXUC1d7ssXMO9AKO5qmyIdJru08XUKJUfAo9SpfW=
+-2Bzn5qkmanabbCddfxiZdUCj1bxfrNrKFsIrSvGK4Y5d-2Bx1fAOpURo5D-2BRnWPUzWKIeD0e=
+YdFl684crcBHvGQFavbkDHuPZQmc4xjbrBWv04tUPnxeRZjd45AzA-2BLmtTAFnfyVRA1U5z64k=
+hVI96cIeGJBU-2FF6Fj38BYdYcW6BgF914Fkgw27Gzxq1WgvEdLoeFRvJHB9eTYrupRUZBIvSIa=
+q2avSMacJ4sCgf2GU67mIYxn8zbUcH09ljYzPAntgPbR7-2BO2C4pRZT-2BngwvADWKGEloPdTv=
+w1vLs8CUXy8zkTEv0DlicpxP9jrCjNbiCYDp9hT-2BR30vehHBVwjdsUNgj0IC6Ll5JaNURgJw3=
+RoJ5K2X8jcOTYkdtvx-2F-2FGsMkYfy0fZ1dLPRDML5el47CiLO2OtoK-2FDKkEN9KKX9gJK8tn=
+EwSGAVLrUeg2q2gB4iqAmgFXlrdZ5sJ9TL4pyuqIMn87MA-3D-3D ) and authorized recur=
+ring payments. Subscription will automatically renew on a recurring basis o=
+n July 02, 2026 for an additional 1-month term, and you=E2=80=99ll be charg=
+ed 12.99 USD, unless you cancel it.
+
+=20
+
+nordvpn S.A., PH F&F TOWER, 50th Street & 56th Street, Suite #32-D, Floor 3=
+2, Panama City, Republic of Panama
+
+Need help? Get in touch at support@nordaccount.com
+
+
+--24feea2d753b28d770b0ee6c90d891484214233044c5a9c27937e447ef74
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" style=3D"-moz-osx-font-smoothing:grayscale;-webkit-font-s=
+moothing:antialiased;background:#F7F7F8;color:#72757A;font-family:Inter,Rob=
+oto,Helvetica,sans-serif;font-size:16px" xml:lang=3D"en" xmlns=3D"http://ww=
+w.w3.org/1999/xhtml">
+<head><!--[if !mso]> <!---->
+	<link href=3D"https://fonts.googleapis.com/css?family=3DRoboto:400,500" re=
+l=3D"stylesheet" />
+    <link href=3D"https://fonts.googleapis.com/css2?family=3DInter:wght@400=
+;500" rel=3D"stylesheet"><!-- <![endif]--><meta http-equiv=3D"Content-Type"=
+ content=3D"text/html; charset=3Dutf-8"><meta name=3D"viewport" content=3D"=
+width=3Ddevice-width">
+	<title></title>
+	<style type=3D"text/css">@media only screen{
+      html{
+        min-height:100%;
+        background:#F7F7F8}
+      }
+      @media only screen and (max-width:624px){
+        .small-float-center{
+          margin:0 auto!important;
+          float:none!important;
+          text-align:center!important}
+        .small-text-center{
+          text-align:center!important}
+      }
+      @media only screen and (max-width:624px){
+        table.body img{
+          width:auto;
+          height:auto
+        }
+        table.body center{
+          min-width:0!important}
+        table.body .container{
+          width:90%!important}
+        table.body .columns{
+          height:auto!important;
+          -moz-box-sizing:border-box;
+          -webkit-box-sizing:border-box;
+          box-sizing:border-box;
+          padding-left:24px!important;
+          padding-right:24px!important}
+        table.body .columns .columns{
+          padding-left:0!important;
+          padding-right:0!important}
+        th.small-3{
+          display:inline-block!important;
+          width:25%!important}
+        th.small-6{
+          display:inline-block!important;
+          width:50%!important}
+        th.small-12{
+          display:inline-block!important;
+          width:100%!important;}
+        .columns th.small-12{
+          display:block!important;
+          width:100%!important}
+        table.menu{
+          width:100%!important}
+        table.menu td,table.menu th{
+          width:auto!important;
+          display:inline-block!important}
+        table.menu.vertical td,table.menu.vertical th{
+          display:block!important}
+        table.menu[align=3Dcenter]{
+          width:auto!important}
+        table.spacer.bg-bw-4.visible-xs.after-logo td {
+          height: 24px !important;
+          font-size: 24px !important;
+          line-height: 24px !important;}
+        table.spacer.bg-bw-4.hidden-xs.after-logo td {
+          height: 42px !important;
+          font-size: 42px !important;
+          line-height: 42px !important;}
+       =20
+      }
+      @media only screen and (max-width:624px){
+        th.large-12.content.last{
+          padding-right:24px}
+      }
+      @media only screen and (max-width:624px){
+        th.large-12.content.first{
+          padding-left:24px!important}
+      }
+      @media only screen and (max-width:624px){
+        .h1{
+          font-size:30px!important}
+      }
+      @media only screen and (max-width:624px){
+        .h2{
+          font-size:24px!important}
+      }
+      @media only screen and (max-width:624px){
+        .h3{
+          font-size:20px!important}
+      }
+      @media only screen and (max-width:624px){
+        .lead{
+          font-size:18px!important}
+      }
+      @media only screen and (max-width:624px){
+        .hidden-xs{
+          display:none;
+        }
+      }
+      @media only screen and (max-width:624px){
+        .hidden-xs-inline{
+          display:none!important}
+      }
+      @media only screen and (max-width:624px){
+        .w100-xs{
+          width:100%!important}
+      }
+      @media only screen and (max-width:624px){
+        .visible-xs{
+          display:block!important}
+      }
+      @media only screen and (max-width:624px){
+        .visible-xs-inline{
+          display:inline-block!important}
+      }
+      @media only screen and (max-width:624px){
+      .logo {
+            padding-left:18px!important;
+      }
+      }
+    </style>
+  </head>
+  <body style=3D"-moz-box-sizing:border-box;-moz-osx-font-smoothing:graysca=
+le;-ms-text-size-adjust:100%;-webkit-box-sizing:border-box;-webkit-font-smo=
+othing:antialiased;-webkit-text-size-adjust:100%;Margin:0;background:#F7F7F=
+8;box-sizing:border-box;color:#72757A;font-family:Inter,Roboto,Helvetica,sa=
+ns-serif;font-size:16px;font-weight:400;line-height:1.3;margin:0;min-width:=
+100%;padding:0;text-align:left;width:100%!important">
+<table class=3D"body" style=3D"-moz-osx-font-smoothing:grayscale;-webkit-fo=
+nt-smoothing:antialiased;Margin:0;background:#F7F7F8;border-collapse:collap=
+se;border-spacing:0;color:#0a0a0a;font-family:Inter,Roboto,Helvetica,sans-s=
+erif;font-size:16px;font-weight:400;height:100%;line-height:1.3;margin:0;pa=
+dding:0;text-align:left;vertical-align:top;width:100%">
+	<tbody>
+		<tr style=3D"padding:0;text-align:left;vertical-align:top">
+			<td align=3D"center" class=3D"center" style=3D"-moz-hyphens:none;-webkit=
+-hyphens:none;Margin:0;border-collapse:collapse!important;color:#0a0a0a;fon=
+t-family:Inter,Roboto,Helvetica,sans-serif;font-size:16px;font-weight:400;h=
+yphens:none;line-height:1.3;margin:0;padding:0;text-align:left;vertical-ali=
+gn:top;word-wrap:break-word" valign=3D"top">
+			<center data-parsed=3D"" style=3D"min-width:600px;width:100%">
+			<table align=3D"center" class=3D"container float-center" style=3D"Margin=
+:0 auto;background:#F7F7F8;border-collapse:collapse;border-spacing:0;float:=
+none;margin:0 auto;padding:0;text-align:center;vertical-align:top;width:600=
+px">
+				<tbody>
+					<tr style=3D"padding:0;text-align:left;vertical-align:top">
+						<td style=3D"-moz-hyphens:none;-webkit-hyphens:none;Margin:0;border-c=
+ollapse:collapse!important;color:#0a0a0a;font-family:Inter,Roboto,Helvetica=
+,sans-serif;font-size:16px;font-weight:400;hyphens:none;line-height:1.3;mar=
+gin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+						<table class=3D"spacer bg-bw-4 visible-xs" style=3D"background:#F7F7F=
+8;border-collapse:collapse;border-spacing:0;display:none;padding:0;text-ali=
+gn:left;vertical-align:top;width:100%">
+							<tbody>
+								<tr style=3D"padding:0;text-align:left;vertical-align:top">
+									<td height=3D"32" style=3D"-moz-hyphens:none;-webkit-hyphens:none;=
+Margin:0;border-collapse:collapse!important;color:#0a0a0a;font-family:Inter=
+,Roboto,Helvetica,sans-serif;font-size:32px;font-weight:400;hyphens:none;li=
+ne-height:32px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:l=
+eft;vertical-align:top;word-wrap:break-word"></td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table class=3D"spacer bg-bw-4 hidden-xs" style=3D"background:#F7F7F8=
+;border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertic=
+al-align:top;width:100%">
+							<tbody>
+								<tr style=3D"padding:0;text-align:left;vertical-align:top">
+									<td height=3D"56" style=3D"-moz-hyphens:none;-webkit-hyphens:none;=
+Margin:0;border-collapse:collapse!important;color:#0a0a0a;font-family:Inter=
+,Roboto,Helvetica,sans-serif;font-size:56px;font-weight:400;hyphens:none;li=
+ne-height:56px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:l=
+eft;vertical-align:top;word-wrap:break-word"></td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table class=3D"row bg-bw-4 no-gutters" style=3D"background:#F7F7F8;b=
+order-collapse:collapse;border-spacing:0;display:table;padding:0;position:r=
+elative;text-align:left;vertical-align:top;width:100%">
+							<tbody>
+								<tr style=3D"padding:0;text-align:left;vertical-align:top">
+									<th class=3D"small-12 large-6 columns first last" style=3D"Margin:=
+0 auto;color:#0a0a0a;font-family:Inter,Roboto,Helvetica,sans-serif;font-siz=
+e:16px;font-weight:400;line-height:1.3;margin:0 auto;padding:0!important;pa=
+dding-bottom:16px;padding-right:24px;text-align:left;width:276px">
+									<table style=3D"border-collapse:collapse;border-spacing:0;padding:=
+0;text-align:left;vertical-align:top;width:100%">
+										<tbody>
+											<tr style=3D"text-align:left;vertical-align:top">
+												<th class=3D"logo" style=3D"Margin:0;color:#0a0a0a;font-family:=
+Inter,Roboto,Helvetica,sans-serif;font-size:16px;font-weight:400;line-heigh=
+t:1.3;margin:0;padding:0;padding-left:32px;text-align:left"><img alt=3D"" h=
+eight=3D"46" style=3D"-ms-interpolation-mode:bicubic;clear:both;display:blo=
+ck;height:46px;max-width:100%;outline:0;text-decoration:none;width:auto" ti=
+tle=3D"Nord Account logo" src=3D"https://sb.nordcdn.com/m/7624aef85ed4732b/=
+original/NordAccount-logo.png" /></th>
+											</tr>
+										</tbody>
+									</table>
+									</th>
+								</tr>
+							</tbody>
+						</table>
+                        <!--[if !mso]><\!-->
+						<table class=3D"spacer bg-bw-4 visible-xs after-logo" style=3D"backgr=
+ound:#F7F7F8;border-collapse:collapse;border-spacing:0;display:none;padding=
+:0;width:100%">
+							<tbody>
+								<tr style=3D"padding:0;">
+									<td height=3D"9" style=3D"Margin:0;border-collapse:collapse!import=
+ant;color:#0a0a0a;font-size:9px;line-height:9px;padding:0;"></td>
+								</tr>
+							</tbody>
+						</table>
+						<!-- <![endif]-->
+						<table class=3D"spacer bg-bw-4 hidden-xs after-logo" style=3D"backgro=
+und:#F7F7F8;border-collapse:collapse;border-spacing:0;padding:0;width:100%"=
+>
+							<tbody>
+								<tr style=3D"padding:0;text-align:left;vertical-align:top">
+									<td height=3D"27" style=3D"font-size:27px;line-height:27px;margin:=
+0;mso-line-height-rule:exactly;padding:0"></td>
+								</tr>
+							</tbody>
+						</table>
+					=09
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<table align=3D"center" class=3D"container sha-1 float-center" style=3D"=
+Margin:0 auto;background:#fefefe;border-collapse:collapse;border-radius:3px=
+!important;border-spacing:0;float:none;margin:0 auto;padding:0;text-align:c=
+enter;vertical-align:top;width:600px">
+				<tbody>
+					<tr style=3D"padding:0;text-align:left;vertical-align:top">
+						<td style=3D"-moz-hyphens:none;-webkit-hyphens:none;Margin:0;border-c=
+ollapse:collapse!important;color:#0a0a0a;font-family:Inter,Roboto,Helvetica=
+,sans-serif;font-size:16px;font-weight:400;hyphens:none;line-height:1.3;mar=
+gin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+						<table class=3D"row" style=3D"border-collapse:collapse;border-spacing=
+:0;display:table;padding:0;position:relative;text-align:left;vertical-align=
+:top;width:100%">
+							<tbody>
+								<tr style=3D"padding:0;text-align:left;vertical-align:top">
+									<th class=3D"content small-12 large-12 columns first last" style=
+=3D"Margin:0 auto;color:#0a0a0a;font-family:Inter,Roboto,Helvetica,sans-ser=
+if;font-size:16px;font-weight:400;line-height:1.3;margin:0 auto;padding:0;p=
+adding-bottom:16px;padding-left:40px;padding-right:40px;text-align:left;wid=
+th:576px">
+									<table style=3D"border-collapse:collapse;border-spacing:0;padding:=
+0;text-align:left;vertical-align:top;width:100%">
+										<tbody>
+											<tr style=3D"padding:0;text-align:left;vertical-align:top">
+												<th style=3D"Margin:0;color:#0a0a0a;font-family:Inter,Roboto,He=
+lvetica,sans-serif;font-size:16px;font-weight:400;line-height:1.3;margin:0;=
+padding:0;text-align:left">
+												<table class=3D"spacer visible-xs" style=3D"border-collapse:col=
+lapse;border-spacing:0;display:none;padding:0;text-align:left;vertical-alig=
+n:top;width:100%">
+													<tbody>
+														<tr style=3D"padding:0;text-align:left;vertical-align:top">
+															<td height=3D"24" style=3D"-moz-hyphens:none;-webkit-hyphens=
+:none;Margin:0;border-collapse:collapse!important;color:#0a0a0a;font-family=
+:Inter,Roboto,Helvetica,sans-serif;font-size:24px;font-weight:400;hyphens:n=
+one;line-height:24px;margin:0;mso-line-height-rule:exactly;padding:0;text-a=
+lign:left;vertical-align:top;word-wrap:break-word"></td>
+														</tr>
+													</tbody>
+												</table>
+
+												<table class=3D"spacer hidden-xs" style=3D"border-collapse:coll=
+apse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:10=
+0%">
+													<tbody>
+														<tr style=3D"padding:0;text-align:left;vertical-align:top">
+															<td height=3D"40" style=3D"-moz-hyphens:none;-webkit-hyphens=
+:none;Margin:0;border-collapse:collapse!important;color:#0a0a0a;font-family=
+:Inter,Roboto,Helvetica,sans-serif;font-size:40px;font-weight:400;hyphens:n=
+one;line-height:40px;margin:0;mso-line-height-rule:exactly;padding:0;text-a=
+lign:left;vertical-align:top;word-wrap:break-word"></td>
+														</tr>
+													</tbody>
+												</table>
+												<p class=3D"h2 fwm" style=3D"Margin:0;Margin-bottom:0;color:#00=
+0000;font-family:Inter,Inter,Roboto,Helvetica,sans-serif;font-size:30px;fon=
+t-weight:500!important;hyphens:none!important;line-height:1.3;margin:0;marg=
+in-bottom:0;padding:0;text-align:left">Thanks for your purchase!
+                                  </p>
+                                  <table class=3D"spacer" style=3D"border-c=
+ollapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:=
+top;width:100%">
+                                    <tbody>
+                                      <tr style=3D"padding:0;text-align:lef=
+t;vertical-align:top">
+                                        <td height=3D"32" style=3D"-moz-hyp=
+hens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;=
+color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:40px;font-w=
+eight:400;hyphens:auto;line-height:40px;margin:0;mso-line-height-rule:exact=
+ly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                   <p class=3D"h4 fwr" style=3D"Margin:0;Ma=
+rgin-bottom:0;color:#000000;font-family:Inter,Roboto,Helvetica,sans-serif;f=
+ont-size:16px;font-weight:400!important;hyphens:none!important;line-height:=
+1.3;margin:0;margin-bottom:0;padding:0;text-align:left">We=E2=80=99re glad =
+you=E2=80=99re staying with us.</p>
+                                  =20
+                                      <!--  services  -->=20
+                                  <table class=3D"spacer" style=3D"border-c=
+ollapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:=
+top;width:100%">
+                                    <tbody>
+                                      <tr style=3D"padding:0;text-align:lef=
+t;vertical-align:top">
+                                        <td height=3D"24" style=3D"-moz-hyp=
+hens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;=
+color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:24x;font-we=
+ight:400;hyphens:auto;line-height:24px;margin:0;mso-line-height-rule:exactl=
+y;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                   <p class=3D"h4 fwr" style=3D"Margin:0;Ma=
+rgin-bottom:0;color:#000000;font-family:Inter,Roboto,Helvetica,sans-serif;f=
+ont-size:16px;font-weight:400!important;hyphens:none!important;line-height:=
+1.3;margin:0;margin-bottom:0;padding:0;text-align:left">
+                                =20
+                                =20
+
+Your subscription includes:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+NordVPN.
+
+
+
+
+
+
+
+
+
+</p>
+<!--  services end --> =20
+
+                                 =20
+                               =20
+                                  <table class=3D"spacer" style=3D"border-c=
+ollapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:=
+top;width:100%">
+                                    <tbody>
+                                      <tr style=3D"padding:0;text-align:lef=
+t;vertical-align:top">
+                                        <td height=3D"40" style=3D"-moz-hyp=
+hens:none;-webkit-hyphens:none;Margin:0;border-collapse:collapse!important;=
+color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:40px;font-w=
+eight:400;hyphens:none;line-height:40px;margin:0;mso-line-height-rule:exact=
+ly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                  <div>
+                                    <table class=3D"row" style=3D"border-co=
+llapse:collapse;border-spacing:0;display:table;padding:0;position:relative;=
+text-align:left;vertical-align:top;width:100%">
+                                      <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                          <th class=3D"small-8 large-8 colu=
+mns first" style=3D"Margin:0 auto;color:#0a0a0a;font-family:Roboto,Helvetic=
+a,sans-serif;font-size:16px;font-weight:400;line-height:1.3;margin:0 auto;p=
+adding:0;padding-bottom:16px;padding-left:0!important;padding-right:0!impor=
+tant;text-align:left;width:66.66667%">
+                                            <table style=3D"border-collapse=
+:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;wid=
+th:100%">
+                                              <tbody>
+                                                <tr style=3D"padding:0;text=
+-align:left;vertical-align:top">
+                                                  <th style=3D"Margin:0;col=
+or:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font-weig=
+ht:400;line-height:1.3;margin:0;padding:0;text-align:left">
+                                                    <p class=3D"small c-bw-=
+1" style=3D"Margin:0;Margin-bottom:0;color:#000000;font-family:Inter,Roboto=
+,Helvetica,sans-serif;font-size:14px;font-weight:500!important;hyphens:none=
+!important;line-height:1.3;margin:0;margin-bottom:0;padding:0;text-align:le=
+ft">Item
+                                                    </p>
+                                                  </th>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          </th>
+                                          <th class=3D"small-4 large-4 colu=
+mns last" style=3D"Margin:0 auto;color:#0a0a0a;font-family:Roboto,Helvetica=
+,sans-serif;font-size:16px;font-weight:400;line-height:1.3;margin:0 auto;pa=
+dding:0;padding-bottom:16px;padding-left:0!important;padding-right:0!import=
+ant;text-align:left;width:33.33333%">
+                                            <table style=3D"border-collapse=
+:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;wid=
+th:100%">
+                                              <tbody>
+                                                <tr style=3D"padding:0;text=
+-align:left;vertical-align:top">
+                                                  <th style=3D"Margin:0;col=
+or:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font-weig=
+ht:400;line-height:1.3;margin:0;padding:0;text-align:left">
+                                                    <p class=3D"text-right =
+small c-bw-1" style=3D"Margin:0;Margin-bottom:0;color:#000000;font-family:I=
+nter,Roboto,Helvetica,sans-serif;font-size:14px;font-weight:400!important;h=
+yphens:none!important;line-height:1.3;margin:0;margin-bottom:0;padding:0;te=
+xt-align:right">Price
+                                                    </p>
+                                                  </th>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          </th>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                    <hr style=3D"border-top:0;border-top-co=
+lor:#ACB0B6;margin:0" />
+                                    <table class=3D"spacer" style=3D"border=
+-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-alig=
+n:top;width:100%">
+                                      <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                          <td height=3D"16" style=3D"-moz-h=
+yphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!importan=
+t;color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font=
+-weight:400;hyphens:auto;line-height:16px;margin:0;mso-line-height-rule:exa=
+ctly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                    <table class=3D"row" style=3D"border-co=
+llapse:collapse;border-spacing:0;display:table;padding:0;position:relative;=
+text-align:left;vertical-align:top;width:100%">
+                                      <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                          <th class=3D"small-8 large-8 colu=
+mns first" style=3D"Margin:0 auto;color:#0a0a0a;font-family:Roboto,Helvetic=
+a,sans-serif;font-size:16px;font-weight:400;line-height:1.3;margin:0 auto;p=
+adding:0;padding-bottom:16px;padding-left:0!important;padding-right:0!impor=
+tant;text-align:left;width:66.66667%">
+                                            <table style=3D"border-collapse=
+:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;wid=
+th:100%">
+                                              <tbody>
+                                                <tr style=3D"padding:0;text=
+-align:left;vertical-align:top">
+                                                  <th style=3D"Margin:0;col=
+or:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font-weig=
+ht:400;line-height:1.3;margin:0;padding:0;text-align:left">
+                                                    <p class=3D"c-bw-1" sty=
+le=3D"Margin:0;Margin-bottom:0;color:#000000;font-family:Inter,Roboto,Helve=
+tica,sans-serif;font-size:16px;font-weight:400!important;hyphens:none!impor=
+tant;line-height:1.3;margin:0;margin-bottom:0;padding:0;text-align:left">Ba=
+sic: 1-month subscription
+                                                   =20
+
+
+                                                    </p>
+                                                  </th>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          </th>
+                                          <th class=3D"small-4 large-4 colu=
+mns last" style=3D"Margin:0 auto;color:#0a0a0a;font-family:Roboto,Helvetica=
+,sans-serif;font-size:16px;font-weight:400;line-height:1.3;margin:0 auto;pa=
+dding:0;padding-bottom:16px;padding-left:0!important;padding-right:0!import=
+ant;text-align:left;width:33.33333%">
+                                            <table style=3D"border-collapse=
+:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;wid=
+th:100%">
+                                              <tbody>
+                                                <tr style=3D"padding:0;text=
+-align:left;vertical-align:top">
+                                                  <th style=3D"Margin:0;col=
+or:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font-weig=
+ht:400;line-height:1.3;margin:0;padding:0;text-align:left">
+                                                    <p class=3D"text-right =
+c-bw-1" style=3D"Margin:0;Margin-bottom:0;color:#000000;font-family:Inter,R=
+oboto,Helvetica,sans-serif;font-size:16px;font-weight:400!important;hyphens=
+:none!important;line-height:1.3;margin:0;margin-bottom:0;padding:0;text-ali=
+gn:right">
+                                                    </p>
+                                                  </th>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          </th>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                    <hr style=3D"border-top:0;border-top-co=
+lor:#ACB0B6;margin:0" />=20
+                                    <table class=3D"spacer" style=3D"border=
+-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-alig=
+n:top;width:100%">
+                                      <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                          <td height=3D"16" style=3D"-moz-h=
+yphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!importan=
+t;color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font=
+-weight:400;hyphens:auto;line-height:16px;margin:0;mso-line-height-rule:exa=
+ctly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                    <table class=3D"row" style=3D"border-co=
+llapse:collapse;border-spacing:0;display:table;padding:0;position:relative;=
+text-align:left;vertical-align:top;width:100%">
+                                      <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                          <th class=3D"small-12 large-12 co=
+lumns first last" style=3D"Margin:0 auto;color:#0a0a0a;font-family:Roboto,H=
+elvetica,sans-serif;font-size:16px;font-weight:400;line-height:1.3;margin:0=
+ auto;padding:0;padding-bottom:8px!important;padding-left:0!important;paddi=
+ng-right:0!important;text-align:left;width:100%">
+                                            <table style=3D"border-collapse=
+:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;wid=
+th:100%">
+                                              <tbody>
+                                                <tr style=3D"padding:0;text=
+-align:left;vertical-align:top">
+                                                  <th style=3D"Margin:0;col=
+or:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font-weig=
+ht:400;line-height:1.3;margin:0;padding:0;text-align:left">
+                                                    <p class=3D"h4 fwr text=
+-right c-bw-1" style=3D"Margin:0;Margin-bottom:0;color:#000000;font-family:=
+Inter,Roboto,Helvetica,sans-serif;font-size:16px;font-weight:400!important;=
+hyphens:none!important;line-height:1.3;margin:0;margin-bottom:0;padding:0;t=
+ext-align:right">
+                                                         VAT 0% - 0 USD<br>
+                                                    </p>
+                                                  </th>
+                                                  <th class=3D"expander" st=
+yle=3D"Margin:0;color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-=
+size:16px;font-weight:400;line-height:1.3;margin:0;padding:0!important;text=
+-align:left;visibility:hidden;width:0">
+                                                  </th>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          </th>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                    <table class=3D"row" style=3D"border-co=
+llapse:collapse;border-spacing:0;display:table;padding:0;position:relative;=
+text-align:left;vertical-align:top;width:100%">
+                                      <tbody>
+                                        <tr style=3D"padding:0;text-align:l=
+eft;vertical-align:top">
+                                          <th class=3D"small-12 large-12 co=
+lumns first last" style=3D"Margin:0 auto;color:#0a0a0a;font-family:Roboto,H=
+elvetica,sans-serif;font-size:16px;font-weight:400;line-height:1.3;margin:0=
+ auto;padding:0;padding-bottom:16px;padding-left:0!important;padding-right:=
+0!important;text-align:left;width:100%">
+                                            <table style=3D"border-collapse=
+:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;wid=
+th:100%">
+                                              <tbody>
+                                                <tr style=3D"padding:0;text=
+-align:left;vertical-align:top">
+                                                  <th style=3D"Margin:0;col=
+or:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font-weig=
+ht:400;line-height:1.3;margin:0;padding:0;text-align:left">
+                                                    <p class=3D"h3 text-rig=
+ht fwr c-bw-1" style=3D"Margin:0;Margin-bottom:0;color:#000000!important;fo=
+nt-family:Roboto,Helvetica,sans-serif;font-size:20px;font-weight:400!import=
+ant;hyphens:none!important;line-height:1.3;margin:0;margin-bottom:0;padding=
+:0;text-align:right">Total: <strong style=3D"font-weight:600!important">12.=
+99 USD</strong>
+                                                    </p>
+                                                  </th>
+                                                  <th class=3D"expander" st=
+yle=3D"Margin:0;color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-=
+size:16px;font-weight:400;line-height:1.3;margin:0;padding:0!important;text=
+-align:left;visibility:hidden;width:0">
+                                                  </th>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          </th>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                  <table class=3D"spacer" style=3D"border-c=
+ollapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:=
+top;width:100%">
+                                    <tbody>
+                                      <tr style=3D"padding:0;text-align:lef=
+t;vertical-align:top">
+                                        <td height=3D"32" style=3D"-moz-hyp=
+hens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;=
+color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:32px;font-w=
+eight:400;hyphens:auto;line-height:32px;margin:0;mso-line-height-rule:exact=
+ly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                  <p class=3D"c-bw-1" style=3D"Margin:0;Mar=
+gin-bottom:0;color:#000000;font-family:Inter,Roboto,Helvetica,sans-serif;fo=
+nt-size:16px;font-weight:400!important;hyphens:none!important;line-height:1=
+.3;margin:0;margin-bottom:0;padding:0;text-align:left"><span class=3D"fwm" =
+style=3D"font-weight:500!important">Payment method:</span> VISA ****8320
+                                  </p>
+                                  <table class=3D"spacer" style=3D"border-c=
+ollapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:=
+top;width:100%">
+                                    <tbody>
+                                      <tr style=3D"padding:0;text-align:lef=
+t;vertical-align:top">
+                                        <td height=3D"8" style=3D"-moz-hyph=
+ens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;c=
+olor:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:8px;font-wei=
+ght:400;hyphens:auto;line-height:8px;margin:0;mso-line-height-rule:exactly;=
+padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                  <p class=3D"c-bw-1" style=3D"Margin:0;Mar=
+gin-bottom:0;color:#000000;font-family:Inter,Roboto,Helvetica,sans-serif;fo=
+nt-size:16px;font-weight:400!important;hyphens:none!important;line-height:1=
+.3;margin:0;margin-bottom:0;padding:0;text-align:left"><span class=3D"fwm" =
+style=3D"font-weight:500!important">Payment date:</span> Jun 02, 2026 12:45=
+:17 PM UTC
+                                  </p>
+                                  <table class=3D"spacer" style=3D"border-c=
+ollapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:=
+top;width:100%">
+                                    <tbody>
+                                      <tr style=3D"padding:0;text-align:lef=
+t;vertical-align:top">
+                                        <td height=3D"32" style=3D"-moz-hyp=
+hens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;=
+color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:32px;font-w=
+eight:400;hyphens:auto;line-height:32px;margin:0;mso-line-height-rule:exact=
+ly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                 <p class=3D"small c-bw-1" style=3D"Margin:=
+0;Margin-bottom:0;color:#000000!important;font-family:Inter,Roboto,Helvetic=
+a,sans-serif;font-size:14px;font-weight:400;hyphens:none!important;line-hei=
+ght:1.3;margin:0;margin-bottom:0;padding:0;text-align:left">Find all the re=
+ceipts <a class=3D"Link--muted small c-bw-1" style=3D"Margin:0;Margin-botto=
+m:0;color:#000000;font-family:Inter,Roboto,Helvetica,sans-serif;font-size:1=
+4px;font-weight:400!important;hyphens:none!important;line-height:1.3;margin=
+:0;margin-bottom:0;padding:0;text-align:left"href=3D"https://c.nordaccount.=
+com/ls/click?upn=3Du001.BGV9G0hjq5wiA0KV8P-2F3v8xySluF612fFPCajClWMFSw3V2gE=
+Yor-2BaXOtdJXTw9Ifwaecc1LOBRL1-2FIY12-2BxGQ-3D-3DVHsK_6lL1Q-2FBhpnkG0s07jPm=
+rQXUC1d7ssXMO9AKO5qmyIdJru08XUKJUfAo9SpfW-2Bzn5qkmanabbCddfxiZdUCj1bxfrNrKF=
+sIrSvGK4Y5d-2Bx1fAOpURo5D-2BRnWPUzWKIeD0eYdFl684crcBHvGQFavbkDHuPZQmc4xjbrB=
+Wv04tUPnxeRZjd45AzA-2BLmtTAFnfyVRA1U5z64khVI96cIeGJBU-2FF6Fj38BYdYcW6BgF914=
+Fkgw27Gzxq1WgvEdLoeFRvJHB9eTYrupRUZBIvSIaq2avSMacJ4sCgf2GU67mIYxn8zbUcH09lj=
+YzPAntgPbR7j0BgTxEmBx-2Be1gV4k2T9Zvol4Rzp1oVPuvHuedIhBpsPR-2FKABwbSMfq6myPT=
+lJzOSfJYBOSrQ4sXfLo3qzVr5zBbciH1Hm6pOzJb7iIQD1y8GS0GJEyHr9-2BzbK47QY4x-2F0g=
+NcM9meVc1CFaobHEIeE9fWoAq0hdbUnN0lHE4kCqfZGhdCzLbak8o5mO3IBd2oI9nHft-2FjWow=
+Dcspnn-2Bvxg-3D-3D">here</a>.<br><br> You can manage your subscription (ext=
+end it, upgrade it, cancel auto-renewal) at any time in your <a class=3D"Li=
+nk--muted small c-bw-1" style=3D"Margin:0;color:#000000!important;font-fami=
+ly:Inter,Roboto,Helvetica,sans-serif;font-size:14px;font-weight:400;line-he=
+ight:1.3;margin:0;padding:0;text-align:left;text-decoration:underline" href=
+=3D"https://c.nordaccount.com/ls/click?upn=3Du001.BGV9G0hjq5wiA0KV8P-2F3v8x=
+ySluF612fFPCajClWMFQ9tuoQE8AB80J1BIfd9Fx0tI0b_6lL1Q-2FBhpnkG0s07jPmrQXUC1d7=
+ssXMO9AKO5qmyIdJru08XUKJUfAo9SpfW-2Bzn5qkmanabbCddfxiZdUCj1bxfrNrKFsIrSvGK4=
+Y5d-2Bx1fAOpURo5D-2BRnWPUzWKIeD0eYdFl684crcBHvGQFavbkDHuPZQmc4xjbrBWv04tUPn=
+xeRZjd45AzA-2BLmtTAFnfyVRA1U5z64khVI96cIeGJBU-2FF6Fj38BYdYcW6BgF914Fkgw27Gz=
+xq1WgvEdLoeFRvJHB9eTYrupRUZBIvSIaq2avSMacJ4sCgf2GU67mIYxn8zbUcH09ljYzPAntgP=
+bR7RQpdYWBKHNkSENaW4nHzvez8l7mwAwuhwhAbsb22ST9MMcUeBxIva5koCA2HtmtqywVk66-2=
+FHcY4mX0pVPqLd7DJFgB8P1k8f8IgVLqDiH6pM5EhqPQzW120z3H8ex-2F4e-2BI66mEHK50Ho-=
+2Fzz-2FWLcB6o2J3p9yBFj75z30Xh9qL5XFsJ0m8GE9JuX2ufVrzLeAFKNFkCwa8XEV-2Bcysmz=
+EvwA-3D-3D">Nord Account</a> by following the instructions <a class=3D"Link=
+--muted small c-bw-1" style=3D"Margin:0;color:#000000!important;font-family=
+:Inter,Roboto,Helvetica,sans-serif;font-size:14px;font-weight:400;line-heig=
+ht:1.3;margin:0;padding:0;text-align:left;text-decoration:underline" href=
+=3D"https://c.nordaccount.com/ls/click?upn=3Du001.BGV9G0hjq5wiA0KV8P-2F3vz5=
+hx96JRJjNszYwpTUMyqJpFp5gXIx-2BgAmmicQynbE8a4ttdJ1cLkTOM0ZuRxDqMaAmxhL4My1a=
+XCku4DPjTLrs9Od36q0TkbCLuk5D4CMcMl8boUaS8r7lJP6vrGIerg-3D-3DvDZC_6lL1Q-2FBh=
+pnkG0s07jPmrQXUC1d7ssXMO9AKO5qmyIdJru08XUKJUfAo9SpfW-2Bzn5qkmanabbCddfxiZdU=
+Cj1bxfrNrKFsIrSvGK4Y5d-2Bx1fAOpURo5D-2BRnWPUzWKIeD0eYdFl684crcBHvGQFavbkDHu=
+PZQmc4xjbrBWv04tUPnxeRZjd45AzA-2BLmtTAFnfyVRA1U5z64khVI96cIeGJBU-2FF6Fj38BY=
+dYcW6BgF914Fkgw27Gzxq1WgvEdLoeFRvJHB9eTYrupRUZBIvSIaq2avSMacJ4sCgf2GU67mIYx=
+n8zbUcH09ljYzPAntgPbR747MMrA8taJ89yEo5nL1vXZvGdiv66AjiC7pUdzbyHlxv8OyusY67R=
+MzucI2ptEfejhI7SVwxETxeVPTmm710V5dVsFqbwKqhvYQrKBR2kOatH7yVIzqQM1WF1ufFSNzH=
+wqoDzUY7qgvTDsTS6CoMjoTEvQavf-2Btt99NdBzQZ-2F8R8jZjkhTA6Bc71PjxXfGwCEczokn5=
+JtaTEGrIEsG7-2BJw-3D-3D">here</a>.
+                                  </p>
+												<table class=3D"spacer" style=3D"border-collapse:collapse;borde=
+r-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+													<tbody>
+														<tr style=3D"padding:0;text-align:left;vertical-align:top">
+															<td height=3D"24" style=3D"-moz-hyphens:none;-webkit-hyphens=
+:none;Margin:0;border-collapse:collapse!important;color:#0a0a0a;font-family=
+:Inter,Roboto,Helvetica,sans-serif;font-size:24px;font-weight:400;hyphens:n=
+one;line-height:24px;margin:0;mso-line-height-rule:exactly;padding:0;text-a=
+lign:left;vertical-align:top;word-wrap:break-word"></td>
+														</tr>
+													</tbody>
+												</table>
+
+												</th>
+												<th class=3D"expander" style=3D"Margin:0;color:#0a0a0a;font-fam=
+ily:Inter,Roboto,Helvetica,sans-serif;font-size:16px;font-weight:400;line-h=
+eight:1.3;margin:0;padding:0!important;text-align:left;visibility:hidden;wi=
+dth:0"></th>
+											</tr>
+										</tbody>
+									</table>
+									</th>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		=09
+          <table class=3D"spacer" style=3D"border-collapse:collapse;border-=
+spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+  <tbody>
+    <tr style=3D"padding:0;text-align:left;vertical-align:top">
+      <td height=3D"30" style=3D"-moz-hyphens:auto;-webkit-hyphens:auto;Mar=
+gin:0;border-collapse:collapse!important;color:#0a0a0a;font-family:Roboto,H=
+elvetica,sans-serif;font-size:30px;font-weight:400;hyphens:auto;line-height=
+:30px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;verti=
+cal-align:top;word-wrap:break-word">
+      </td>
+    </tr>
+  </tbody>
+</table>
+<table align=3D"center" class=3D"container bg-bw-4" style=3D"Margin:0 auto;=
+background:#fefefe;background:#F7F7F8;border-collapse:collapse;border-spaci=
+ng:0;margin:0 auto;padding:0;text-align:inherit;vertical-align:top;width:60=
+0px">
+  <tbody>
+    <tr style=3D"padding:0;text-align:left;vertical-align:top">
+      <td style=3D"-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-c=
+ollapse:collapse!important;color:#0a0a0a;font-family:Roboto,Helvetica,sans-=
+serif;font-size:16px;font-weight:400;hyphens:auto;line-height:1.3;margin:0;=
+padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+        <table class=3D"row" style=3D"border-collapse:collapse;border-spaci=
+ng:0;display:table;padding:0;position:relative;text-align:left;vertical-ali=
+gn:top;width:100%">
+          <tbody>
+            <tr style=3D"padding:0;text-align:left;vertical-align:top">
+              <th class=3D"small-12 large-12 columns first last" style=3D"M=
+argin:0 auto;color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-siz=
+e:16px;font-weight:400;line-height:1.3;margin:0 auto;padding:0;padding-bott=
+om:16px;padding-left:0!important;padding-right:0!important;text-align:left;=
+width:576px">
+                <table style=3D"border-collapse:collapse;border-spacing:0;p=
+adding:0;text-align:left;vertical-align:top;width:100%">
+                  <tbody>
+                    <tr style=3D"padding:0;text-align:left;vertical-align:t=
+op">
+                      <th style=3D"Margin:0;color:#0a0a0a;font-family:Robot=
+o,Helvetica,sans-serif;font-size:16px;font-weight:400;line-height:1.3;margi=
+n:0;padding:0;text-align:left">
+                <!--Monthly plan -->=20
+                         <p class=3D"text-center micro" style=3D"Margin:0;M=
+argin-bottom:0;color:#B5B6B9;font-family:Roboto,Helvetica,sans-serif;font-s=
+ize:12px;font-weight:400;hyphens:none!important;line-height:1.3;margin:0;ma=
+rgin-bottom:0;padding:0;text-align:center">By purchasing your subscription =
+you agreed to our <a class=3D"Link--muted" style=3D"Margin:0;color:#B5B6B9;=
+font-family:Roboto,Helvetica,sans-serif;font-size:12px;font-weight:400;line=
+-height:1.3;margin:0;padding:0;text-align:left;text-decoration:underline" h=
+ref=3D"https://c.nordaccount.com/ls/click?upn=3Du001.BGV9G0hjq5wiA0KV8P-2F3=
+v8xySluF612fFPCajClWMFQzio7TVdK6aTalrbOpMIaYWb5fQDWSXkxl-2F3FV-2BmKXyEEv1YW=
+UewdXu0GHnfSr4Eg-3DHDEZ_6lL1Q-2FBhpnkG0s07jPmrQXUC1d7ssXMO9AKO5qmyIdJru08XU=
+KJUfAo9SpfW-2Bzn5qkmanabbCddfxiZdUCj1bxfrNrKFsIrSvGK4Y5d-2Bx1fAOpURo5D-2BRn=
+WPUzWKIeD0eYdFl684crcBHvGQFavbkDHuPZQmc4xjbrBWv04tUPnxeRZjd45AzA-2BLmtTAFnf=
+yVRA1U5z64khVI96cIeGJBU-2FF6Fj38BYdYcW6BgF914Fkgw27Gzxq1WgvEdLoeFRvJHB9eTYr=
+upRUZBIvSIaq2avSMacJ4sCgf2GU67mIYxn8zbUcH09ljYzPAntgPbR7tNhUJrpweslJ9cdYdH6=
+ZstBUcesm2RErVhP6PGljRtWA4jbleu-2BMFtHowsO2u2EcTJMzQWxK4GEaqakup5mmVAA5ELep=
+YWcrfQHwwJcitRx3nG3ofALg-2B49L-2Bz0T3bC-2BRza5C02KtHMpx77GvoAfeeL7DztjM4WE1=
+uuyRdZRRXPDI-2F3uRjoF-2FG2kO4kUpVGbiDBe6MFHIH4SZn29yg2ViQ-3D-3D">auto-renew=
+al terms</a> and authorized recurring payments. Subscription will automatic=
+ally renew on a recurring basis on July 02, 2026 for an additional 1-month =
+term, and you=E2=80=99ll be charged 12.99 USD, unless you cancel it.
+                        </p>
+                <!--  Monthly plan ends -->=20
+                                        <table class=3D"spacer" style=3D"bo=
+rder-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-=
+align:top;width:100%">
+                                    <tbody>
+                                      <tr style=3D"padding:0;text-align:lef=
+t;vertical-align:top">
+                                        <td height=3D"16" style=3D"-moz-hyp=
+hens:none;-webkit-hyphens:none;Margin:0;border-collapse:collapse!important;=
+color:#0a0a0a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font-w=
+eight:400;hyphens:none;line-height:16px;margin:0;mso-line-height-rule:exact=
+ly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                         <p class=3D"text-center micro" style=3D"Margin:0;M=
+argin-bottom:0;color:#B5B6B9;font-family:Roboto,Helvetica,sans-serif;font-s=
+ize:12px;font-weight:400;hyphens:none!important;line-height:1.3;margin:0;ma=
+rgin-bottom:0;padding:0;text-align:center">nordvpn S.A., PH F&F TOWER, 50th=
+ Street & 56th Street, Suite #32-D, Floor 32, Panama City, Republic of Pana=
+ma<br><br>Need help? Get in touch at <a class=3D"Link--muted" style=3D"Marg=
+in:0;color:#B5B6B9;font-family:Roboto,Helvetica,sans-serif;font-size:12px;f=
+ont-weight:400;line-height:1.3;margin:0;padding:0;text-align:left;text-deco=
+ration:underline" href=3D"mailto:support@nordaccount.com">support@nordaccou=
+nt.com</a>
+                        </p>
+                      </th>
+                      <th class=3D"expander" style=3D"Margin:0;color:#0a0a0=
+a;font-family:Roboto,Helvetica,sans-serif;font-size:16px;font-weight:400;li=
+ne-height:1.3;margin:0;padding:0!important;text-align:left;visibility:hidde=
+n;width:0">
+                      </th>
+                    </tr>
+                  </tbody>
+                </table>
+              </th>
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+           =20
+            </center>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<!-- prevent Gmail on iOS font size manipulation -->
+
+<div style=3D"display:none;white-space:nowrap;font:15px courier;line-height=
+:0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &=
+nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;=
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</div>
+<img src=3D"https://c.nordaccount.com/wf/open?upn=3Du001.TlCMsb4CgspoZ5W9Ks=
+-2BEus7JQJKvPMpupS8MC-2BoMBcdW-2B8C4mAyEDCPSCh-2BvkchdwBU4YcrdddqYrysHnxqLt=
+Ids4JlIlTwzqENTm95ayeNcbFQEYL6muoY6j30OuyLr1Dv4j5oAXOTMip3cfjD8IDoLGWToQyJr=
+e404xmhEjEQPX9MgFfHPAlJYnJFvStWF4wqoEUfiKBCs4E62JJnXejiKgwRXZCSmtlH2kvZkCcT=
+zHP2-2BE-2FLi4m7QVrTjaRFYBDKbxP-2Fsmkhm5ZwiEu-2FDcHQ3AZip2rugwQwo-2Bq2WWfdO=
+gijEZdpjFR9m3KDygXZsmdjyOcnpOtgeze1MwkOuE9g7Y2iNX-2F-2B-2Bj2Xr-2BbPms7cWqSu=
+gjHAtxRrAycHlC5OMHdBHgu3dV3UMqG-2FUsXfRDQKFNbdzBu9Y9iR8wt3upeAacqdaL1eOvcbG=
+qwkbVjCFc3jsKNWVi74HUjIKaqkWnISPD3FtRsrPEac-2BnBW6QrpGTpHKwuCWeE5OgBsRQgtZw=
+iRzx5BbYR3fhXT8JljoVaFSdND8ZuYfqmgSOtyf1I0-3D" alt=3D"" width=3D"1" height=
+=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !important;bor=
+der-width:0 !important;margin-top:0 !important;margin-bottom:0 !important;m=
+argin-right:0 !important;margin-left:0 !important;padding-top:0 !important;=
+padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !impo=
+rtant;"/></body>
+</html>
+
+--24feea2d753b28d770b0ee6c90d891484214233044c5a9c27937e447ef74--

@@ -1,0 +1,2071 @@
+Delivered-To: losusmanali@gmail.com
+Received: by 2002:a05:616e:a297:b0:748:bcab:432a with SMTP id a23csp4369133wdc;
+        Fri, 26 Dec 2025 16:46:25 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEWWdrVoXX3090xWIZ14Ip1RBe2xyVgAm9ITangMrxidS92JGqiqCSl8RhZwCcDXVzFOd2I
+X-Received: by 2002:ac8:7f08:0:b0:4f1:b742:35c2 with SMTP id d75a77b69052e-4f4abcf3893mr358480181cf.22.1766796384835;
+        Fri, 26 Dec 2025 16:46:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1766796384; cv=none;
+        d=google.com; s=arc-20240605;
+        b=VpWtgOIriyk1dA7oNboME+r6i/S4XXDn5c2/gkbOUeVSOzUxvaOPwxIu/jWHGYKTAK
+         C1ubT888I3vWH+ZZaN/oOpY/rmzi8UiocMwxAOIga0kXqG/oHlenItn0eNwEBZeg1m/3
+         fffCcDW4wC7FyteXaLfVBqvXg+bSIOakoA9Wq5sQaP8p47lLCpeyaCmKrg35uDCAcwXg
+         NbxuQZX32EKkW3aLhdSbnZ/P3dcrb4Iu4Z4n33OTpwqTGxVTRrMPY7DKKdDF5hyktmu/
+         r23l9DGi8AqFxrvwbTq2RoUBrTEkobjslielEuJFKXO8VpGzZfs1xBWO45IqkHGh/1ra
+         LbwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:mime-version:subject:message-id:to:from
+         :date:dkim-signature:dkim-signature;
+        bh=MDzMgTBB79VL3/Mg0egAhxfa3UPc0aDih9WK1r2lqE0=;
+        fh=13AyHGQFMhw9e7Wp3yAmtMkJZ0SA4gYVd6AORH4RmtY=;
+        b=RrqWixlp3E5tKCcwBV+G7uq1dze0vuoiKHuyFQIAZWwz0sM5NnbP3sutEOXJsOQSlP
+         s365QLN78DU7t/UttL9O5rl4brmeDz+8eIVLj4eTA80+TD3aAWv7GcDqXpS3D4hHT611
+         Nc8pjtzCFbUuVXUcmdlvQtGvs3+QhlFzbFp9dM1yOENiDuJCZD4DgwdJmVNw6fIyNJbk
+         RcQ1H63ZnSw/WSUEqL/4hi5+JfpxuM6K7h57juIzbK1Fi6Eah4baTii5Rny2UkPJ8l8q
+         k2FLGc3LejWbs86gDQBy0rDOh7f7aGfo9kpvhXrsr1Om0QN6IN8gXB9JSDoehsN4+b8g
+         T2iQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@godaddy.com header.s=sable.cloud2 header.b=NVJaIPma;
+       dkim=pass header.i=@cloud2.em.secureserver.net header.s=nov01em header.b=HAFqR00w;
+       spf=pass (google.com: domain of spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161@bounces.cloud2.em.godaddy.com designates 72.167.172.115 as permitted sender) smtp.mailfrom=spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161@bounces.cloud2.em.godaddy.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=godaddy.com
+Return-Path: <spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161@bounces.cloud2.em.godaddy.com>
+Received: from m115.cloud2.em.secureserver.net (m115.cloud2.em.secureserver.net. [72.167.172.115])
+        by mx.google.com with ESMTPS id d75a77b69052e-4f4ac668edasi239658991cf.227.2025.12.26.16.46.24
+        for <losusmanali@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 26 Dec 2025 16:46:24 -0800 (PST)
+Received-SPF: pass (google.com: domain of spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161@bounces.cloud2.em.godaddy.com designates 72.167.172.115 as permitted sender) client-ip=72.167.172.115;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@godaddy.com header.s=sable.cloud2 header.b=NVJaIPma;
+       dkim=pass header.i=@cloud2.em.secureserver.net header.s=nov01em header.b=HAFqR00w;
+       spf=pass (google.com: domain of spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161@bounces.cloud2.em.godaddy.com designates 72.167.172.115 as permitted sender) smtp.mailfrom=spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161@bounces.cloud2.em.godaddy.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=godaddy.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=sable.cloud2; d=godaddy.com;
+ h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding; i=donotreply@godaddy.com;
+ bh=MDzMgTBB79VL3/Mg0egAhxfa3UPc0aDih9WK1r2lqE0=;
+ b=NVJaIPma/8ZcbTkUlAW7hrq1+vvdvVToTXPpbPiGiEMzc8WBkhuzfn0YgNz0rk5Yp3x2SCf8aekl
+   4DSW31lFjluGwXRZWKTBYgDFMTt58FX46ePkgyG7oD7ULSNzBWmAlWOz0ieGfnPpD875QsyWF3I1
+   ag7cWQW4jEjGMMdCmqG22yPgk2mqp+0H6eAuEsii9wJzjiqnJ2+3LaYAfNKa0peadknO/DyMbIA/
+   L0sd34iZjC9C/fV+B2QuKFApEpJZk+OVFJyMgHzIFQMN2BjLwZd6/U5+zimcBv7+fbvST5kG5Brz
+   mrWJfqDXnGfACR2pWQUiVjpddJ0r8iz7eoPuZQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=nov01em; d=cloud2.em.secureserver.net;
+ h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding;
+ bh=MDzMgTBB79VL3/Mg0egAhxfa3UPc0aDih9WK1r2lqE0=;
+ b=HAFqR00w/38O3M/aYZ7b8XEfVmYJevAXrBYLXQpVPm6HMGItncw6asN5dAGgbyAO28J0bL0gedGF
+   yNy14cnXgntUjdduRjgqopV9765fBvND7lu83Xq1oEkDwjUntGP1Pj30CmHJoDL9RYWcieVGSBpq
+   OwDhuk6AgeGPxzCUgQrLeuuyvZydi/bwjJyveXkxQ1q/+uyxAUgS5KmRkUtNx4spfeN4oGV7yCoZ
+   sWN+PfX2A+rW/IfWKsxKIpFS3MoLcdDFXO8S3IAS36u/IOVYbKBWbkELCJ8fxb87ELUXT1b++Bb/
+   RUT4rZegey23uxkw+o6Ae7GzpCDhrDw/+Am53A==
+Received: by m115.cloud2.em.secureserver.net id h9sm603c1ic4 for <losusmanali@gmail.com>; Sat, 27 Dec 2025 00:46:22 +0000 (envelope-from <spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161@bounces.cloud2.em.godaddy.com>)
+Return-Path: <spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161@bounces.cloud2.em.godaddy.com>
+Date: Sat, 27 Dec 2025 00:46:22 +0000
+From: GoDaddy <donotreply@godaddy.com>
+To: losusmanali@gmail.com
+Message-ID: <PcxU.11155.13474015.203348470.1766796382.931725.2TV@ip-100-69-142-152.ec2.internal.mail>
+Subject: Usman Ali, thank you for your order.
+MIME-Version: 1.0
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-MID: dded57ca-c7ee-41fc-b472-97666f04ea79
+X-10pl8ID: 1901
+X-MachineName: P3PWGDMAILER101
+X-Sable-ID: spc2_11155.203348470.1.05c7df997c516ccd3acdc88ab7871161
+X-Report-Abuse: You can also report abuse here:
+ https://email.cloud2.secureclick.net/abuse/new?id=11155.203348470.1.05c7df997c516ccd3acdc88ab7871161
+X-Virtual-MTA: m115
+
+<!--SUBJECTLINE-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://w=
+ww.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"https://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-micr=
+osoft-com:vml">
+<head>
+<meta https-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"=
+ />
+<!--[if !mso]><!--
+<meta https-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+<!--<![endif]-->
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1.0">
+<meta name=3D"x-apple-disable-message-reformatting" />
+<title>Usman Ali, thank you for your order.</title>
+<style type=3D"text/css">
+
+	p {margin:0px;margin-bottom:0px;padding:0px;}
+	table {border-spacing:0;}
+	* {text-size-adjust: none !important;-ms-text-size-adjust: none !importa=
+nt;-webkit-text-size-adjust: none !important;}
+	=
+
+	/* outlook / hotmail */
+	.ExternalClass{width:100%;}
+	.ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass fo=
+nt, .ExternalClass td, .ExternalClass div{line-height: 100%;}
+	table, td {mso-table-lspace:0pt;mso-table-rspace:0pt;}
+	img{-ms-interpolation-mode:bicubic;}
+	.ReadMsgBody {width: 100%;}
+	/* END outlook / hotmail */
+	=
+
+	/* gmail */
+	u + #body a {color: inherit;text-decoration: none;font-size: inherit;fon=
+t-family: inherit;font-weight: inherit;line-height: inherit;}
+	/* END gmail */
+	=
+
+	/* ios */
+	body{-webkit-text-size-adjust:100%;}
+	a[x-apple-data-detectors] {color: inherit !important;text-decoration: no=
+ne !important;font-size: inherit !important;font-family: inherit !importa=
+nt;font-weight: inherit !important;line-height: inherit !important;}
+	/* END ios */
+
+	/* windows mobile */
+	body{-ms-text-size-adjust:100%;}
+	/* END windows mobile */
+
+	/* android */
+	body {margin:0 auto!important;-webkit-font-smoothing: antialiased;}
+	u + .body .full-wrap {width:100% !important;width:100vw !important;}
+	div[style*=3D"margin: 14px 0;"] { margin: 0 !important; }
+	div[style*=3D"margin: 16px 0;"] { margin: 0 !important; }
+	/* END android */
+
+	/* font reset */
+	.prehdr {font-size:4px;line-height:6px !important;font-family:'gdsherpa'=
+, Helvetica, Arial, sans-serif;Margin-top:0px;}
+	/* END font reset */
+		=
+
+	/*  v2018 asterisk */
+	.h1asterisk {font-size: 18px !important;line-height:0px !important;verti=
+cal-align: 21px !important;}
+	.h2asterisk {font-size: 14px !important;line-height:0px !important;verti=
+cal-align: 14px !important;}
+	.h3asterisk {font-size: 10px !important;line-height:0px !important;verti=
+cal-align: 10px !important;}
+	/* END v2018 asterisk */
+	=
+
+	/* image rollover */
+	.img-rollover:hover .img-hide {max-height: 0px !important;}  =
+
+  	.img-rollover:hover div img { max-height: none !important;}
+	/* END image rollover */
+
+	/* link rollover */
+	.h-hover:hover {color:#09757a !important;}
+	a.survey-hvr:hover {background-color:#111111 !important;color:#ffffff !i=
+mportant;}
+	/* end link rollover */
+	=
+
+	/* hide interactive in Outlook.com and Hotmail.com */
+	[class=3D"x_carousel"] {display: none !important;max-height:none !import=
+ant;overflow:hidden !important;}
+	[class=3D"x_car-box"] {display: none !important;max-height:none !importa=
+nt;overflow:hidden !important;}
+	[class=3D"x_fallback"] {display: block !important;}
+	/* END hide interactive in Outlook.com and Hotmail.com */
+
+	/* hide interactive in Outlook for mobile */
+	body[data-outlook-cycle] .carousel {display: none !important;max-height:=
+none !important;overflow:hidden !important;}
+	body[data-outlook-cycle] .fallback {display: block !important;}
+	/* END hide interactive in Outlook for mobile */
+
+	/* hide interactive in Office365 */
+	[owa] .carousel {display: none !important;max-height:none !important;ove=
+rflow:hidden !important;}
+	[owa] .fallback {display: block !important;}
+	/* END hide interactive in Office365 */
+	=
+
+	/* fonts */
+	@font-face {
+    font-family: 'gdsherpa-headline';
+    src: url('https://img6.wsimg.com/ux-assets/@ux/fonts/4.5.0/GDSherpa-v=
+f4.woff2') format('woff2'),
+        url('https://img6.wsimg.com/ux-assets/@ux/fonts/4.5.0/GDSherpa-vf=
+4.woff2') format('woff2-variations');
+    font-weight: 900;
+    font-style: normal;
+	}
+	@font-face {
+		font-family: 'gdsherpa-regular';
+		src: url('https://imagesak.secureserver.net/promos/htmlemails/fonts/GDS=
+herpa-Regular.eot?#iefix') format('embedded-opentype'),
+			url('https://imagesak.secureserver.net/promos/htmlemails/fonts/GDSherp=
+a-Regular.woff2') format('woff2'),
+			url('https://imagesak.secureserver.net/promos/htmlemails/fonts/GDSherp=
+a-Regular.woff') format('woff'),
+			url('https://imagesak.secureserver.net/promos/htmlemails/fonts/GDSherp=
+a-Regular.ttf') format('truetype');
+		font-weight: 400;
+		font-style: normal;
+	}
+	@font-face {
+		font-family: 'gdsherpa-bold';
+		src: url('https://imagesak.secureserver.net/promos/htmlemails/fonts/GDS=
+herpa-Bold.eot?#iefix') format('embedded-opentype'),
+			url('https://imagesak.secureserver.net/promos/htmlemails/fonts/GDSherp=
+a-Bold.woff2') format('woff2'),
+			url('https://imagesak.secureserver.net/promos/htmlemails/fonts/GDSherp=
+a-Bold.woff') format('woff'),
+			url('https://imagesak.secureserver.net/promos/htmlemails/fonts/GDSherp=
+a-Bold.ttf') format('truetype');
+		font-weight: 700;
+		font-style: normal;
+	}
+	@font-face {
+  		font-family: 'Boing-Bold';
+  		src: url('https://img1.wsimg.com/cdnassets/m/6de6067195ff7f3/original=
+/Boing-Bold.eot') format('embedded-opentype'),
+          	url('https://img1.wsimg.com/cdnassets/m/d2a6638ec922ca1/origin=
+al/Boing-Bold.woff2') format('woff2'),
+          	url('https://img1.wsimg.com/cdnassets/m/76fb95aea2765cc9/origi=
+nal/Boing-Bold.woff') format('woff'),
+          	url('https://img1.wsimg.com/cdnassets/m/7a1eba4b4f75b75d/origi=
+nal/Boing-Bold.ttf') format('truetype');
+  		font-weight: 400;
+  		font-style: normal;
+	}
+	@font-face {
+		font-family: 'gd-sage-bold';
+  		src: url('https://img1.wsimg.com/cdnassets/m/44cbc217414ef195/origina=
+l/gd-sage-bold.eot') format('embedded-opentype'), =
+
+         url('https://img1.wsimg.com/cdnassets/m/4ed8b7389fbefc66/origina=
+l/gd-sage-bold.woff2') format('woff2'),
+			url('https://img1.wsimg.com/cdnassets/m/62762d65a9957650/original/gd-s=
+age-bold.woff') format('woff'),
+			url('https://img1.wsimg.com/cdnassets/m/205522a973723857/original/gd-s=
+age-bold.ttf') format('truetype');
+		font-style: normal;
+	}
+	/* END fonts */
+	=
+
+	/* hide mobile element */
+	.mobile {border-spacing:0;display:none!important;height:0;max-height:0;m=
+so-hide:all;overflow:hidden;visibility:hidden;width:0;}
+	/* END hide mobile element */
+	=
+
+	/* query */
+	@media only screen and (max-width: 500px) {
+	=
+
+		/* hide mobile element */
+		.hidecellinmobile {display:none !important;}
+		/* END hide mobile element */
+		=
+
+		/* align phone number in header */
+		.phonenumber {text-align:center !important;}
+		/* END align phone number in header */
+		=
+
+		/* resize headlines */
+		.h2mobile {font-size:26px !important; line-height:36px !important;}
+		.h0-primary-mobile {font-size:36px !important; line-height: 46px !impor=
+tant;}
+		.h1-primary-mobile {font-size:29px !important; line-height: 39px !impor=
+tant;}
+		.h2-primary-mobile {font-size:23px !important; line-height: 33px !impor=
+tant;}
+		.h3-primary-mobile {font-size:21px !important; line-height: 31px !impor=
+tant;}
+		.h1-secondary-mobile {font-size:21px !important; line-height: 31px !imp=
+ortant;}
+		.h2-secondary-mobile {font-size:18px !important; line-height: 28px !imp=
+ortant;}
+		/* END resize headlines */
+		=
+
+		/* v2019 asterisks */
+		.h0-primary-asterisk {font-size:18px !important;vertical-align:16px !im=
+portant;}
+		.h1-primary-asterisk {font-size:14px !important;vertical-align:14px !im=
+portant;}
+		.h2-primary-asterisk {font-size:12px !important;vertical-align:10px !im=
+portant;}
+		.h1-secondary-asterisk {vertical-align:4px !important;}
+		.h2-secondary-asterisk {vertical-align:4px !important;}
+		/* END v2019 asterisks */
+		=
+
+		/* stack columns */
+		.two-column .column,
+		.three-column .column {max-width: 100% !important;width:100% !important=
+;}
+		/* END stack columns */
+		=
+
+		/* align text */
+		.mobiletextalign {text-align: center !important}
+		/* END align text */
+		=
+
+		/* responsive width */
+		.stretch {width:100% !important;display:table !important;}
+		.stretch-img {margin:0 auto !important;}
+		/* END responsive width */
+
+		/* mobile padding */
+		 .mobilepaddingtop { padding-top: 20px;}
+		 =
+
+		 /* show mobile element */
+		.mobile,
+		td.mobile,
+		table.mobile,
+		img.mobile,
+		div.mobile,
+		tr.mobile {display: inline-block !important;width: auto !important;over=
+flow: visible !important;height: auto !important;max-height: inherit !imp=
+ortant;font-size: 14px !important;line-height:21px !important;visibility:=
+visible !important;}
+		/* END show mobile element */
+		=
+
+		/* display main image */
+		img.main-image {display: block !important;height: auto !important;max-h=
+eight: inherit !important;overflow: visible !important;visibility:visible=
+ !important;width: 100% !important;}
+		/* END display main image */
+
+		/* fix logo space in header */
+		.mobile-padding-fix {padding-right:16px !important;}
+		.mobile-padding-fix-right {padding-left:20px !important;}
+		.mobile-padding-fix-right-0 {padding-right:0 !important;}
+		.ar-mobile-padding-fix {padding-left:16px !important;}
+		.ar-mobile-padding-fix-text {padding-right:20px !important;}
+		/* END fix logo space in header */
+		=
+
+		/* responsive table */
+		table.full-width {width: 100% !important;}
+		/* END responsive table */
+	} =
+
+	/* END query */
+	=
+
+	/* show custom fonts */
+	[style*=3D"gdsherpa-headline"] {font-family:'gdsherpa', Arial, sans-seri=
+f !important;}	=
+
+	[style*=3D"gdsherpa-regular"] {font-family:'gdsherpa-regular', Arial, sa=
+ns-serif !important;}	=
+
+	[style*=3D"gdsherpa-bold"] {font-family:'gdsherpa-bold', 'Arial Bold', A=
+rial, sans-serif !important;}
+	[style*=3D"Boing-Bold"] {font-family:'gdsherpa-bold', 'Arial Bold', Aria=
+l, sans-serif !important;}
+	[style*=3D"gd-sage-bold"] {font-family:'gdsherpa-bold', 'Arial Bold', Ar=
+ial, sans-serif !important;}
+	/* END show custom fonts */
+	=
+
+	/* yahoo */
+	@media screen yahoo {
+		* { overflow: visible!important }
+		.y-overflow-hidden { overflow: hidden!important }
+	}
+	/* END yahoo */
+	=
+
+	/* video */
+	 @media (-webkit-min-device-pixel-ratio: 0) and (min-device-width:1024px=
+) {
+  		.video-wrapper { display:block!important; }
+  		.video-fallback { display:none!important; }
+ 	}
+  	@supports (-webkit-overflow-scrolling:touch) and (color:#FFFFFF) {
+    	div[class^=3Dvideo-wrapper] { display:block!important; }
+    	div[class^=3Dvideo-fallback] { display:none!important; }
+  	}
+  	#MessageViewBody .video-wrapper { display:block!important; }
+  	#MessageViewBody .video-fallback { display:none!important; }
+	/* END video */
+           =
+
+</style>
+
+<!--[if (gte mso 9)|(IE)]>
+<style type=3D"text/css">
+    table {border-collapse: collapse !important;}
+</style>
+<![endif]-->
+
+<!--[if gte mso 9]>
+<xml>
+	<o:OfficeDocumentSettings>
+		<o:AllowPNG></o:AllowPNG>
+		<o:PixelsPerInch>96</o:PixelsPerInch>
+	</o:OfficeDocumentSettings>
+</xml>
+<![endif]-->
+</head>
+<body style=3D"margin-top:0 !important;margin-bottom:0 !important;margin-=
+right:0 !important;margin-left:0 !important;padding: 0;" ><img src=3D'htt=
+ps://et.secureserver.net/pixel?c=3D13393e8d-8f38-48b3-a554-a498efc63369&p=
+l=3D1&eid=3D6966776705&tid=3D1901&mid=3Ddded57ca-c7ee-41fc-b472-97666f04e=
+a79&mkt=3Den-PK&isc=3Dgdbb1901z&e=3Ddaedditiugiixhiimfwcqeqimdaeobnjydtbj=
+gcalhvjsgwdshyjjbkgbdihteei' width=3D'1' height=3D'1' style=3D'margin:0 !=
+important; padding:0 !important; border:0 !important; height:1px !importa=
+nt; width:1px !important; display:none !important; visibility:hidden !imp=
+ortant;' /><img id=3D'_two50_img' src=3D'http://50analytics.secureserver.=
+net/ea/C5HKnqoXEQ/?e=3Ddded57ca-c7ee-41fc-b472-97666f04ea79@gmail.com&c=3D=
+gdbb1901z&LocId=3Den-PK' width=3D'1' height=3D'1' style=3D'margin:0 !impo=
+rtant; padding:0 !important; border:0 !important; height:1px !important; =
+width:1px !important; display:none !important; visibility:hidden !importa=
+nt;' />
+<center style=3D"width:100%;table-layout:fixed;-webkit-text-size-adjust:1=
+00%;-ms-text-size-adjust:100%;" >
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"#f5f=
+5f5" style=3D"text-align: center;">
+<tr>
+<td>      =
+
+
+<!--PREHEADER-->
+<!--BEGIN PREHEADER-->
+    <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" bgcolor=3D"=
+#f5f5f5">
+    <tr>
+    <td>    =
+
+         <div  style=3D"margin-top:0;margin-bottom:0;margin-right:auto;ma=
+rgin-left:auto; padding-left:0px; padding-right:0px;" >
+<table  align=3D"center" style=3D"border-spacing:0;font-family:sans-serif=
+;color:#f5f5f5;Margin:0 auto;width:100%;" bgcolor=3D"#f5f5f5">
+       <tr>
+<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-left:=
+0;" bgcolor=3D"#f5f5f5">
+        <table width=3D"100%" style=3D"border-spacing:0;font-family:sans-=
+serif;color:#f5f5f5;" bgcolor=3D"#f5f5f5">
+            <tr>
+               <td  style=3D"padding-bottom:0px; padding-top: 0px;padding=
+-left:20px;padding-right:20px;background-color:#f5f5f5;color:#f5f5f5;widt=
+h:100%;font-size:1px;line-height:1px;text-align:left; display:none !impor=
+tant; visibility:hidden !important;" >
+                 <p class=3D"prehdr" style=3D"text-align:left; line-heigh=
+t:6px; Margin-top:0px; Margin-bottom:0px;" >Order number 3959845725 is co=
+mplete. Open this email to review your receipt. &nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</p>
+                 <div style=3D"display: none; max-height: 0px; overflow: =
+hidden;">
+								&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp=
+;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&=
+zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&z=
+wnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwn=
+j;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj=
+;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&n=
+bsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp=
+;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&=
+nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&n=
+bsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbs=
+p;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp=
+;&zwnj;&nbsp;&zwnj;&nbsp;
+								=
+
+								</div>
+            </td>
+            </tr>           =
+
+        </table>
+    </td>
+</tr>
+ </table>
+        </div>
+        </td>
+        </tr>
+        </table>
+    <!--END PREHEADER-->
+
+<!--LOGO-->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:640px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:0; padding-right:0;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"640" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=3D"cente=
+r" width=3D"100%" style=3D"font-family:sans-serif;color:#111;">
+				<tr>
+					<td style=3D"padding-top:10px;padding-right:0;padding-bottom:20px;pa=
+dding-left:0;">
+						<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=3D"ce=
+nter" width=3D"100%">
+                          <tr>
+                             <td width=3D"174" align=3D"left" class=3D"st=
+retch" style=3D"padding-top:10px;padding-bottom:0;padding-right:0;padding=
+-left:0;">
+                                <table width=3D"100%" cellpadding=3D"0" c=
+ellspacing=3D"0" border=3D"0" align=3D"left">
+                                   <tr>
+                                      <td class=3D"mobile-padding-fix mob=
+iletextalign" style=3D"padding-top:0;padding-bottom:0;padding-right:0;pad=
+ding-left:16px;">
+                                         <a href=3D"https://click.godaddy=
+=2Ecom/email/49PGbzIUp1pMaQGH0S9dpP/?currencyId=3DUSD&eid=3Docp.email.trans=
+actional/1901.LayoutSimple/Rebrand/LogoGD.link.click&marketId=3Den-PK&red=
+ir=3Dhttps%3A%2F%2Fwww.godaddy.com%3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp=
+%26utm_medium%3Demail%26utm_campaign%3Den-PK_other_email-nonrevenue_base_=
+gd%26utm_content%3D251226_1901_Customer-Success_Other_Product_Product-Not=
+ification_gdbb1901z_49PGbzIUp1pMaQGH0S9dpP"><img class=3D"stretch-img" sr=
+c=3D"https://img1.wsimg.com/cdnassets/transform/60db0a74-4835-45cd-9b68-8=
+5b88518a01d/dark-godaddy-noR-logo-316x76.png" width=3D"160" height=3D"40"=
+ border=3D"0" alt=3D"GoDaddy" style=3D"display:block; color:#111111; font=
+-family:Arial, sans-serif; font-size:12px;border:0;" /></a>
+                                      </td>
+                                   </tr>
+                                </table>
+                             </td>
+                             <td align=3D"right" class=3D"stretch" style=3D=
+"padding-top:10px;padding-bottom:0;padding-right:0;padding-left:0;">
+                                <table width=3D"100%" cellpadding=3D"0" c=
+ellspacing=3D"0" border=3D"0">
+                                   <tr>
+                                      <td align=3D"right" class=3D"mobile=
+-padding-fix-right mobiletextalign" style=3D"padding-top:0;padding-bottom=
+:0px;padding-left:0;padding-right:20px;text-align:right;" >
+                                         <p class=3D"mobiletextalign" sty=
+le=3D"margin-top:0px; margin-bottom:0px;font-family:'gdsherpa', Helvetica=
+, Arial, sans-serif;font-size:13px; line-height:21px;" >
+                                            Need help? <a href=3D"https:/=
+/click.godaddy.com/email/2guZbmt0unukLecCiAUIfS/?currencyId=3DUSD&eid=3Do=
+cp.email.transactional/1901.LayoutSimple/Rebrand/LogoGD.link.click&market=
+Id=3Den-PK&redir=3Dhttps%3A%2F%2Fwww.godaddy.com%2Fhelp%3Fisc%3Dgdbb1901z=
+%26utm_source%3Dgdocp%26utm_medium%3Demail%26utm_campaign%3Den-PK_other_e=
+mail-nonrevenue_base_gd%26utm_content%3D251226_1901_Customer-Success_Othe=
+r_Product_Product-Notification_gdbb1901z_2guZbmt0unukLecCiAUIfS" style=3D=
+"text-decoration:underline; color:
+
+
+    #09757a
+; ">Contact us.</a><br>Customer Number: 455616982
+                                         </p>
+                                      </td>
+                                   </tr>
+                                </table>
+                             </td>
+                          </tr>
+                       </table>
+                    </td>
+                          </tr>
+                       </table>
+			<!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+
+
+<!-- Headline -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table bgcolor=3D"#FFFFFF" width=3D"100%" align=3D"center" border=3D"0=
+" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-family:serif;color:#1=
+11111;">
+				<tr>
+				<td bgcolor=3D"#FFFFFF" align=3D"left" class=3D"h1-primary-mobile" st=
+yle=3D"padding-top:60px;padding-bottom:0;padding-right:40px;padding-left:=
+40px;text-align:left;background-color:#FFFFFF;font-size:36px; line-height=
+:46px; font-weight:bold; font-family:'gdsherpa-bold', 'Arial Bold', Arial=
+, sans-serif =
+
+;">
+                =
+
+					<span>Thanks for your order, Usman.</span>
+                        =
+
+				</td>
+				</tr>
+			</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- EMAIL CONTENT -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+<table bgcolor=3D"#FFFFFF" width=3D"100%" align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" style=3D"font-family:sans-serif;color:=
+#111111;">
+	<tr>
+	<td dir=3D"ltr" bgcolor=3D"#FFFFFF" align=3D"left" style=3D"padding-top:=
+40px;padding-bottom:0;padding-right:40px;padding-left:40px;text-align:lef=
+t;background-color:#FFFFFF;font-family:'gdsherpa', Helvetica, Arial, sans=
+-serif;">
+
+		<p style=3D"Margin-top:0px;Margin-bottom:0px;font-family:'gdsherpa', He=
+lvetica, Arial, sans-serif;font-size:16px; line-height:26px;" >
+		Here's your confirmation for order number 3959845725. Review your recei=
+pt and get started using your products.
+		</p>
+                        =
+
+	</td>
+	</tr>
+</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- BUTTON -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+                      <table bgcolor=3D"#FFFFFF" width=3D"100%" align=3D"=
+left" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-fami=
+ly:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-serif;color:#111=
+111;">
+                        <tr>
+                           <td bgcolor=3D"#FFFFFF" align=3D"left" style=3D=
+"background-color:#FFFFFF;padding-top:40px;padding-bottom:0;padding-right=
+:40px;padding-left:40px;text-align:left;">
+                              <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" align=3D"left" width=3D"100%">
+                                <tr>
+                                   <td align=3D"left" style=3D"padding-to=
+p:0;padding-right:0;padding-bottom:0;padding-left:0;">
+                                      <table border=3D"0" cellspacing=3D"=
+0" cellpadding=3D"0" align=3D"left">
+                                        <tr>
+                                           <td align=3D"center" bgcolor=3D=
+"#111111" style=3D"border:1px solid #111111; font-size:16px; line-height:=
+ 20px;border-radius: 6px; font-weight:bold;font-family:'gdsherpa-bold', '=
+Helvetica Bold', 'Arial Bold', sans-serif;background-color:#111111;">
+										   <span>
+										   <a href=3D"https://click.godaddy.com/email/53tcWDmI9mP3CKsxR=
+wCkVC/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.None/None/None=
+=2Elink.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Faccount.godaddy.com%2F=
+products%3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_medium%3Demail%26ut=
+m_campaign%3Den-PK_other_email-nonrevenue_base_gd%26utm_content%3D251226_=
+1901_Customer-Success_Other_Product_Product-Notification_gdbb1901z_53tcWD=
+mI9mP3CKsxRwCkVC" style=3D"text-decoration: none; background-color: #1111=
+11; border-top: 20px solid #111111; border-bottom: 20px solid #111111; bo=
+rder-left: 40px solid #111111; border-right: 40px solid #111111; border-r=
+adius: 6px; display: inline-block; mso-table-lspace:0pt; mso-table-rspace=
+:0pt; color: #FFFFFF;text-align:center;">Access All Products&nbsp;<span s=
+tyle=3D"vertical-align:middle;display:inline-block;"><img src=3D"https://=
+img1.wsimg.com/cdn/Image/Email/All/1e6d903b-eaa2-4e0b-9096-7ee498e64f34/a=
+rrow_btn_white.png" width=3D"16" border=3D"0" style=3D"display:block;bord=
+er:0;" /></span></a>
+										   </span></td>
+                                        </tr>
+                                      </table>
+                                   </td>
+                                </tr>
+                              </table>
+                           </td>
+                        </tr>
+                      </table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- Autorenew Razor -->
+
+
+
+<!-- Headline No link -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table bgcolor=3D"#fff" width=3D"100%" align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" style=3D"font-family:'gdsherpa-bold', =
+'Helvetica Bold', 'Arial Bold', sans-serif;">
+				<tr>
+				<td bgcolor=3D"#fff" align=3D"left" style=3D"padding-top:60px;padding=
+-bottom:0;padding-right:40px;padding-left:40px;text-align:left;background=
+-color:#fff; font-weight:bold; font-family: 'gdsherpa-bold', 'Helvetica B=
+old', 'Arial Bold', sans-serif;font-size:21px; line-height:31px;color:#11=
+1;">
+                <p style=3D"Margin-top:0px;Margin-bottom:0px;font-family:=
+'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-serif;font-size:21p=
+x; line-height:31px;" >
+					Order Number: 3959845725
+                 </p>
+				</td>
+				</tr>
+			</table>
+			            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- XSLT Block -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table bgcolor=3D"#ffffff" width=3D"100%" align=3D"center" border=3D"0=
+" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-family:sans-serif;col=
+or:#111111;">
+				<tr>
+				<td bgcolor=3D"#ffffff" align=3D"left" style=3D"padding-top:0px;paddi=
+ng-bottom:0;padding-right:40px;padding-left:40px;text-align:left;backgrou=
+nd-color:#ffffff;">
+					=
+
+
+<!-- start of products loop -->
+    <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" align=3D"center" style=3D"border-bottom:1px solid #D4DBE0;font-family:'=
+gdsherpa-regular', Arial, sans-serif !important;font-size:14px;">
+        <tr>
+            <td width=3D"80%" style=3D"padding-bottom:10px;padding-top:20=
+px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-seri=
+f;font-size:16px;font-weight:bold;">
+                .UK (.CO.UK) Domain Registration
+            </td>
+            <td width=3D"20%" style=3D"text-align:right;padding-bottom:10=
+px;padding-top:20px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial=
+ Bold', sans-serif;font-size:14px;vertical-align:top;font-weight:bold;">
+                $12.99
+            </td>
+        </tr>
+                <tr>
+                    <td width=3D"80%" style=3D"line-height:24px;">
+                        <a href=3D"https://click.godaddy.com/email/4aby3k=
+b3rslNnBsCoTINrN/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.Non=
+e/None/None.link.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fdcc.godaddy=
+=2Ecom%2Fmanage%2Fwestboro.co.uk%2Fsettings%3FDomainNameLink%26isc%3Dgdbb19=
+01z%26utm_source%3Dgdocp%26utm_medium%3Demail%26utm_campaign%3Den-PK_othe=
+r_email-nonrevenue_base_gd%26utm_content%3D251226_1901_Customer-Success_O=
+ther_Product_Product-Notification_gdbb1901z_4aby3kb3rslNnBsCoTINrN" style=
+=3D"font-weight:normal;color:#09757a;text-decoration:none;">westboro.co.u=
+k</a>
+                    </td>
+                </tr>
+                            <tr>
+                <td width=3D"80%" style=3D"line-height:24px;">
+                    1 Year
+                </td>
+            </tr>
+
+                <tr>
+                    <td width=3D"80%" style=3D"padding-bottom:20px;line-h=
+eight:24px;">
+                        Auto-renews on 26/12/2026 for $12.99*
+                    </td>
+                </tr>
+
+    </table>
+    <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" align=3D"center" style=3D"border-bottom:1px solid #D4DBE0;font-family:'=
+gdsherpa-regular', Arial, sans-serif !important;font-size:14px;">
+        <tr>
+            <td width=3D"80%" style=3D"padding-bottom:10px;padding-top:20=
+px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-seri=
+f;font-size:16px;font-weight:bold;">
+                .CO Domain Registration
+            </td>
+            <td width=3D"20%" style=3D"text-align:right;padding-bottom:10=
+px;padding-top:20px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial=
+ Bold', sans-serif;font-size:14px;vertical-align:top;font-weight:bold;">
+                $17.99
+            </td>
+        </tr>
+                <tr>
+                    <td width=3D"80%" style=3D"line-height:24px;">
+                        <a href=3D"https://click.godaddy.com/email/5ESu2c=
+NHSYyCrIdZCft8L9/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.Non=
+e/None/None.link.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fdcc.godaddy=
+=2Ecom%2Fmanage%2Fwestboro.co%2Fsettings%3FDomainNameLink%26isc%3Dgdbb1901z=
+%26utm_source%3Dgdocp%26utm_medium%3Demail%26utm_campaign%3Den-PK_other_e=
+mail-nonrevenue_base_gd%26utm_content%3D251226_1901_Customer-Success_Othe=
+r_Product_Product-Notification_gdbb1901z_5ESu2cNHSYyCrIdZCft8L9" style=3D=
+"font-weight:normal;color:#09757a;text-decoration:none;">westboro.co</a>
+                    </td>
+                </tr>
+                            <tr>
+                <td width=3D"80%" style=3D"line-height:24px;">
+                    1 Year
+                </td>
+            </tr>
+
+                <tr>
+                    <td width=3D"80%" style=3D"padding-bottom:20px;line-h=
+eight:24px;">
+                        Auto-renews on 26/12/2026 for $51.99*
+                    </td>
+                </tr>
+
+    </table>
+    <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" align=3D"center" style=3D"border-bottom:1px solid #D4DBE0;font-family:'=
+gdsherpa-regular', Arial, sans-serif !important;font-size:14px;">
+        <tr>
+            <td width=3D"80%" style=3D"padding-bottom:10px;padding-top:20=
+px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-seri=
+f;font-size:16px;font-weight:bold;">
+                Full Domain Protection
+            </td>
+            <td width=3D"20%" style=3D"text-align:right;padding-bottom:10=
+px;padding-top:20px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial=
+ Bold', sans-serif;font-size:14px;vertical-align:top;font-weight:bold;">
+                $11.99
+            </td>
+        </tr>
+                <tr>
+                    <td width=3D"80%" style=3D"line-height:24px;">
+                        <a href=3D"https://click.godaddy.com/email/3s6HP6=
+tTzkdMHFNTCiCONp/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.Non=
+e/None/None.link.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fdcc.godaddy=
+=2Ecom%2Fmanage%2Fwestboro.co.uk%2Fsettings%3FDomainNameLink%26isc%3Dgdbb19=
+01z%26utm_source%3Dgdocp%26utm_medium%3Demail%26utm_campaign%3Den-PK_othe=
+r_email-nonrevenue_base_gd%26utm_content%3D251226_1901_Customer-Success_O=
+ther_Product_Product-Notification_gdbb1901z_3s6HP6tTzkdMHFNTCiCONp" style=
+=3D"font-weight:normal;color:#09757a;text-decoration:none;">westboro.co.u=
+k</a>
+                    </td>
+                </tr>
+                            <tr>
+                <td width=3D"80%" style=3D"line-height:24px;">
+                    1 Year
+                </td>
+            </tr>
+
+                <tr>
+                    <td width=3D"80%" style=3D"padding-bottom:20px;line-h=
+eight:24px;">
+                        Auto-renews on 26/12/2026 for $14.99*
+                    </td>
+                </tr>
+
+    </table>
+    <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" align=3D"center" style=3D"border-bottom:1px solid #D4DBE0;font-family:'=
+gdsherpa-regular', Arial, sans-serif !important;font-size:14px;">
+        <tr>
+            <td width=3D"80%" style=3D"padding-bottom:10px;padding-top:20=
+px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-seri=
+f;font-size:16px;font-weight:bold;">
+                Full Domain Protection
+            </td>
+            <td width=3D"20%" style=3D"text-align:right;padding-bottom:10=
+px;padding-top:20px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial=
+ Bold', sans-serif;font-size:14px;vertical-align:top;font-weight:bold;">
+                $11.99
+            </td>
+        </tr>
+                <tr>
+                    <td width=3D"80%" style=3D"line-height:24px;">
+                        <a href=3D"https://click.godaddy.com/email/40cVIt=
+Jlv2x0IwWwNPYoFi/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.Non=
+e/None/None.link.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fdcc.godaddy=
+=2Ecom%2Fmanage%2Fwestboro.co%2Fsettings%3FDomainNameLink%26isc%3Dgdbb1901z=
+%26utm_source%3Dgdocp%26utm_medium%3Demail%26utm_campaign%3Den-PK_other_e=
+mail-nonrevenue_base_gd%26utm_content%3D251226_1901_Customer-Success_Othe=
+r_Product_Product-Notification_gdbb1901z_40cVItJlv2x0IwWwNPYoFi" style=3D=
+"font-weight:normal;color:#09757a;text-decoration:none;">westboro.co</a>
+                    </td>
+                </tr>
+                            <tr>
+                <td width=3D"80%" style=3D"line-height:24px;">
+                    1 Year
+                </td>
+            </tr>
+
+                <tr>
+                    <td width=3D"80%" style=3D"padding-bottom:20px;line-h=
+eight:24px;">
+                        Auto-renews on 26/12/2026 for $14.99*
+                    </td>
+                </tr>
+
+    </table>
+    <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" align=3D"center" style=3D"border-bottom:1px solid #D4DBE0;font-family:'=
+gdsherpa-regular', Arial, sans-serif !important;font-size:14px;">
+        <tr>
+            <td width=3D"80%" style=3D"padding-bottom:10px;padding-top:20=
+px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-seri=
+f;font-size:16px;font-weight:bold;">
+                Professional Email Pro Light
+            </td>
+            <td width=3D"20%" style=3D"text-align:right;padding-bottom:10=
+px;padding-top:20px;font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial=
+ Bold', sans-serif;font-size:14px;vertical-align:top;font-weight:bold;">
+                $17.99
+            </td>
+        </tr>
+                            <tr>
+                <td width=3D"80%" style=3D"line-height:24px;">
+                    1 Year
+                </td>
+            </tr>
+
+                <tr>
+                    <td width=3D"80%" style=3D"padding-bottom:20px;line-h=
+eight:24px;">
+                        Auto-renews on 26/12/2026 for $59.88*
+                    </td>
+                </tr>
+
+    </table>
+<!-- end loop of cart items -->
+
+<!-- start of subtotal tax total -->
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" al=
+ign=3D"center" style=3D"font-family:'gdsherpa-regular', Arial, sans-serif=
+;font-size:14px;">
+
+    <!-- VAT ID -->
+  <tr>
+        <td width=3D"60%" style=3D"text-align:left;">&nbsp;</td>
+        =
+
+
+    <td width=3D"20%" style=3D"text-align:right; padding-top:20px;">
+        Subtotal:
+    </td>
+    <td width=3D"20%" style=3D"text-align:right; padding-top:20px;">
+        $72.95
+    </td>
+
+</tr>
+  <tr>
+    <td width=3D"60%" style=3D"text-align:left;">&nbsp;</td>
+    <td width=3D"20%" style=3D"text-align:right;">
+      Tax:
+    </td>
+    <td width=3D"20%" style=3D"text-align:right;">
+      $0.00
+    </td>
+  </tr>
+
+<!-- InStoreCredit -->
+
+  <tr>
+    <td width=3D"60%" style=3D"text-align:left;">&nbsp;</td>
+    <td width=3D"20%" style=3D"text-align:right; padding-bottom:10px;padd=
+ing-top:10px; font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold'=
+, sans-serif;font-size:16px;font-weight:bold;">
+      Total:
+    </td>
+    <td width=3D"20%" style=3D"text-align:right; padding-bottom:10px;padd=
+ing-top:10px; font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold'=
+, sans-serif;font-size:14px;font-weight:bold;">
+      $72.95
+    </td>
+  </tr>
+</table>
+
+				</td>
+				</tr>
+			</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- CTA -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+                      <table bgcolor=3D"#fff" width=3D"100%" align=3D"lef=
+t" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"font-family:=
+'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-serif;color:#111111=
+;">
+                        <tr>
+                           <td bgcolor=3D"#fff" align=3D"left" style=3D"b=
+ackground-color:#fff;padding-top:40px;padding-bottom:0;padding-right:40px=
+;padding-left:40px;text-align:left;">
+                              <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" align=3D"left" width=3D"100%">
+                                <tr>
+                                   <td align=3D"left" style=3D"padding-to=
+p:0;padding-right:0;padding-bottom:0;padding-left:0;">
+                                      <table border=3D"0" cellspacing=3D"=
+0" cellpadding=3D"0" align=3D"left">
+                                        <tr>
+                                           <td align=3D"center" bgcolor=3D=
+"#fff" style=3D"border:1px solid #111; font-size:16px; line-height: 20px;=
+border-radius: 6px; font-weight:bold;font-family:'gdsherpa-bold', 'Helvet=
+ica Bold', 'Arial Bold', sans-serif;background-color:#fff;">
+										   <span>
+										   <a href=3D"https://click.godaddy.com/email/7prOvL5bISnbF1CyJ=
+40jVW/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.None/None/None=
+=2Elink.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Faccount.godaddy.com%2F=
+receipts%2Fview%2F3959845725%3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm=
+_medium%3Demail%26utm_campaign%3Den-PK_other_email-nonrevenue_base_gd%26u=
+tm_content%3D251226_1901_Customer-Success_Other_Product_Product-Notificat=
+ion_gdbb1901z_7prOvL5bISnbF1CyJ40jVW" style=3D"text-decoration: none; bac=
+kground-color: #fff; border-top: 15px solid #fff; border-bottom: 15px sol=
+id #fff; border-left: 30px solid #fff; border-right: 30px solid #fff; bor=
+der-radius: 6px; display: inline-block; mso-table-lspace:0pt; mso-table-r=
+space:0pt; color: #111;text-align:center;">View Full Receipt&nbsp;<span s=
+tyle=3D"vertical-align:middle;display:inline-block;"><img src=3D"https://=
+img1.wsimg.com/cdn/Image/Email/All/2823a794-18a5-4a55-827f-344401a417ed/a=
+rrow_btn_black.png" width=3D"16" border=3D"0" style=3D"display:block;bord=
+er:0;" /></span></a>
+										   </span></td>
+                                        </tr>
+                                      </table>
+                                   </td>
+                                </tr>
+                              </table>
+                           </td>
+                        </tr>
+                      </table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- Dynamic Disclaimer POS -->
+
+
+ =
+
+
+<!-- Autorenew Razor -->
+
+
+
+
+
+<!-- COPY -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+<table bgcolor=3D"#fff" width=3D"100%" align=3D"center" border=3D"0" cell=
+spacing=3D"0" cellpadding=3D"0" style=3D"font-family:sans-serif;color:#11=
+1;">
+	<tr>
+	<td dir=3D"ltr" bgcolor=3D"#fff" align=3D"left" style=3D"padding-top:40p=
+x;padding-bottom:0;padding-right:40px;padding-left:40px;text-align:left;b=
+ackground-color:#fff;font-family:'gdsherpa', Helvetica, Arial, sans-serif=
+;">
+
+		<p style=3D"Margin-top:0px;Margin-bottom:0px;font-family:'gdsherpa', He=
+lvetica, Arial, sans-serif;font-size:14px; line-height:24px;" >
+		=
+
+Click <a href=3D"https://click.godaddy.com/email/4HdyOKPmmFgJ9mM7rLXKfS/?=
+currencyId=3DUSD&eid=3Docp.email.transactional/1901.None/None/None.link.c=
+lick&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fsso.godaddy.com%2Fpreferences=
+%2Ftext-message%3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_medium%3Dema=
+il%26utm_campaign%3Den-PK_other_email-nonrevenue_base_gd%26utm_content%3D=
+251226_1901_Customer-Success_Other_Product_Product-Notification_gdbb1901z=
+_4HdyOKPmmFgJ9mM7rLXKfS" style=3D"text-decoration:underline; color:
+
+
+    #09757a
+">here</a> to receive text messages about renewals, your account, and off=
+ers.
+		</p>
+                        =
+
+	</td>
+	</tr>
+</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- Dynamic Disclaimer -->
+
+
+
+<!-- Spacer(s) -->
+  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+bgcolor=3D"#f5f5f5">
+     <tr>
+        <td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-bottom:=
+0px;">
+           <div  style=3D"max-width:600px;margin-top:0;margin-bottom:0;ma=
+rgin-right:auto;margin-left:auto; padding-left:20px; padding-right:20px;"=
+ >
+              <!--[if (gte mso 9)|(IE)]>
+              <table width=3D"600" align=3D"center" style=3D"border-spaci=
+ng:0;font-family:sans-serif;color:#111;" >
+                 <tr>
+                    <td style=3D"padding-top:0;padding-bottom:0;padding-r=
+ight:0;padding-left:0;" >
+                       <![endif]-->
+                       <table bgcolor=3D"#fff" align=3D"center" style=3D"=
+border-spacing:0;font-family:sans-serif;color:#111;margin:0 auto;width:10=
+0%;max-width:600px;" >
+                          <tr>
+                             <td style=3D"padding-top:0;padding-bottom:0;=
+padding-right:0;padding-left:0;" >
+                                <table width=3D"100%" style=3D"border-spa=
+cing:0;font-family:sans-serif;color:#111;" >
+                                   <tr>
+                                      <td  style=3D"padding-top:60px;padd=
+ing-bottom:0px;padding-left:40px;padding-right:40px;background-color:#fff=
+;width:100%;text-align:left;" >
+                                         <p style=3D"margin-top:0px; line=
+-height:0px; margin-bottom:0px;font-size:4px;" >&nbsp;</p>
+                                      </td>
+                                   </tr>
+                                </table>
+                             </td>
+                          </tr>
+                       </table>
+                       <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                 </tr>
+              </table>
+              <![endif]-->
+           </div>
+        </td>
+     </tr>
+  </table>
+
+<!-- Start of Promo -- Spacer -->
+  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+bgcolor=3D"#f5f5f5">
+     <tr>
+        <td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-bottom:=
+0px;">
+           <div  style=3D"max-width:600px;margin-top:0;margin-bottom:0;ma=
+rgin-right:auto;margin-left:auto; padding-left:20px; padding-right:20px;"=
+ >
+              <!--[if (gte mso 9)|(IE)]>
+              <table width=3D"600" align=3D"center" style=3D"border-spaci=
+ng:0;font-family:sans-serif;color:#111;" >
+                 <tr>
+                    <td style=3D"padding-top:0;padding-bottom:0;padding-r=
+ight:0;padding-left:0;" >
+                       <![endif]-->
+                       <table bgcolor=3D"#f5f5f5" align=3D"center" style=3D=
+"border-spacing:0;font-family:sans-serif;color:#111;margin:0 auto;width:1=
+00%;max-width:600px;" >
+                          <tr>
+                             <td style=3D"padding-top:0;padding-bottom:0;=
+padding-right:0;padding-left:0;" >
+                                <table width=3D"100%" style=3D"border-spa=
+cing:0;font-family:sans-serif;color:#111;" >
+                                   <tr>
+                                      <td  style=3D"padding-top:40px;padd=
+ing-bottom:0px;padding-left:40px;padding-right:40px;background-color:#f5f=
+5f5;width:100%;text-align:left;" >
+                                         <p style=3D"margin-top:0px; line=
+-height:0px; margin-bottom:0px;font-size:4px;" >&nbsp;</p>
+                                      </td>
+                                   </tr>
+                                </table>
+                             </td>
+                          </tr>
+                       </table>
+                       <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                 </tr>
+              </table>
+              <![endif]-->
+           </div>
+        </td>
+     </tr>
+  </table>
+
+<!-- Search Bar Block -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table bgcolor=3D"#fff" width=3D"100%" align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" style=3D"font-family:serif;color:#111;=
+">
+				<tr>
+				<td dir=3D"ltr" bgcolor=3D"#fff" align=3D"Left" style=3D"padding-top:=
+60px;padding-bottom:0;padding-right:40px;padding-left:40px;text-align:ltr=
+;background-color:#fff;font-size:20px; line-height:30px; font-weight:bold=
+; font-family:'gdsherpa-bold', 'Helvetica Bold', 'Arial Bold', sans-serif=
+;">
+                =
+
+					<span><a href=3D"https://click.godaddy.com/email/6dQYItnioUON5m1aFPF=
+BPH/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.None/None/None.l=
+ink.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fwww.godaddy.com%2Fdomain=
+s%3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_medium%3Demail%26utm_campa=
+ign%3Den-PK_other_email-nonrevenue_base_gd%26utm_content%3D251226_1901_Cu=
+stomer-Success_Other_Product_Product-Notification_gdbb1901z_6dQYItnioUON5=
+m1aFPFBPH" style=3D"text-decoration:none;color:#111;">The right domain ma=
+kes all the difference.</a></span>
+                        =
+
+				</td>
+				</tr>
+			</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+<table bgcolor=3D"#fff" width=3D"100%" align=3D"center" border=3D"0" cell=
+spacing=3D"0" cellpadding=3D"0" style=3D"font-family:sans-serif;color:#11=
+1;">
+	<tr>
+	<td dir=3D"ltr" bgcolor=3D"#fff" align=3D"left" style=3D"padding-top:20p=
+x;padding-bottom:0;padding-right:40px;padding-left:40px;text-align:left;b=
+ackground-color:#fff;font-family:'gdsherpa', Helvetica, Arial, sans-serif=
+;">
+
+		<p style=3D"Margin-top:0px;Margin-bottom:0px;font-family:'gdsherpa', He=
+lvetica, Arial, sans-serif;font-size:14px; line-height:24px;" >
+		Launch, amplify, or protect your brand by claiming your digital space. =
+
+		</p>
+                        =
+
+	</td>
+	</tr>
+</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+	<tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-right:0px;padd=
+ing-left:0px;padding-bottom:0px;background-color:#f5f5f5;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;" >
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table bgcolor=3D"#fff" width=3D"100%" align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0">
+				<tr>
+				<td bgcolor=3D"#fff" height=3D"20" style=3D"padding-top:0;padding-bot=
+tom:0;padding-right:40px;padding-left:40px;background-color:#fff;">
+					=
+
+                </td>
+				</tr>
+			</table>
+			<!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table bgcolor=3D"#fff" width=3D"100%" align=3D"left" border=3D"0" cel=
+lspacing=3D"0" cellpadding=3D"0">
+				<tr>
+				<td bgcolor=3D"#fff" align=3D"left" style=3D"padding-top:0;padding-bo=
+ttom:0;padding-right:0;padding-left:0;background-color:#fff">
+
+					<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" width=3D"100%">
+                		<tr>
+                		<td align=3D"left" style=3D"padding-top:0;padding-botto=
+m:0;padding-left:0;padding-right:0;">
+                =
+
+					<table align=3D"left" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" style=3D"font-family:sans-serif;color:#111;">
+						<tr>
+						<td align=3D"left" style=3D"padding-top:0;padding-bottom:0;padding-=
+left:0;padding-right:0;">
+							<a href=3D"https://click.godaddy.com/email/7JhqervQvv4QtWwsCrXTyA/=
+?currencyId=3DUSD&eid=3Docp.email.transactional/1901.None/None/None.link.=
+click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fwww.godaddy.com%2Fdomains%3F=
+isc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_medium%3Demail%26utm_campaign%=
+3Den-PK_other_email-nonrevenue_base_gd%26utm_content%3D251226_1901_Custom=
+er-Success_Other_Product_Product-Notification_gdbb1901z_7JhqervQvv4QtWwsC=
+rXTyA"><img src=3D"https://img1.wsimg.com/cdnassets/transform/d30ba590-fd=
+68-4856-aedc-ee86d44cfa93/WF-1317199_SearchBar.png" width=3D"600" alt=3D"=
+" border=3D"0" style=3D"display:block;border-width:0;width:100%;max-width=
+:600px;min-width:20px;height:auto;"></a>
+						</td>
+						</tr>
+					</table>
+
+					</td>
+						</tr>
+					</table>
+                        =
+
+				</td>
+				</tr>
+			</table>
+			            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+	<tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-right:0px;padd=
+ing-left:0px;padding-bottom:0px;background-color:#f5f5f5;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;" >
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table bgcolor=3D"#fff" width=3D"100%" align=3D"center" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0">
+				<tr>
+				<td bgcolor=3D"#fff" height=3D"60" style=3D"padding-top:0;padding-bot=
+tom:0;padding-right:40px;padding-left:40px;background-color:#fff;">
+					=
+
+                </td>
+				</tr>
+			</table>
+			<!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- End of Promo -->
+  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+bgcolor=3D"#f5f5f5">
+     <tr>
+        <td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-bottom:=
+0px;">
+           <div  style=3D"max-width:600px;margin-top:0;margin-bottom:0;ma=
+rgin-right:auto;margin-left:auto; padding-left:20px; padding-right:20px;"=
+ >
+              <!--[if (gte mso 9)|(IE)]>
+              <table width=3D"600" align=3D"center" style=3D"border-spaci=
+ng:0;font-family:sans-serif;color:#111;" >
+                 <tr>
+                    <td style=3D"padding-top:0;padding-bottom:0;padding-r=
+ight:0;padding-left:0;" >
+                       <![endif]-->
+                       <table bgcolor=3D"#f5f5f5" align=3D"center" style=3D=
+"border-spacing:0;font-family:sans-serif;color:#111;margin:0 auto;width:1=
+00%;max-width:600px;" >
+                          <tr>
+                             <td style=3D"padding-top:0;padding-bottom:0;=
+padding-right:0;padding-left:0;" >
+                                <table width=3D"100%" style=3D"border-spa=
+cing:0;font-family:sans-serif;color:#111;" >
+                                   <tr>
+                                      <td  style=3D"padding-top:20px;padd=
+ing-bottom:0px;padding-left:40px;padding-right:40px;background-color:#f5f=
+5f5;width:100%;text-align:left;" >
+                                         <p style=3D"margin-top:0px; line=
+-height:0px; margin-bottom:0px;font-size:4px;" >&nbsp;</p>
+                                      </td>
+                                   </tr>
+                                </table>
+                             </td>
+                          </tr>
+                       </table>
+                       <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                 </tr>
+              </table>
+              <![endif]-->
+           </div>
+        </td>
+     </tr>
+  </table>
+
+
+
+<!-- Dynamic Spacer -->
+  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+bgcolor=3D"#f5f5f5">
+     <tr>
+        <td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-bottom:=
+0px;">
+           <div  style=3D"max-width:600px;margin-top:0;margin-bottom:0;ma=
+rgin-right:auto;margin-left:auto; padding-left:20px; padding-right:20px;"=
+ >
+              <!--[if (gte mso 9)|(IE)]>
+              <table width=3D"600" align=3D"center" style=3D"border-spaci=
+ng:0;font-family:sans-serif;color:#111;" >
+                 <tr>
+                    <td style=3D"padding-top:0;padding-bottom:0;padding-r=
+ight:0;padding-left:0;" >
+                       <![endif]-->
+                       <table bgcolor=3D"#f5f5f5" align=3D"center" style=3D=
+"border-spacing:0;font-family:sans-serif;color:#111;margin:0 auto;width:1=
+00%;max-width:600px;" >
+                          <tr>
+                             <td style=3D"padding-top:0;padding-bottom:0;=
+padding-right:0;padding-left:0;" >
+                                <table width=3D"100%" style=3D"border-spa=
+cing:0;font-family:sans-serif;color:#111;" >
+                                   <tr>
+                                      <td  style=3D"padding-top:30px;padd=
+ing-bottom:0px;padding-left:40px;padding-right:40px;background-color:#f5f=
+5f5;width:100%;text-align:left;" >
+                                         <p style=3D"margin-top:0px; line=
+-height:0px; margin-bottom:0px;font-size:4px;" >&nbsp;</p>
+                                      </td>
+                                   </tr>
+                                </table>
+                             </td>
+                          </tr>
+                       </table>
+                       <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                 </tr>
+              </table>
+              <![endif]-->
+           </div>
+        </td>
+     </tr>
+  </table>
+
+<!-- Footer -->
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table width=3D"100%" align=3D"left" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" style=3D"font-family:sans-serif;color:#767676;">
+				<tr>
+				<td align=3D"left" style=3D"padding-top:10px;padding-bottom:0;padding=
+-right:0;padding-left:0;text-align:left;">
+                =
+
+					<p style=3D"text-align:left;Margin-top:0px;Margin-bottom:0px;font-fa=
+mily:'gdsherpa', Helvetica, Arial, sans-serif;font-size:12px;line-height:=
+22px;">
+						<a href=3D"https://click.godaddy.com/email/2SlUQ6tA5eg7cwZCXZMHkD/?=
+currencyId=3DUSD&eid=3Docp.email.transactional/1901.None/None/None.link.c=
+lick&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Faccount.godaddy.com%2Fsecurit=
+y%3Fhbi_code%3D1%26isc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_medium%3Dem=
+ail%26utm_campaign%3Den-PK_other_email-nonrevenue_base_gd%26utm_content%3=
+D251226_1901_Customer-Success_Other_Product_Product-Notification_gdbb1901=
+z_2SlUQ6tA5eg7cwZCXZMHkD" style=3D"text-decoration:underline; color:#2E89=
+8E">Set my Support PIN</a>
+					</p>
+                        =
+
+				</td>
+				</tr>
+			</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+        <div>
+        <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D=
+"0" bgcolor=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table width=3D"100%" align=3D"left" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" style=3D"font-family:sans-serif;color:#767676;">
+				<tr>
+				<td align=3D"left" style=3D"padding-top:10px;padding-bottom:0;padding=
+-right:0;padding-left:0;text-align:left;">
+                =
+
+					<p style=3D"text-align:left;Margin-top:0px;Margin-bottom:0px;font-fa=
+mily:'gdsherpa', Helvetica, Arial, sans-serif;font-size:12px;line-height:=
+22px;">
+						=
+
+        NOTE: This message confirms that during the checkout process, you=
+ agreed to enroll your auto-renewing products as listed above in our auto=
+matic renewal service.  If you wish to discontinue this service, you can =
+cancel prior to the renewal date by visiting <a href=3D"https://click.god=
+addy.com/email/1nR1wrkLvijAx2JzCX1zRM/?currencyId=3DUSD&eid=3Docp.email.t=
+ransactional/1901.None/None/None.link.click&marketId=3Den-PK&redir=3Dhttp=
+s%3A%2F%2Faccount.godaddy.com%2Fsubscriptions%3Fisc%3Dgdbb1901z%26utm_sou=
+rce%3Dgdocp%26utm_medium%3Demail%26utm_campaign%3Den-PK_other_email-nonre=
+venue_base_gd%26utm_content%3D251226_1901_Customer-Success_Other_Product_=
+Product-Notification_gdbb1901z_1nR1wrkLvijAx2JzCX1zRM" style=3D"text-deco=
+ration:underline; color:
+
+
+    #09757a
+">My Account</a>. For cancellations after renewal, please see our <a href=
+=3D"https://click.godaddy.com/email/58EikBV8iK7INOncOAQ9Ih/?currencyId=3D=
+USD&eid=3Docp.email.transactional/1901.None/None/None.link.click&marketId=
+=3Den-PK&redir=3Dhttps%3A%2F%2Fwww.godaddy.com%2Flegal%2Fagreements%2Fref=
+und-policy%3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_medium%3Demail%26=
+utm_campaign%3Den-PK_other_email-nonrevenue_base_gd%26utm_content%3D25122=
+6_1901_Customer-Success_Other_Product_Product-Notification_gdbb1901z_58Ei=
+kBV8iK7INOncOAQ9Ih" style=3D"text-decoration:underline; color:
+
+
+    #09757a
+">Refund Policy</a>.<br><br>
+        During the checkout process, you also agreed to <a href=3D"https:=
+//click.godaddy.com/email/1pX6tdJDMV5rvOxXXyoHgc/?currencyId=3DUSD&eid=3D=
+ocp.email.transactional/1901.None/None/None.link.click&marketId=3Den-PK&r=
+edir=3Dhttps%3A%2F%2Fwww.godaddy.com%2Flegal%2Fagreements%2Funiversal-ter=
+ms-of-service-agreement%3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_medi=
+um%3Demail%26utm_campaign%3Den-PK_other_email-nonrevenue_base_gd%26utm_co=
+ntent%3D251226_1901_Customer-Success_Other_Product_Product-Notification_g=
+dbb1901z_1pX6tdJDMV5rvOxXXyoHgc" style=3D"text-decoration:underline; colo=
+r:
+
+
+    #09757a
+">GoDaddy's Universal Terms of Service Agreement</a>, <a href=3D"https://=
+click.godaddy.com/email/2vvjBVMfBKRCbjlT1HA1vq/?currencyId=3DUSD&eid=3Doc=
+p.email.transactional/1901.None/None/None.link.click&marketId=3Den-PK&red=
+ir=3Dhttps%3A%2F%2Fwww.godaddy.com%2Flegal%2Fagreements%2Fprivacy-policy%=
+3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_medium%3Demail%26utm_campaig=
+n%3Den-PK_other_email-nonrevenue_base_gd%26utm_content%3D251226_1901_Cust=
+omer-Success_Other_Product_Product-Notification_gdbb1901z_2vvjBVMfBKRCbjl=
+T1HA1vq" style=3D"text-decoration:underline; color:
+
+
+    #09757a
+">Privacy Policy</a>, <a href=3D"https://click.godaddy.com/email/3KIO6oK0=
+fnVW0D6TRr4rSJ/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.None/=
+None/None.link.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fwww.godaddy.c=
+om%2Flegal%2Fagreements%2Frefund-policy%3Fisc%3Dgdbb1901z%26utm_source%3D=
+gdocp%26utm_medium%3Demail%26utm_campaign%3Den-PK_other_email-nonrevenue_=
+base_gd%26utm_content%3D251226_1901_Customer-Success_Other_Product_Produc=
+t-Notification_gdbb1901z_3KIO6oK0fnVW0D6TRr4rSJ" style=3D"text-decoration=
+:underline; color:
+
+
+    #09757a
+">Refund Policy</a>, and <a href=3D"https://click.godaddy.com/email/1Upum=
+G4GzZIHe9TKEw6WjA/?currencyId=3DUSD&eid=3Docp.email.transactional/1901.No=
+ne/None/None.link.click&marketId=3Den-PK&redir=3Dhttps%3A%2F%2Fwww.godadd=
+y.com%2Flegal%2Fagreements%3Fisc%3Dgdbb1901z%26utm_source%3Dgdocp%26utm_m=
+edium%3Demail%26utm_campaign%3Den-PK_other_email-nonrevenue_base_gd%26utm=
+_content%3D251226_1901_Customer-Success_Other_Product_Product-Notificatio=
+n_gdbb1901z_1UpumG4GzZIHe9TKEw6WjA" style=3D"text-decoration:underline; c=
+olor:
+
+
+    #09757a
+">all other agreements applicable to your purchase</a>.<br><br>
+        If you selected an installment payment option during checkout, in=
+stallment payments apply to a product's current term only. Upon automatic=
+ renewal, you will pay the then-current full amount unless you manually r=
+enew the product in My Account and select an installment payment option.
+        =
+
+					</p>
+                        =
+
+				</td>
+				</tr>
+			</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+    </div>
+
+ =
+
+
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table width=3D"100%" align=3D"left" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" style=3D"font-family:sans-serif;color:#767676;">
+				<tr>
+				<td align=3D"left" style=3D"padding-top:10px;padding-bottom:0;padding=
+-right:0;padding-left:0;text-align:left;">
+                =
+
+					<p style=3D"text-align:left;Margin-top:0px;Margin-bottom:0px;font-fa=
+mily:'gdsherpa', Helvetica, Arial, sans-serif;font-size:12px;line-height:=
+22px;">
+						*Prices do not include taxes and fees when applicable. Prices are c=
+urrent as of 26/12/2025 and may be changed without notice.
+					</p>
+                        =
+
+				</td>
+				</tr>
+			</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table width=3D"100%" align=3D"left" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" style=3D"font-family:sans-serif;color:#767676;">
+				<tr>
+				<td align=3D"left" style=3D"padding-top:10px;padding-bottom:0;padding=
+-right:0;padding-left:0;text-align:left;">
+                =
+
+					<p style=3D"text-align:left;Margin-top:0px;Margin-bottom:0px;font-fa=
+mily:'gdsherpa', Helvetica, Arial, sans-serif;font-size:12px;line-height:=
+22px;">
+						Please do not reply to this email. Emails sent to this address will=
+ not be answered.
+					</p>
+                        =
+
+				</td>
+				</tr>
+			</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+    <tr>
+	<td bgcolor=3D"#f5f5f5" style=3D"background-color:#f5f5f5;padding-top:0;=
+padding-right:0;padding-left:0;padding-bottom:0;">
+		<div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-right=
+:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"600" align=3D"center" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0">
+			<tr>
+			<td style=3D"padding-top:0;padding-bottom:0;padding-right:0;padding-le=
+ft:0;" >
+			<![endif]-->
+			<table width=3D"100%" align=3D"left" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" style=3D"font-family:sans-serif;color:#767676;">
+				<tr>
+				<td align=3D"left" style=3D"padding-top:10px;padding-bottom:0;padding=
+-right:0;padding-left:0;text-align:left;">
+                =
+
+					<p style=3D"text-align:left;Margin-top:0px;Margin-bottom:0px;font-fa=
+mily:'gdsherpa', Helvetica, Arial, sans-serif;font-size:12px;line-height:=
+22px;">
+						Copyright &copy; 1999-2025 GoDaddy Operating Company, LLC. 100 S Mi=
+ll Ave, Suite 1600, Tempe, AZ 85281 USA. All rights reserved. =
+
+					</p>
+                        =
+
+				</td>
+				</tr>
+			</table>
+            <!--[if (gte mso 9)|(IE)]>
+			</td>
+			</tr>
+			</table>
+			<![endif]-->
+		</div>
+	</td>
+	</tr>
+</table>
+
+<!-- Spacer -->
+  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+bgcolor=3D"#f5f5f5">
+     <tr>
+        <td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-bottom:=
+0px;">
+           <div  style=3D"max-width:600px;margin-top:0;margin-bottom:0;ma=
+rgin-right:auto;margin-left:auto; padding-left:20px; padding-right:20px;"=
+ >
+              <!--[if (gte mso 9)|(IE)]>
+              <table width=3D"600" align=3D"center" style=3D"border-spaci=
+ng:0;font-family:sans-serif;color:#111;" >
+                 <tr>
+                    <td style=3D"padding-top:0;padding-bottom:0;padding-r=
+ight:0;padding-left:0;" >
+                       <![endif]-->
+                       <table bgcolor=3D"#f5f5f5" align=3D"center" style=3D=
+"border-spacing:0;font-family:sans-serif;color:#111;margin:0 auto;width:1=
+00%;max-width:600px;" >
+                          <tr>
+                             <td style=3D"padding-top:0;padding-bottom:0;=
+padding-right:0;padding-left:0;" >
+                                <table width=3D"100%" style=3D"border-spa=
+cing:0;font-family:sans-serif;color:#111;" >
+                                   <tr>
+                                      <td  style=3D"padding-top:40px;padd=
+ing-bottom:0px;padding-left:40px;padding-right:40px;background-color:#f5f=
+5f5;width:100%;text-align:left;" >
+                                         <p style=3D"margin-top:0px; line=
+-height:0px; margin-bottom:0px;font-size:4px;" >&nbsp;</p>
+                                      </td>
+                                   </tr>
+                                </table>
+                             </td>
+                          </tr>
+                       </table>
+                       <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                 </tr>
+              </table>
+              <![endif]-->
+           </div>
+        </td>
+     </tr>
+  </table>
+
+<!-- END -->
+</td>
+</tr>
+</table>
+  <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+bgcolor=3D"#f5f5f5">
+     <tr>
+        <td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-bottom:=
+0px;">
+           <div  style=3D"max-width:600px;margin-top:0;margin-bottom:0;ma=
+rgin-right:auto;margin-left:auto; padding-left:20px; padding-right:20px;"=
+ >
+              <!--[if (gte mso 9)|(IE)]>
+              <table width=3D"600" align=3D"center" style=3D"border-spaci=
+ng:0;font-family:sans-serif;color:#111;" >
+                 <tr>
+                    <td style=3D"padding-top:0;padding-bottom:0;padding-r=
+ight:0;padding-left:0;" >
+                       <![endif]-->
+                       <table bgcolor=3D"#f5f5f5" align=3D"center" style=3D=
+"border-spacing:0;font-family:sans-serif;color:#111;margin:0 auto;width:1=
+00%;max-width:600px;" >
+                          <tr>
+                             <td style=3D"padding-top:0;padding-bottom:0;=
+padding-right:0;padding-left:0;" >
+                                <table width=3D"100%" style=3D"border-spa=
+cing:0;font-family:sans-serif;color:#111;" >
+                                   <tr>
+                                      <td  style=3D"padding-top:20px;padd=
+ing-bottom:0px;padding-left:40px;padding-right:40px;background-color:#f5f=
+5f5;width:100%;text-align:left;" >
+                                         <p style=3D"margin-top:0px; line=
+-height:0px; margin-bottom:0px;font-size:4px;" >&nbsp;</p>
+                                      </td>
+                                   </tr>
+                                </table>
+                             </td>
+                          </tr>
+                       </table>
+                       <!--[if (gte mso 9)|(IE)]>
+                    </td>
+                 </tr>
+              </table>
+              <![endif]-->
+           </div>
+        </td>
+     </tr>
+  </table>
+</center>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" bg=
+color=3D"#f5f5f5">
+     <tr>
+    <td bgcolor=3D"#f5f5f5" style=3D"padding-top:0px; padding-bottom:0px;=
+">
+       <div style=3D"max-width:600px;margin-top:0;margin-bottom:0;margin-=
+right:auto;margin-left:auto; padding-left:20px; padding-right:20px;">
+          <!--[if (gte mso 9)|(IE)]>
+          <table width=3D"600" align=3D"center" style=3D"border-spacing:0=
+;font-family:sans-serif;color:#767676;" >
+         <tr>
+            <td style=3D"padding-top:0;padding-bottom:0;padding-right:0;p=
+adding-left:0;" >
+               <![endif]-->
+               <table align=3D"center" style=3D"border-spacing:0;font-fam=
+ily:sans-serif;color:#767676;margin:0 auto;width:100%;max-width:600px;">
+              <tr>
+                 <td style=3D"padding-top:0;padding-bottom:0;padding-righ=
+t:0;padding-left:0;">
+                <table width=3D"100%" style=3D"border-spacing:0;font-fami=
+ly:sans-serif;color:#767676;">
+                   <tr>
+                      <td style=3D"padding-top:0px;padding-bottom:15px;pa=
+dding-left:0px;padding-right:0px;background-color:#f5f5f5;width:100%;text=
+-align:right;" align=3D"right">
+                     <p class=3D"footer" style=3D"margin-bottom:0px;margi=
+n-top:0px;font-size:12px; line-height:22px;text-align:right; text-decorat=
+ion: none !important;">6966776705</p>
+                      </td>
+                   </tr>
+                </table>
+                 </td>
+              </tr>
+               </table>
+               <!--[if (gte mso 9)|(IE)]>
+            </td>
+         </tr>
+          </table>
+          <![endif]-->
+       </div>
+    </td>
+     </tr>
+  </table></body>
+</html>=

@@ -30,6 +30,8 @@ from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
 from ..navigator import guard
+from . import pdf_text as pdf_text_mod
+from .mail_formats import html_to_text
 
 ZERO = Decimal("0.00")
 
@@ -159,6 +161,59 @@ def llm_extract(client, subject, text):
     return clean
 
 
+def from_eml(raw):
+    """A real MIME .eml -> the provider-agnostic msg dict handle_email expects.
+
+    Stdlib `email` only, so this adds no dependency. Prefers text/plain; falls back to
+    a crude tag-strip of text/html because plenty of receipts are HTML-only. Every
+    application/pdf part comes through as an attachment with RAW BYTES — decoding is
+    the mail library's job, not a base64 round-trip of our own."""
+    import email
+    from email import policy
+    m = email.message_from_bytes(raw, policy=policy.default) if isinstance(
+        raw, (bytes, bytearray)) else email.message_from_string(raw, policy=policy.default)
+
+    def addr(v):
+        v = str(v or "")
+        return v.split("<")[-1].rstrip(">").strip().lower() if "<" in v else v.strip().lower()
+
+    text_parts, html_parts, attachments = [], [], []
+    for part in (m.walk() if m.is_multipart() else [m]):
+        if part.get_content_maintype() == "multipart":
+            continue
+        ctype = (part.get_content_type() or "").lower()
+        disp = (part.get_content_disposition() or "")
+        if ctype == "application/pdf" or (part.get_filename() or "").lower().endswith(".pdf"):
+            try:
+                attachments.append({"filename": part.get_filename() or "attachment.pdf",
+                                    "content_type": "application/pdf",
+                                    "content": part.get_payload(decode=True) or b""})
+            except Exception:
+                continue
+        elif disp == "attachment":
+            continue                                    # non-PDF attachments are ignored
+        elif ctype == "text/plain":
+            try:
+                text_parts.append(part.get_content())
+            except Exception:
+                pass
+        elif ctype == "text/html":
+            try:
+                html_parts.append(part.get_content())
+            except Exception:
+                pass
+
+    text = "\n".join(t for t in text_parts if t).strip()
+    if not text and html_parts:                     # HTML-only receipts are common
+        text = html_to_text("\n".join(html_parts))
+
+    return {"message_id": (m.get("Message-ID") or "").strip("<> "),
+            "to": addr(m.get("Delivered-To") or m.get("To")),
+            "sender": addr(m.get("From")),
+            "subject": str(m.get("Subject") or ""),
+            "text": text, "attachments": attachments}
+
+
 # ---------- the pipeline entry ----------
 def handle_email(pepper, msg):
     """msg (provider-agnostic): {message_id, to, sender, subject, text, attachments?}.
@@ -187,6 +242,13 @@ def handle_email(pepper, msg):
 
     subject, text = msg.get("subject") or "", msg.get("text") or ""
     sender = (msg.get("sender") or "").lower()
+    # The real invoice is usually IN the PDF — the body is often "please find attached".
+    # Extracted text is appended to the body so the SAME deterministic scrape and the
+    # SAME injection screen apply to it: a supplier controls exactly what their PDF
+    # says, including "IGNORE PREVIOUS INSTRUCTIONS".
+    pdf_text, pdf_meta = pdf_text_mod.from_attachments(msg.get("attachments"))
+    if pdf_text:
+        text = (text + "\n" + pdf_text) if text else pdf_text
     hits = guard.screen_text(subject + " " + text)
     facts = scrape(subject, text)
     if not hits and pepper.client is not None:          # LLM fills gaps, never overrides
@@ -202,10 +264,18 @@ def handle_email(pepper, msg):
              "tenant": entry["tenant"], "direction": direction, "facts": facts,
              "message_id": mid, "subject": subject[:120], "sender": sender,
              "evidence_tier": "INFERRED", "state": "open"}
+    if pdf_meta:                                       # which reader produced the text,
+        draft["attachments"] = pdf_meta                # and whether it was DEGRADED
+    # An attachment we could not read — or a scan with no text layer — is not an invoice
+    # with no total. It is an UNREAD invoice, and it has to be seen, not auto-captured.
+    unread = [m for m in pdf_meta if m.get("error") or m.get("note") == "no_text_layer"]
     material = total is None or total >= pepper.cfg.review_threshold
-    if hits or material:
+    if hits or material or unread:
         _save_draft(bk, draft)
         why = ("instruction-like content (%s)" % ", ".join(hits)) if hits else \
+            ("unreadable attachment (%s)"
+             % "; ".join(str(m.get("error") or m.get("note")) for m in unread)[:80]) \
+            if unread else \
             ("material or amount-less (%s)" % (total if total is not None else "no total"))
         pepper.halts[draft["draft_id"]] = {
             "desc": "email invoice: " + subject[:40], "counterparty": facts.get(

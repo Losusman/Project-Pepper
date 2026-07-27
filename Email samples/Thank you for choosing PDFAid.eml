@@ -1,0 +1,410 @@
+Delivered-To: losusmanali@gmail.com
+Received: by 2002:a05:6020:6c97:b0:768:94d4:17f7 with SMTP id eg23csp778772wdb;
+        Sun, 3 May 2026 03:33:04 -0700 (PDT)
+X-Received: by 2002:ac8:5705:0:b0:50d:8009:2b3d with SMTP id d75a77b69052e-5104be03ffemr93858981cf.13.1777804384571;
+        Sun, 03 May 2026 03:33:04 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777804384; cv=none;
+        d=google.com; s=arc-20240605;
+        b=LrzSG6CmY+y1r9ezCYKl8T8gaMTxtcb7S6TFFYnS8I6Kj5AkKM7MbleWmCrs5iOYN0
+         GPP4rmz1P7FIsOj9wG9MgyGSPuvwSF0PhSiY/rQ9Gys2JAt1tw/NHSACyojh6cE8RsfU
+         wTFNNl31DcnJgLuIS36UasWuQbnIGtHujz3HjIKPFjrUZTlWqdHdh7CXzahXUZpYSqFq
+         YDvUdEtqeTAPoolgWTW3K7C3MClIxUQA+JSqn44FM11gur9BCEGW6C+YSxkOQr7NwyMM
+         0D7ZyQ1HRFJFmFMiQt2i08vPEfUUQutDR22wu9nvGnWgO8xNwmH1cmb8PSRQCvn16F5U
+         YLJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=message-id:to:from:subject:mime-version:date:dkim-signature
+         :dkim-signature;
+        bh=sTdL+iXLQ96tcM6tQRGHQUI7O/eUqLxTicxfbOykA/g=;
+        fh=13AyHGQFMhw9e7Wp3yAmtMkJZ0SA4gYVd6AORH4RmtY=;
+        b=BO8iwSEkWAN5ltVKiHqI85Ng7/eRCJNyT+Nyvwz4x8tNE8+9FTFp5NAS4zMcpl733n
+         K2MWuuieUir8YVxLJ8FmlmG24jcBR6tQVHc+ctxjCd5sa705bZGVDoRbGGybd7nl1xxV
+         ksm9IxZuwjLExmrwVXhbXf7zySu29S1FSRlwlCl0LY0SHnLHkq144hMblI9U1YMc/ePF
+         9e9xaCG5jXG1A1lkpi5yXK8aD9f+0XnEBl9rl/r8RxT3FB3HEKYdwmvcA/gRvOddeSgR
+         LomAouVNuofrskxd8U32Ug8xm+r+wDOeZ/3+zJmOzb4roJC7PW58E9aAtHTCP5aPzyMA
+         UIyw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@cio102136.pdfaid.com header.s=krs header.b=Uif+UZlU;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=s6I3tRl6;
+       spf=pass (google.com: domain of postmaster@cio102136.pdfaid.com designates 198.244.52.221 as permitted sender) smtp.mailfrom=postmaster@cio102136.pdfaid.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=pdfaid.com
+Return-Path: <postmaster@cio102136.pdfaid.com>
+Received: from a221.a355d2fe.use4.send.mailgun.net (a221.a355d2fe.use4.send.mailgun.net. [198.244.52.221])
+        by mx.google.com with UTF8SMTPS id d75a77b69052e-51040b41c5dsi89076431cf.241.2026.05.03.03.33.04
+        for <losusmanali@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 03 May 2026 03:33:04 -0700 (PDT)
+Received-SPF: pass (google.com: domain of postmaster@cio102136.pdfaid.com designates 198.244.52.221 as permitted sender) client-ip=198.244.52.221;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@cio102136.pdfaid.com header.s=krs header.b=Uif+UZlU;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=s6I3tRl6;
+       spf=pass (google.com: domain of postmaster@cio102136.pdfaid.com designates 198.244.52.221 as permitted sender) smtp.mailfrom=postmaster@cio102136.pdfaid.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=pdfaid.com
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=cio102136.pdfaid.com; q=dns/txt; s=krs; t=1777804384; x=1777811584;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: X-Feedback-Id: Sender;
+ bh=sTdL+iXLQ96tcM6tQRGHQUI7O/eUqLxTicxfbOykA/g=;
+ b=Uif+UZlUR6AUc63kHbMbv+OWPboW+wuRTwikkznCU3/zio6viPkyIIbowRJCXxsf8+hLwZ+8Ke5NkKufNW2QTgjCnIIBYoyhEcrhMCt328wqqSVufZIrdgjJahdA/9LdZQlHPdjPWgyL53Z3g0IXNNqfVdFJuHP4E0O1nyQ2deM=
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mailgun.org; q=dns/txt; s=mg; t=1777804384; x=1777811584;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: X-Feedback-Id: Sender;
+ bh=sTdL+iXLQ96tcM6tQRGHQUI7O/eUqLxTicxfbOykA/g=;
+ b=s6I3tRl6OHaX760mV2Z5KVCqyBecwVrFyB7pJP53l+MkoMHeAJHgfdv//pTnWD2Zau2kY/J25XomMvRSEdAxJIhd6kPnaAPfiIh8ZAm9D2d0zMvp8S3phrZCyhQuYgs8E9N94Veehhu4CjUlGazj1Dd6Wqij9opgHz6WAlkHTqE=
+X-Mailgun-Sid: WyIxYTA1MyIsImxvc3VzbWFuYWxpQGdtYWlsLmNvbSIsIjJkOGZkYzMiXQ==
+X-Feedback-Id: postmaster@cio102136.pdfaid.com::65e994d5fcfdbfbd46eef64f:mailgun
+Received: by a6af0f407ecb972387fc1da5a9ead88aad289af59f1654eb6e2b04f287c14151 with HTTP
+ id 69f724609a83f67143fb7198; Sun, 03 May 2026 10:33:04 GMT
+X-Mailgun-Sending-Ip: 198.244.52.221
+Date: Sun, 03 May 2026 10:33:04 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="20988c49dcb0cb2bd84077f6bb98f51d87bd85929f03de3f5b96b562e058"
+Subject: Thank you for choosing PDFAid
+From: PDFAid <noreply@pdfaid.com>
+To: losusmanali@gmail.com
+X-Mailgun-Dkim: true
+X-Mailgun-Native-Send: true
+X-Mailgun-Track-Clicks: false
+X-Mailgun-Track-Opens: false
+X-Report-Abuse-To: badactor@customer.io
+X-Mailer: Customer.io (dgTaywkBAID0_Av_8_wLAZ3tZhZ1wm0KETUPBOT1fg==;
+ +https://whatis.customeriomail.com)
+X-Mailgun-Variables: {"email_id": "dgTaywkBAID0_Av_8_wLAZ3tZhZ1wm0KETUPBOT1fg=="}
+Message-Id: <20260503103304.9d7fe0f248722184@cio102136.pdfaid.com>
+
+--20988c49dcb0cb2bd84077f6bb98f51d87bd85929f03de3f5b96b562e058
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+
+Sign in ( https://pdfaid.com/?lang=3DEN&utm_campaign=3DRecurring+payment+su=
+ccessful&utm_content=3DRecurring+charge+%7C+Visa+All+Other&utm_medium=3Dema=
+il_action&utm_source=3Dcustomer.io )
+
+Hello!
+
+On May 03, 2026, you made a payment in the amount of USD 39.00 on PDFAid.
+
+We are glad to inform you that your payment is confirmed.
+
+This charge will appear on your credit card statement as pdfaid.com
+
+Our service costs USD 39.00. Subscription is auto-renewable until you cance=
+l it. Learn how to cancel in the Subscription policy ( https://pdfaid.com/s=
+ubscription-terms?lang=3DEN&utm_campaign=3DRecurring+payment+successful&utm=
+_content=3DRecurring+charge+%7C+Visa+All+Other&utm_medium=3Demail_action&ut=
+m_source=3Dcustomer.io ).
+
+Next billing amount: USD 39.00
+
+Billing cycle: 28 days
+
+You can continue working with your documents.
+
+=C2=A9 2026. TSFF Holdings Limited, Office 51, Agias Zonis, 23, Kotsios Cou=
+rt A, Limassol, 3027, Cyprus
+
+You=E2=80=99ve received this email because you=E2=80=99ve signed up at PDFA=
+id. This is a transactional email, you cannot unsubscribe from it.
+--20988c49dcb0cb2bd84077f6bb98f51d87bd85929f03de3f5b96b562e058
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="utf-8"
+
+<html><head>
+   =20
+  </head>
+     <body style=3D"padding: 0; margin: 0; -ms-text-size-adjust: 100%; -web=
+kit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; background=
+-color: #F8F8F8;">
+      <center style=3D"margin: 0; padding: 0; width: 100%; table-layout: fi=
+xed; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; background=
+-color: #F8F8F8;">
+         <table style=3D"border-collapse: collapse; border-spacing: 0; bord=
+er: 0; background-color: #F8F8F8;" width=3D"100%" cellspacing=3D"0" cellpad=
+ding=3D"0" align=3D"center">
+            <tbody><tr>
+               <td style=3D"padding: 0; margin: 0;" align=3D"center" valign=
+=3D"top">
+
+                  <table style=3D"border-collapse: collapse; border-spacing=
+: 0; border: 0; max-width: 600px;" width=3D"100%" cellspacing=3D"0" cellpad=
+ding=3D"0" align=3D"center">
+                     <tbody><tr>
+                        <td style=3D"padding: 30px 8px 0 8px; margin: 0;" a=
+lign=3D"center" valign=3D"top">
+                           <table style=3D"border-collapse: collapse; borde=
+r-spacing: 0; border: 0; background-color: #FFFFFF; border-radius: 12px;" w=
+idth=3D"100%" cellspacing=3D"0" cellpadding=3D"0" align=3D"center">
+                              <tbody><tr>
+                                 <td style=3D"padding: 0 0 5px 0; margin: 0=
+;" align=3D"center" valign=3D"top">
+                                    <a style=3D"display: block; text-decora=
+tion: none;" href=3D"https://e.customeriomail.com/e/c/eyJlbWFpbF9pZCI6ImRnV=
+GF5d2tCQUlEMF9Bdl84X3dMQVozdFpoWjF3bTBLRVRVUEJPVDFmZz09IiwiaHJlZiI6Imh0dHBz=
+Oi8vcGRmYWlkLmNvbS8_bGFuZz1FTlx1MDAyNnV0bV9jYW1wYWlnbj1SZWN1cnJpbmcrcGF5bWV=
+udCtzdWNjZXNzZnVsXHUwMDI2dXRtX2NvbnRlbnQ9UmVjdXJyaW5nK2NoYXJnZSslN0MrVmlzYS=
+tBbGwrT3RoZXJcdTAwMjZ1dG1fbWVkaXVtPWVtYWlsX2FjdGlvblx1MDAyNnV0bV9zb3VyY2U9Y=
+3VzdG9tZXIuaW8iLCJpbnRlcm5hbCI6ImRhY2IwOWM1MDY4ZjI4ODBmNGZjMGIiLCJsaW5rX2lk=
+IjoxfQ/60f0e60ef05f9b5392b7440fa2084067fbb94bdd34a5aa6085ef789985339fe2" ta=
+rget=3D"_blank" rel=3D"noopener">
+                                       <img src=3D"https://userimg-assets.c=
+ustomeriomail.com/images/client-env-157146/1711037908170_Header%20(2)_01HSG=
+WX1DFW1ABPQSTX4GP3M1P.png" width=3D"100%" height=3D"177" alt=3D"Sign in" ti=
+tle=3D"Sign in" style=3D"display: block; max-width: 600px; height: auto; bo=
+rder-radius: 12px 12px 0 0;" border=3D"0"/>
+                                       </a>
+
+    <table width=3D"100%" align=3D"center" cellpadding=3D"0" cellspacing=3D=
+"0" style=3D"border-collapse: collapse; border-spacing: 0; border: 0;">
+   <tbody><tr>
+      <td style=3D"padding: 0px 32px 0px 32px; margin: 0;" align=3D"center"=
+ valign=3D"top">
+         <!--[if mso]>       =20
+         <table width=3D"530" align=3D"center" cellpadding=3D"0" cellspacin=
+g=3D"0" style=3D"max-width: 530px; table-layout: fixed; border-collapse: co=
+llapse;">
+            <tr>
+               <td style=3D"padding: 0; margin: 0;" align=3D"center" valign=
+=3D"top">
+                  <![endif]-->
+                  <table width=3D"100%" align=3D"center" cellpadding=3D"0" =
+cellspacing=3D"0" style=3D"border-collapse: collapse; border-spacing: 0; bo=
+rder: 0; max-width: 536px; background-color: #FFFFFF;">
+                     <tbody><tr>
+                        <td style=3D"padding: 35px 0px 32px 0px; margin: 0;=
+" align=3D"center" valign=3D"top">
+                           <!--[if mso]>       =20
+                           <table width=3D"536" align=3D"center" cellpaddin=
+g=3D"0" cellspacing=3D"0" style=3D"max-width: 536px; table-layout: fixed; b=
+order-collapse: collapse;">
+                              <tr>
+                                 <td style=3D"padding: 0; margin: 0;" align=
+=3D"center" valign=3D"top">
+                                    <![endif]-->
+                                    <table width=3D"100%" align=3D"center" =
+cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse; bor=
+der-spacing: 0; border: 0; max-width: 536px;">
+                                       <tbody><tr>
+                                          <td style=3D"padding: 0 0 10px 0;=
+ margin: 0;" valign=3D"middle">
+                                             <span style=3D"font-family: 'P=
+oppins', Arial, Helvetica, Tahoma, Geneva, sans-serif; font-size: 24px; lin=
+e-height: 26px; font-style: normal; font-weight: 700; color: #3D3D3D;">
+                                              Hello!
+                                             </span>
+                                          </td>
+                                       </tr>
+                                       <tr>
+                                          <td style=3D"padding: 0 0 10px 0;=
+ margin: 0;" valign=3D"middle">
+                                             <span style=3D"font-family: 'P=
+oppins', Arial, Helvetica, Tahoma, Geneva, sans-serif; font-size: 16px; lin=
+e-height: 24px; font-style: normal; font-weight: 400; color: #3D3D3D;">
+                                              On <span style=3D"font-weight=
+: 400;">May 03, 2026</span>, you made a payment in the amount of <span styl=
+e=3D"font-weight: 400;">USD 39.00</span> on PDFAid.
+                                             </span>
+                                          </td>
+                                       </tr>
+                                       <tr>
+                                          <td style=3D"padding: 0 0 10px 0;=
+ margin: 0;" valign=3D"middle">
+                                             <span style=3D"font-family: 'P=
+oppins', Arial, Helvetica, Tahoma, Geneva, sans-serif; font-size: 16px; lin=
+e-height: 24px; font-style: normal; font-weight: 400; color: #3D3D3D;">
+                                             We are glad to inform you that=
+ your payment is confirmed.
+                                             </span>
+                                          </td>
+                                       </tr>
+                                       <tr>
+                                          <td style=3D"padding: 0 0 10px 0;=
+ margin: 0;" valign=3D"middle">
+                                             <span style=3D"font-family: 'P=
+oppins', Arial, Helvetica, Tahoma, Geneva, sans-serif; font-size: 16px; lin=
+e-height: 24px; font-style: normal; font-weight: 400; color: #3D3D3D;">
+                                             This charge will appear on you=
+r credit card statement as <span style=3D"font-weight: 400; color: #3D4654;=
+">pdfaid.com</span>
+                                             </span>
+                                          </td>
+                                       </tr>
+                                       <tr>
+                                          <td style=3D"padding: 0 0 10px 0;=
+ margin: 0;" valign=3D"middle">
+                                             <span style=3D"font-family: 'P=
+oppins', Arial, Helvetica, Tahoma, Geneva, sans-serif; font-size: 16px; lin=
+e-height: 24px; font-style: normal; font-weight: 400; color: #3D3D3D;">
+                                             Our service costs <span style=
+=3D"font-weight: 400;">USD 39.00.</span> Subscription is auto-renewable unt=
+il you cancel it. Learn how to cancel in the <a href=3D"https://e.customeri=
+omail.com/e/c/eyJlbWFpbF9pZCI6ImRnVGF5d2tCQUlEMF9Bdl84X3dMQVozdFpoWjF3bTBLR=
+VRVUEJPVDFmZz09IiwiaHJlZiI6Imh0dHBzOi8vcGRmYWlkLmNvbS9zdWJzY3JpcHRpb24tdGVy=
+bXM_bGFuZz1FTlx1MDAyNnV0bV9jYW1wYWlnbj1SZWN1cnJpbmcrcGF5bWVudCtzdWNjZXNzZnV=
+sXHUwMDI2dXRtX2NvbnRlbnQ9UmVjdXJyaW5nK2NoYXJnZSslN0MrVmlzYStBbGwrT3RoZXJcdT=
+AwMjZ1dG1fbWVkaXVtPWVtYWlsX2FjdGlvblx1MDAyNnV0bV9zb3VyY2U9Y3VzdG9tZXIuaW8iL=
+CJpbnRlcm5hbCI6ImRhY2IwOWM1MDY4ZjI4ODBmNGZjMGIiLCJsaW5rX2lkIjozfQ/2956ba141=
+5290b1a85dea434f4a1764b279446db36f61b7a400ee4370e328373"> Subscription poli=
+cy</a>.
+                                             </span>
+                                          </td>
+                                       </tr>
+                                         <tr>
+                                          <td style=3D"padding: 0 0 10px 0;=
+ margin: 0;" valign=3D"middle">
+                                             <span style=3D"font-family: 'P=
+oppins', Arial, Helvetica, Tahoma, Geneva, sans-serif; font-size: 16px; lin=
+e-height: 24px; font-style: normal; font-weight: 400; color: #3D3D3D;">
+                                             Next billing amount: USD 39.00
+                                             </span>
+                                          </td>
+                                       </tr>
+                                        <tr>
+                                          <td style=3D"padding: 0 0 10px 0;=
+ margin: 0;" valign=3D"middle">
+                                             <span style=3D"font-family: 'P=
+oppins', Arial, Helvetica, Tahoma, Geneva, sans-serif; font-size: 16px; lin=
+e-height: 24px; font-style: normal; font-weight: 400; color: #3D3D3D;">
+                                             Billing cycle: 28 days
+                                             </span>
+                                          </td>
+                                       </tr>
+                                         <tr>
+                                          <td style=3D"padding: 0 0 0 0; ma=
+rgin: 0;" valign=3D"middle">
+                                             <span style=3D"font-family: 'P=
+oppins', Arial, Helvetica, Tahoma, Geneva, sans-serif; font-size: 16px; lin=
+e-height: 24px; font-style: normal; font-weight: 400; color: #3D3D3D;">
+                                             You can continue working with =
+your documents.
+                                             </span>
+                                          </td>
+                                       </tr>
+                                     =20
+                                     =20
+                                             </tbody></table>
+                                          </td>
+                                       </tr>
+                                    </tbody></table>
+                                    <!--[if mso]>
+                                 </td>
+                              </tr>
+                           </table>
+                           <![endif]-->
+                        </td>
+                     </tr>
+                  </tbody></table>
+                  <!--[if mso]>
+               </td>
+            </tr>
+         </table>
+         <![endif]-->
+      </td>
+   </tr>
+</tbody></table>
+   =20
+           </td></tr></tbody></table>
+                     </td></tr>
+                     <tr>
+                        <td style=3D"padding: 0px 32px 32px 32px; margin: 0=
+;" align=3D"center" valign=3D"top">
+                           <table style=3D"border-collapse: collapse; borde=
+r-spacing: 0; border: 0;" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0=
+" align=3D"center">
+                              <tbody><tr>
+                                 <td style=3D"padding: 0 0 32px 0; margin: =
+0;" align=3D"center" valign=3D"top">
+
+                                    <!--[if mso]>       =20
+                                             <table width=3D"130" align=3D"=
+center" cellpadding=3D"0" cellspacing=3D"0" style=3D"width: 130px; table-la=
+yout:fixed; border-collapse: collapse; padding: 0; margin: 0 auto; text-ali=
+gn:center;">
+                                                <tr>
+                                                   <td align=3D"left" style=
+=3D"margin: 0; padding: 0;">
+                                                      <![endif]-->
+                                    <table style=3D"border-collapse: collap=
+se; border-spacing: 0; border: 0; max-width: 10px;" cellspacing=3D"0" cellp=
+adding=3D"0" align=3D"center">
+                                    =20
+                                    </table>
+
+                                    <!--[if mso]>
+                                                   </td>
+                                                </tr>
+                                             </table>
+                                             <![endif]-->
+                                 </td>
+                              </tr>
+                              <tr>
+                                 <td style=3D"padding: 0; margin: 0;" align=
+=3D"center" valign=3D"top">
+
+                                    <!--[if mso]>       =20
+                                             <table width=3D"455" align=3D"=
+left" cellpadding=3D"0" cellspacing=3D"0" style=3D"width: 455px; table-layo=
+ut:fixed; border-collapse: collapse; padding: 0; margin: 0 auto; text-align=
+:left;">
+                                                <tr>
+                                                   <td align=3D"left" style=
+=3D"margin: 0; padding: 0;">
+                                                      <![endif]-->
+                                    <table style=3D"border-collapse: collap=
+se; border-spacing: 0; border: 0; max-width: 455px;" width=3D"100%" cellspa=
+cing=3D"0" cellpadding=3D"0" align=3D"center">
+                                       <tbody><tr>
+                                          <td style=3D"padding: 0 0 8px 0; =
+margin: 0;" align=3D"center" valign=3D"top"><span style=3D"font-family: Ari=
+al, Helvetica, Tahoma, Geneva, sans-serif; font-size: 16px; line-height: 24=
+px; font-style: normal; font-weight: 400; color: #A1AECE;"> =C2=A9 2026. TS=
+FF Holdings Limited, Office 51, Agias Zonis, 23, Kotsios Court A, Limassol,=
+ 3027, Cyprus</span></td>
+                                       </tr>
+                                       <tr>
+                                          <td style=3D"padding: 0; margin: =
+0;" align=3D"center" valign=3D"top"><span style=3D"font-family: Arial, Helv=
+etica, Tahoma, Geneva, sans-serif; font-size: 12px; line-height: 14px; font=
+-style: normal; font-weight: 400; color: #A1AECE;">
+                                             You=E2=80=99ve received this e=
+mail because you=E2=80=99ve signed up at PDFAid. This is a transactional em=
+ail, you cannot unsubscribe from it.
+                                             </span>
+                                          </td>
+                                       </tr>
+                                    </tbody></table>
+
+                                    <!--[if mso]>
+                                                   </td>
+                                                </tr>
+                                             </table>
+                                             <![endif]-->
+                                 </td>
+                              </tr>
+                           </tbody></table>
+
+                  <!--[if mso]>
+                        </td>
+                     </tr>
+                  </table>
+                  <![endif]-->
+
+   </td></tr></tbody></table></center>
+
+
+   =20
+   =20
+ =20
+<img src=3D"https://e.customeriomail.com/e/o/eyJlbWFpbF9pZCI6ImRnVGF5d2tCQU=
+lEMF9Bdl84X3dMQVozdFpoWjF3bTBLRVRVUEJPVDFmZz09In0=3D" style=3D"height: 1px =
+!important; max-height: 1px !important; max-width: 1px !important; width: 1=
+px !important; display: none !important;" alt=3D""/></body></html><!--
+      You can use the Customer.io unsubscribe link in all of your emails.
+      We are able to track the unsubscribe to the specific email they
+      unsubscribed from. You also have the option to include an unsubscribe
+      link in your email header. You always have the option of whether to s=
+end
+      to unsubscribed users or not, but use that ability with caution. To l=
+earn more,
+      or if you want to handle unsubscribes yourself, please refer to the d=
+ocs:
+      https://learn.customer.io/documentation/unsubscribes.html
+    -->
+--20988c49dcb0cb2bd84077f6bb98f51d87bd85929f03de3f5b96b562e058--
