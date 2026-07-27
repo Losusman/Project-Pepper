@@ -333,7 +333,7 @@ class Pepper:
                 'reference code), return {"canonical_name": null}.',
                 'Bank string: "%s"%s\nReturn JSON exactly like: '
                 '{"canonical_name": "Starbucks", "business_type": "coffee shop chain", '
-                '"sells": ["coffee", "food"], "is_platform": false} \u2014 the BRAND, without '
+                '"sells": ["coffee", "food"], "is_platform": false} — the BRAND, without '
                 "store numbers or city suffixes."
                 % (self._clean(raw), (" (" + hints + ")") if hints else ""), 160)
             clean = guard.sanitize_profile(out)        # whitelist the LLM's output
