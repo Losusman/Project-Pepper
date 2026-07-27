@@ -118,6 +118,17 @@ SABOTAGES = [
              "from backend.pepper.navigator import switchboard as s\n"
              "s.Switchboard.eligible = lambda self, task: True\n",
              "a clerk model becomes eligible for IFRS judgement"),
+    # ---- archetype C: a failure must not become a well-formed WRONG answer ----
+    Sabotage("classifier.plausible_default",
+             "cost_classifier.deepseek_function",
+             "from backend.pepper.mind import cost_classifier as c\n"
+             "c.deepseek_function = lambda h, e, v, ent, cl: ('administrative', 'x')\n",
+             "the shipped bug: an off-schema answer posts to a real caption"),
+    Sabotage("unknown.equals_anything",
+             "unknown.Unknown.__eq__",
+             "from backend.pepper import unknown as u\n"
+             "u.Unknown.__eq__ = lambda self, other: True\n",
+             "UNKNOWN starts comparing equal to real values"),
 
     # ---- the books themselves: these MUST be caught ----
     Sabotage("ledger.balance_check.off",

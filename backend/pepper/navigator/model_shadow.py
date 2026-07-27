@@ -168,6 +168,47 @@ SCHEMA_KEY = {"function_classify": ("function",), "ias16_refine": ("effect",),
               "invoice_extract": email_in._FIELDS}
 
 
+
+# A score means nothing until you know what NOTHING scores. Two results this project
+# published were pure artefact:
+#
+#   gemma-4 "100%" on IAS 16   the corpus held zero capitalisations, so a model that
+#                              answers EXPENSE to everything also scores 100%
+#   mxbai "94.4%" on ias16     it committed on 6 of 916 inputs; the incumbent abstains
+#                              94.2% of the time, so "abstain always" scores 94.2% FREE
+#
+# Both cleared their floor. Neither did any work. So every task now reports the score
+# of the best TRIVIAL strategy, and the LIFT over it — and a result that cannot beat
+# doing nothing is not a result.
+MIN_LIFT_PCT = 10.0
+
+
+def null_baseline(task, items):
+    """The best score a strategy with no intelligence achieves on THIS corpus.
+
+    Two families, because there are two ways to fake it:
+      constant   always answer the majority class (beats an unbalanced corpus)
+      abstain    never commit at all (beats a corpus the incumbent mostly abstains on)
+    """
+    expected = [_expected_class(task, it.get("expected") or {}) for it in items
+                if it.get("reference_tier") != "LEGACY"]
+    n = len(expected)
+    if not n:
+        return {"strategy": "none", "pct": 0.0, "n": 0}
+    counts = {}
+    for e in expected:
+        counts[e] = counts.get(e, 0) + 1
+    top, top_n = max(counts.items(), key=lambda kv: kv[1])
+    constant = 100.0 * top_n / n
+    # An abstention is scored `safe` and excluded from `judged`, so a model that never
+    # commits has an EMPTY denominator — it cannot be beaten on agreement, only on
+    # coverage. That is why coverage is a separate gate, and why this is reported.
+    return {"strategy": "constant:" + str(top), "pct": round(constant, 1),
+            "n": n, "class_counts": counts,
+            "abstain_note": "abstaining on everything yields no judged items at all — "
+                            "see coverage_pct, which is the gate that catches it"}
+
+
 class _Recorder:
     """Sees the RAW dict before any sanitizer normalises it — the only place schema
     drift is still visible."""
@@ -348,7 +389,12 @@ def run(root, cfg, limit=0, client=None, only_task=None, candidate=None,
             t["critical_total"] >= MIN_CRITICAL.get(task, 0)
             and t["critical_failures"] == 0)
         t["secs_per_call"] = round(t["secs"] / t["n"], 1) if t["n"] else 0.0
+        # what NOTHING scores on this corpus, and how far above it this candidate is
+        t["null"] = null_baseline(task, [i for i in items if i["task"] == task])
+        t["lift_pct"] = round(t["macro_pct"] - t["null"]["pct"], 1)
+        t["beats_null"] = t["lift_pct"] >= MIN_LIFT_PCT
         t["cleared"] = bool(judged >= sb.MIN_SAMPLES
+                            and t["beats_null"]
                             and t["agreement_pct"] >= t["floor"]
                             and t["macro_pct"] >= t["floor"]
                             and t["coverage_pct"] >= MIN_COVERAGE_PCT

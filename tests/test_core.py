@@ -2327,6 +2327,52 @@ def t_semantic_rung_actually_matches():
         "a score below threshold must abstain regardless of margin"
 
 
+def t_unknown_cannot_pass_as_an_answer():
+    """The saboteur's last survivor: `Unknown.__eq__` could be made to return True for
+    everything and all 60 tests stayed green.
+
+    Nothing caught it because production checks with is_unknown() — isinstance, which
+    the sabotage does not touch. That is luck, not design. The whole point of the
+    sentinel is that an absence CANNOT be mistaken for an answer, and the most common
+    way code asks that question is membership:
+
+        fn in FUNCTIONS          uses __eq__ internally
+        fn == "administrative"   the exact default that caused the bug
+
+    A permissive __eq__ makes both of those say yes, and the cost posts to a caption
+    nobody chose — the original archetype-C failure, reintroduced through the guard
+    meant to prevent it."""
+    from backend.pepper.unknown import UNKNOWN, unknown, is_unknown
+    from backend.pepper.mind.cost_classifier import FUNCTIONS
+
+    u = unknown("refiner unavailable")
+
+    # THE load-bearing property: an absence is not a member of the answer set
+    assert u not in FUNCTIONS, \
+        "UNKNOWN passing an `in FUNCTIONS` check is how a non-answer posts to the books"
+    assert UNKNOWN not in FUNCTIONS
+
+    # ...and never equals a real answer, however it is compared
+    assert u != "administrative" and not (u == "administrative")
+    assert u != "" and u != 0 and u != []
+    assert u != None  # noqa: E711 — None means "not asked"; UNKNOWN means "unanswerable"
+
+    # it equals only its own kind, so `seen == UNKNOWN` stays meaningful
+    assert u == UNKNOWN and UNKNOWN == unknown("other reason")
+    assert is_unknown(u) and not is_unknown("administrative")
+
+    # falsy, so every `if not x:` callsite keeps working unchanged
+    assert not u and bool(u) is False
+
+    # and it must never silently become a number in a posting
+    for bad in (lambda: u + 1, lambda: float(u), lambda: int(u)):
+        try:
+            bad()
+            assert False, "UNKNOWN leaked into arithmetic — an absence became a value"
+        except TypeError:
+            pass
+
+
 def t_license_belongs_to_the_model_that_earned_it():
     """A license is earned by a MODEL, not by a lane. Two ways that could go wrong,
     both now closed: scoring one task must not revoke another task's license, and a
@@ -2460,8 +2506,14 @@ def t_model_shadow_report():
     r2 = model_shadow.run(root2, _Board(), client=Q([{"costFunctionType": "administrative"}] * 3))
     d = r2["tasks"]["function_classify"]
     assert d["schema_pct"] == 0.0 and not d["cleared"]
-    assert d["agreement_pct"] == 100.0, \
-        "the sanitizer's default agreed with history — which is exactly the trap"
+    # This assertion used to read `== 100.0, "the sanitizer's default agreed with
+    # history — which is exactly the trap"`. That WAS the bug, encoded as a test: a
+    # missing `function` key defaulted to "administrative", which happened to match the
+    # corpus, so a model that said NOTHING scored a perfect 100%. The default is now
+    # UNKNOWN, so an off-schema answer scores as an abstention — no answer, rather than
+    # an accidentally-correct one.
+    assert d["agreement_pct"] in (0.0, None), \
+        "schema drift must score as NO ANSWER, never as a lucky hit"
     assert d["secs_per_call"] >= 0, "latency is evidence in the report, not a stopwatch"
 
     saved = json.load(open(os.path.join(root, "books", "model_shadow_report.json"),
@@ -2544,6 +2596,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_invoice_scrape_precision, t_reversal_unwinds_the_subledger_too,
          t_shadow_mirrors_both_rungs, t_hard_cases_are_pinned_for_every_embedder,
          t_semantic_rung_actually_matches,
+         t_unknown_cannot_pass_as_an_answer,
          t_shadow_refuses_identity_leaks, t_degenerate_model_scores_cannot_clear,
          t_acceptance_corpus_is_balanced_and_replayable,
          t_mesh_quarantine_tombstones]

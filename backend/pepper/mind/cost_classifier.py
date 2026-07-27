@@ -33,6 +33,8 @@ import os
 import re
 from datetime import datetime, timezone
 
+from ..unknown import is_unknown, unknown
+
 FUNCTIONS = ("cost_of_sales", "r_and_d", "selling", "distribution", "administrative")
 
 # Month-stable product essence — used as the CACHE KEY, not the decision.
@@ -210,12 +212,25 @@ def deepseek_function(headline, ess, vendor_profile, entity, client):
             'warehousing, fulfilment); administrative (running the company — finance, legal, HR, audit, '
             'executive, corporate IT).\n'
             'Return JSON: {"function": one of cost_of_sales|r_and_d|selling|distribution|administrative, "reason": short}')
+    if client is None:
+        # NO MODEL CONFIGURED is not the same as a model that failed. Pepper runs
+        # offline by design, and the deterministic ladder above has already had its
+        # say; falling back here is a DECLARED choice, recorded as such. UNKNOWN is
+        # reserved for "we asked and could not get an answer".
+        return "administrative", "no model configured (declared fallback)"
     try:
         r = client.chat_json(system, user, max_tokens=90)
-        fn = str(r.get("function", "administrative")).lower().replace(" ", "_").replace("&", "and")
-        return (fn if fn in FUNCTIONS else "administrative"), r.get("reason", "")
-    except Exception:
-        return "administrative", "refiner unavailable"
+        raw = r.get("function")
+        fn = str(raw or "").lower().replace(" ", "_").replace("&", "and")
+        if fn in FUNCTIONS:
+            return fn, r.get("reason", "")
+        # A MISSING or unrecognised key is not "administrative". The old default made a
+        # schema failure indistinguishable from a real classification — the model that
+        # answered {"costFunctionType": ...} was scored as having said "administrative",
+        # and the cost posted to a caption nobody chose.
+        return unknown("model returned %r, not an IAS 1 function" % (raw,)),             r.get("reason", "")
+    except Exception as e:
+        return unknown("refiner unavailable: " + type(e).__name__), "refiner unavailable"
 
 
 def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=None,
@@ -262,6 +277,11 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
         cache.put(key, rel_id, ess, canon, df, "library")
         return df, "library"
     fn, reason = deepseek_function(headline, ess, vendor_profile, entity, client)
+    if is_unknown(fn):
+        # Never LEARN an absence. A cached UNKNOWN would be served forever with no LLM,
+        # which is precisely how 1,144 network-failure ASKs fossilised in the IAS 16
+        # cache. The caller decides what to do with a cost it cannot classify.
+        return fn, "unknown"
     prov = client.provenance() if hasattr(client, "provenance") else None
     cache.put(key, rel_id, ess, canon, fn, "deepseek", reason, provenance=prov)
     return fn, "deepseek"

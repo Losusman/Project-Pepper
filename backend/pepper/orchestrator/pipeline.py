@@ -30,6 +30,7 @@ from ..ledger import presentation as pr
 from ..ledger import ias1
 from ..ledger import posting
 from ..mind import cost_classifier as cc
+from ..unknown import is_unknown as _unknown
 from ..mind import principle_memory as pm
 from ..mind import prepayment as pp
 from ..mind import semantic_matcher as smx
@@ -477,6 +478,16 @@ class Pepper:
             fn, _ = cc.classify(inv["counterparty"], inv["description"],
                                 {"canonical_name": inv.get("vendor", inv["counterparty"])},
                                 self.cfg.entity, self.fcache, None, semantic=self.matcher)
+            if _unknown(fn):
+                # An invoice whose cost function could not be determined must not post
+                # to a default caption. It becomes a HALT — a question, not a guess.
+                self.halts["inv-" + str(inv.get("invoice_no") or did)[:12]] = {
+                    "desc": "invoice: " + str(inv.get("description", ""))[:40],
+                    "counterparty": str(inv.get("counterparty", ""))[:30],
+                    "missing": ["cost function"],
+                    "ask": "which function does this cost serve? (%s)" % fn.reason}
+                self._save("halts", self.halts)
+                continue
             item = self.sub.open_invoice(
                 self.ledger, counterparty_id=inv["counterparty"], account=ee.FN_ACCT[fn],
                 gross=money(inv["gross"]), ifrs_classification="IAS_1_103",
@@ -906,6 +917,19 @@ class Pepper:
                               self.llm("function_classify") if not hits else None,
                               semantic=self.matcher,
                               facet=facet)
+        if _unknown(fn):
+            # The cost could not be classified — the model was unreachable or answered
+            # off-schema. It used to post to "administrative" by default, which put real
+            # money in a caption nobody chose. An unclassifiable cost is a QUESTION.
+            self._flag(bank_id, cp, "unclassified_cost",
+                       "function undetermined (%s) — parked, not defaulted" % fn.reason, amt)
+            self.suspense[bank_id] = {
+                "date": dt, "desc": ref, "amount": str(amt), "event": "UNKNOWN",
+                "status": "UNCLASSIFIED", "missing": ["cost function"],
+                "ask": "which function does this cost serve? (%s)" % fn.reason,
+                "state": "open"}
+            self._save("suspense", self.suspense)
+            return "suspense"
         ess = cc.essence(ref)
         if ess == "general" and facet and facet != "core":
             ess = "facet:" + facet
