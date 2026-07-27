@@ -26,8 +26,6 @@ Read-only over the stores; regenerable identically at any time.
 import json
 import os
 
-from ..messaging import evidence as ev
-
 
 def _lines(path):
     if not os.path.exists(path):
@@ -50,20 +48,6 @@ def build(root, out_path=None, extra_roots=()):
     rows, seen = [], set()
     for r in (root,) + tuple(extra_roots):
         for row in _harvest(r):
-            key = (row["task"], json.dumps(row["input"], sort_keys=True, default=str))
-            if key not in seen:
-                seen.add(key)
-                rows.append(row)
-    acceptance = os.path.join(root, "tests", "golden",
-                              "model_acceptance_cases.json")
-    if os.path.exists(acceptance):
-        try:
-            with open(acceptance, encoding="utf-8") as fh:
-                authored = json.load(fh)
-        except Exception:
-            authored = []
-        for row in authored:
-            row = dict(row, critical=True, reference_tier="HUMAN_CONFIRMED")
             key = (row["task"], json.dumps(row["input"], sort_keys=True, default=str))
             if key not in seen:
                 seen.add(key)
@@ -171,10 +155,6 @@ def _harvest(root):
                              "reference_tier": "MODEL_ACCEPTED",
                              "source_ref": std + ":" + str(r.get("sig", ""))[:36]})
 
-    raw_by_mid = {}
-    for r in _lines(os.path.join(bk, "email_raw.jsonl")):
-        if r.get("message_id"):
-            raw_by_mid[r["message_id"]] = r
     seen_drafts = {}
     for r in _lines(os.path.join(bk, "email_drafts.jsonl")):
         seen_drafts[r.get("draft_id")] = r                 # last state wins
@@ -183,8 +163,6 @@ def _harvest(root):
         if facts.get("total"):
             rows.append({"task": "invoice_extract",
                          "input": {"subject": d.get("subject"),
-                                   "text": (raw_by_mid.get(d.get("message_id")) or {}).get(
-                                       "text", ""),
                                    "direction": d.get("direction")},
                          "expected": facts,
                          "reference_tier": "HUMAN_CONFIRMED"
@@ -209,8 +187,6 @@ def _harvest(root):
             if not desc or key in seen_desc:
                 continue        # every DISTINCT parked item is a distinct question —
                                 # production asks about each one on its own
-            if not ev.askable(item)[0]:
-                continue
             seen_desc.add(key)
             k = mind_resolve(desc)
             qw.append({"task": "question_word",

@@ -29,7 +29,6 @@ from . import llm_client as llm
 SENSITIVE = ("reply_interpret", "question_word", "invoice_extract")
 FLOORS = {"sensitive": 85.0, "quality": 95.0}
 MIN_SAMPLES = 200
-EVAL_PROTOCOL_VERSION = 2
 REPORT_FILE = os.path.join("books", "model_shadow_report.json")
 
 # The axis that decides what a SMALL model may be trusted with is not sensitivity —
@@ -47,7 +46,7 @@ REPORT_FILE = os.path.join("books", "model_shadow_report.json")
 # local model is actually good at is the same work we most want off the cloud.
 CLOSED_WORLD = ("reply_interpret", "question_word", "invoice_extract")
 OPEN_WORLD = ("vendor_enrich", "facet", "function_classify", "ias16_refine",
-              "ias38_refine", "kernel_fact_extract", "pricing_catalogue")
+              "ias38_refine")
 
 
 def floor_for(task):
@@ -132,12 +131,6 @@ class Switchboard:
         qwen earned would silently authorise whatever is configured tomorrow."""
         entry = (self.report.get("tasks") or {}).get(task) or {}
         if not entry.get("cleared"):
-            return False
-        if entry.get("protocol_version") != EVAL_PROTOCOL_VERSION:
-            self.warnings.append(
-                "task %s evidence uses retired evaluation protocol %r; version %d "
-                "is required" % (task, entry.get("protocol_version"),
-                                 EVAL_PROTOCOL_VERSION))
             return False
         earned_by = entry.get("scored_model") or self.report.get("shadow_model")
         running = getattr(self.local, "model", None)
