@@ -1,0 +1,56 @@
+{
+ "candidate": "bge-large",
+ "incumbent": "openai-text-embedding-3-small",
+ "encodings": {
+  "plain": {
+   "dim": 1024,
+   "secs": 108.9,
+   "ceiling_fn": 60.0,
+   "ceiling_ias16": 37.7,
+   "repaint": [
+    0.487,
+    "IAS16.09",
+    0.476
+   ],
+   "chair": [
+    0.467,
+    "IAS16.08",
+    0.466
+   ],
+   "chair_top1_correct": false,
+   "threshold_window": [
+    0.487,
+    0.467
+   ],
+   "margin_window": [
+    0.01100000000000001,
+    0.0010000000000000009
+   ]
+  },
+  "qpref": {
+   "dim": 1024,
+   "secs": 73.6,
+   "ceiling_fn": 54.3,
+   "ceiling_ias16": 52.8,
+   "repaint": [
+    0.468,
+    "IAS16.09",
+    0.45
+   ],
+   "chair": [
+    0.433,
+    "IAS16.07",
+    0.431
+   ],
+   "chair_top1_correct": true,
+   "threshold_window": [
+    0.468,
+    0.433
+   ],
+   "margin_window": [
+    0.018000000000000016,
+    0.0020000000000000018
+   ]
+  }
+ }
+}
