@@ -130,6 +130,17 @@ SABOTAGES = [
              "u.Unknown.__eq__ = lambda self, other: True\n",
              "UNKNOWN starts comparing equal to real values"),
 
+    Sabotage("ias38.licence_guard.off",
+             "principle_memory.intangible_hints",
+             "from backend.pepper.mind import principle_memory as p\n"
+             "p._LICENCE_FEES = __import__('re').compile(r'(?!x)x')\n",
+             "a TV licence becomes an intangible-asset candidate again"),
+    Sabotage("person.guard.off",
+             "vendor_mind.looks_personal",
+             "from backend.pepper.mesh import vendor_mind as v\n"
+             "v.looks_personal = lambda desc: False\n",
+             "a person's name reaches the embedder and leaves the machine"),
+
     # ---- the books themselves: these MUST be caught ----
     Sabotage("ledger.balance_check.off",
              "double_entry.Ledger.post",

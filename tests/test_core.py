@@ -2287,6 +2287,73 @@ def t_unknown_cannot_pass_as_an_answer():
             pass
 
 
+def t_licence_fee_is_not_an_intangible():
+    """IAS 38 had never fired in production, and the reason exposed a bug.
+
+    Of 725 real bank descriptions exactly ONE matched intangible_hints: "TV LICENCE
+    MBP". A television licence is a periodic FEE for permission to do something — it
+    buys no controlled resource and is not an IAS 38 intangible. It escaped becoming a
+    capitalisation candidate only because £169 sits under the £250 floor. Raise the
+    floor, or meet a larger licence fee, and the engine would have proposed
+    capitalising a TV licence."""
+    from backend.pepper.mind import principle_memory as pm
+
+    # permission fees — never intangible assets, however the word "licence" reads
+    for fee in ("TV LICENCE MBP", "DRIVING LICENCE RENEWAL", "vehicle licence",
+                "PRS music licence", "premises licence", "dog licence"):
+        assert not pm.intangible_hints(fee), \
+            "%r is a permission fee, not a controlled resource" % fee
+
+    # ...while the real intangibles must still reach the IAS 38 ladder
+    for asset in ("Perpetual licence for the CAD suite", "software licence purchase",
+                  "patent acquired from an external inventor", "domain name purchased",
+                  "App development sprint 4", "trademark bought from a competitor"):
+        assert pm.intangible_hints(asset), \
+            "%r must reach IAS 38, not be cosine-matched into PPE" % asset
+
+
+def t_a_person_never_reaches_the_embedder():
+    """Pepper's rule is that a person's name never leaves the machine. looks_personal()
+    enforced it in the FER detectors and the enricher — and the SEMANTIC rungs walked
+    around it, embedding "MISS D WU" and sending it to a third-party API.
+
+    The rule existed and was written down; this path simply bypassed it. That is the
+    same shape as every other bug this week: the guard was real, but nothing checked
+    that it covered every route out."""
+    from backend.pepper.mesh import vendor_mind as vm
+    from backend.pepper.mind import cost_classifier as cc
+
+    people = ("MISS D WU", "MR J DOME", "R LAWRENCE")
+    for p in people:
+        assert vm.looks_personal(p), "test fixture must actually look personal: %r" % p
+
+    class Spy:
+        """Fails loudly if a person is embedded."""
+        threshold, margin, embedder = 0.18, 0.05, "spy"
+
+        def __init__(self):
+            self.seen = []
+
+        def match(self, text):
+            self.seen.append(text)
+            return None
+
+    # a PERSON must not reach the rung at all
+    spy = Spy()
+    cache = cc.FunctionCache(os.path.join(tempfile.mkdtemp(), "f.jsonl"))
+    cc.classify("rel1", "MISS D WU", {"canonical_name": "MISS D WU"}, "e",
+                cache, None, semantic=spy)
+    assert spy.seen == [], \
+        "a person's name was passed to the embedder — it leaves the machine there"
+
+    # a MERCHANT still must, or the guard has broken the rung
+    spy2 = Spy()
+    cache2 = cc.FunctionCache(os.path.join(tempfile.mkdtemp(), "f2.jsonl"))
+    cc.classify("rel2", "zzz unmatched merchant string", {"canonical_name": "Zzz"}, "e",
+                cache2, None, semantic=spy2)
+    assert spy2.seen, "the rung must still run for ordinary vendors"
+
+
 def t_license_belongs_to_the_model_that_earned_it():
     """A license is earned by a MODEL, not by a lane. Two ways that could go wrong,
     both now closed: scoring one task must not revoke another task's license, and a
@@ -2510,6 +2577,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_shadow_mirrors_both_rungs, t_hard_cases_are_pinned_for_every_embedder,
          t_semantic_rung_actually_matches,
          t_unknown_cannot_pass_as_an_answer,
+         t_licence_fee_is_not_an_intangible,
+         t_a_person_never_reaches_the_embedder,
          t_mesh_quarantine_tombstones]
 
 if __name__ == "__main__":

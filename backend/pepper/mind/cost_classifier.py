@@ -260,8 +260,11 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
                                          p.get("caption", ""), p.get("why", ""))
         cache.put(key, rel_id, ess, canon, p["function"], "principle", reason)
         return p["function"], "principle"
-    if semantic is not None:                                    # fuzzy retrieval, deterministic finish
-        sm = semantic.match(text)
+    # Same guard as the IAS 16 rung: a person is not a vendor, and their name is not
+    # embedding fodder. The enricher already refuses them; this path did not.
+    from ..mesh.vendor_mind import looks_personal
+    if semantic is not None and not looks_personal(headline):   # fuzzy retrieval,
+        sm = semantic.match(text)                               # deterministic finish
         if sm:
             reason = "[%s] %s | %s -- semantic match (cosine %.2f) -- %s" % (
                 sm.get("id", ""), sm.get("ifrs", ""), sm.get("caption", ""),

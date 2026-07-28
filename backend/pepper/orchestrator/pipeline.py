@@ -471,7 +471,12 @@ class Pepper:
         d = pm.decide(ref, self.ias16, cache=self.ias16_cache, refiner=refiner)
         if d["effect"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
             return True, d.get("driver") or "IAS 16.7", d.get("source", "deterministic")
-        if d.get("source") == "ask" and not pm.intangible_hints(ref):
+        # A PERSON's name must never leave the machine. looks_personal() already guards
+        # the enricher and the FER detectors, but the semantic rung walked around it —
+        # "MISS D WU" was embedded and sent to the cloud on a path the doctrine covers
+        # everywhere else. The rung fires on 4-6% of inputs, so skipping people costs
+        # nothing and closes a rule that was written down and then bypassed.
+        if d.get("source") == "ask" and not pm.intangible_hints(ref)                 and not vm.looks_personal(ref):
             # the semantic rung judges MEANING, not tangibility — intangible-flavoured
             # text (licences, development, research) must reach the IAS 38 ladder, not
             # be cosine-matched into PPE (caught live: 'App development sprint' -> 16.09)

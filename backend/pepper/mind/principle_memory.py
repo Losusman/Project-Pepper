@@ -216,8 +216,25 @@ _INTANGIBLE_HINTS = re.compile(
     r"research)\b", re.I)
 
 
+# "licence" is the trap in that list. A TV licence, a driving licence, a vehicle or
+# premises licence are periodic FEES for permission to do something — they buy no
+# controlled resource and are never IAS 38 intangibles. The live corpus proved it: of
+# 725 real bank descriptions exactly ONE matched the hints, and it was "TV LICENCE MBP".
+# It escaped becoming an intangible-asset candidate only because £169 sits under the
+# £250 capitalisation floor — raise the floor, or meet a larger licence fee, and the
+# engine would have proposed capitalising a television licence.
+_LICENCE_FEES = re.compile(
+    r"\b(tv|television|driving|driver'?s|vehicle|road|car|dog|premises|liquor|alcohol|"
+    r"music|prs|firearms|fishing|hunting|trade|business|street|market)\s+licen[cs]e\b",
+    re.I)
+
+
 def intangible_hints(text):
-    return bool(_INTANGIBLE_HINTS.search(text or ""))
+    """A capital-INTANGIBLE signal, not merely the word 'licence'."""
+    t = text or ""
+    if _LICENCE_FEES.search(t):
+        return False                                   # a permission fee, not an asset
+    return bool(_INTANGIBLE_HINTS.search(t))
 
 
 def deepseek_refiner(client, context=None, standard="IAS 16"):
