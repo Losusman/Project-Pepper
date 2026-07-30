@@ -141,6 +141,27 @@ SABOTAGES = [
              "v.looks_personal = lambda desc: False\n",
              "a person's name reaches the embedder and leaves the machine"),
 
+    # ---- the router: ownership must be decided, not assumed ----
+    Sabotage("router.edges.empty",
+             "router.EDGES",
+             "from backend.pepper.mind import router as r\n"
+             "r.EDGES = {}\n",
+             "the precedence graph vanishes — every collision becomes an ASK"),
+    Sabotage("router.claims.everything_claims",
+             "router._NON_CLAIM",
+             "from backend.pepper.mind import router as r\n"
+             "r._NON_CLAIM = {}\n",
+             "ASK and NOT_IN_SCOPE start counting as claims of ownership"),
+    Sabotage("router.resolve.first_wins",
+             "router.resolve",
+             "from backend.pepper.mind import router as r\n"
+             "_o = r.resolve\n"
+             "def _f(claims):\n"
+             "    live = [c for c in claims if c.status == r.CLAIM]\n"
+             "    return (live[0], 'first', None) if live else _o(claims)\n"
+             "r.resolve = _f\n",
+             "conflicts resolved by ORDER instead of by the cited scope paragraph"),
+
     # ---- the books themselves: these MUST be caught ----
     Sabotage("ledger.balance_check.off",
              "double_entry.Ledger.post",

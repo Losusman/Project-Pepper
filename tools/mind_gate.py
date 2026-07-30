@@ -88,6 +88,29 @@ HELD_OUT = [
  ("IAS 38", "ASK",                     "Annual platform fee, deployment arrangement not recorded"),
 ]
 
+# HELD-OUT ROUTING. (expected owner or None, probe). None means the correct outcome is
+# that NOBODY claims: either another standard owns it and has no mind loaded, or a
+# decisive fact is missing. The router arbitrates between minds that speak — it cannot
+# repair a bad trigger — so these exist to make over-claiming visible.
+HELD_OUT_ROUTES = [
+ ("IAS 16", "Purchase of a CNC lathe for the workshop"),
+ ("IAS 16", "Annual boiler service under the maintenance contract"),
+ ("IAS 16", "Disposal of the old forklift on sale to a dealer"),
+ ("IAS 38", "Trademark bought from a competitor on exit"),
+ ("IAS 38", "Exploratory work evaluating candidate compounds"),
+ # Seat licences self-veto out of IAS 16 (IAS16.03 lists 'licence'), so IAS 38 wins
+ # unopposed — a useful case, but it never exercises the precedence graph.
+ ("IAS 38", "Seat licences for a service hosted on the provider's servers"),
+ # THIS one collides for real. 'servers' fires IAS16.07 into a CAPITALISE claim while
+ # nothing in IAS16.03 disowns it, so both minds commit and the edge must break the
+ # tie. Without it, GATE 4 would pass while the graph did no work — the same
+ # untested-component shape the saboteur exists to catch.
+ ("IAS 38", "Analytics engine running on the provider's servers, annual access fee"),
+ ("IAS 38", "Analytics suite running on the vendor's platform, annual fee"),
+ (None,     "Warehouse unit let to a third party as investment property"),
+ (None,     "Annual platform fee, deployment arrangement not recorded"),
+]
+
 
 def rules_for(dirname):
     """(id, name, triggers, effect, priority, cited paragraphs) for each .md."""
@@ -220,6 +243,77 @@ def gate_generalisation(report=False):
     return fails
 
 
+def gate_routing(report=False):
+    """The router must assign the owner on wording it was not built against."""
+    from backend.pepper.mind import principle_memory as pm
+    from backend.pepper.mind import router
+    print("\nGATE 4 — ROUTING  (held-out wording: which standard claims the question?)")
+    minds = {s: pm.load_principles(os.path.join(PRINCIPLES, DIRS[s]))
+             for s in ("IAS 16", "IAS 38")}
+    # Two different failures, and only one of them is the router's.
+    #
+    #   MISROUTED   a standard claimed the question and it was the wrong standard.
+    #               That is a routing error and it fails the build.
+    #   UNCLAIMED   nobody spoke, because no mind has the vocabulary. The router
+    #               arbitrates between minds that speak; it cannot repair a trigger
+    #               list. Reported here, measured by GATE 3, and safe either way —
+    #               an unclaimed case escalates down the ladder rather than posting.
+    #
+    # Scoring them together would let a vocabulary gap read as a routing regression
+    # and push the fix into the wrong layer.
+    right, misrouted, unclaimed, unresolved, conflicts = 0, [], [], [], 0
+    for expect, probe in HELD_OUT_ROUTES:
+        r = router.route(probe, minds)
+        c = r.get("conflict")
+        resolved_on_edge = bool(c and c.get("resolved_by"))
+        if resolved_on_edge:
+            conflicts += 1
+        if r["owner"] == expect:
+            right += 1
+        elif r["owner"] is None and c:
+            # Minds DID compete and the graph could not rank them. That is a routing
+            # failure, not a missing word — and keeping it separate is what makes
+            # deleting EDGES fail the build instead of reading as a vocabulary gap.
+            unresolved.append((expect, c.get("claimants"), probe))
+        elif r["owner"] is None:
+            unclaimed.append((expect, probe))
+        else:
+            misrouted.append((expect, r["owner"], r["resolution"], probe))
+    decided = len(HELD_OUT_ROUTES) - len(unclaimed)
+    pct = 100.0 * right / decided if decided else 0.0
+    print("  held-out routes %d | claimed %d | owner correct %d (%.1f%% of claimed) "
+          "| conflicts resolved on a cited edge %d"
+          % (len(HELD_OUT_ROUTES), decided, right, pct, conflicts))
+    fails = []
+    if misrouted:
+        print("  *** FAIL: a standard claimed the question and it was the wrong one:")
+        for expect, got, why, probe in misrouted:
+            print("      expected %-9s got %-9s (%s)  %s"
+                  % (expect or "nobody", got or "nobody", why[:26], probe[:40]))
+        fails.append("%d held-out routes assigned the wrong owner" % len(misrouted))
+    if unclaimed:
+        print("  unclaimed — no mind had the vocabulary (a GATE 3 gap, not a routing "
+              "error):")
+        for expect, probe in unclaimed:
+            print("      expected %-9s nobody claimed   %s" % (expect, probe[:46]))
+    if unresolved:
+        print("  *** FAIL: standards competed and the precedence graph could not rank")
+        print("      them, so a case with a known owner fell to ASK:")
+        for expect, claimants, probe in unresolved:
+            print("      expected %-9s claimants %-22s %s"
+                  % (expect, ", ".join(claimants or []), probe[:40]))
+        fails.append("%d held-out conflicts had no cited edge" % len(unresolved))
+    # A held-out set where nothing ever collides tests the easy path only, and the
+    # precedence graph — the whole reason this router replaced the disown check —
+    # would sit unexercised while the gate reported green.
+    if not conflicts:
+        print("  *** FAIL: not one held-out case produced competing claims, so the")
+        print("      precedence graph was never used. The gate is passing on the")
+        print("      easy path.")
+        fails.append("no held-out case exercised the precedence graph")
+    return fails
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true",
@@ -229,8 +323,8 @@ def main():
     print("=" * 82)
     print("MIND GATE — the Mind must be thick, live, and not fitted to its own tests")
     print("=" * 82)
-    fails = gate_coverage(args.report) + gate_liveness(args.report) \
-        + gate_generalisation(args.report)
+    fails = (gate_coverage(args.report) + gate_liveness(args.report)
+             + gate_generalisation(args.report) + gate_routing(args.report))
 
     print("\n" + "=" * 82)
     if fails and not args.report:

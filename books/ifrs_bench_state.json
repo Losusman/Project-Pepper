@@ -1,5 +1,5 @@
 {
- "spent_usd": 0.011566,
+ "spent_usd": 0.014301,
  "models": {
   "qwen/qwen3-30b-a3b-instruct-2507": {
    "phase": "screen",
@@ -91,6 +91,32 @@
    "cleared": false,
    "secs": 267.9,
    "at": "2026-07-30T17:28:46Z"
+  },
+  "google/gemma-3-4b-it": {
+   "phase": "screen",
+   "score": 41.9,
+   "founder": 40.9,
+   "control": 45.3,
+   "margin": 39.3,
+   "cost": 0.001011,
+   "errors": 0,
+   "contradictions": 17,
+   "cleared": true,
+   "secs": 279.4,
+   "at": "2026-07-30T17:33:26Z"
+  },
+  "meta-llama/llama-3.3-70b-instruct": {
+   "phase": "screen",
+   "score": 51.7,
+   "founder": 53.6,
+   "control": 45.3,
+   "margin": 49.1,
+   "cost": 0.001724,
+   "errors": 1,
+   "contradictions": 6,
+   "cleared": true,
+   "secs": 512.7,
+   "at": "2026-07-30T17:41:58Z"
   }
  }
 }

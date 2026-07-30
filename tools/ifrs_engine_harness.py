@@ -155,6 +155,7 @@ def load_cases(args):
 
 def run(rows, raw=False, verbose=False):
     from backend.pepper.mind import principle_memory as pm
+    from backend.pepper.mind import router
 
     minds = {std: pm.load_principles(os.path.join(PRINCIPLES, d))
              for std, d in DECIDABLE.items()}
@@ -176,16 +177,27 @@ def run(rows, raw=False, verbose=False):
         parent = spec[3] if len(spec) > 3 else False
         ok_set = (expect,) if isinstance(expect, str) else tuple(expect)
 
-        # STAGE 1 — scope. Every case is put to IAS 16 first. IAS 16 must disown a
-        # case when another standard owns it, AND when the expected verdict is itself
-        # NOT_IN_SCOPE — a ship built for sale is inventory, so IAS 16 is the right
-        # place to ask and "no" is the right answer.
-        scope = pm.decide(probe, minds["IAS 16"], cache=None, refiner=None,
-                          has_parent_asset=parent)
-        scope_effect = scope["effect"]
-        should_disown = std != "IAS 16" or "NOT_IN_SCOPE" in ok_set
-        scope_ok = (scope_effect == "NOT_IN_SCOPE") if should_disown else (
-            scope_effect != "NOT_IN_SCOPE")
+        # STAGE 1 — ROUTING. Not "does IAS 16 disown this" (that asked one standard to
+        # enumerate every other standard's vocabulary, and scored 54.5% because the
+        # enumeration can never be finished). Instead: every mind runs, and the one
+        # that COMMITS to an effect claims the question. Scored on whether the router
+        # assigns the owner the case actually belongs to.
+        routed = router.route(probe, minds, has_parent_asset=parent)
+        scope_effect = routed["owner"] or ("ASK/" + routed["resolution"][:18])
+        # Two kinds of case are routed correctly by NOBODY claiming them:
+        #   NOT_IN_SCOPE — the owner is a standard with no mind loaded here (IAS 2,
+        #                  IAS 40), so IAS 16 vetoing and no one claiming is right.
+        #   ASK          — the control cases, where a decisive fact is absent. Silence
+        #                  is the correct posture; a claim would be the engine being
+        #                  brave rather than informed.
+        # (When the required-facts layer lands, the ASK cases should instead be claimed
+        # with status NEEDS_FACT — "IAS 38 owns this but cannot see the hosting fact" —
+        # which is a better answer than silence. The Claim object already carries that
+        # status; nothing sets it yet.)
+        if "NOT_IN_SCOPE" in ok_set or "ASK" in ok_set:
+            scope_ok = routed["owner"] is None
+        else:
+            scope_ok = routed["owner"] == std
 
         # STAGE 2 — effect, from the owning standard.
         got = pm.decide(probe, minds[std], cache=None, refiner=None,
@@ -272,17 +284,16 @@ def main():
 
     sc = sum(1 for r in results if r["scope_ok"])
     print("\n" + "-" * 78)
-    print("STAGE 1 — SCOPE (does IAS 16 disown what is not PPE?)")
+    print("STAGE 1 — ROUTING (which standard claims the question?)")
     print("-" * 78)
-    print("  routed correctly %d of %d (%.1f%%)"
+    print("  owner assigned correctly %d of %d (%.1f%%)"
           % (sc, len(results), 100.0 * sc / len(results) if results else 0))
     bad = [r for r in results if not r["scope_ok"]]
     if bad:
         print("  MISROUTED:")
         for r in bad:
-            print("    %-7s %-9s scope said %-14s (should %s)"
-                  % (r["id"], r["standard"], r["scope_effect"],
-                     "disown" if r["standard"] != "IAS 16" else "own"))
+            print("    %-7s expected owner %-9s router said %s"
+                  % (r["id"], r["standard"], r["scope_effect"]))
 
     print("\n" + "-" * 78)
     print("BY STANDARD")

@@ -52,3 +52,11 @@ meta-llama/llama-3.1-8b-instruct               (prior 51.43)
     -> beat the floor but 4 of 12 calls never returned — rerun before believing this
 
 google/gemma-3-4b-it                           (prior 46.43)
+      41.9% overall | margin +39.3 | 17 contradictions | 0 errors | $0.0010 | 279s
+    -> CLEARED, earns the full exam
+
+meta-llama/llama-3.3-70b-instruct              (prior 33.86)
+      51.7% overall | margin +49.1 | 6 contradictions | 1 errors | $0.0017 | 512s
+    -> CLEARED, earns the full exam
+
+google/gemma-4-26b-a4b-it                      (prior -)
