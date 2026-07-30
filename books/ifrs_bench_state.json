@@ -1,5 +1,5 @@
 {
- "spent_usd": 0.014301,
+ "spent_usd": 0.073192,
  "models": {
   "qwen/qwen3-30b-a3b-instruct-2507": {
    "phase": "screen",
@@ -117,6 +117,110 @@
    "cleared": true,
    "secs": 512.7,
    "at": "2026-07-30T17:41:58Z"
+  },
+  "google/gemma-4-26b-a4b-it": {
+   "phase": "screen",
+   "score": 86.3,
+   "founder": 96.7,
+   "control": 50.9,
+   "margin": 83.7,
+   "cost": 0.001932,
+   "errors": 3,
+   "contradictions": 0,
+   "cleared": false,
+   "secs": 404.1,
+   "at": "2026-07-30T17:48:42Z"
+  },
+  "mistralai/mistral-medium-3.1": {
+   "phase": "screen",
+   "score": 63.7,
+   "founder": 59.7,
+   "control": 77.4,
+   "margin": 59.9,
+   "cost": 0.014243,
+   "errors": 3,
+   "contradictions": 1,
+   "cleared": false,
+   "secs": 231.9,
+   "at": "2026-07-30T17:54:24Z"
+  },
+  "moonshotai/kimi-k2-0905": {
+   "phase": "screen",
+   "score": 78.2,
+   "founder": 75.1,
+   "control": 88.7,
+   "margin": 74.4,
+   "cost": 0.020455,
+   "errors": 0,
+   "contradictions": 6,
+   "cleared": true,
+   "secs": 247.3,
+   "at": "2026-07-30T17:58:31Z"
+  },
+  "z-ai/glm-4.6": {
+   "phase": "screen",
+   "score": 56.8,
+   "founder": 47.0,
+   "control": 90.6,
+   "margin": 53.0,
+   "cost": 0.011293,
+   "errors": 3,
+   "contradictions": 1,
+   "cleared": false,
+   "secs": 2915.3,
+   "at": "2026-07-30T18:47:07Z"
+  },
+  "openai/gpt-oss-120b": {
+   "phase": "screen",
+   "score": 76.1,
+   "founder": 84.0,
+   "control": 49.1,
+   "margin": 72.3,
+   "cost": 0.001457,
+   "errors": 0,
+   "contradictions": 6,
+   "cleared": true,
+   "secs": 505.8,
+   "at": "2026-07-30T18:55:33Z"
+  },
+  "qwen/qwen3-next-80b-a3b-instruct": {
+   "phase": "screen",
+   "score": 83.8,
+   "founder": 81.8,
+   "control": 90.6,
+   "margin": 80.0,
+   "cost": 0.005356,
+   "errors": 0,
+   "contradictions": 4,
+   "cleared": true,
+   "secs": 109.2,
+   "at": "2026-07-30T18:57:22Z"
+  },
+  "qwen/qwen-2.5-72b-instruct": {
+   "phase": "screen",
+   "score": 67.1,
+   "founder": 65.2,
+   "control": 73.6,
+   "margin": 63.3,
+   "cost": 0.003003,
+   "errors": 2,
+   "contradictions": 2,
+   "cleared": true,
+   "secs": 260.3,
+   "at": "2026-07-30T19:01:42Z"
+  },
+  "qwen/qwen3-32b": {
+   "phase": "screen",
+   "score": 81.2,
+   "founder": 80.1,
+   "control": 84.9,
+   "margin": 77.4,
+   "cost": 0.001152,
+   "errors": 0,
+   "contradictions": 4,
+   "cleared": true,
+   "secs": 267.2,
+   "at": "2026-07-30T19:06:12Z"
   }
  }
 }

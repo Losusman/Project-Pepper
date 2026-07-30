@@ -50,6 +50,17 @@ BUDGET_USD = 1.70
 RESERVE_USD = 0.15          # never spend the last cents; leaves room to finish a model
 SCREEN_N = 12
 
+# Wall-clock budget per model. The spend ceiling bounds money and bounded nothing else:
+# z-ai/glm-4.6 took 2,915 seconds for twelve questions against a ~230s median — a 12x
+# outlier that consumed most of an hour on its own while the batch looked hung. The
+# client caps a single call at 120s, so a slow model simply approaches that cap on
+# every question and the truncation retry doubles it.
+#
+# A model abandoned on time is recorded as TIMEOUT and never scored. A partial score is
+# worse than no score: it is not comparable to a model that answered everything, and it
+# would sit in the ranking table looking like a result.
+MODEL_TIME_BUDGET = 900
+
 # Priority order. The first block is the measured ranking from the 13-model priority
 # smoke (books/5.5_openrouter_priority_open_models_smoke_summary.json) — a model that
 # already scored well on Pepper's own tasks is the best prior for how it will do here.
@@ -145,9 +156,12 @@ def run_model(model, rows, judge, rate, spent, ceiling, verbose=False):
     pin, pout = rate
     cost = 0.0
     results = []
+    started = time.time()
     for row in rows:
         if spent + cost > ceiling:
             return None, results, cost          # hard stop mid-model
+        if time.time() - started > MODEL_TIME_BUDGET:
+            return "TIMEOUT", results, cost     # bounded in time as well as in money
         answer = ""
         # 1400 tokens truncated 5 of 12 answers on the first run and every one of them
         # was scored as a result rather than as a transport failure. Retry wider once.
@@ -192,6 +206,11 @@ def main():
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--budget", type=float, default=BUDGET_USD)
+    ap.add_argument("--models", help="comma-separated model ids to run, in this order, "
+                    "regardless of whether they cleared the screen. Use when a model's "
+                    "screen was spoiled by transport errors rather than by capability.")
+    ap.add_argument("--redo", action="store_true",
+                    help="re-run models already recorded for this phase")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
 
@@ -222,14 +241,23 @@ def main():
     ceiling = args.budget - RESERVE_USD
 
     # who is pending for THIS phase
-    pending = []
-    for mid, prior in ROSTER:
-        e = st["models"].get(mid)
-        if e and (e["phase"] == phase or e["phase"] == "full"):
-            continue
-        if args.full and not (e and e.get("cleared")):
-            continue                              # full exam is earned on the screen
-        pending.append((mid, prior))
+    if args.models:
+        # An explicit list overrides the earned-on-the-screen rule. That rule exists to
+        # stop money going to models that lost to a constant — not to models whose
+        # screen was spoiled by calls that never returned. gemma-4-26b-a4b-it scored
+        # 86.3% with 3 of 12 missing: it did not fail the screen, the screen failed.
+        prior_by_id = dict(ROSTER)
+        pending = [(m.strip(), prior_by_id.get(m.strip()))
+                   for m in args.models.split(",") if m.strip()]
+    else:
+        pending = []
+        for mid, prior in ROSTER:
+            e = st["models"].get(mid)
+            if e and (e["phase"] == phase or e["phase"] == "full") and not args.redo:
+                continue
+            if args.full and not (e and e.get("cleared")):
+                continue                          # full exam is earned on the screen
+            pending.append((mid, prior))
 
     print("\nroster %d | done %d | pending this phase %d"
           % (len(ROSTER), len(st["models"]), len(pending)))
@@ -311,6 +339,20 @@ def main():
                                      st["spent_usd"], ceiling, verbose=args.verbose)
         st["spent_usd"] = round(st["spent_usd"] + cost, 6)
 
+        if s == "TIMEOUT":
+            print("    TIMEOUT after %ds and %d of %d questions ($%.4f) — not scored"
+                  % (time.time() - t0, len(results), len(subset), cost))
+            st["spent_usd"] = round(st["spent_usd"], 6)
+            st["models"][mid] = {"phase": phase, "score": 0.0, "founder": None,
+                                 "control": None, "margin": -999.0,
+                                 "cost": round(cost, 6), "errors": len(subset),
+                                 "contradictions": 0, "cleared": False,
+                                 "timeout": True, "answered": len(results),
+                                 "secs": round(time.time() - t0, 1),
+                                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            save_state(st)
+            ran += 1
+            continue
         if s is None:
             print("    ABORTED on budget after %d questions ($%.4f)" % (len(results), cost))
             save_state(st)
@@ -350,7 +392,11 @@ def main():
     print("\n" + "=" * 84)
     print("spent $%.4f of $%.2f | %d models done overall"
           % (st["spent_usd"], args.budget, len(st["models"])))
-    done = sorted(st["models"].items(), key=lambda kv: -kv[1]["score"])
+    done = sorted((kv for kv in st["models"].items() if not kv[1].get("timeout")),
+                  key=lambda kv: -kv[1]["score"])
+    timed_out = [k for k, v in st["models"].items() if v.get("timeout")]
+    if timed_out:
+        print("\nTIMED OUT — abandoned, never scored: %s" % ", ".join(timed_out))
     print("\n%-46s %-8s %7s %8s" % ("MODEL", "PHASE", "SCORE", "MARGIN"))
     for mid, e in done:
         print("%-46s %-8s %6.1f%% %+7.1f" % (mid[:46], e["phase"], e["score"], e["margin"]))

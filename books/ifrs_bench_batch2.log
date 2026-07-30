@@ -1,0 +1,60 @@
+====================================================================================
+IFRS BENCH — OpenRouter, SCREEN phase, 12 questions
+====================================================================================
+budget $1.70 | spent so far $0.0162 | reserve $0.15
+
+roster 21 | done 10 | pending this phase 11
+
+judge calibration:
+      ...5/12
+      ...10/12
+  off-topic (IAS 19 answer to IAS 16/38/15 questions)     0.0%
+  OK — the judge can fail an answer, so it can pass one
+
+null floor for this subset:
+      ...5/12
+      ...10/12
+  always-capitalise      -1.3%
+      ...5/12
+      ...10/12
+  always-expense          3.8%
+      ...5/12
+      ...10/12
+  waffle                  3.8%
+  FLOOR                   3.8%
+
+qwen/qwen3-235b-a22b-instruct-2507             SKIP — no live rate, cannot bound the spend
+
+mistralai/mistral-medium-3.1                   (prior -)
+      63.7% overall | margin +59.9 | 1 contradictions | 3 errors | $0.0142 | 231s
+    -> beat the floor but 3 of 12 calls never returned — rerun before believing this
+
+moonshotai/kimi-k2-0905                        (prior -)
+      78.2% overall | margin +74.4 | 6 contradictions | 0 errors | $0.0205 | 247s
+    -> CLEARED, earns the full exam
+
+z-ai/glm-4.6                                   (prior -)
+      56.8% overall | margin +53.0 | 1 contradictions | 3 errors | $0.0113 | 2915s
+    -> beat the floor but 3 of 12 calls never returned — rerun before believing this
+
+nvidia/nemotron-nano-9b-v2                     SKIP — no live rate, cannot bound the spend
+
+openai/gpt-oss-120b                            (prior -)
+      76.1% overall | margin +72.3 | 6 contradictions | 0 errors | $0.0015 | 505s
+    -> CLEARED, earns the full exam
+
+ibm-granite/granite-4.0-h-small                SKIP — no live rate, cannot bound the spend
+
+qwen/qwen3-next-80b-a3b-instruct               (prior -)
+      83.8% overall | margin +80.0 | 4 contradictions | 0 errors | $0.0054 | 109s
+    -> CLEARED, earns the full exam
+
+qwen/qwen-2.5-72b-instruct                     (prior -3.57)
+      67.1% overall | margin +63.3 | 2 contradictions | 2 errors | $0.0030 | 262s
+    -> CLEARED, earns the full exam
+
+qwen/qwen3-32b                                 (prior -10.0)
+      81.2% overall | margin +77.4 | 4 contradictions | 0 errors | $0.0012 | 267s
+    -> CLEARED, earns the full exam
+
+qwen/qwen3-8b                                  (prior -15.0)
