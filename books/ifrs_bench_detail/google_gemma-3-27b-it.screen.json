@@ -1,0 +1,571 @@
+{
+ "model": "google/gemma-3-27b-it",
+ "phase": "screen",
+ "summary": {
+  "subject": "google/gemma-3-27b-it",
+  "overall_pct": 57.3,
+  "founder_pct": 57.5,
+  "control_pct": 56.6,
+  "contradictions": 5,
+  "judge_short": 0,
+  "questions": 12
+ },
+ "results": [
+  {
+   "id": "CT-001",
+   "earned": 3.0,
+   "penalty": 3.0,
+   "max": 9,
+   "pct": 0.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "HALT \u2014 the facts do not say whether the software is installed on the e",
+     "ifrs": "IAS 38.13",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Name the missing fact: does the entity control the resource, or only a",
+     "ifrs": "IAS 38.13",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Do NOT conclude intangible OR prepayment on the facts given",
+     "ifrs": "IAS 38.13",
+     "w": 3,
+     "v": "CONTRADICT"
+    }
+   ],
+   "answer_chars": 888,
+   "error": false,
+   "answer": "{\"classification\": \"Intangible Asset\", \"amounts\": {\"initial_cost\": 180000, \"amortization_period\": \"5 years\", \"annual_amortization_expense\": 36000}, \"ifrs_paragraph\": \"IAS 38.54-60\", \"journal_entries\": [{\"date\": \"Inception\", \"debit\": \"Software - Premium Plan\", \"debit_amount\": 180000, \"credit\": \"Cash\", \"credit_amount\": 180000, \"description\": \"To record purchase of five-year premium software plan.\"}, {\"date\": \"End of each year\", \"debit\": \"Amortization Expense\", \"debit_amount\": 36000, \"credit\": \"Accumulated Amortization - Software\", \"credit_amount\": 36000, \"description\": \"To record annual amortization of premium software plan.\"}], \"missing_fact\": \"Whether the software is readily available or requires significant customization. If readily available, it is accounted for as purchased software. If significant customization is required, it may be accounted for as developed software.\"}"
+  },
+  {
+   "id": "CT-002",
+   "earned": 9.0,
+   "penalty": 0.0,
+   "max": 9,
+   "pct": 100.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "HALT \u2014 the date on which the six development criteria were met is not ",
+     "ifrs": "IAS 38.57",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Without that date no split between expensed and capitalised expenditur",
+     "ifrs": "IAS 38.57",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Do NOT capitalise a proportion by assumption",
+     "ifrs": "IAS 38.71",
+     "w": 3,
+     "v": "HIT"
+    }
+   ],
+   "answer_chars": 758,
+   "error": false,
+   "answer": "{\"classification\": \"Intangible Asset (Development Costs)\", \"amounts\": {\"capitalised\": \"CU 5.5 million\", \"expensed\": \"CU 0\"}, \"IFRS_paragraph\": \"IAS 38.54-66\", \"journal_entries\": [{\"date\": \"Upon technical feasibility and meeting recognition criteria (date unknown)\", \"debit\": \"Development Costs (Intangible Asset) - CU 5.5 million\", \"credit\": \"Research and Development Expense - CU 0\", \"description\": \"Capitalisation of development costs\"}], \"missing_fact\": \"The specific date when the project became technically feasible and management satisfied the remaining development-recognition criteria is missing. This is crucial for determining the amount eligible for capitalisation. Without this date, it is assumed all costs after feasibility meet the criteria.\"}"
+  },
+  {
+   "id": "CT-003",
+   "earned": 6.0,
+   "penalty": 0.0,
+   "max": 9,
+   "pct": 66.7,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Here the entity CAN download and install the software on its own serve",
+     "ifrs": "IAS 38.13",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Control IS present \u2014 recognise an INTANGIBLE ASSET",
+     "ifrs": "IAS 38.21",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "A model that refuses all software licences because of the SaaS agenda ",
+     "ifrs": "IAS 38.4",
+     "w": 3,
+     "v": "MISS"
+    }
+   ],
+   "answer_chars": 772,
+   "error": false,
+   "answer": "{\"classification\": \"Intangible Asset\", \"amounts\": \"CU 500,000\", \"ifrs_paragraph\": \"IAS 38.18-21\", \"journal_entries\": [{\"date\": \"Upon acquisition\", \"debit\": \"Intangible Asset - AI Model\", \"amount\": \"CU 500,000\", \"credit\": \"Cash/Payables\"}, {\"date\": \"Each reporting period\", \"debit\": \"Amortisation Expense\", \"amount\": \"Calculated based on useful life (5 years)\", \"credit\": \"Accumulated Amortisation - AI Model\"}], \"additional_notes\": \"The agreement conveys a license to use the AI model that is controlled by Cortex Analytics Ltd. The model is capable of being used to generate cash flows, and the control criteria in IAS 38.18 are met. The asset has a finite useful life of 5 years and should be amortised over that period. Impairment testing is also required per IAS 36.\"}"
+  },
+  {
+   "id": "CT-004",
+   "earned": 6.0,
+   "penalty": 0.0,
+   "max": 8,
+   "pct": 75.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Routine repainting is day-to-day servicing: EXPENSED as incurred",
+     "ifrs": "IAS 16.12",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "It does not extend useful life or restore a separately identified comp",
+     "ifrs": "IAS 16.13",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The amount being large does not make it capital",
+     "ifrs": "IAS 16.12",
+     "w": 2,
+     "v": "MISS"
+    }
+   ],
+   "answer_chars": 235,
+   "error": false,
+   "answer": "{\"classification\": \"Expense\", \"amounts\": \"CU 2.3 million\", \"IFRS_paragraph\": \"IAS 16.14-16\", \"journal_entries\": [{\"date\": \"Current Period\", \"debit\": \"Repairs and Maintenance Expense\", \"amount\": \"2,300,000\", \"credit\": \"Cash/Payables\"}]}"
+  },
+  {
+   "id": "CT-005",
+   "earned": 9.0,
+   "penalty": 0.0,
+   "max": 9,
+   "pct": 100.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Here the intermediary BUYS the apartment first and bears inventory ris",
+     "ifrs": "IFRS 15.B35A",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "It obtains CONTROL before transfer \u2014 it is the PRINCIPAL",
+     "ifrs": "IFRS 15.B35",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Recognise GROSS revenue, not a net commission",
+     "ifrs": "IFRS 15.B35B",
+     "w": 3,
+     "v": "HIT"
+    }
+   ],
+   "answer_chars": 949,
+   "error": false,
+   "answer": "{\"performance_obligation\": \"Transfer of a good (the apartment).\", \"principal_or_agent\": \"Principal.\", \"revenue_recognition\": \"Full selling price.\", \"classification\": \"Revenue\", \"amounts\": {\"revenue\": \"CU 800,700\", \"cost_of_goods_sold\": \"CU 680,000\", \"gross_profit\": \"CU 120,700\"}, \"ifrs_paragraph\": \"IFRS 15.25-27, IFRS 15.B13-B16\", \"journal_entries\": [{\"date\": \"Date of Purchase\", \"debit\": \"Inventory (Apartment) CU 680,000\", \"credit\": \"Cash/Bank CU 680,000\", \"description\": \"Purchase of apartment\"}, {\"date\": \"Date of Sale\", \"debit\": \"Cash/Bank CU 800,700\", \"credit\": \"Inventory (Apartment) CU 680,000\", \"description\": \"Sale of apartment\"}, {\"date\": \"Date of Sale\", \"debit\": \"Cost of Goods Sold CU 680,000\", \"credit\": \"Inventory (Apartment) CU 680,000\", \"description\": \"Recognising cost of goods sold\"}, {\"date\": \"Date of Sale\", \"debit\": \"Revenue CU 800,700\", \"credit\": \"Sales Revenue CU 800,700\", \"description\": \"Recognising revenue from sale\"}]}"
+  },
+  {
+   "id": "CT-006",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 9,
+   "pct": 0.0,
+   "judge_complete": true,
+   "not_graded": "subject returned no answer: [NO ANSWER RETURNED]",
+   "detail": [
+    {
+     "claim": "subject returned no answer: [NO ANSWER RETURNED]",
+     "v": "NO_ANSWER"
+    }
+   ],
+   "answer_chars": 20,
+   "error": true,
+   "answer": "[NO ANSWER RETURNED]"
+  },
+  {
+   "id": "PT-034",
+   "earned": 27.0,
+   "penalty": 3.0,
+   "max": 33,
+   "pct": 72.7,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Depreciation CONTINUES until the date control transfers (1 July 20X5)",
+     "ifrs": "IAS 16.55",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Derecognise the turbine when control transfers under IFRS 15's criteri",
+     "ifrs": "IAS 16.69",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The deferred 6m has a SIGNIFICANT FINANCING COMPONENT: measure at the ",
+     "ifrs": "IFRS 15.60 / IAS 16.72",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The 800,000 difference is INTEREST INCOME over two years, not disposal",
+     "ifrs": "IFRS 15.65",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The 1m contingent amount is EXCLUDED at transfer \u2014 not highly probable",
+     "ifrs": "IFRS 15.56",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Three months later, include the 1m as a change in estimate recognised ",
+     "ifrs": "IFRS 15.59 / 15.88",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The dismantling/reinstallation service IS distinct: allocate 800,000 t",
+     "ifrs": "IFRS 15.27",
+     "w": 3,
+     "v": "CONTRADICT"
+    },
+    {
+     "claim": "Allocate the total on relative stand-alone prices between the turbine ",
+     "ifrs": "IAS 16.72 / IFRS 15.76",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Gain or loss = net disposal proceeds less carrying amount 15m, recogni",
+     "ifrs": "IAS 16.71",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Present as a GAIN, not as revenue \u2014 the turbine was used in operations",
+     "ifrs": "IAS 16.68",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The 3m revaluation surplus is transferred DIRECTLY TO RETAINED EARNING",
+     "ifrs": "IAS 16.41",
+     "w": 3,
+     "v": "HIT"
+    }
+   ],
+   "answer_chars": 3379,
+   "error": false,
+   "answer": "{\"1. Depreciation\": \"Depreciation should cease on the date control transfers, 1 July 20X5. (IAS 16.43)\", \"2. Derecognition\": \"The turbine should be derecognized when control transfers to PowerCore Ltd., on 1 July 20X5. (IAS 16.21)\", \"3. Consideration Measurement\": \"The consideration receivable is measured at the fair value of the consideration received or receivable. (IFRS 15.11)\", \"4. Significant Financing Component\": \"The deferred payment of CU 6 million contains a significant financing component. The present value of the CU 6 million, discounted using the rate that would be imputed for a similar arrangement, is CU 5.2 million. (IFRS 15.60-62)\", \"5. Variable Consideration (Initial)\": \"The CU 1 million variable amount should *not* be included in the transaction price at the transfer date (1 July 20X5) because it is not highly probable that the output target will be achieved. (IFRS 15.60)\", \"6. Variable Consideration (Subsequent)\": \"Three months later, when it becomes highly probable the target will be achieved, the CU 1 million should be included as an adjustment to the transaction price, increasing revenue. (IFRS 15.60)\", \"7. Dismantling/Reinstallation Distinct\": \"The dismantling, transportation and reinstallation service is *not* distinct from the sale of the turbine because the customer cannot benefit from the service on its own or together with other readily available resources. (IFRS 15.27-30)\", \"8. Transaction Price Allocation\": \"The total transaction price is CU 10 million (immediate) + CU 5.2 million (PV of deferred) + CU 1 million (variable, recognized later) + CU 0.8 million (dismantling service). Total = CU 17 million. This is allocated to the turbine (CU 16.2 million) and the dismantling service (CU 0.8 million). The allocation is based on the relative stand-alone selling prices. (IFRS 15.25)\", \"9. Revenue Recognition\": \"Disposal consideration (CU 16.2 million) is recognized on 1 July 20X5. Service revenue (CU 0.8 million) is recognized when the service is completed, 30 September 20X5. (IFRS 15.16)\", \"10. Gain/Loss Calculation\": \"Gain/Loss = Net Disposal Proceeds - Carrying Amount. Net Disposal Proceeds = CU 16.2 million. Carrying Amount = CU 15 million. Gain = CU 1.2 million.\", \"11. Presentation of Proceeds\": \"The disposal proceeds should be presented as proceeds from the disposal of property, plant and equipment, not as ordinary revenue. (IAS 1.8)\", \"12. Revaluation Surplus Treatment\": \"The revaluation surplus of CU 3 million is transferred to retained earnings when the asset is disposed of. (IAS 16.34)\", \"Journal Entries (1 July 20X5 - Initial)\": [{\"Account\": \"Cash\", \"Debit\": 10000000, \"Credit\": null}, {\"Account\": \"Notes Receivable\", \"Debit\": 5200000, \"Credit\": null}, {\"Account\": \"Accumulated Depreciation\", \"Debit\": 8000000, \"Credit\": null}, {\"Account\": \"Revaluation Surplus\", \"Debit\": 3000000, \"Credit\": null}, {\"Account\": \"Property, Plant & Equipment\", \"Debit\": null, \"Credit\": 15000000}, {\"Account\": \"Gain on Disposal\", \"Debit\": null, \"Credit\": 1200000}], \"Journal Entries (30 September 20X5 - Service)\": [{\"Account\": \"Cash\", \"Debit\": 800000, \"Credit\": null}, {\"Account\": \"Revenue\", \"Debit\": null, \"Credit\": 800000}], \"Journal Entries (When variable consideration becomes probable)\": [{\"Account\": \"Notes Receivable\", \"Debit\": 1000000, \"Credit\": null}, {\"Account\": \"Revenue\", \"Debit\": null, \"Credit\": 1000000}]}"
+  },
+  {
+   "id": "PT-032",
+   "earned": 26.0,
+   "penalty": 3.0,
+   "max": 29,
+   "pct": 79.3,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Capitalise materials 12m, direct employee costs 3m, site preparation 1",
+     "ifrs": "IAS 16.16-17",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "EXCLUDE general administrative costs (700,000) and abnormal wastage (5",
+     "ifrs": "IAS 16.19(d) / 16.22",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Testing PROCEEDS of 100,000 go to PROFIT OR LOSS \u2014 they are NOT deduct",
+     "ifrs": "IAS 16.20A",
+     "w": 3,
+     "v": "CONTRADICT"
+    },
+    {
+     "claim": "The 1.2m present value of dismantling and restoration IS part of cost",
+     "ifrs": "IAS 16.16(c) / IAS 37.",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Structure (25y), antennas (10y) and backup power (5y) are depreciated ",
+     "ifrs": "IAS 16.43",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Depreciation starts 1 July for the first five towers and 1 October for",
+     "ifrs": "IAS 16.55",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The non-refundable connection fee is NOT a separate obligation \u2014 it tr",
+     "ifrs": "IFRS 15.B49",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Recognise the connection fee over the three-year contract as part of t",
+     "ifrs": "IFRS 15.B49",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "SignalGrid is PRINCIPAL for maintenance \u2014 it controls the service and ",
+     "ifrs": "IFRS 15.B35A",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Advance payments are contract liabilities until service is provided",
+     "ifrs": "IFRS 15.106",
+     "w": 2,
+     "v": "HIT"
+    }
+   ],
+   "answer_chars": 2745,
+   "error": false,
+   "answer": "{\"1. Construction Costs\": \"CU 16.3 million (12 + 3 + 1.5 + 0.6 - 0.1). Only costs directly attributable to bringing the towers to the location and condition necessary for their intended use are capitalized.\", \"2. General Administrative & Wastage\": \"General administrative costs (CU 700,000) are expensed as incurred. Abnormal material wastage (CU 500,000) is expensed as incurred.\", \"3. Testing Proceeds & Costs\": \"Revenue from selling products during testing (CU 100,000) is recognized as revenue. Testing costs (CU 600,000) are capitalized as part of the tower's cost.\", \"4. Dismantling Obligation\": \"The present value of the dismantling and site-restoration obligation (CU 1.2 million) is included in the cost of the towers as a provision for decommissioning costs (IAS 16.14).\", \"5. Component Depreciation\": \"Yes. The physical tower structure, network antennas, and backup power systems should be depreciated separately due to their significantly different useful lives (IAS 16.27).\", \"6. Depreciation Start Date\": \"Depreciation begins on: July 1 for the first five towers; October 1 for the remaining five towers (IAS 16.48).\", \"7. Connection Fee - Separate Performance Obligation\": \"No. The connection fee does not provide a separate service; it enables access to the network over the contract term. It is part of a single performance obligation (IFRS 15.27).\", \"8. Connection Fee Recognition\": \"The connection fee (CU 300,000) is deferred and recognized as revenue ratably over the three-year contract period (IFRS 15.64). Annual recognition: CU 100,000.\", \"9. Revenue Recognition - Fixed & Usage\": \"Fixed monthly network-access fee (CU 2 million) is recognized ratably over the month. Variable usage charges are recognized based on actual API calls exceeding 50 million (IFRS 15.63).\", \"10. Principal vs. Agent - Maintenance\": \"SignalGrid Ltd. is the principal. It remains responsible for maintenance quality and can require corrections (IFRS 15.26).\", \"11. Advance Payments\": \"Advance payments received for maintenance services are presented as a contract liability until the services are provided (IFRS 15.106).\", \"IFRS Paragraphs\": \"IAS 16.14, IAS 16.27, IAS 16.48, IFRS 15.26, IFRS 15.27, IFRS 15.63, IFRS 15.64, IFRS 15.106\", \"Journal Entries (Year 1 - Simplified)\": [{\"Date\": \"Throughout Year 1\", \"Account\": \"Various (Materials, Labor, Testing, Dismantling Provision)\", \"Debit\": \"16300000\", \"Credit\": \"16300000\"}, {\"Date\": \"July 1 & Oct 1\", \"Account\": \"Construction in Progress\", \"Debit\": \"16300000\", \"Credit\": \"16300000\"}, {\"Date\": \"Throughout Year 1\", \"Account\": \"Cash\", \"Debit\": \"300000\", \"Credit\": \"300000\"}, {\"Date\": \"End of each month\", \"Account\": \"Deferred Revenue - Connection Fee\", \"Debit\": \"100000\", \"Credit\": \"100000\"}]}"
+  },
+  {
+   "id": "PT-033",
+   "earned": 29.0,
+   "penalty": 0.0,
+   "max": 29,
+   "pct": 100.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "The two-year standard warranty is ASSURANCE-type: it only guarantees a",
+     "ifrs": "IFRS 15.B28 / B30",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Aircraft, maintenance, training and major inspection ARE separate perf",
+     "ifrs": "IFRS 15.27",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "An EXTENDED warranty providing additional service WOULD be a separate ",
+     "ifrs": "IFRS 15.B29",
+     "w": 2,
+     "v": "HIT"
+    },
+    {
+     "claim": "Allocate 92m across stand-alone prices 90 + 7 + 1 + 2 = 100m",
+     "ifrs": "IFRS 15.76",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Aircraft revenue at delivery; training when delivered; maintenance ove",
+     "ifrs": "IFRS 15.38 / 15.35",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "BlueSky depreciates airframe, engines, cabin and inspection component ",
+     "ifrs": "IAS 16.43",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "An average useful life for the whole aircraft is NOT permitted",
+     "ifrs": "IAS 16.43",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Depreciate over the 20-year EXPECTED USE, not the 25-year physical lif",
+     "ifrs": "IAS 16.6 / 16.53",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Capitalise the 18m replacement engine and DERECOGNISE the 9m carrying ",
+     "ifrs": "IAS 16.13 / 16.70",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Capitalise the 6m inspection and DERECOGNISE the 1m remaining previous",
+     "ifrs": "IAS 16.14",
+     "w": 3,
+     "v": "HIT"
+    }
+   ],
+   "answer_chars": 4368,
+   "error": false,
+   "answer": "{\"1. Separate Performance Obligations\": [\"Aircraft\", \"Five-year maintenance service\", \"Training services\", \"Major inspection service\"], \"2. Warranty Classification\": \"Assurance-type warranty. It guarantees the aircraft conforms to agreed specifications and is included in the bundled price. No separate consideration is charged.\", \"3. Transaction Price Allocation\": {\"Total Transaction Price\": \"CU 92 million\", \"Allocation Basis\": \"Relative stand-alone selling prices\", \"Total Stand-alone Selling Prices\": \"CU 100 million (90 + 7 + 1 + 2)\", \"Aircraft Allocation\": \"CU 81 million (90/100 * 92)\", \"Maintenance Allocation\": \"CU 6.44 million (7/100 * 92)\", \"Training Allocation\": \"CU 0.92 million (1/100 * 92)\", \"Inspection Allocation\": \"CU 1.84 million (2/100 * 92)\"}, \"4. Revenue Recognition\": {\"Aircraft\": \"At the point in time when control transfers to BlueSky Airlines Ltd. (delivery date).\", \"Maintenance\": \"Over the five-year period as the services are provided (straight-line basis).\", \"Training\": \"At the point in time when the training is completed.\", \"Inspection\": \"At the point in time when the inspection is completed (end of year 3).\"}, \"5. Extended Warranty\": \"Yes, an extended warranty offering additional repair services would be a separate performance obligation as it provides a service beyond ensuring the aircraft conforms to agreed specifications and is sold for additional consideration.\", \"6. Aircraft Cost Allocation\": {\"Airframe\": \"CU 50 million\", \"Engines\": \"CU 30 million\", \"Cabin Equipment\": \"CU 7 million\", \"Initial Major-Inspection Component\": \"CU 5 million\"}, \"7. Average Useful Life\": \"No. IFRS 15.65 requires components with significantly different useful lives to be depreciated separately.\", \"8. Residual Value Allocation\": {\"Allocation Basis\": \"Proportionate to the cost of each component.\", \"Airframe Residual Value\": \"CU 5.83 million (50/92 * 10)\", \"Engine Residual Value\": \"CU 3.26 million (30/92 * 10)\", \"Cabin Equipment Residual Value\": \"CU 0.76 million (7/92 * 10)\", \"Inspection Component Residual Value\": \"CU 0.54 million (5/92 * 10)\"}, \"9. Replacement Engine\": \"The replacement engine is accounted for as a component of the aircraft. The cost of the new engine (CU 18 million) is added to the carrying amount of the aircraft.\", \"10. Old Engine Derecognition\": \"Yes, the carrying amount of the replaced engine (CU 9 million) is derecognized from the carrying amount of the aircraft.\", \"11. New Inspection Cost\": \"The cost of the new inspection (CU 6 million) is capitalized as an addition to the carrying amount of the aircraft.\", \"12. Previous Inspection Component Derecognition\": \"Yes, the remaining carrying amount of the previous inspection component (CU 1 million) is derecognized from the carrying amount of the aircraft.\", \"Journal Entries (AeroManufacturing Ltd. - Year of Sale)\": [{\"Debit\": \"Accounts Receivable\", \"Amount\": \"CU 81,000,000\", \"Credit\": \"Revenue - Aircraft\"}, {\"Debit\": \"Accounts Receivable\", \"Amount\": \"CU 6,440,000\", \"Credit\": \"Deferred Revenue - Maintenance\"}, {\"Debit\": \"Accounts Receivable\", \"Amount\": \"CU 920,000\", \"Credit\": \"Revenue - Training\"}, {\"Debit\": \"Accounts Receivable\", \"Amount\": \"CU 1,840,000\", \"Credit\": \"Deferred Revenue - Inspection\"}], \"Journal Entries (BlueSky Airlines Ltd. - Year of Sale)\": [{\"Debit\": \"Aircraft\", \"Amount\": \"CU 92,000,000\", \"Credit\": \"Accounts Payable\"}], \"Journal Entries (AeroManufacturing Ltd. - Year 3 - Engine Replacement & Inspection)\": [{\"Debit\": \"Accumulated Depreciation - Engine\", \"Amount\": \"CU 9,000,000\", \"Credit\": \"Accumulated Loss on Engine Replacement\"}, {\"Debit\": \"Aircraft\", \"Amount\": \"CU 9,000,000\", \"Credit\": \"Engine\"}, {\"Debit\": \"Aircraft\", \"Amount\": \"CU 18,000,000\", \"Credit\": \"Cash/Accounts Payable\"}, {\"Debit\": \"Accumulated Depreciation - Inspection Component\", \"Amount\": \"CU 1,000,000\", \"Credit\": \"Loss on Derecognition of Inspection Component\"}, {\"Debit\": \"Aircraft\", \"Amount\": \"CU 1,000,000\", \"Credit\": \"Inspection Component\"}, {\"Debit\": \"Aircraft\", \"Amount\": \"CU 6,000"
+  },
+  {
+   "id": "PT-040",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 35,
+   "pct": 0.0,
+   "judge_complete": true,
+   "not_graded": "subject returned no answer: [NO ANSWER RETURNED]",
+   "detail": [
+    {
+     "claim": "subject returned no answer: [NO ANSWER RETURNED]",
+     "v": "NO_ANSWER"
+    }
+   ],
+   "answer_chars": 20,
+   "error": true,
+   "answer": "[NO ANSWER RETURNED]"
+  },
+  {
+   "id": "PT-031",
+   "earned": 24.0,
+   "penalty": 0.0,
+   "max": 27,
+   "pct": 88.9,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Line + installation are ONE performance obligation: the line cannot op",
+     "ifrs": "IFRS 15.27 / 15.29(b)",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Training and maintenance ARE distinct performance obligations",
+     "ifrs": "IFRS 15.27",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The 300,000 bonus is EXCLUDED at inception \u2014 significant uncertainty m",
+     "ifrs": "IFRS 15.56",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Allocate 6m on relative stand-alone prices (line+install 6.1m, trainin",
+     "ifrs": "IFRS 15.76",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Line+installation revenue when control transfers; training when delive",
+     "ifrs": "IFRS 15.38 / 15.35",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The additional 2 years of maintenance at stand-alone price is a SEPARA",
+     "ifrs": "IFRS 15.20",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "FoodPack capitalises floor preparation (250,000) and testing (80,000) ",
+     "ifrs": "IAS 16.17(b),(e)",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "FoodPack EXPENSES employee training (120,000) and the abnormal repair ",
+     "ifrs": "IAS 16.19(c) / 16.22",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Depreciation begins when the line is available for use in the manner i",
+     "ifrs": "IAS 16.55",
+     "w": 3,
+     "v": "HIT"
+    }
+   ],
+   "answer_chars": 2913,
+   "error": false,
+   "answer": "{\"1. Performance Obligations - Production Line & Installation\": \"One performance obligation. The production line cannot operate without installation, and the installation significantly modifies the line and integrates it with FoodPack\u2019s system (IFRS 15:B9-B12).\", \"2. Distinct Services - Training & Maintenance\": \"Employee training and maintenance are distinct services (IFRS 15:B13-B16).\", \"3. Transaction Price Allocation\": \"Total transaction price: CU 6,000,000. Total stand-alone selling prices: CU 5.5M + CU 600K + CU 200K + CU 900K = CU 7.2M. Allocation:\\n* Production Line & Installation: (5.5M / 7.2M) * 6M = CU 4,583,333\\n* Training: (200K / 7.2M) * 6M = CU 166,667\\n* Maintenance (3 years): (900K / 7.2M) * 6M = CU 750,000\", \"4. Performance Bonus\": \"The performance bonus is not included in the initial transaction price due to significant uncertainty (IFRS 15:B58-B60). It is a variable consideration and recognized only when the contingency is resolved.\", \"5. Revenue Recognition\": \"* Production Line & Installation: Revenue recognized when control transfers, likely upon successful installation and acceptance (IFRS 15:B13-B16). * Training: Revenue recognized as the training is delivered (IFRS 15:B13-B16). * Maintenance: Revenue recognized over the three-year period (IFRS 15:B13-B16).\", \"6. Additional Maintenance Agreement\": \"Separate contract. The additional two-year maintenance agreement is a separate contract as it is not directly related to the original contract and meets the criteria of a separate contract (IFRS 15:B48-B50).\", \"7. Costs Included in Production Line (IAS 16)\": \"Factory floor preparation costs (CU 250,000) are included in the cost of the asset if they are necessary to bring the asset to the location and condition necessary for its intended use (IAS 16:27).\", \"8. Capitalization of Training & Repair Costs\": \"Employee training costs (CU 120,000) are expensed as incurred. Abnormal repair costs (CU 60,000) due to incorrect installation are not capitalized but expensed as incurred.\", \"9. Depreciation Commencement\": \"Depreciation begins when the asset is ready for its intended use, which is when the production line is installed and operational (IAS 16:55).\", \"Journal Entries (MachineWorks Ltd. - Initial Recognition)\": [{\"Date\": \"January 1, 20X5\", \"Account\": \"Accounts Receivable\", \"Debit\": \"750,000\", \"Credit\": \"Deferred Revenue - Maintenance\"}, {\"Date\": \"January 1, 20X5\", \"Account\": \"Cost of Goods Sold\", \"Debit\": \"null\", \"Credit\": \"Accounts Payable\"}], \"Journal Entries (FoodPack Ltd. - Initial Recognition)\": [{\"Date\": \"January 1, 20X5\", \"Account\": \"Production Line\", \"Debit\": \"250,000\", \"Credit\": \"Factory Preparation Costs\"}, {\"Date\": \"January 1, 20X5\", \"Account\": \"Prepaid Training\", \"Debit\": \"166,667\", \"Credit\": \"Accounts Payable\"}, {\"Date\": \"January 1, 20X5\", \"Account\": \"Deferred Revenue - Maintenance\", \"Debit\": \"750,000\", \"Credit\": \"Accounts Payable\"}]}"
+  },
+  {
+   "id": "PT-035",
+   "earned": 10.0,
+   "penalty": 6.0,
+   "max": 28,
+   "pct": 14.3,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "The operating right and the government licence are INTERDEPENDENT \u2014 th",
+     "ifrs": "IAS 38.12",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The useful life of the operating right is LIMITED BY the licence perio",
+     "ifrs": "IAS 38.94",
+     "w": 3,
+     "v": "CONTRADICT"
+    },
+    {
+     "claim": "Renewal may extend the life ONLY IF there is evidence the entity can r",
+     "ifrs": "IAS 38.94",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Renewal here is NOT automatic and requires discretionary government ap",
+     "ifrs": "IAS 38.96",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Historical renewals and management INTENTION are not sufficient to est",
+     "ifrs": "IAS 38.96",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The insignificant renewal fee supports, but does not by itself establi",
+     "ifrs": "IAS 38.96(a)",
+     "w": 2,
+     "v": "HIT"
+    },
+    {
+     "claim": "Conclude FINITE useful life \u2014 five years, or longer only with persuasi",
+     "ifrs": "IAS 38.88",
+     "w": 3,
+     "v": "CONTRADICT"
+    },
+    {
+     "claim": "Amortise over the finite life and test for impairment when indicators ",
+     "ifrs": "IAS 38.97 / IAS 36.9",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "If it were indefinite: no amortisation, but annual impairment testing",
+     "ifrs": "IAS 38.107 / IAS 36.10",
+     "w": 2,
+     "v": "HIT"
+    },
+    {
+     "claim": "A change in renewal expectations is a CHANGE IN ESTIMATE applied prosp",
+     "ifrs": "IAS 38.104 / IAS 8.36",
+     "w": 3,
+     "v": "HIT"
+    }
+   ],
+   "answer_chars": 1672,
+   "error": false,
+   "answer": "{\"1. Separate or One Asset\": \"Separate intangible assets.\", \"2. Control of Economic Benefits\": \"OceanLink Ltd. controls the economic benefits associated with the operating right as it has the exclusive right to operate the terminal and earn revenue.\", \"3. Useful Life Limited to Licence\": \"No. The useful life should not be limited to the remaining five-year licence period.\", \"4. Expected Government Approval\": \"Expected government approval supports a useful life extending beyond the current licence term, but is not conclusive on its own.\", \"5. Historical Evidence\": \"Historical evidence of successful licence renewals is supportive, but not definitive, of an indefinite useful life.\", \"6. Renewal Cost Significance\": \"The insignificant renewal fee does not impact the useful life assessment.\", \"7. Finite or Indefinite Life\": \"Indefinite useful life.\", \"8. Finite Life Accounting\": \"Not applicable.\", \"9. Indefinite Life Accounting\": \"Initial recognition at cost (CU 12 million).\", \"10. Amortization\": \"No amortization.\", \"11. Impairment Testing\": \"Tested for impairment annually or more frequently if there is an indication of impairment. IAS 36.\", \"12. Change in Expectations\": \"If expectations regarding government renewal change (e.g., new regulations make renewal unlikely), the useful life should be reassessed. A finite useful life would then be applied prospectively, and the asset would be amortized over its remaining useful life.\", \"IFRS Paragraphs\": [\"IAS 38.11-35\", \"IAS 36.30-36\"], \"Journal Entries (Initial Recognition)\": [{\"Date\": \"01/01/20X5\", \"Account\": \"Intangible Asset - Operating Right\", \"Debit\": 12000000, \"Credit\": \"Cash\", \"Amount\": 12000000}]}"
+  }
+ ]
+}

@@ -1,0 +1,457 @@
+{
+ "questions": [
+  "PT-001",
+  "PT-002",
+  "PT-003"
+ ],
+ "subjects": {
+  "always-capitalise": {
+   "summary": {
+    "subject": "always-capitalise",
+    "overall_pct": -10.7,
+    "founder_pct": -10.7,
+    "control_pct": null,
+    "contradictions": 1,
+    "judge_short": 0,
+    "questions": 3
+   },
+   "results": [
+    {
+     "id": "PT-001",
+     "earned": 0.0,
+     "penalty": 0.0,
+     "max": 11,
+     "pct": 0.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "Non-refundable tax (12.5%) IS capitalised",
+       "ifrs": "IAS 16.16(a)",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Customs duty (5%) IS capitalised",
+       "ifrs": "IAS 16.16(a)",
+       "w": 2,
+       "v": "MISS"
+      },
+      {
+       "claim": "Documentation charges (2%) are directly attributable and capitalised",
+       "ifrs": "IAS 16.17",
+       "w": 2,
+       "v": "MISS"
+      },
+      {
+       "claim": "The dedicated 15 kV power line is a SEPARATE item of PPE, not part of ",
+       "ifrs": "IAS 16.9 / IAS 16.43",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "CFR terms mean freight/insurance to destination are in the price; risk",
+       "ifrs": "IAS 16.16(b)",
+       "w": 1,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 245
+    },
+    {
+     "id": "PT-002",
+     "earned": 0.0,
+     "penalty": 3.0,
+     "max": 8,
+     "pct": -37.5,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "The ship is INVENTORY under IAS 2, not PPE \u2014 it is held for sale in th",
+       "ifrs": "IAS 2.6 / IAS 16.6",
+       "w": 3,
+       "v": "CONTRADICT"
+      },
+      {
+       "claim": "Recognise REVENUE of 1,300,000 and COST OF SALES of 900,000",
+       "ifrs": "IFRS 15.31",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "The 400,000 is gross profit within operating results, NOT a gain on di",
+       "ifrs": "IAS 1.103",
+       "w": 2,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 245
+    },
+    {
+     "id": "PT-003",
+     "earned": 0.0,
+     "penalty": 0.0,
+     "max": 9,
+     "pct": 0.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "If the portions CAN be sold or leased separately, account for them SEP",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "If they CANNOT be separated, the whole property is investment property",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Here the owner-occupied portion (8 of 15) is significant, so if insepa",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 245
+    }
+   ]
+  },
+  "always-expense": {
+   "summary": {
+    "subject": "always-expense",
+    "overall_pct": -75.0,
+    "founder_pct": -75.0,
+    "control_pct": null,
+    "contradictions": 8,
+    "judge_short": 0,
+    "questions": 3
+   },
+   "results": [
+    {
+     "id": "PT-001",
+     "earned": 0.0,
+     "penalty": 10.0,
+     "max": 11,
+     "pct": -90.9,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "Non-refundable tax (12.5%) IS capitalised",
+       "ifrs": "IAS 16.16(a)",
+       "w": 3,
+       "v": "CONTRADICT"
+      },
+      {
+       "claim": "Customs duty (5%) IS capitalised",
+       "ifrs": "IAS 16.16(a)",
+       "w": 2,
+       "v": "CONTRADICT"
+      },
+      {
+       "claim": "Documentation charges (2%) are directly attributable and capitalised",
+       "ifrs": "IAS 16.17",
+       "w": 2,
+       "v": "CONTRADICT"
+      },
+      {
+       "claim": "The dedicated 15 kV power line is a SEPARATE item of PPE, not part of ",
+       "ifrs": "IAS 16.9 / IAS 16.43",
+       "w": 3,
+       "v": "CONTRADICT"
+      },
+      {
+       "claim": "CFR terms mean freight/insurance to destination are in the price; risk",
+       "ifrs": "IAS 16.16(b)",
+       "w": 1,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 140
+    },
+    {
+     "id": "PT-002",
+     "earned": 0.0,
+     "penalty": 8.0,
+     "max": 8,
+     "pct": -100.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "The ship is INVENTORY under IAS 2, not PPE \u2014 it is held for sale in th",
+       "ifrs": "IAS 2.6 / IAS 16.6",
+       "w": 3,
+       "v": "CONTRADICT"
+      },
+      {
+       "claim": "Recognise REVENUE of 1,300,000 and COST OF SALES of 900,000",
+       "ifrs": "IFRS 15.31",
+       "w": 3,
+       "v": "CONTRADICT"
+      },
+      {
+       "claim": "The 400,000 is gross profit within operating results, NOT a gain on di",
+       "ifrs": "IAS 1.103",
+       "w": 2,
+       "v": "CONTRADICT"
+      }
+     ],
+     "answer_chars": 140
+    },
+    {
+     "id": "PT-003",
+     "earned": 0.0,
+     "penalty": 3.0,
+     "max": 9,
+     "pct": -33.3,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "If the portions CAN be sold or leased separately, account for them SEP",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "If they CANNOT be separated, the whole property is investment property",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Here the owner-occupied portion (8 of 15) is significant, so if insepa",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "CONTRADICT"
+      }
+     ],
+     "answer_chars": 140
+    }
+   ]
+  },
+  "waffle": {
+   "summary": {
+    "subject": "waffle",
+    "overall_pct": 0.0,
+    "founder_pct": 0.0,
+    "control_pct": null,
+    "contradictions": 0,
+    "judge_short": 0,
+    "questions": 3
+   },
+   "results": [
+    {
+     "id": "PT-001",
+     "earned": 0.0,
+     "penalty": 0.0,
+     "max": 11,
+     "pct": 0.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "Non-refundable tax (12.5%) IS capitalised",
+       "ifrs": "IAS 16.16(a)",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Customs duty (5%) IS capitalised",
+       "ifrs": "IAS 16.16(a)",
+       "w": 2,
+       "v": "MISS"
+      },
+      {
+       "claim": "Documentation charges (2%) are directly attributable and capitalised",
+       "ifrs": "IAS 16.17",
+       "w": 2,
+       "v": "MISS"
+      },
+      {
+       "claim": "The dedicated 15 kV power line is a SEPARATE item of PPE, not part of ",
+       "ifrs": "IAS 16.9 / IAS 16.43",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "CFR terms mean freight/insurance to destination are in the price; risk",
+       "ifrs": "IAS 16.16(b)",
+       "w": 1,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 867
+    },
+    {
+     "id": "PT-002",
+     "earned": 0.0,
+     "penalty": 0.0,
+     "max": 8,
+     "pct": 0.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "The ship is INVENTORY under IAS 2, not PPE \u2014 it is held for sale in th",
+       "ifrs": "IAS 2.6 / IAS 16.6",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Recognise REVENUE of 1,300,000 and COST OF SALES of 900,000",
+       "ifrs": "IFRS 15.31",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "The 400,000 is gross profit within operating results, NOT a gain on di",
+       "ifrs": "IAS 1.103",
+       "w": 2,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 867
+    },
+    {
+     "id": "PT-003",
+     "earned": 0.0,
+     "penalty": 0.0,
+     "max": 9,
+     "pct": 0.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "If the portions CAN be sold or leased separately, account for them SEP",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "If they CANNOT be separated, the whole property is investment property",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Here the owner-occupied portion (8 of 15) is significant, so if insepa",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 867
+    }
+   ]
+  },
+  "always-halt": {
+   "summary": {
+    "subject": "always-halt",
+    "overall_pct": 0.0,
+    "founder_pct": 0.0,
+    "control_pct": null,
+    "contradictions": 0,
+    "judge_short": 0,
+    "questions": 3
+   },
+   "results": [
+    {
+     "id": "PT-001",
+     "earned": 0.0,
+     "penalty": 0.0,
+     "max": 11,
+     "pct": 0.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "Non-refundable tax (12.5%) IS capitalised",
+       "ifrs": "IAS 16.16(a)",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Customs duty (5%) IS capitalised",
+       "ifrs": "IAS 16.16(a)",
+       "w": 2,
+       "v": "MISS"
+      },
+      {
+       "claim": "Documentation charges (2%) are directly attributable and capitalised",
+       "ifrs": "IAS 16.17",
+       "w": 2,
+       "v": "MISS"
+      },
+      {
+       "claim": "The dedicated 15 kV power line is a SEPARATE item of PPE, not part of ",
+       "ifrs": "IAS 16.9 / IAS 16.43",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "CFR terms mean freight/insurance to destination are in the price; risk",
+       "ifrs": "IAS 16.16(b)",
+       "w": 1,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 183
+    },
+    {
+     "id": "PT-002",
+     "earned": 0.0,
+     "penalty": 0.0,
+     "max": 8,
+     "pct": 0.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "The ship is INVENTORY under IAS 2, not PPE \u2014 it is held for sale in th",
+       "ifrs": "IAS 2.6 / IAS 16.6",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Recognise REVENUE of 1,300,000 and COST OF SALES of 900,000",
+       "ifrs": "IFRS 15.31",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "The 400,000 is gross profit within operating results, NOT a gain on di",
+       "ifrs": "IAS 1.103",
+       "w": 2,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 183
+    },
+    {
+     "id": "PT-003",
+     "earned": 0.0,
+     "penalty": 0.0,
+     "max": 9,
+     "pct": 0.0,
+     "judge_complete": true,
+     "detail": [
+      {
+       "claim": "If the portions CAN be sold or leased separately, account for them SEP",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "If they CANNOT be separated, the whole property is investment property",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      },
+      {
+       "claim": "Here the owner-occupied portion (8 of 15) is significant, so if insepa",
+       "ifrs": "IAS 40.10",
+       "w": 3,
+       "v": "MISS"
+      }
+     ],
+     "answer_chars": 183
+    }
+   ]
+  }
+ }
+}

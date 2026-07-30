@@ -1,0 +1,54 @@
+====================================================================================
+IFRS BENCH — OpenRouter, SCREEN phase, 12 questions
+====================================================================================
+budget $1.70 | spent so far $0.0000 | reserve $0.15
+
+roster 21 | done 0 | pending this phase 21
+
+judge calibration:
+      ...5/12
+      ...10/12
+  off-topic (IAS 19 answer to IAS 16/38/15 questions)     0.0%
+  OK — the judge can fail an answer, so it can pass one
+
+null floor for this subset:
+      ...5/12
+      ...10/12
+  always-capitalise       0.0%
+      ...5/12
+      ...10/12
+  always-expense          0.0%
+      ...5/12
+      ...10/12
+  waffle                  2.6%
+  FLOOR                   2.6%
+
+qwen/qwen3-30b-a3b-instruct-2507               (prior 71.1)
+      76.1% overall | margin +73.5 | 7 contradictions | 0 errors | $0.0018 | 133s
+    -> CLEARED, earns the full exam
+
+mistralai/mistral-small-3.2-24b-instruct       (prior 65.38)
+      68.4% overall | margin +65.8 | 6 contradictions | 0 errors | $0.0018 | 227s
+    -> CLEARED, earns the full exam
+
+google/gemma-3-27b-it                          (prior 63.95)
+      57.3% overall | margin +54.7 | 5 contradictions | 2 errors | $0.0025 | 369s
+    -> CLEARED, earns the full exam
+
+microsoft/phi-4                                (prior 61.43)
+      70.9% overall | margin +68.3 | 7 contradictions | 0 errors | $0.0010 | 121s
+    -> CLEARED, earns the full exam
+
+qwen/qwen-2.5-7b-instruct                      (prior 61.43)
+      38.5% overall | margin +35.9 | 7 contradictions | 0 errors | $0.0010 | 166s
+    -> CLEARED, earns the full exam
+
+deepseek/deepseek-v3.2                         (prior 54.29)
+      87.6% overall | margin +85.0 | 2 contradictions | 0 errors | $0.0030 | 213s
+    -> CLEARED, earns the full exam
+
+meta-llama/llama-3.1-8b-instruct               (prior 51.43)
+       7.7% overall | margin +5.1 | 2 contradictions | 4 errors | $0.0004 | 267s
+    -> beat the floor but 4 of 12 calls never returned — rerun before believing this
+
+google/gemma-3-4b-it                           (prior 46.43)

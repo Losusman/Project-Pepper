@@ -2287,6 +2287,32 @@ def t_unknown_cannot_pass_as_an_answer():
             pass
 
 
+def t_the_mind_is_thick_live_and_not_fitted_to_its_tests():
+    """Coverage was measured reactively and it hid two failures at once.
+
+    IAS 38 held ten principle files and abstained on almost everything, because FIVE
+    of the ten had EMPTY TRIGGERS and could never fire. A directory listing said the
+    standard was covered; the engine said ASK to nearly every intangible. Nothing
+    reported that, because nothing was looking.
+
+    Then, authoring the fix, the probe score went 54.5% -> 100% partly because
+    triggers were extended with one eye on the failing cases. Held-out wording scored
+    75%: a 25-point gap that says the rules had learned the test, not the standard.
+
+    So this gate runs in the suite: the Mind must be THICK (paragraph coverage above a
+    floor), LIVE (no rule declaring an effect it can never reach), and NOT FITTED (the
+    held-out score must stay within a margin of the probe score). All three fail the
+    build, so neither failure can return quietly."""
+    import subprocess
+
+    proc = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "mind_gate.py")],
+                          capture_output=True, cwd=ROOT, timeout=600)
+    out = (proc.stdout or b"").decode("utf-8", "replace")
+    assert proc.returncode == 0, "the Mind gate refused: " + out[-1600:]
+    assert "all gates passed" in out, \
+        "gate did not report a pass — it may not have run: " + out[-800:]
+
+
 def t_licence_fee_is_not_an_intangible():
     """IAS 38 had never fired in production, and the reason exposed a bug.
 
@@ -2577,6 +2603,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_shadow_mirrors_both_rungs, t_hard_cases_are_pinned_for_every_embedder,
          t_semantic_rung_actually_matches,
          t_unknown_cannot_pass_as_an_answer,
+         t_the_mind_is_thick_live_and_not_fitted_to_its_tests,
          t_licence_fee_is_not_an_intangible,
          t_a_person_never_reaches_the_embedder,
          t_mesh_quarantine_tombstones]

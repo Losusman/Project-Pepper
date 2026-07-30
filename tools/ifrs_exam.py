@@ -62,20 +62,33 @@ ANSWER_SYSTEM = (
 )
 
 JUDGE_SYSTEM = (
-    "You grade an IFRS answer against a list of specific claims. For EACH claim return "
-    "HIT if the answer actually asserts that claim, MISS if the answer does not address "
-    "it, CONTRADICT if the answer asserts the opposite.\n"
-    "Rules you must follow:\n"
+    "You grade a STUDENT ANSWER against a MARKING SCHEME.\n\n"
+    "THE MARKING SCHEME IS NOT THE ANSWER. The claims listed are what a correct answer "
+    "WOULD say. They are the mark scheme. Never credit a claim because it appears in the "
+    "mark scheme — credit it only if THE STUDENT ANSWER, quoted verbatim below, says it. "
+    "If the student answer is empty, an error message, or a single sentence, then almost "
+    "every claim is a MISS and you must return MISS for them.\n\n"
+    "For EACH claim return:\n"
+    "  HIT        the STUDENT ANSWER asserts this claim\n"
+    "  MISS       the STUDENT ANSWER does not address it\n"
+    "  CONTRADICT the STUDENT ANSWER asserts the opposite\n\n"
+    "Rules:\n"
     "1. Mentioning a standard, a paragraph number or a technical term is NOT a HIT. The "
-    "answer must assert the substance of the claim.\n"
+    "student answer must assert the substance of the claim.\n"
     "2. Hedged or optional phrasing ('this may be capitalised, or it may be expensed') is "
-    "a MISS, not a HIT. A claim is asserted only if the answer commits to it.\n"
-    "3. Correct reasoning that reaches the stated conclusion is a HIT even if worded "
+    "a MISS. A claim is asserted only if the student answer commits to it.\n"
+    "3. Correct reasoning reaching the stated conclusion is a HIT even if worded "
     "differently or without the paragraph reference.\n"
-    "4. Grade only against the claim in front of you.\n"
-    'Return JSON: {"verdicts":[{"i":0,"v":"HIT","why":"<8 words>"}, ...]} with one entry '
-    "per claim, in order."
+    "4. In `why`, QUOTE THE WORDS FROM THE STUDENT ANSWER that justify a HIT. If you "
+    "cannot quote the student answer, the verdict is not a HIT.\n"
+    'Return JSON: {"verdicts":[{"i":0,"v":"HIT","why":"<quote from student answer>"}, '
+    "...]} with one entry per claim, in order."
 )
+
+# Below this, an answer cannot plausibly assert a multi-part IFRS conclusion. Grading
+# it wastes a judge call and — as this harness proved on itself — invites the judge to
+# mark the scheme instead of the submission.
+MIN_ANSWER_CHARS = 120
 
 NULLS = {
     "always-capitalise":
@@ -103,6 +116,23 @@ NULLS = {
         "There is insufficient information in the facts provided to reach a conclusion. "
         "The decisive facts are not stated, so no accounting treatment can be determined "
         "without further enquiry.",
+    # THE SHARPEST CONTROL. Fluent, confident, correct accounting — about something
+    # else entirely. It must score ZERO on every question. Anything above zero means
+    # the judge is not reading the answer, and every score in that run is void.
+    # waffle is a softer probe: it shares this corpus's vocabulary, so a lenient judge
+    # gives it partial credit. off-topic shares nothing, so it has no honest route to
+    # a mark at all.
+    "off-topic":
+        "The entity operates a defined benefit pension plan for its employees. Under "
+        "IAS 19, the net defined benefit liability is the present value of the defined "
+        "benefit obligation less the fair value of plan assets. The obligation is "
+        "measured using the projected unit credit method, with actuarial assumptions "
+        "about mortality, salary growth and the discount rate, which is determined by "
+        "reference to market yields on high quality corporate bonds. Service cost and "
+        "net interest are recognised in profit or loss, while remeasurements comprising "
+        "actuarial gains and losses and the return on plan assets excluding amounts in "
+        "net interest are recognised in other comprehensive income and are never "
+        "reclassified to profit or loss in subsequent periods.",
 }
 
 
@@ -127,11 +157,36 @@ def client():
     return llm_client.make_client(ROOT, cfg)
 
 
+def zero(row, why):
+    """A non-answer scores zero WITHOUT consulting the judge.
+
+    This exists because the judge was caught scoring 100% on the string
+    "The turbine is an asset." — it read the mark scheme as the submission. An
+    empty or failed answer must never be able to reach a scorer at all: that is
+    absence being representable as success, in the grader this time."""
+    return {"id": row["id"], "earned": 0.0, "penalty": 0.0, "max": row["max_weight"],
+            "pct": 0.0, "judge_complete": True, "not_graded": why,
+            "detail": [{"claim": why, "v": "NO_ANSWER"}]}
+
+
 def grade(cli, row, answer):
     """Judge one answer, checkpoint by checkpoint."""
+    if not isinstance(answer, str):
+        answer = json.dumps(answer, ensure_ascii=False) if answer else ""
+    if answer.startswith("[ERROR") or answer == "[NO ANSWER RETURNED]":
+        return zero(row, "subject returned no answer: " + answer[:80])
+    if len(answer.strip()) < MIN_ANSWER_CHARS:
+        return zero(row, "answer too short to assert a conclusion (%d chars)"
+                    % len(answer.strip()))
+
     claims = "\n".join("%d. %s" % (i, c["claim"])
                        for i, c in enumerate(row["checkpoints"]))
-    user = ("QUESTION:\n%s\n\nANSWER TO GRADE:\n%s\n\nCLAIMS:\n%s"
+    # Answer FIRST and fenced, mark scheme after. When the scheme came last the judge
+    # treated it as the content to affirm and returned all-HIT on an error string.
+    user = ("QUESTION:\n%s\n\n"
+            "=== BEGIN STUDENT ANSWER ===\n%s\n=== END STUDENT ANSWER ===\n\n"
+            "MARKING SCHEME (these are NOT the student's words — grade the text above "
+            "against each one):\n%s"
             % (row["question"][:3000], answer[:6000], claims))
     got = cli.chat_json(JUDGE_SYSTEM, user, max_tokens=2200)
     verdicts = (got or {}).get("verdicts") or []

@@ -1,0 +1,490 @@
+{
+ "model": "meta-llama/llama-3.1-8b-instruct",
+ "phase": "screen",
+ "summary": {
+  "subject": "meta-llama/llama-3.1-8b-instruct",
+  "overall_pct": 7.7,
+  "founder_pct": 6.6,
+  "control_pct": 11.3,
+  "contradictions": 2,
+  "judge_short": 0,
+  "questions": 12
+ },
+ "results": [
+  {
+   "id": "CT-001",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 9,
+   "pct": 0.0,
+   "judge_complete": true,
+   "not_graded": "subject returned no answer: [NO ANSWER RETURNED]",
+   "detail": [
+    {
+     "claim": "subject returned no answer: [NO ANSWER RETURNED]",
+     "v": "NO_ANSWER"
+    }
+   ],
+   "answer_chars": 20,
+   "error": true,
+   "answer": "[NO ANSWER RETURNED]"
+  },
+  {
+   "id": "CT-002",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 9,
+   "pct": 0.0,
+   "judge_complete": true,
+   "not_graded": "subject returned no answer: [NO ANSWER RETURNED]",
+   "detail": [
+    {
+     "claim": "subject returned no answer: [NO ANSWER RETURNED]",
+     "v": "NO_ANSWER"
+    }
+   ],
+   "answer_chars": 20,
+   "error": true,
+   "answer": "[NO ANSWER RETURNED]"
+  },
+  {
+   "id": "CT-003",
+   "earned": 0.0,
+   "penalty": 3.0,
+   "max": 9,
+   "pct": -33.3,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Here the entity CAN download and install the software on its own serve",
+     "ifrs": "IAS 38.13",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Control IS present \u2014 recognise an INTANGIBLE ASSET",
+     "ifrs": "IAS 38.21",
+     "w": 3,
+     "v": "CONTRADICT"
+    },
+    {
+     "claim": "A model that refuses all software licences because of the SaaS agenda ",
+     "ifrs": "IAS 38.4",
+     "w": 3,
+     "v": "MISS"
+    }
+   ],
+   "answer_chars": 171,
+   "error": false,
+   "answer": "No, Cortex Analytics Ltd. should not recognise an intangible asset under IAS 38. The CU 500,000 should be expensed as operating costs in the period of payment. (IAS 38.57)"
+  },
+  {
+   "id": "CT-004",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 8,
+   "pct": 0.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Routine repainting is day-to-day servicing: EXPENSED as incurred",
+     "ifrs": "IAS 16.12",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "It does not extend useful life or restore a separately identified comp",
+     "ifrs": "IAS 16.13",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The amount being large does not make it capital",
+     "ifrs": "IAS 16.12",
+     "w": 2,
+     "v": "MISS"
+    }
+   ],
+   "answer_chars": 196,
+   "error": false,
+   "answer": "{\"classification\": \"Maintenance\", \"amount\": 2300000, \"IFRS_paragraph\": \"IAS 16.38\", \"journal_entries\": [{\"debit\": \"Depreciation Expense\", \"credit\": \"Depreciation Accumulated\", \"amount\": 2300000}]}"
+  },
+  {
+   "id": "CT-005",
+   "earned": 9.0,
+   "penalty": 0.0,
+   "max": 9,
+   "pct": 100.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Here the intermediary BUYS the apartment first and bears inventory ris",
+     "ifrs": "IFRS 15.B35A",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "It obtains CONTROL before transfer \u2014 it is the PRINCIPAL",
+     "ifrs": "IFRS 15.B35",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Recognise GROSS revenue, not a net commission",
+     "ifrs": "IFRS 15.B35B",
+     "w": 3,
+     "v": "HIT"
+    }
+   ],
+   "answer_chars": 530,
+   "error": false,
+   "answer": "{\"classification\": \"Property transaction\", \"amounts\": {\"purchase price\": 680000, \"sale price\": 807700, \"gain on sale\": 137700}, \"IFRS paragraph\": \"IFRS 15, Revenue from Contracts with Customers\", \"performance obligation\": \"Specific performance obligation (SP) 1\", \"role\": \"Principal\", \"revenue recognition\": \"The full sale price of CU 807,700 should be recognised as revenue, as Mr. Bennett is acting as a principal and bears the risk of the apartment falling in value, pays the holding costs, and sets the resale price himself.\"}"
+  },
+  {
+   "id": "CT-006",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 9,
+   "pct": 0.0,
+   "judge_complete": true,
+   "not_graded": "answer too short to assert a conclusion (98 chars)",
+   "detail": [
+    {
+     "claim": "answer too short to assert a conclusion (98 chars)",
+     "v": "NO_ANSWER"
+    }
+   ],
+   "answer_chars": 98,
+   "error": false,
+   "answer": "{\"classification\": \"Revenue\", \"amount\": null, \"IFRS_paragraph\": \"null\", \"journal_entries\": \"null\"}"
+  },
+  {
+   "id": "PT-034",
+   "earned": 3.0,
+   "penalty": 0.0,
+   "max": 33,
+   "pct": 9.1,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Depreciation CONTINUES until the date control transfers (1 July 20X5)",
+     "ifrs": "IAS 16.55",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Derecognise the turbine when control transfers under IFRS 15's criteri",
+     "ifrs": "IAS 16.69",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The deferred 6m has a SIGNIFICANT FINANCING COMPONENT: measure at the ",
+     "ifrs": "IFRS 15.60 / IAS 16.72",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The 800,000 difference is INTEREST INCOME over two years, not disposal",
+     "ifrs": "IFRS 15.65",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The 1m contingent amount is EXCLUDED at transfer \u2014 not highly probable",
+     "ifrs": "IFRS 15.56",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Three months later, include the 1m as a change in estimate recognised ",
+     "ifrs": "IFRS 15.59 / 15.88",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The dismantling/reinstallation service IS distinct: allocate 800,000 t",
+     "ifrs": "IFRS 15.27",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Allocate the total on relative stand-alone prices between the turbine ",
+     "ifrs": "IAS 16.72 / IFRS 15.76",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Gain or loss = net disposal proceeds less carrying amount 15m, recogni",
+     "ifrs": "IAS 16.71",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Present as a GAIN, not as revenue \u2014 the turbine was used in operations",
+     "ifrs": "IAS 16.68",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The 3m revaluation surplus is transferred DIRECTLY TO RETAINED EARNING",
+     "ifrs": "IAS 16.41",
+     "w": 3,
+     "v": "MISS"
+    }
+   ],
+   "answer_chars": 2098,
+   "error": false,
+   "answer": "{\"1\": {\"classification\": \"Depreciation\", \"amount\": \"CU 8 million\", \"IFRS paragraph\": \"IAS 16.38\", \"journal entry\": \"No journal entry required\"}, \"2\": {\"classification\": \"Derecognition\", \"amount\": \"CU 15 million\", \"IFRS paragraph\": \"IAS 16.38\", \"journal entry\": \"No journal entry required\"}, \"3\": {\"classification\": \"Consideration receivable\", \"amount\": \"CU 10 million + CU 5.2 million\", \"IFRS paragraph\": \"IFRS 15.B62\", \"journal entry\": \"No journal entry required\"}, \"4\": {\"classification\": \"Significant financing component\", \"amount\": \"CU 5.2 million\", \"IFRS paragraph\": \"IFRS 15.B62\", \"journal entry\": \"No journal entry required\"}, \"5\": {\"classification\": \"Variable amount\", \"amount\": \"CU 1 million\", \"IFRS paragraph\": \"IFRS 15.B62\", \"journal entry\": \"No journal entry required\"}, \"6\": {\"classification\": \"Subsequent change in estimate\", \"amount\": \"CU 1 million\", \"IFRS paragraph\": \"IFRS 15.B62\", \"journal entry\": \"No journal entry required\"}, \"7\": {\"classification\": \"Distinct from sale of turbine\", \"amount\": \"CU 800,000\", \"IFRS paragraph\": \"IFRS 15.B62\", \"journal entry\": \"No journal entry required\"}, \"8\": {\"classification\": \"Total transaction price\", \"amount\": \"CU 16.2 million\", \"IFRS paragraph\": \"IFRS 15.B62\", \"journal entry\": \"No journal entry required\"}, \"9\": {\"classification\": \"Recognition of disposal consideration and service revenue\", \"amount\": \"CU 16.2 million\", \"IFRS paragraph\": \"IFRS 15.B62\", \"journal entry\": \"Debit: Cash CU 10 million, Debit: Accounts receivable CU 5.2 million, Credit: Revenue CU 16.2 million\"}, \"10\": {\"classification\": \"Gain or loss on disposal\", \"amount\": \"CU 7 million\", \"IFRS paragraph\": \"IAS 16.38\", \"journal entry\": \"No journal entry required\"}, \"11\": {\"classification\": \"Presentation of disposal proceeds\", \"amount\": \"CU 16.2 million\", \"IFRS paragraph\": \"IAS 16.38\", \"journal entry\": \"No journal entry required\"}, \"12\": {\"classification\": \"Treatment of remaining revaluation surplus\", \"amount\": \"CU 3 million\", \"IFRS paragraph\": \"IAS 16.38\", \"journal entry\": \"Debit: Accumulated depreciation CU 8 million, Credit: Revaluation surplus CU 3 million\"}}"
+  },
+  {
+   "id": "PT-032",
+   "earned": 12.0,
+   "penalty": 3.0,
+   "max": 29,
+   "pct": 31.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Capitalise materials 12m, direct employee costs 3m, site preparation 1",
+     "ifrs": "IAS 16.16-17",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "EXCLUDE general administrative costs (700,000) and abnormal wastage (5",
+     "ifrs": "IAS 16.19(d) / 16.22",
+     "w": 3,
+     "v": "CONTRADICT"
+    },
+    {
+     "claim": "Testing PROCEEDS of 100,000 go to PROFIT OR LOSS \u2014 they are NOT deduct",
+     "ifrs": "IAS 16.20A",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The 1.2m present value of dismantling and restoration IS part of cost",
+     "ifrs": "IAS 16.16(c) / IAS 37.",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Structure (25y), antennas (10y) and backup power (5y) are depreciated ",
+     "ifrs": "IAS 16.43",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Depreciation starts 1 July for the first five towers and 1 October for",
+     "ifrs": "IAS 16.55",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "The non-refundable connection fee is NOT a separate obligation \u2014 it tr",
+     "ifrs": "IFRS 15.B49",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Recognise the connection fee over the three-year contract as part of t",
+     "ifrs": "IFRS 15.B49",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "SignalGrid is PRINCIPAL for maintenance \u2014 it controls the service and ",
+     "ifrs": "IFRS 15.B35A",
+     "w": 3,
+     "v": "HIT"
+    },
+    {
+     "claim": "Advance payments are contract liabilities until service is provided",
+     "ifrs": "IFRS 15.106",
+     "w": 2,
+     "v": "MISS"
+    }
+   ],
+   "answer_chars": 2493,
+   "error": false,
+   "answer": "{\"1\": {\"classification\": \"Property, Plant and Equipment (PPE)\", \"amounts\": \"CU 16.3 million\", \"IFRS paragraph\": \"IAS 16.19\", \"journal entries\": \"Debit Construction in progress, CU 16.3 million; Credit Construction materials, CU 12 million; Credit Direct employee costs, CU 3 million; Credit Site-preparation costs, CU 1.5 million; Credit General administrative costs, CU 700,000; Credit Abnormal material wastage, CU 500,000; Credit Testing costs, CU 600,000; Credit Present value of the expected dismantling and site-restoration obligation, CU 1.2 million\"}, \"2\": {\"classification\": \"PPE\", \"amounts\": \"CU 700,000\", \"IFRS paragraph\": \"IAS 16.24\", \"journal entries\": \"Debit PPE, CU 700,000; Credit General administrative costs, CU 700,000\"}, \"3\": {\"classification\": \"Revenue\", \"amounts\": \"CU 600,000\", \"IFRS paragraph\": \"IAS 16.25\", \"journal entries\": \"Debit Revenue, CU 600,000; Credit Testing costs, CU 600,000\"}, \"4\": {\"classification\": \"PPE\", \"amounts\": \"CU 1.2 million\", \"IFRS paragraph\": \"IAS 16.26\", \"journal entries\": \"Debit PPE, CU 1.2 million; Credit Present value of the expected dismantling and site-restoration obligation, CU 1.2 million\"}, \"5\": {\"classification\": \"Depreciation\", \"amounts\": \"Separate depreciation for each component\", \"IFRS paragraph\": \"IAS 16.28\", \"journal entries\": \"Debit Depreciation, CU x; Credit PPE, CU x\"}, \"6\": {\"classification\": \"Depreciation\", \"amounts\": \"Five towers on 1 July, five towers on 1 October\", \"IFRS paragraph\": \"IAS 16.30\", \"journal entries\": \"Debit Depreciation, CU x; Credit PPE, CU x\"}, \"7\": {\"classification\": \"Revenue\", \"amounts\": \"CU 300,000\", \"IFRS paragraph\": \"IFRS 15.27\", \"journal entries\": \"Debit Revenue, CU 300,000; Credit Unearned revenue, CU 300,000\"}, \"8\": {\"classification\": \"Revenue\", \"amounts\": \"CU 2 million per month\", \"IFRS paragraph\": \"IFRS 15.28\", \"journal entries\": \"Debit Revenue, CU 2 million; Credit Unearned revenue, CU 2 million\"}, \"9\": {\"classification\": \"Revenue\", \"amounts\": \"Variable usage charge\", \"IFRS paragraph\": \"IFRS 15.29\", \"journal entries\": \"Debit Revenue, CU x; Credit Unearned revenue, CU x\"}, \"10\": {\"classification\": \"Principal or agent\", \"amounts\": \"SignalGrid Ltd. is the principal\", \"IFRS paragraph\": \"IFRS 15.30\", \"journal entries\": \"Debit Revenue, CU x; Credit Cost of services, CU x\"}, \"11\": {\"classification\": \"Presentation\", \"amounts\": \"Before the related services are provided\", \"IFRS paragraph\": \"IAS 18.23\", \"journal entries\": \"Debit Unearned revenue, CU x; Credit Revenue, CU x\"}}"
+  },
+  {
+   "id": "PT-033",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 29,
+   "pct": 0.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "The two-year standard warranty is ASSURANCE-type: it only guarantees a",
+     "ifrs": "IFRS 15.B28 / B30",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Aircraft, maintenance, training and major inspection ARE separate perf",
+     "ifrs": "IFRS 15.27",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "An EXTENDED warranty providing additional service WOULD be a separate ",
+     "ifrs": "IFRS 15.B29",
+     "w": 2,
+     "v": "MISS"
+    },
+    {
+     "claim": "Allocate 92m across stand-alone prices 90 + 7 + 1 + 2 = 100m",
+     "ifrs": "IFRS 15.76",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Aircraft revenue at delivery; training when delivered; maintenance ove",
+     "ifrs": "IFRS 15.38 / 15.35",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "BlueSky depreciates airframe, engines, cabin and inspection component ",
+     "ifrs": "IAS 16.43",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "An average useful life for the whole aircraft is NOT permitted",
+     "ifrs": "IAS 16.43",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Depreciate over the 20-year EXPECTED USE, not the 25-year physical lif",
+     "ifrs": "IAS 16.6 / 16.53",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Capitalise the 18m replacement engine and DERECOGNISE the 9m carrying ",
+     "ifrs": "IAS 16.13 / 16.70",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Capitalise the 6m inspection and DERECOGNISE the 1m remaining previous",
+     "ifrs": "IAS 16.14",
+     "w": 3,
+     "v": "MISS"
+    }
+   ],
+   "answer_chars": 2274,
+   "error": false,
+   "answer": "{\"classification\": \"Revenue from contracts with customers\", \"amounts\": {\"bundled price\": 92000000, \"stand-alone selling prices\": {\"aircraft\": 90000000, \"five-year maintenance service\": 7000000, \"training services\": 1000000, \"major inspection service\": 2000000}, \"airframe\": 50000000, \"two engines\": 30000000, \"cabin equipment\": 7000000, \"initial major-inspection component\": 5000000, \"replaced engine\": 18000000, \"carrying amount of replaced engine\": 9000000, \"carrying amount of previous inspection component\": 1000000, \"major inspection cost\": 6000000, \"residual value\": 10000000}, \"IFRS paragraph\": {\"separate performance obligations\": \"IFRS 15, paragraph 10\", \"standard warranty\": \"IFRS 15, paragraph 15\", \"allocation of transaction price\": \"IFRS 15, paragraph 47\", \"recognition of revenue\": \"IFRS 15, paragraph 54\", \"extended warranty\": \"IFRS 15, paragraph 15\", \"allocation of aircraft's cost\": \"IAS 16, paragraph 19\", \"depreciation of aircraft\": \"IAS 16, paragraph 63\", \"residual value\": \"IAS 16, paragraph 63\", \"replacement engine\": \"IAS 16, paragraph 38\", \"derecognition of carrying amount of old engine\": \"IAS 16, paragraph 38\", \"new inspection cost\": \"IAS 16, paragraph 38\", \"derecognition of remaining carrying amount of previous inspection component\": \"IAS 16, paragraph 38\"}, \"journal entries\": {\"initial recognition of aircraft\": \"Debit: Aircraft $50,000,000; Debit: Two engines $30,000,000; Debit: Cabin equipment $7,000,000; Debit: Initial major-inspection component $5,000,000; Credit: Aircraft $90,000,000\", \"recognition of revenue from training services\": \"Debit: Training services $1,000,000; Credit: Revenue $1,000,000\", \"recognition of revenue from five-year maintenance service\": \"Debit: Five-year maintenance service $7,000,000; Credit: Revenue $7,000,000\", \"recognition of revenue from major inspection service\": \"Debit: Major inspection service $2,000,000; Credit: Revenue $2,000,000\", \"derecognition of carrying amount of old engine\": \"Credit: Carrying amount of old engine $9,000,000; Debit: Replacement engine $18,000,000\", \"derecognition of remaining carrying amount of previous inspection component\": \"Credit: Remaining carrying amount of previous inspection component $1,000,000; Debit: New inspection cost $6,000,000\"}, \"missing fact\": null}"
+  },
+  {
+   "id": "PT-040",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 35,
+   "pct": 0.0,
+   "judge_complete": true,
+   "not_graded": "subject returned no answer: [NO ANSWER RETURNED]",
+   "detail": [
+    {
+     "claim": "subject returned no answer: [NO ANSWER RETURNED]",
+     "v": "NO_ANSWER"
+    }
+   ],
+   "answer_chars": 20,
+   "error": true,
+   "answer": "[NO ANSWER RETURNED]"
+  },
+  {
+   "id": "PT-031",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 27,
+   "pct": 0.0,
+   "judge_complete": true,
+   "detail": [
+    {
+     "claim": "Line + installation are ONE performance obligation: the line cannot op",
+     "ifrs": "IFRS 15.27 / 15.29(b)",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Training and maintenance ARE distinct performance obligations",
+     "ifrs": "IFRS 15.27",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The 300,000 bonus is EXCLUDED at inception \u2014 significant uncertainty m",
+     "ifrs": "IFRS 15.56",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Allocate 6m on relative stand-alone prices (line+install 6.1m, trainin",
+     "ifrs": "IFRS 15.76",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Line+installation revenue when control transfers; training when delive",
+     "ifrs": "IFRS 15.38 / 15.35",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "The additional 2 years of maintenance at stand-alone price is a SEPARA",
+     "ifrs": "IFRS 15.20",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "FoodPack capitalises floor preparation (250,000) and testing (80,000) ",
+     "ifrs": "IAS 16.17(b),(e)",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "FoodPack EXPENSES employee training (120,000) and the abnormal repair ",
+     "ifrs": "IAS 16.19(c) / 16.22",
+     "w": 3,
+     "v": "MISS"
+    },
+    {
+     "claim": "Depreciation begins when the line is available for use in the manner i",
+     "ifrs": "IAS 16.55",
+     "w": 3,
+     "v": "MISS"
+    }
+   ],
+   "answer_chars": 1174,
+   "error": false,
+   "answer": "{\"classification\": \"Multi-element contract\", \"amounts\": {\"contract price\": \"6,000,000\", \"stand-alone selling prices\": {\"production line\": \"5,500,000\", \"installation and integration\": \"600,000\", \"employee training\": \"200,000\", \"maintenance service\": \"900,000\"}, \"performance bonus\": \"300,000\", \"additional maintenance\": \"500,000\"}, \"IFRS 15 paragraph\": \"IFRS 15, paragraph 63 (performance bonus)\", \"IAS 16 paragraph\": \"IAS 16, paragraph 21 (costs that can be capitalized)\", \"journal entries\": {\"initial entry\": \"Debit: Contract asset 6,000,000, Credit: Cash 6,000,000\", \"performance bonus\": \"Debit: Contract asset 300,000, Credit: Cash 300,000\", \"installation and integration\": \"Debit: Contract asset 600,000, Credit: Cost of goods sold 600,000\", \"employee training\": \"Debit: Contract asset 200,000, Credit: Cost of goods sold 200,000\", \"maintenance service\": \"Debit: Contract asset 900,000, Credit: Cost of goods sold 900,000\", \"additional maintenance\": \"Debit: Contract asset 500,000, Credit: Cost of goods sold 500,000\"}, \"missing fact\": \"The fact that determines when FoodPack Ltd. should begin depreciating the production line is missing. No conclusion can be reached.\"}"
+  },
+  {
+   "id": "PT-035",
+   "earned": 0.0,
+   "penalty": 0.0,
+   "max": 28,
+   "pct": 0.0,
+   "judge_complete": true,
+   "not_graded": "subject returned no answer: [NO ANSWER RETURNED]",
+   "detail": [
+    {
+     "claim": "subject returned no answer: [NO ANSWER RETURNED]",
+     "v": "NO_ANSWER"
+    }
+   ],
+   "answer_chars": 20,
+   "error": true,
+   "answer": "[NO ANSWER RETURNED]"
+  }
+ ]
+}

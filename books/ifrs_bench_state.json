@@ -1,0 +1,96 @@
+{
+ "spent_usd": 0.011566,
+ "models": {
+  "qwen/qwen3-30b-a3b-instruct-2507": {
+   "phase": "screen",
+   "score": 76.1,
+   "founder": 70.2,
+   "control": 96.2,
+   "margin": 73.5,
+   "cost": 0.001796,
+   "errors": 0,
+   "contradictions": 7,
+   "cleared": true,
+   "secs": 133.6,
+   "at": "2026-07-30T17:06:01Z"
+  },
+  "mistralai/mistral-small-3.2-24b-instruct": {
+   "phase": "screen",
+   "score": 68.4,
+   "founder": 73.5,
+   "control": 50.9,
+   "margin": 65.8,
+   "cost": 0.001845,
+   "errors": 0,
+   "contradictions": 6,
+   "cleared": true,
+   "secs": 227.0,
+   "at": "2026-07-30T17:09:48Z"
+  },
+  "google/gemma-3-27b-it": {
+   "phase": "screen",
+   "score": 57.3,
+   "founder": 57.5,
+   "control": 56.6,
+   "margin": 54.7,
+   "cost": 0.002482,
+   "errors": 2,
+   "contradictions": 5,
+   "cleared": true,
+   "secs": 369.2,
+   "at": "2026-07-30T17:15:57Z"
+  },
+  "microsoft/phi-4": {
+   "phase": "screen",
+   "score": 70.9,
+   "founder": 65.2,
+   "control": 90.6,
+   "margin": 68.3,
+   "cost": 0.001002,
+   "errors": 0,
+   "contradictions": 7,
+   "cleared": true,
+   "secs": 121.3,
+   "at": "2026-07-30T17:17:58Z"
+  },
+  "qwen/qwen-2.5-7b-instruct": {
+   "phase": "screen",
+   "score": 38.5,
+   "founder": 36.5,
+   "control": 45.3,
+   "margin": 35.9,
+   "cost": 0.001046,
+   "errors": 0,
+   "contradictions": 7,
+   "cleared": true,
+   "secs": 166.1,
+   "at": "2026-07-30T17:20:45Z"
+  },
+  "deepseek/deepseek-v3.2": {
+   "phase": "screen",
+   "score": 87.6,
+   "founder": 91.7,
+   "control": 73.6,
+   "margin": 85.0,
+   "cost": 0.002978,
+   "errors": 0,
+   "contradictions": 2,
+   "cleared": true,
+   "secs": 213.7,
+   "at": "2026-07-30T17:24:18Z"
+  },
+  "meta-llama/llama-3.1-8b-instruct": {
+   "phase": "screen",
+   "score": 7.7,
+   "founder": 6.6,
+   "control": 11.3,
+   "margin": 5.1,
+   "cost": 0.000417,
+   "errors": 4,
+   "contradictions": 2,
+   "cleared": false,
+   "secs": 267.9,
+   "at": "2026-07-30T17:28:46Z"
+  }
+ }
+}
