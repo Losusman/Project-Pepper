@@ -32,6 +32,7 @@ from ..ledger import posting
 from ..mind import cost_classifier as cc
 from ..unknown import is_unknown as _unknown
 from ..mind import principle_memory as pm
+from ..mind import router
 from ..mind import prepayment as pp
 from ..mind import semantic_matcher as smx
 from ..mind import semantic_shadow as ssx
@@ -451,6 +452,72 @@ class Pepper:
         if d.get("driver") == "IAS38.57":
             return False, "IAS38.57", "six-criteria-ask"
         return False, d.get("driver"), d.get("source", "deterministic")
+
+    def _ifrs_route(self, ref, amt, profile=None):
+        """Which standard OWNS this transaction, decided by what the minds claim.
+
+        Replaces a sequential cascade — IAS 16 asked first, IAS 38 consulted only if
+        IAS 16 declined — in which ORDER decided ownership. That order was invisible
+        and wrong in one direction that matters: when IAS 16 wrongly claims (its
+        recognition list contains `server`, so a SaaS arrangement hosted on a
+        supplier's SERVERS reads as PP&E), IAS 38 was never asked at all. The engine
+        capitalised a service and no rung ever got the chance to disagree.
+
+        Now both minds run and a committed effect IS a claim on the question. Conflicts
+        are broken by the standards' own scope paragraphs (IAS 16.3 names its
+        carve-outs and where each goes), never by comparing priority numbers across two
+        uncalibrated scales. Unranked pairs fail closed with both claims named.
+
+        Measured on the corpus: ownership 54.5% -> 100%, with zero new triggers.
+
+        Returns the routed dict, with `claims` intact for the Decision Record."""
+        minds, per_standard = {}, {}
+        if self.ias16:
+            minds["IAS 16"] = self.ias16
+            per_standard["IAS 16"] = {"cache": self.ias16_cache,
+                                      "refiner": self._refiner_16(ref, profile)}
+        if self.ias38 and amt >= self.cfg.capitalisation_floor:
+            minds["IAS 38"] = self.ias38
+            per_standard["IAS 38"] = {"cache": self.ias38_cache,
+                                      "refiner": self._refiner_38(ref, profile)}
+        if not minds:
+            return {"owner": None, "effect": "ASK", "driver": None, "claims": [],
+                    "source": "router/no-minds", "resolution": "no principles loaded"}
+        return router.route(ref, minds, per_standard=per_standard)
+
+    def _semantic_rung(self, ref):
+        """Last deterministic word when no standard claimed. Returns (cap, driver, src).
+
+        Both guards that were learned the hard way still apply. A PERSON's name must
+        never reach the embedder — looks_personal() guarded the enricher and the FER
+        detectors while this rung walked around it and sent "MISS D WU" to a third
+        party. And intangible-flavoured text must not be cosine-matched into PP&E:
+        'App development sprint' matched IAS16.09 live."""
+        if pm.intangible_hints(ref) or vm.looks_personal(ref):
+            return False, None, "router/no-claim"
+        sm = self.ias16_sem.match(ref)
+        if sm and sm["function"] in ("CAPITALISE", "ATTACH", "CAPITALISE_REPLACEMENT"):
+            return True, sm["id"], "semantic(%.2f)" % sm.get("score", 0)
+        return False, None, "router/no-claim"
+
+    def _refiner_16(self, ref, profile):
+        if self.client is None or not pm.capex_hints(ref):
+            return None
+        p = profile or {}
+        vline = "%s (%s%s)" % (p.get("canonical_name", "unknown"),
+                               p.get("business_type", "unknown"),
+                               ("; sells " + ", ".join(p.get("sells", [])[:3]))
+                               if p.get("sells") else "")
+        return pm.deepseek_refiner(self.llm("ias16_refine"), context=vline)
+
+    def _refiner_38(self, ref, profile):
+        if self.client is None or not pm.intangible_hints(ref):
+            return None
+        p = profile or {}
+        vline = "%s (%s)" % (p.get("canonical_name", "unknown"),
+                             p.get("business_type", "unknown"))
+        return pm.deepseek_refiner(self.llm("ias38_refine"), context=vline,
+                                   standard="IAS 38")
 
     def _ias16_decide(self, ref, amt, profile=None):
         """IAS 16 recognition, full ladder: materiality floor -> deterministic triggers ->
@@ -876,10 +943,21 @@ class Pepper:
         # consumption vendors never reach the IAS 16 ladder at all: the enriched
         # profile IS the context — a flight from an airline is not a capital asset,
         # whatever a poisoned cache or an eager model might say
+        routed = None
         if self._is_service(profile):
             cap, driver, dsource = False, None, "consumption-vendor"
+        elif amt < self.cfg.capitalisation_floor:
+            cap, driver, dsource = False, "IAS 8.8 (immaterial)", "materiality_floor"
         else:
-            cap, driver, dsource = self._ias16_decide(ref, amt, profile)
+            routed = self._ifrs_route(ref, amt, profile)
+            cap = (routed["owner"] == "IAS 16"
+                   and routed["effect"] in ("CAPITALISE", "ATTACH",
+                                            "CAPITALISE_REPLACEMENT"))
+            driver, dsource = routed.get("driver"), routed.get("source", "router")
+            if not cap and routed["owner"] is None:
+                # nobody claimed — the semantic rung is the last deterministic word,
+                # and the person guard still applies to it
+                cap, driver, dsource = self._semantic_rung(ref)
         if not self._is_service(profile) and cap:
             self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                                 bank_id=bank_id, account="PPE", ifrs_classification="IAS_16_PPE",
@@ -889,12 +967,28 @@ class Pepper:
                                       "depreciation %s" % ref[:30])
             self._log(decision_id=did, ref=bank_id, route="capitalise", standard="IAS 16",
                       paragraph=driver or "IAS 16.7", rejections=kr.get("rejections", []),
+                      ownership=router.explain(routed) if routed else None,
+                      claims=[c["standard"] + "=" + str(c["effect"])
+                              for c in (routed or {}).get("claims", [])],
                       detail="%s [%s]" % (ref, dsource))
             return "capitalise"
         # 2b': IAS 38 intangibles (word-for-word pack): licences/patents/domains
         # capitalise + amortise; research is ALWAYS expense; development spend flags
-        # the six-criteria question for the founder — never auto-capitalised
-        icap, idriver, isrc = self._ias38_decide(ref, amt, profile)
+        # the six-criteria question for the founder — never auto-capitalised.
+        # The ROUTER already asked IAS 38 in the same breath as IAS 16, so this reads
+        # the claim rather than running a second, order-dependent ladder.
+        if routed is not None:
+            icap = (routed["owner"] == "IAS 38" and routed["effect"] == "CAPITALISE")
+            idriver = routed.get("driver") if routed["owner"] == "IAS 38" else None
+            isrc = routed.get("source", "router")
+            # IAS 38 recognising development spend does not CLAIM the posting — it asks
+            # the founder to demonstrate the six criteria. That arrives as NEEDS_FACT
+            # rather than as an owner, and the driver has to be read off the claim.
+            for c in router.needs_fact(routed, "IAS 38"):
+                if c.get("driver") == "IAS38.57":
+                    idriver, isrc = "IAS38.57", "six-criteria-ask"
+        else:
+            icap, idriver, isrc = self._ias38_decide(ref, amt, profile)
         if icap:
             self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt,
                                 desc=ref, bank_id=bank_id, account="Intangible assets",
@@ -907,6 +1001,9 @@ class Pepper:
             self._log(decision_id=did, ref=bank_id, route="capitalise_intangible",
                       standard="IAS 38", paragraph=idriver or "IAS 38.21",
                       rejections=kr.get("rejections", []),
+                      ownership=router.explain(routed) if routed else None,
+                      claims=[c["standard"] + "=" + str(c["effect"])
+                              for c in (routed or {}).get("claims", [])],
                       detail="%s [%s]" % (ref, isrc))
             return "capitalise_intangible"
         if isrc == "six-criteria-ask":

@@ -220,6 +220,7 @@
    "target": "router._NON_CLAIM",
    "verdict": "CAUGHT",
    "killed": [
+    "t_ias38_intangibles",
     "t_the_mind_is_thick_live_and_not_fitted_to_its_tests"
    ],
    "why": "ASK and NOT_IN_SCOPE start counting as claims of ownership"

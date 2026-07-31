@@ -131,22 +131,42 @@ def resolve(claims):
         "resolved_by": None}
 
 
-def route(task_text, minds, *, has_parent_asset=False, cache=None, refiner=None):
+def route(task_text, minds, *, has_parent_asset=False, cache=None, refiner=None,
+          per_standard=None):
     """Run every mind's deterministic layer and let the claims decide the owner.
 
     `minds` is {standard_name: [Principle, ...]}. Returns a dict carrying the owner's
     verdict AND every claim, so a Decision Record can show why a standard owned a
-    posting rather than only what it decided."""
+    posting rather than only what it decided.
+
+    `per_standard` is {std: {"cache": ..., "refiner": ...}} for the live pipeline, where
+    each standard keeps its OWN learned cache and its own refiner prompt — IAS 16 asks
+    about capital assets, IAS 38 about intangibles, and a shared refiner would answer
+    both questions with one standard's vocabulary."""
     from . import principle_memory as pm
 
     claims = []
     for std, principles in minds.items():
         if not principles:
             continue
-        got = pm.decide(task_text, principles, cache=cache, refiner=refiner,
+        opts = (per_standard or {}).get(std) or {}
+        got = pm.decide(task_text, principles,
+                        cache=opts.get("cache", cache),
+                        refiner=opts.get("refiner", refiner),
                         has_parent_asset=has_parent_asset)
         effect = got.get("effect")
         status = _NON_CLAIM.get(effect, CLAIM)
+        # AN ASK THAT NAMES A RULE IS NOT SILENCE. IAS 38 returns ASK with driver
+        # IAS38.57 when it recognises development spend and needs the six criteria
+        # demonstrated — it knows exactly what the transaction is and is asking for a
+        # fact, which is a different thing from having nothing to say.
+        #
+        # Treating the two alike lost the six-criteria question the moment the router
+        # went live: the flag that reaches the founder was keyed on that driver, and a
+        # SILENT claim discards it. NEEDS_FACT keeps the driver while still not
+        # claiming ownership — the mind cannot own a decision it has not made.
+        if status is SILENT and got.get("driver"):
+            status = NEEDS_FACT
         claims.append(Claim(std, status, effect=effect, driver=got.get("driver"),
                             citations=got.get("citations") or [],
                             note=got.get("source")))
@@ -164,6 +184,16 @@ def route(task_text, minds, *, has_parent_asset=False, cache=None, refiner=None)
                     "driver": owner.driver, "citations": owner.citations,
                     "source": "router/" + (owner.note or "deterministic")})
     return out
+
+
+def needs_fact(routed, standard=None):
+    """The claims that recognised the transaction but could not decide it.
+
+    These are the questions worth putting to a human: the mind knows what the thing is
+    and is missing one fact. An ASK with no driver is not here, because "I have nothing
+    to say" is not a question anyone can answer."""
+    return [c for c in routed.get("claims", [])
+            if c["status"] == NEEDS_FACT and (standard is None or c["standard"] == standard)]
 
 
 def explain(routed):
