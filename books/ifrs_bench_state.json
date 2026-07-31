@@ -1,5 +1,5 @@
 {
- "spent_usd": 0.082012,
+ "spent_usd": 0.092438,
  "models": {
   "qwen/qwen3-30b-a3b-instruct-2507": {
    "phase": "screen",
@@ -119,17 +119,17 @@
    "at": "2026-07-30T17:41:58Z"
   },
   "google/gemma-4-26b-a4b-it": {
-   "phase": "screen",
-   "score": 86.3,
-   "founder": 96.7,
-   "control": 50.9,
-   "margin": 83.7,
-   "cost": 0.001932,
-   "errors": 3,
-   "contradictions": 0,
-   "cleared": false,
-   "secs": 404.1,
-   "at": "2026-07-30T17:48:42Z"
+   "phase": "full",
+   "score": 78.9,
+   "founder": 77.7,
+   "control": 94.3,
+   "margin": 77.1,
+   "cost": 0.006522,
+   "errors": 0,
+   "contradictions": 5,
+   "cleared": true,
+   "secs": 1131.9,
+   "at": "2026-07-31T13:33:32Z"
   },
   "mistralai/mistral-medium-3.1": {
    "phase": "screen",

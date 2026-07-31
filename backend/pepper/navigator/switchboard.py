@@ -20,6 +20,7 @@ Clients stay dumb (plain chat_json). Callsites use pepper.llm(task) — a bound 
 on this switchboard; test fakes pass through untouched.
 """
 import json
+from ..governance import data_class
 import os
 import time
 import urllib.request
@@ -200,8 +201,71 @@ class Switchboard:
             except Exception:
                 pass
 
+    def on_our_infrastructure(self, client):
+        """Is this client's endpoint actually ours? Verified, never taken on trust.
+
+        THE LABEL IS NOT THE PROPERTY. `llm_shadow` is called the "local" lane and today
+        points at 127.0.0.1 — genuinely ours. `llm_candidates.gemma4` is the same open
+        weights and points at openrouter.ai, which is a third-party transfer wearing the
+        same model name. Open weights make self-hosting possible; only the ENDPOINT
+        makes it true, so this reads the URL rather than the configuration's adjective.
+
+        Fails CLOSED: a client whose endpoint cannot be established is not ours."""
+        if client is None:
+            return False, "no lane configured"
+        url = (getattr(client, "base_url", None) or getattr(client, "url", "") or "")
+        if not url:
+            return False, "lane has no resolvable endpoint"
+        host = str(url).split("//", 1)[-1].split("/", 1)[0].split(":", 1)[0].lower()
+        allowed = tuple(getattr(self.cfg, "own_llm_hosts", None)
+                        or ("127.0.0.1", "localhost", "::1"))
+        if host in allowed or any(host.endswith("." + a.lstrip(".")) for a in allowed
+                                  if a.startswith(".")):
+            return True, host
+        return False, host
+
+    def residency(self, user):
+        """GATE 3 — may this PAYLOAD leave our infrastructure at all?
+
+        Evidence and Class both ask about CAPABILITY: has this model earned the lane, and
+        is this task closed-world. Neither asks the question compliance turns on. A model
+        can be excellent, fully licensed and still be the wrong place to send a
+        customer's bank details.
+
+        So residency sits ABOVE both. No amount of earned evidence opens this gate, and
+        the fallback when it closes is the LOCAL lane — or a refusal. Never the primary.
+        A privacy gate whose failure mode is "send it anyway" is not a gate.
+
+        Returns (must_stay_local, klass, why)."""
+        allow = getattr(self.cfg, "llm_data_allowance", None) or data_class.BUSINESS
+        may, klass, why = data_class.may_leave(user, allow_up_to=allow)
+        return (not may), klass, why
+
     def call(self, task, system, user, max_tokens=300):
         route = self._route(task)
+
+        # ---- GATE 3: residency, before capability is even consulted ----
+        must_stay, klass, why = self.residency(user)
+        if must_stay:
+            ours, host = self.on_our_infrastructure(self.local)
+            if not ours:
+                self.warnings.append(
+                    "task %s carried %s data and no lane on our infrastructure was "
+                    "available (%s) — refused" % (task, klass, host))
+                raise PermissionError(
+                    "RESIDENCY REFUSED: %s. The configured local lane is %s, which is "
+                    "not our infrastructure. Route this to a self-hosted model or "
+                    "reduce the payload — it is not going to the primary."
+                    % (why, host))
+            try:
+                self.events_log.append({"event": "LLM_RESIDENCY_HELD", "task": task,
+                                        "data_class": klass, "host": host})
+            except Exception:
+                pass
+            out = self.local.chat_json(system, user, max_tokens)
+            self._record("local", getattr(self.local, "model", "?"), task, "residency")
+            return out
+
         if route == "local":
             if task in SENSITIVE and not self._local_healthy():
                 # FAIL CLOSED: the callsite's deterministic fallback takes over;

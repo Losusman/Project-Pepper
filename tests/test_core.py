@@ -2416,6 +2416,200 @@ def t_a_quiet_cwip_project_is_surfaced_before_it_becomes_a_misstatement():
     assert reg.stale(as_of="2026-07-01"), "the finished project is still owed an answer"
 
 
+SAMPLE_INVOICE_EMAIL = """Dear Ms Alison Kerr,
+Please find your invoice attached.
+
+Invoice number: INV-2026-0417
+Invoice date: 14 May 2026
+Due date: 13 June 2026
+Total due: GBP 1,842.00
+Description: Annual platform subscription
+Remit to: Northwind Systems Ltd, sort code 20-45-77, account no 41882093
+
+Kind regards,
+Daniel Okafor
+Account Manager | Northwind Systems Ltd
+17 Bellingham Road, Manchester M14 6QT
+d.okafor@northwind-systems.co.uk | +44 7700 900412
+"""
+
+
+def t_the_llm_payload_carries_no_personal_data():
+    """What leaves the machine is the compliance question, and it was measured, not assumed.
+
+    llm_extract shipped text[:2200] — the whole email body — to fill at most nine short
+    fields, and the caller then DISCARDED every answer for a field the deterministic
+    scrape had already found. Personal data was crossing the boundary to buy answers
+    that were thrown away on arrival.
+
+    Two steps, and neither is sufficient alone. Selecting only the lines that could
+    answer an outstanding field removes the signature block and the recipient's name —
+    but the "Remit to:" line survives on the word "account" and carries a sort code with
+    it, because line selection selects on RELEVANCE and identifiers sit beside relevant
+    things. Redaction closes that, and nothing downstream needs a real identifier:
+    "[SORT_CODE]" answers "is there an amount on this line" exactly as well as digits."""
+    from backend.pepper.ingestion import email_in as e
+    from backend.pepper.governance import data_class as dc
+
+    wanted = ["total", "invoice_no", "invoice_date", "due_date", "description"]
+    whole = SAMPLE_INVOICE_EMAIL[:2200]
+    minimised = e.relevant_lines(SAMPLE_INVOICE_EMAIL, wanted)
+    sent, _ = dc.redact(minimised)
+
+    assert dc.classify(whole) == dc.RESTRICTED, "the old payload carried bank details"
+    assert dc.classify(minimised) == dc.RESTRICTED, \
+        "minimisation alone must not be mistaken for redaction"
+    assert dc.classify(sent) == dc.DERIVED, \
+        "the payload that actually leaves must carry no identifiers: %s" % (dc.scan(sent)[1],)
+
+    may, klass, _why = dc.may_leave(sent)
+    assert may, "a DERIVED payload is transmissible"
+    assert not dc.may_leave(whole)[0], "the whole body must never be transmissible"
+
+    for leak in ("d.okafor@", "+44 7700", "Bellingham", "M14 6QT", "Alison Kerr",
+                 "20-45-77", "41882093"):
+        assert leak not in sent, "%r reached the model payload" % leak
+
+    # MINIMISATION IS LOAD-BEARING, NOT DEFENCE IN DEPTH, and this is the assertion that
+    # makes it so. Redaction can only remove what its detectors RECOGNISE. "Daniel
+    # Okafor" is a bare name with no title, matches no pattern here, and survives
+    # redaction untouched — it is removed only because the line it sits on cannot answer
+    # any outstanding field. Every free-text personal detail an invoice might carry is
+    # this shape: a codename, a note, a person referred to without a title.
+    assert "Daniel Okafor" in dc.redact(SAMPLE_INVOICE_EMAIL)[0], \
+        "redaction is expected NOT to catch a bare name — that is precisely the point"
+    assert "Daniel Okafor" not in sent, \
+        "a bare name survived: redaction cannot see it, so minimisation must remove it"
+
+    # ...and the fields we actually need must survive both steps
+    for keep in ("INV-2026-0417", "1,842.00", "14 May 2026", "13 June 2026"):
+        assert keep in sent, "%r was destroyed by minimisation or redaction" % keep
+
+    # nothing is asked for that the scrape already found
+    assert e.llm_extract(None, "subject", SAMPLE_INVOICE_EMAIL,
+                         known=e._FIELDS) == {}, \
+        "with every field known the extractor must send NOTHING, not ask again"
+
+
+def t_the_scanner_never_reports_what_it_found():
+    """A detector that logs "matched email d.okafor@northwind.co.uk" has copied the
+    personal data into a log that is less protected than the thing it was guarding.
+
+    scan() therefore returns COUNTS AND KINDS ONLY. redact() is the sole function that
+    touches matched values, and it replaces them rather than reporting them."""
+    from backend.pepper.governance import data_class as dc
+
+    klass, findings = dc.scan(SAMPLE_INVOICE_EMAIL)
+    assert klass == dc.RESTRICTED
+    blob = repr(findings)
+    for secret in ("d.okafor", "7700", "Bellingham", "20-45-77", "41882093", "Alison"):
+        assert secret not in blob, "scan() leaked %r into its findings" % secret
+    assert all(isinstance(v, int) for v in findings.values()), \
+        "findings must be counts, never captured text"
+
+    # fails CLOSED on an allowance it does not understand
+    ok, _k, why = dc.may_leave("harmless", allow_up_to="ANYTHING_GOES")
+    assert not ok and "refusing" in why, "an unknown allowance must not open the gate"
+
+
+def t_redaction_does_not_eat_the_fields_it_sits_beside():
+    """The phone detector matched INV-2026-0417 and redacted it to "INV-[PHONE]".
+
+    A privacy control that quietly destroys the data it was protecting is the most
+    expensive kind of bug here, because it surfaces as the EXTRACTOR getting worse —
+    invoice numbers going missing — and the investigation starts at the model rather
+    than at the redactor."""
+    from backend.pepper.governance import data_class as dc
+
+    for keep in ("Invoice number: INV-2026-0417", "Total due: GBP 1,842.00",
+                 "Invoice date: 14 May 2026", "Ref: 4471-2026", "Order 08841772",
+                 "VAT GB 194 8823 71"):
+        out, found = dc.redact(keep)
+        assert out == keep, "redaction altered %r -> %r (%s)" % (keep, out, found)
+
+    for scrub in ("+44 7700 900412", "020 7946 0958", "d.okafor@northwind.co.uk",
+                  "sort code 20-45-77", "account no 41882093", "17 Bellingham Road"):
+        out, found = dc.redact(scrub)
+        assert found and out != scrub, "%r was NOT redacted" % scrub
+
+
+def t_personal_data_never_reaches_the_primary_however_licensed():
+    """GATE 3 — residency, above Evidence and Class.
+
+    The first two gates ask about CAPABILITY: has this model earned the lane, and is
+    this task closed-world. Neither asks the question compliance turns on. A model can
+    be excellent, fully licensed, top of the bench, and still be the wrong place to send
+    a customer's bank details.
+
+    THE LABEL IS NOT THE PROPERTY, and this is the trap worth a test. `llm_shadow` is
+    called the "local" lane and points at 127.0.0.1 — genuinely ours. A candidate entry
+    with the SAME open weights can point at openrouter.ai, which is a third-party
+    transfer wearing the same model name. Open weights make self-hosting possible; only
+    the endpoint makes it true. So the gate reads the URL, not the adjective.
+
+    And the fallback matters more than the gate. A privacy control whose failure mode is
+    "send it anyway" is not a control — so when nothing on our infrastructure can take
+    the payload, this REFUSES."""
+    from backend.pepper.navigator import switchboard as sb
+    from backend.pepper.governance import data_class as dc
+
+    class Spy:
+        def __init__(self, name, base_url):
+            self.model, self.base_url, self.url = name, base_url, base_url + "/chat/completions"
+            self.seen = []
+
+        def chat_json(self, system, user, max_tokens=300):
+            self.seen.append(user)
+            return {"ok": True}
+
+    cfg = type("C", (), {"llm_shadow": {}, "llm_tasks": {}, "llm_force_primary": False,
+                         "llm_data_allowance": dc.BUSINESS})()
+    personal = ("Please pay Northwind Systems Ltd, sort code 20-45-77, "
+                "account no 41882093, contact d.okafor@northwind-systems.co.uk")
+    benign = "Annual platform subscription, total 1,842.00, invoice INV-2026-0417"
+
+    # --- self-hosted local lane: personal data is HELD, benign traffic still routes ---
+    primary = Spy("deepseek-v4-flash", "https://api.deepseek.com/v1")
+    local = Spy("gemma-4-26b", "http://127.0.0.1:11434/v1")
+    board = sb.Switchboard(ROOT, cfg, events_log=[], primary=primary, local=local)
+
+    ours, host = board.on_our_infrastructure(local)
+    assert ours, "127.0.0.1 must count as our infrastructure (saw %s)" % host
+
+    board.call("vendor_enrich", "sys", personal)
+    assert personal in local.seen, "personal data must be served by the local lane"
+    assert personal not in primary.seen, "personal data reached the PRIMARY"
+
+    board.call("vendor_enrich", "sys", benign)
+    assert benign in primary.seen, "benign traffic must still use the primary"
+
+    # --- the trap: same open weights, third-party endpoint. Not ours. ---
+    hosted_elsewhere = Spy("gemma-4-26b", "https://openrouter.ai/api/v1")
+    ours2, host2 = board.on_our_infrastructure(hosted_elsewhere)
+    assert not ours2, "openrouter.ai is a third-party transfer, whatever the weights are"
+    assert "openrouter" in host2
+
+    board2 = sb.Switchboard(ROOT, cfg, events_log=[], primary=Spy("p", "https://api.deepseek.com/v1"),
+                            local=hosted_elsewhere)
+    try:
+        board2.call("vendor_enrich", "sys", personal)
+        raise AssertionError("a third-party 'local' lane accepted personal data")
+    except PermissionError as e:
+        assert "RESIDENCY REFUSED" in str(e), e
+    assert personal not in hosted_elsewhere.seen, "payload was sent before refusing"
+
+    # --- no local lane at all: refuse, never fall back to the primary ---
+    lonely = Spy("deepseek-v4-flash", "https://api.deepseek.com/v1")
+    board3 = sb.Switchboard(ROOT, cfg, events_log=[], primary=lonely, local=None)
+    try:
+        board3.call("vendor_enrich", "sys", personal)
+        raise AssertionError("with no local lane the payload must be REFUSED")
+    except PermissionError:
+        pass
+    assert personal not in lonely.seen, \
+        "the fallback for 'cannot leave' must never be 'send it anyway'"
+
+
 def t_the_mind_is_thick_live_and_not_fitted_to_its_tests():
     """Coverage was measured reactively and it hid two failures at once.
 
@@ -2733,6 +2927,10 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_semantic_rung_actually_matches,
          t_unknown_cannot_pass_as_an_answer,
          t_the_mind_is_thick_live_and_not_fitted_to_its_tests,
+         t_personal_data_never_reaches_the_primary_however_licensed,
+         t_the_llm_payload_carries_no_personal_data,
+         t_the_scanner_never_reports_what_it_found,
+         t_redaction_does_not_eat_the_fields_it_sits_beside,
          t_cwip_accumulates_and_closes_on_the_available_for_use_date,
          t_cwip_control_is_a_rollup_and_repairs_can_leave_the_folder,
          t_a_quiet_cwip_project_is_surfaced_before_it_becomes_a_misstatement,

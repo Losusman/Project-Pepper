@@ -147,6 +147,54 @@
    "why": "a person's name reaches the embedder and leaves the machine"
   },
   {
+   "id": "residency.gate.always_allows",
+   "target": "Switchboard.residency",
+   "verdict": "CAUGHT",
+   "killed": [
+    "t_personal_data_never_reaches_the_primary_however_licensed"
+   ],
+   "why": "personal data is cleared to leave our infrastructure"
+  },
+  {
+   "id": "residency.infrastructure.trusts_the_label",
+   "target": "Switchboard.on_our_infrastructure",
+   "verdict": "CAUGHT",
+   "killed": [
+    "t_personal_data_never_reaches_the_primary_however_licensed"
+   ],
+   "why": "a third-party endpoint passes as ours because it is called 'local'"
+  },
+  {
+   "id": "data_class.scan.finds_nothing",
+   "target": "data_class.scan",
+   "verdict": "CAUGHT",
+   "killed": [
+    "t_personal_data_never_reaches_the_primary_however_licensed",
+    "t_the_llm_payload_carries_no_personal_data",
+    "t_the_scanner_never_reports_what_it_found"
+   ],
+   "why": "the tagger stops seeing bank details and personal data"
+  },
+  {
+   "id": "data_class.redact.noop",
+   "target": "data_class.redact",
+   "verdict": "CAUGHT",
+   "killed": [
+    "t_the_llm_payload_carries_no_personal_data",
+    "t_redaction_does_not_eat_the_fields_it_sits_beside"
+   ],
+   "why": "identifiers stop being stripped from the LLM payload"
+  },
+  {
+   "id": "minimise.sends_everything",
+   "target": "email_in.relevant_lines",
+   "verdict": "CAUGHT",
+   "killed": [
+    "t_the_llm_payload_carries_no_personal_data"
+   ],
+   "why": "the whole email body goes back to being the payload"
+  },
+  {
    "id": "router.edges.empty",
    "target": "router.EDGES",
    "verdict": "CAUGHT",

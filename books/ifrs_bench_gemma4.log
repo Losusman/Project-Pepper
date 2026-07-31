@@ -1,0 +1,80 @@
+====================================================================================
+IFRS BENCH — OpenRouter, FULL phase, 46 questions
+====================================================================================
+budget $1.70 | spent so far $0.0859 | reserve $0.15
+
+roster 21 | done 17 | pending this phase 1
+
+judge calibration:
+      ...5/46
+      ...10/46
+      ...15/46
+      ...20/46
+      ...25/46
+      ...30/46
+      ...35/46
+      ...40/46
+      ...45/46
+  off-topic (IAS 19 answer to IAS 16/38/15 questions)     0.0%
+  OK — the judge can fail an answer, so it can pass one
+
+null floor for this subset:
+      ...5/46
+      ...10/46
+      ...15/46
+      ...20/46
+      ...25/46
+      ...30/46
+      ...35/46
+      ...40/46
+      ...45/46
+  always-capitalise       1.8%
+      ...5/46
+      ...10/46
+      ...15/46
+      ...20/46
+      ...25/46
+      ...30/46
+      ...35/46
+      ...40/46
+      ...45/46
+  always-expense         -0.4%
+      ...5/46
+      ...10/46
+      ...15/46
+      ...20/46
+      ...25/46
+      ...30/46
+      ...35/46
+      ...40/46
+      ...45/46
+  waffle                  0.0%
+  FLOOR                   1.8%
+
+google/gemma-4-26b-a4b-it                      (prior -)
+      78.9% overall | margin +77.1 | 5 contradictions | 0 errors | $0.0065 | 1131s
+    -> CLEARED, earns the full exam
+
+====================================================================================
+spent $0.0924 of $1.70 | 17 models done overall
+
+MODEL                                          PHASE      SCORE   MARGIN
+qwen/qwen3-next-80b-a3b-instruct               screen     83.8%   +80.0
+deepseek/deepseek-v3.2                         full       83.5%   +81.7
+qwen/qwen3-32b                                 screen     81.2%   +77.4
+google/gemma-4-26b-a4b-it                      full       78.9%   +77.1
+moonshotai/kimi-k2-0905                        screen     78.2%   +74.4
+qwen/qwen3-30b-a3b-instruct-2507               screen     76.1%   +73.5
+openai/gpt-oss-120b                            screen     76.1%   +72.3
+microsoft/phi-4                                screen     70.9%   +68.3
+mistralai/mistral-small-3.2-24b-instruct       screen     68.4%   +65.8
+qwen/qwen-2.5-72b-instruct                     screen     67.1%   +63.3
+mistralai/mistral-medium-3.1                   screen     63.7%   +59.9
+google/gemma-3-27b-it                          screen     57.3%   +54.7
+z-ai/glm-4.6                                   screen     56.8%   +53.0
+meta-llama/llama-3.3-70b-instruct              screen     51.7%   +49.1
+google/gemma-3-4b-it                           screen     41.9%   +39.3
+qwen/qwen-2.5-7b-instruct                      screen     38.5%   +35.9
+meta-llama/llama-3.1-8b-instruct               screen      7.7%    +5.1
+
+-> C:\Users\losus\OneDrive\Documents\Project Pepper\books\ifrs_bench_state.json

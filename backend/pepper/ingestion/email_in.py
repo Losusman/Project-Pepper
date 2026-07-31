@@ -29,6 +29,7 @@ import secrets
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
+from ..governance import data_class
 from ..navigator import guard
 from . import pdf_text as pdf_text_mod
 from .mail_formats import html_to_text
@@ -218,17 +219,88 @@ _FIELDS = ("customer", "supplier", "total", "currency", "invoice_no", "invoice_d
            "due_date", "period_start", "period_end", "description")
 
 
-def llm_extract(client, subject, text):
+# Lines that could plausibly carry each field. An invoice email is mostly signature
+# block, legal footer, marketing and thread history — none of which holds an amount or
+# an invoice number, and all of which holds names, addresses and phone numbers.
+_SIGNALS = {
+    "total": re.compile(r"[£$€]\s*[\d,]|\b(total|amount|due|balance|sum|gross|net|vat)\b", re.I),
+    "currency": re.compile(r"[£$€]|\b(gbp|usd|eur|currency)\b", re.I),
+    "invoice_no": re.compile(r"\b(invoice|inv|ref|reference|number|no\.?|#)\b", re.I),
+    "invoice_date": re.compile(r"\b(date|issued|dated)\b|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2}", re.I),
+    "due_date": re.compile(r"\b(due|payable|terms|net\s*\d+)\b", re.I),
+    "period_start": re.compile(r"\b(period|from|billing|cover|service)\b", re.I),
+    "period_end": re.compile(r"\b(period|to|until|through|ending)\b", re.I),
+    "description": re.compile(r"\b(description|for|service|item|product|plan|subscription)\b", re.I),
+    "supplier": re.compile(r"\b(from|supplier|vendor|bill(ed)? by|company|ltd|limited|plc|inc)\b", re.I),
+    "customer": re.compile(r"\b(to|bill to|customer|client|account holder)\b", re.I),
+}
+
+MAX_PAYLOAD_CHARS = 700
+
+
+def relevant_lines(text, wanted, max_chars=MAX_PAYLOAD_CHARS):
+    """The smallest slice of the body that could still answer `wanted`.
+
+    DATA MINIMISATION IS NOT A POLICY DOCUMENT, IT IS THIS FUNCTION. The extractor used
+    to ship text[:2200] — the whole body — to answer at most nine short fields, and the
+    caller then discarded every answer for a field the deterministic scrape had already
+    found. Personal data was leaving the machine to buy answers that were thrown away.
+
+    An invoice email is mostly signature block, legal footer, marketing and quoted
+    thread history. None of that carries an amount or an invoice number, and all of it
+    carries names, addresses and phone numbers. Selecting only the lines that could
+    answer an OUTSTANDING field removes most of the personal data as a side effect of
+    removing the noise — which is why this is worth doing under any model, hosted
+    anywhere, rather than only as a route to self-hosting."""
+    if not wanted:
+        return ""
+    pats = [_SIGNALS[w] for w in wanted if w in _SIGNALS]
+    if not pats:
+        return text[:max_chars]
+    keep, seen = [], set()
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if not s or len(s) > 300:            # 300+ chars is a footer, not a fact
+            continue
+        if any(p.search(s) for p in pats) and i not in seen:
+            seen.add(i)
+            keep.append(s)
+    if not keep:                             # nothing matched — send a small head, not all
+        return text[:max_chars // 2]
+    out = "\n".join(keep)
+    return out[:max_chars]
+
+
+def llm_extract(client, subject, text, known=()):
     """The LLM fills GAPS only; output whitelisted and length-capped like every other
-    model output in Pepper."""
+    model output in Pepper.
+
+    `known` is what the deterministic scrape already established. Fields in it are not
+    asked for and their text is not sent: an answer that will be discarded on arrival
+    is not worth the transfer."""
+    wanted = [f for f in _FIELDS if f not in set(known or ())]
+    if not wanted:
+        return {}                            # the scrape got everything — send nothing
+    payload = relevant_lines(text, wanted)
+    if not payload.strip():
+        return {}
+    # MINIMISE, THEN REDACT. Selecting relevant lines removed the signature block and
+    # the recipient's name, but the "Remit to:" line survived on the word "account" and
+    # carried a sort code and an account number with it. Line selection cannot be
+    # trusted to remove identifiers, because it selects on RELEVANCE and identifiers
+    # sit next to relevant things.
+    #
+    # Nothing here needs a real identifier to do its job: an extractor looking for a
+    # total does not require the payee's bank details, and "[SORT_CODE]" answers the
+    # question "is there an amount on this line" exactly as well as the digits do.
+    payload, _redacted = data_class.redact(payload)
     try:
         out = client.chat_json(
             "You extract invoice facts from an email. STRICT JSON only; use null for "
             "anything not clearly present. Never invent numbers.",
-            'Email subject: "%s"\nBody:\n%s\nReturn JSON with any of: customer, supplier, '
-            'total (number), currency (ISO), invoice_no, invoice_date (YYYY-MM-DD), '
-            'due_date, period_start, period_end, description'
-            % (subject[:120], text[:2200]), 220)
+            'Email subject: "%s"\nRelevant lines:\n%s\nReturn JSON with any of: %s'
+            % (subject[:120], payload, ", ".join(wanted)), 220)
     except Exception:
         return {}
     clean = {}
@@ -343,7 +415,7 @@ def handle_email(pepper, msg):
     origin = {k: "scrape" for k in facts}
     if not hits and pepper.client is not None:          # LLM fills gaps, never overrides
         lane = pepper.llm("invoice_extract") if hasattr(pepper, "llm") else pepper.client
-        for k, v in llm_extract(lane, subject, text).items():
+        for k, v in llm_extract(lane, subject, text, known=facts).items():
             if k not in facts:
                 facts[k] = v
                 origin[k] = "llm"

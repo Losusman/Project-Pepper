@@ -141,6 +141,33 @@ SABOTAGES = [
              "v.looks_personal = lambda desc: False\n",
              "a person's name reaches the embedder and leaves the machine"),
 
+    # ---- GATE 3: residency. A privacy control nobody tests stops working silently ----
+    Sabotage("residency.gate.always_allows",
+             "Switchboard.residency",
+             "from backend.pepper.navigator import switchboard as s\n"
+             "s.Switchboard.residency = lambda self, user: (False, 'DERIVED', 'ok')\n",
+             "personal data is cleared to leave our infrastructure"),
+    Sabotage("residency.infrastructure.trusts_the_label",
+             "Switchboard.on_our_infrastructure",
+             "from backend.pepper.navigator import switchboard as s\n"
+             "s.Switchboard.on_our_infrastructure = lambda self, c: (True, 'trusted')\n",
+             "a third-party endpoint passes as ours because it is called 'local'"),
+    Sabotage("data_class.scan.finds_nothing",
+             "data_class.scan",
+             "from backend.pepper.governance import data_class as d\n"
+             "d.scan = lambda text: (d.DERIVED, {})\n",
+             "the tagger stops seeing bank details and personal data"),
+    Sabotage("data_class.redact.noop",
+             "data_class.redact",
+             "from backend.pepper.governance import data_class as d\n"
+             "d.redact = lambda text: (text, {})\n",
+             "identifiers stop being stripped from the LLM payload"),
+    Sabotage("minimise.sends_everything",
+             "email_in.relevant_lines",
+             "from backend.pepper.ingestion import email_in as e\n"
+             "e.relevant_lines = lambda text, wanted, max_chars=700: text\n",
+             "the whole email body goes back to being the payload"),
+
     # ---- the router: ownership must be decided, not assumed ----
     Sabotage("router.edges.empty",
              "router.EDGES",

@@ -56,3 +56,33 @@ deepseek/deepseek-v3.2                         (prior 54.29)
     -> CLEARED, earns the full exam
 
 google/gemma-4-26b-a4b-it                      (prior -)
+    TIMEOUT after 949s and 31 of 46 questions ($0.0039) — not scored
+
+qwen/qwen3-next-80b-a3b-instruct               (prior -)
+      81.1% overall | margin +79.3 | 10 contradictions | 0 errors | $0.0179 | 322s
+    -> CLEARED, earns the full exam
+
+====================================================================================
+spent $0.1038 of $1.70 | 17 models done overall
+
+TIMED OUT — abandoned, never scored: google/gemma-4-26b-a4b-it
+
+MODEL                                          PHASE      SCORE   MARGIN
+deepseek/deepseek-v3.2                         full       83.5%   +81.7
+qwen/qwen3-32b                                 screen     81.2%   +77.4
+qwen/qwen3-next-80b-a3b-instruct               full       81.1%   +79.3
+moonshotai/kimi-k2-0905                        screen     78.2%   +74.4
+qwen/qwen3-30b-a3b-instruct-2507               screen     76.1%   +73.5
+openai/gpt-oss-120b                            screen     76.1%   +72.3
+microsoft/phi-4                                screen     70.9%   +68.3
+mistralai/mistral-small-3.2-24b-instruct       screen     68.4%   +65.8
+qwen/qwen-2.5-72b-instruct                     screen     67.1%   +63.3
+mistralai/mistral-medium-3.1                   screen     63.7%   +59.9
+google/gemma-3-27b-it                          screen     57.3%   +54.7
+z-ai/glm-4.6                                   screen     56.8%   +53.0
+meta-llama/llama-3.3-70b-instruct              screen     51.7%   +49.1
+google/gemma-3-4b-it                           screen     41.9%   +39.3
+qwen/qwen-2.5-7b-instruct                      screen     38.5%   +35.9
+meta-llama/llama-3.1-8b-instruct               screen      7.7%    +5.1
+
+-> C:\Users\losus\OneDrive\Documents\Project Pepper\books\ifrs_bench_state.json

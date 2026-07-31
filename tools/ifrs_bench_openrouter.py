@@ -59,7 +59,7 @@ SCREEN_N = 12
 # A model abandoned on time is recorded as TIMEOUT and never scored. A partial score is
 # worse than no score: it is not comparable to a model that answered everything, and it
 # would sit in the ranking table looking like a result.
-MODEL_TIME_BUDGET = 900
+MODEL_TIME_BUDGET = int(os.environ.get("PEPPER_MODEL_SECS", 900))
 
 # Priority order. The first block is the measured ranking from the 13-model priority
 # smoke (books/5.5_openrouter_priority_open_models_smoke_summary.json) — a model that
@@ -309,14 +309,29 @@ def main():
         return 3
     print("  OK — the judge can fail an answer, so it can pass one")
 
-    print("\nnull floor for this subset:", flush=True)
-    floor = 0.0
-    for name in ("always-capitalise", "always-expense", "waffle"):
-        res = ex.sit(judge, subset, name, canned=ex.NULLS[name])
-        p = ex.summarise(name, subset, res)["overall_pct"]
-        print("  %-20s %6.1f%%" % (name, p))
-        floor = max(floor, p)
-    print("  FLOOR                %6.1f%%" % floor)
+    # The floor is subject-independent: it depends only on WHICH questions are in the
+    # subset. Recomputing it per run costs 138 judge calls and several minutes to
+    # reproduce a number already measured — and the gemma-4 rerun paid that toll for
+    # a floor established twenty minutes earlier on the identical 46 questions.
+    # Keyed on the question ids so a changed subset recomputes rather than reusing a
+    # floor that no longer belongs to it.
+    key = "|".join(r["id"] for r in subset)
+    cached = (st.get("floors") or {}).get(key)
+    if cached is not None:
+        floor = cached
+        print("\nnull floor for this subset: %.1f%% (cached — same %d questions)"
+              % (floor, len(subset)), flush=True)
+    else:
+        print("\nnull floor for this subset:", flush=True)
+        floor = 0.0
+        for name in ("always-capitalise", "always-expense", "waffle"):
+            res = ex.sit(judge, subset, name, canned=ex.NULLS[name])
+            p = ex.summarise(name, subset, res)["overall_pct"]
+            print("  %-20s %6.1f%%" % (name, p))
+            floor = max(floor, p)
+        print("  FLOOR                %6.1f%%" % floor)
+        st.setdefault("floors", {})[key] = floor
+        save_state(st)
 
     os.makedirs(DETAIL, exist_ok=True)
     ran = 0
@@ -340,6 +355,19 @@ def main():
         if s == "TIMEOUT":
             print("    TIMEOUT after %ds and %d of %d questions ($%.4f) — not scored"
                   % (time.time() - t0, len(results), len(subset), cost))
+            # Keep what was already paid for. A partial run cannot be RANKED — it is
+            # not comparable to a model that answered everything — but it is the only
+            # evidence of HOW the model was failing, and discarding it means the rerun
+            # starts blind. gemma-4's first timeout threw away 31 graded answers that
+            # would have shown whether the extract_answer fix had worked.
+            os.makedirs(DETAIL, exist_ok=True)
+            json.dump({"model": mid, "phase": phase + "-PARTIAL-UNSCORED",
+                       "answered": len(results), "of": len(subset),
+                       "why": "abandoned on the %ds time budget" % MODEL_TIME_BUDGET,
+                       "results": results},
+                      open(os.path.join(DETAIL, mid.replace("/", "_")
+                                        + "." + phase + ".partial.json"),
+                           "w", encoding="utf-8"), indent=1)
             st["spent_usd"] = round(st["spent_usd"], 6)
             st["models"][mid] = {"phase": phase, "score": 0.0, "founder": None,
                                  "control": None, "margin": -999.0,
