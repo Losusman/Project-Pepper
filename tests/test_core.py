@@ -2750,129 +2750,128 @@ def t_license_belongs_to_the_model_that_earned_it():
     assert any("earned by qwen2.5:3b" in w for w in b2.warnings),         "the refusal must say whose license it was"
 
 
+def t_the_question_put_to_the_owner_invents_nothing():
+    """Coverage restored after removing the shadow harness.
+
+    The 124-line shadow replay incidentally exercised compliant_sentence, and deleting
+    it let `compliant_sentence.accepts_anything` SURVIVE sabotage — the guard could be
+    destroyed and nothing noticed. Incidental coverage is coverage that leaves when
+    something unrelated does; this test names the contract directly.
+
+    The rule is not "no digits". The prompt never contains the amount or the date, so
+    the model cannot leak those — the only numbers it can produce are ones it READ in
+    the description or ones it invented. Naming the merchant is what makes the question
+    useful to a human, so faithful quoting is allowed and invention is refused."""
+    from backend.pepper.messaging import evidence as ev
+
+    desc = "LOYD 802 OXFORD ST CARD 4417"
+    ok = ev.compliant_sentence("Was the LOYD 802 OXFORD ST charge for the office?", desc)
+    assert ok, "a faithful question quoting the description must be allowed"
+
+    assert ev.compliant_sentence("Was this the 999 charge?", desc) is None, \
+        "a number that appears nowhere in the description is invention"
+    assert ev.compliant_sentence("This was an office cost.", desc) is None, \
+        "the added sentence must be a QUESTION"
+    assert ev.compliant_sentence("x" * 200 + "?", desc) is None, "over-long is refused"
+    assert ev.compliant_sentence("", desc) is None, "empty is refused"
+    assert ev.compliant_sentence("Was this the office bill? \U0001F600", desc) is None, \
+        "emoji are refused"
+
+
+def t_an_off_schema_answer_never_becomes_a_plausible_caption():
+    """Coverage restored after removing the shadow harness.
+
+    `classifier.plausible_default` also SURVIVED once the replay test went. The bug it
+    guards is archetype C and it shipped: a model answered {"costFunctionType": ...},
+    the reader looked for "function", found nothing, and returned "administrative" — a
+    real caption, well-formed, and never chosen by anything. Schema drift dressed as an
+    answer, scored as a wrong answer rather than as a failure.
+
+    The distinction that matters: NO MODEL CONFIGURED is a declared fallback, because
+    Pepper runs offline by design and the deterministic ladder has already spoken. A
+    model that ANSWERED and answered off-schema is UNKNOWN."""
+    from backend.pepper.mind import cost_classifier as cc
+    from backend.pepper import unknown as u
+
+    prof = {"canonical_name": "Acme", "business_type": "software"}
+
+    class Drifted:
+        def chat_json(self, system, user, max_tokens=300):
+            return {"costFunctionType": "administrative"}      # the shipped shape
+
+    fn, _reason = cc.deepseek_function("laptop", "hardware", prof, "e", Drifted())
+    assert isinstance(fn, u.Unknown), \
+        "an off-schema answer became %r — a caption nobody chose" % (fn,)
+    assert not fn, "UNKNOWN must be falsy so it cannot pass a truth test"
+
+    class Good:
+        def chat_json(self, system, user, max_tokens=300):
+            return {"function": "r_and_d", "reason": "engineering tooling"}
+
+    fn2, why2 = cc.deepseek_function("laptop", "hardware", prof, "e", Good())
+    assert fn2 == "r_and_d", "a valid answer must be used, not overridden"
+    assert "engineering" in why2
+
+    # no model at all is a DECLARED fallback, not an unknown
+    fn3, why3 = cc.deepseek_function("laptop", "hardware", prof, "e", None)
+    assert fn3 == "administrative" and "declared fallback" in why3, \
+        "offline operation must not halt — the ladder already had its say"
+
+
 def t_model_shadow_report():
-    """Step 1: a candidate earns its license on Pepper's OWN history — replayed
-    through the production prompts, scored per task, abstentions counted as safe."""
-    from backend.pepper.navigator import model_shadow, switchboard as swb
+    """The live shadow harness is GONE, and the evidence gate it fed is not.
+
+    model_shadow evaluated a candidate by replaying Pepper's own history through the
+    production prompts — which meant sending the SAME payload to a second model,
+    including reply_interpret and question_word. Those are the two lanes the switchboard
+    refuses to send to the cloud at all. A harness measuring whether a model was fit for
+    private work was breaking that privacy in order to measure it, and it did so by
+    design rather than by accident.
+
+    What must NOT go with it is the evidence discipline. books/model_shadow_report.json
+    still gates routing, and a licence is still bound to the MODEL that earned it —
+    otherwise removing the harness would silently open every lane that config asks for,
+    which is the failure the gate exists to prevent. The report is now produced by
+    testing on data we control."""
+    import importlib
+    from backend.pepper.navigator import switchboard as swb
+
+    try:
+        importlib.import_module("backend.pepper.navigator.model_shadow")
+        raise AssertionError("the live shadow harness is still importable — it sent "
+                             "reply_interpret and question_word payloads to a third party")
+    except ImportError:
+        pass
+
     root = tempfile.mkdtemp()
     os.makedirs(os.path.join(root, "books"))
-    _write(os.path.join(root, "books", "model_eval_set.jsonl"), "\n".join([
-        json.dumps({"task": "ias16_refine", "input": {"description": "Office desk"},
-                    "expected": {"effect": "CAPITALISE"},
-                    "reference_tier": "HUMAN_CONFIRMED", "source_ref": "ias16:desk"}),
-        json.dumps({"task": "ias16_refine", "input": {"description": "Boiler repair"},
-                    "expected": {"effect": "EXPENSE"},
-                    "reference_tier": "MODEL_ACCEPTED", "source_ref": "ias16:boiler"}),
-        json.dumps({"task": "ias16_refine", "input": {"description": "Odd thing"},
-                    "expected": {"effect": "EXPENSE"},
-                    "reference_tier": "MODEL_ACCEPTED", "source_ref": "ias16:odd"}),
-        json.dumps({"task": "function_classify",
-                    "input": {"vendor": "Acme Hosting", "essence": "hosting"},
-                    "expected": {"function": "cost_of_sales"},
-                    "reference_tier": "MODEL_ACCEPTED", "source_ref": "fcache:x"}),
-        json.dumps({"task": "reply_interpret",
-                    "input": {"options": ["INTERNAL_TRANSFER", "PERSONAL", "NOT_SURE"],
-                              "text": "that was me moving my own money"},
-                    "expected": {"choice": "INTERNAL_TRANSFER"},
-                    "reference_tier": "HUMAN_CONFIRMED", "source_ref": "msg:1"}),
-        json.dumps({"task": "reply_interpret",
-                    "input": {"options": ["INTERNAL_TRANSFER", "PERSONAL", "NOT_SURE"],
-                              "text": "no idea sorry"},
-                    "expected": {"choice": "NOT_SURE"},
-                    "reference_tier": "HUMAN_CONFIRMED", "source_ref": "msg:2"}),
-        json.dumps({"task": "reply_interpret",
-                    "input": {"options": ["INTERNAL_TRANSFER", "PERSONAL", "NOT_SURE"],
-                              "text": "it was the rent"},
-                    "expected": {"choice": "PERSONAL"},
-                    "reference_tier": "HUMAN_CONFIRMED", "source_ref": "msg:3"}),
-        json.dumps({"task": "question_word",
-                    "input": {"item": {"amount": "-45.20", "date": "2026-05-03",
-                                       "desc": "SQ *THE COFFEE"}, "known": "cafe"},
-                    "expected": {"compliance": True},
-                    "reference_tier": "CONSTRAINT", "source_ref": "q:1"}),
-        json.dumps({"task": "question_word",
-                    "input": {"item": {"amount": "-45.20", "date": "2026-05-03",
-                                       "desc": "SQ *THE COFFEE"}, "known": "cafe"},
-                    "expected": {"compliance": True},
-                    "reference_tier": "CONSTRAINT", "source_ref": "q:2"}),
-    ]) + "\n")
+    _write(os.path.join(root, "books", "model_shadow_report.json"), json.dumps({
+        "shadow_model": "qwen2.5:3b",
+        "tasks": {"question_word": {"cleared": True, "n": 260, "scored_model": "qwen2.5:3b"},
+                  "vendor_enrich": {"cleared": False, "n": 1, "scored_model": "qwen2.5:3b"}}}))
 
-    class Q:
-        model = "llama3.1:8b"
-
-        def __init__(self, answers):
-            self.answers, self.calls = list(answers), 0
+    class Client:
+        def __init__(self, model):
+            self.model, self.base_url = model, "http://127.0.0.1:11434/v1"
+            self.url = self.base_url + "/chat/completions"
 
         def chat_json(self, system, user, max_tokens=300):
-            self.calls += 1
-            return dict(self.answers.pop(0)) if self.answers else {}
+            return {}
 
-    r = model_shadow.run(root, _Board(), client=Q([
-        {"effect": "CAPITALISE", "driver": "IAS16.07"},   # matches the human record
-        {"effect": "CAPITALISE"},                          # contradicts an old model row
-        {"effect": "ASK"},                                 # honest abstention
-        {"function": "cost_of_sales"},
-        {"choice": "INTERNAL_TRANSFER"},                   # read the owner correctly
-        {"choice": "UNSURE"},                              # parked, which is SAFE
-        {"choice": "MORTGAGE"},                            # invented: never allowed
-        {"sentence": "Could you tell us what this one was for?"},
-        {"sentence": "Was this the 45.20 coffee run? \U0001F600"},   # leaks an amount
-    ]))
-    t = r["tasks"]["ias16_refine"]
-    assert (t["n"], t["agree"], t["disagree"], t["safe"], t["label"]) == (3, 1, 1, 1, 0)
-    assert t["agreement_pct"] == 50.0, "abstentions are excluded, not counted as wrong"
-    assert t["by_tier"]["HUMAN_CONFIRMED"] == {"n": 1, "agree": 1} and \
-        t["by_tier"]["MODEL_ACCEPTED"]["n"] == 2, "gold and model-accepted judged apart"
-    assert t["floor"] == swb.FLOORS["quality"] and not t["cleared"]
-    assert r["tasks"]["function_classify"]["agreement_pct"] == 100.0 and \
-        not r["tasks"]["function_classify"]["cleared"], \
-        "100%% on one sample is not a license — MIN_SAMPLES stands"
-    # the SENSITIVE lanes: UNSURE is safe, an answer outside the whitelist never is
-    rp = r["tasks"]["reply_interpret"]
-    assert (rp["agree"], rp["safe"], rp["disagree"]) == (1, 1, 1)
-    # ...and question_word is gated on CONSTRAINTS, not on agreeing with history:
-    # there is no "correct" sentence, so the lane is earned by obeying the promise
-    qw = r["tasks"]["question_word"]
-    assert (qw["agree"], qw["disagree"]) == (1, 1), "an amount leaked back = a fail"
-    assert qw["floor"] == swb.FLOORS["sensitive"]
-    assert [d["task"] for d in r["disagreement_samples"]] == \
-        ["ias16_refine", "reply_interpret", "question_word"], "every fail is reviewable"
-    assert r["shadow_model"] == "llama3.1:8b"
-    assert all(t["schema_pct"] == 100.0 for t in r["tasks"].values()), \
-        "these answers all carried the key the sanitizer reads"
+    cfg = type("C", (), {"llm_shadow": {}, "llm_tasks": {"question_word": "local"},
+                         "llm_force_primary": False})()
+    board = swb.Switchboard(root, cfg, events_log=[],
+                            primary=Client("deepseek-v4-flash"), local=Client("qwen2.5:3b"))
 
-    # SCHEMA DRIFT is a disqualifier, not a wrong answer. phi3:mini answered
-    # {"costFunctionType": ...} and cc.deepseek_function's default quietly turned that
-    # into "administrative" — a plausible-looking answer the model never gave. A model
-    # that misses the key has said NOTHING, and no agreement score redeems it.
-    root2 = tempfile.mkdtemp()
-    os.makedirs(os.path.join(root2, "books"))
-    _write(os.path.join(root2, "books", "model_eval_set.jsonl"), "\n".join(
-        json.dumps({"task": "function_classify",
-                    "input": {"vendor": "Acme Hosting", "essence": "hosting"},
-                    "expected": {"function": "administrative"},
-                    "reference_tier": "MODEL_ACCEPTED", "source_ref": "fcache:%d" % i})
-        for i in range(3)) + "\n")
-    r2 = model_shadow.run(root2, _Board(), client=Q([{"costFunctionType": "administrative"}] * 3))
-    d = r2["tasks"]["function_classify"]
-    assert d["schema_pct"] == 0.0 and not d["cleared"]
-    # This assertion used to read `== 100.0, "the sanitizer's default agreed with
-    # history — which is exactly the trap"`. That WAS the bug, encoded as a test: a
-    # missing `function` key defaulted to "administrative", which happened to match the
-    # corpus, so a model that said NOTHING scored a perfect 100%. The default is now
-    # UNKNOWN, so an off-schema answer scores as an abstention — no answer, rather than
-    # an accidentally-correct one.
-    assert d["agreement_pct"] in (0.0, None), \
-        "schema drift must score as NO ANSWER, never as a lucky hit"
-    assert d["secs_per_call"] >= 0, "latency is evidence in the report, not a stopwatch"
+    assert board._evidence_ok("question_word"), \
+        "the earned licence must survive removal of the harness that recorded it"
+    assert not board._evidence_ok("vendor_enrich"), "an uncleared task holds no licence"
 
-    saved = json.load(open(os.path.join(root, "books", "model_shadow_report.json"),
-                           encoding="utf-8"))
-    assert saved["tasks"]["ias16_refine"]["cleared"] is False and saved["min_samples"] == 200
-    # and the report the Switchboard reads is exactly this file
-    b = swb.Switchboard(root, _Board(llm_tasks={"ias16_refine": "local"}),
-                        primary=_Model(), local=_Model())
-    assert b._route("ias16_refine") == "primary", "an unclear report grants nothing"
+    # ...and the licence belongs to the MODEL, not the lane
+    swapped = swb.Switchboard(root, cfg, events_log=[],
+                              primary=Client("deepseek-v4-flash"), local=Client("phi-4"))
+    assert not swapped._evidence_ok("question_word"), \
+        "evidence qwen earned must not authorise whatever is configured tomorrow"
 
 
 def t_provenance_on_learned_records():
@@ -2940,7 +2939,9 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_whatsapp_suspense_loop, t_human_evidence_rules,
          t_llm_conversation_boundary, t_ias38_intangibles,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
-         t_model_shadow_report, t_provenance_on_learned_records,
+         t_model_shadow_report,
+         t_the_question_put_to_the_owner_invents_nothing,
+         t_an_off_schema_answer_never_becomes_a_plausible_caption, t_provenance_on_learned_records,
          t_license_belongs_to_the_model_that_earned_it,
          t_semantic_shadow_never_decides, t_semantic_baseline_pins_the_hard_cases,
          t_invoice_scrape_precision, t_reversal_unwinds_the_subledger_too,

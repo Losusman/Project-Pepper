@@ -6,7 +6,13 @@ genuinely needs a model, THIS is the only door, and it enforces the discipline:
     DEFAULT-PRIMARY   DeepSeek answers everything unless a task holds a license
     EARNED ROUTING    config may REQUEST local (`llm_tasks`), but the route is
                       honored only if books/model_shadow_report.json PROVES the
-                      task cleared its floor — config alone can never switch a lane
+                      task cleared its floor — config alone can never switch a lane.
+                      That report is now produced by TESTING on data we control. The
+                      live shadow harness that used to write it was removed: it
+                      evaluated candidates by sending the same payload to a second
+                      model, including the two lanes this switchboard refuses to send
+                      to the cloud at all. A licence for private work cannot be earned
+                      by breaking the privacy it is a licence for.
     SENSITIVE LANES   reply_interpret / question_word / invoice_extract routed
                       local FAIL CLOSED: if the local model is down, the exception
                       propagates to the callsite's deterministic fallback — private

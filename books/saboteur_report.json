@@ -87,7 +87,7 @@
    "target": "evidence.compliant_sentence",
    "verdict": "CAUGHT",
    "killed": [
-    "t_model_shadow_report"
+    "t_the_question_put_to_the_owner_invents_nothing"
    ],
    "why": "the promise made to the owner stops being enforced in code"
   },
@@ -97,6 +97,7 @@
    "verdict": "CAUGHT",
    "killed": [
     "t_llm_switchboard",
+    "t_model_shadow_report",
     "t_license_belongs_to_the_model_that_earned_it"
    ],
    "why": "any lane can be routed local with NO shadow evidence"
@@ -115,7 +116,7 @@
    "target": "cost_classifier.deepseek_function",
    "verdict": "CAUGHT",
    "killed": [
-    "t_model_shadow_report"
+    "t_an_off_schema_answer_never_becomes_a_plausible_caption"
    ],
    "why": "the shipped bug: an off-schema answer posts to a real caption"
   },

@@ -21,7 +21,6 @@
     py backend/pepper/main.py email-confirm <draft> [k=v...]    confirm a parked email invoice
     py backend/pepper/main.py corroborate                       run the evidence triangle
     py backend/pepper/main.py model-eval [out.jsonl]            freeze the per-task eval corpus
-    py backend/pepper/main.py model-shadow [limit] [task] [candidate]   score a shadow candidate
     py backend/pepper/main.py liveness                          has each component EVER fired?
     py backend/pepper/main.py llm-status                        switchboard routing + evidence state
     py backend/pepper/main.py whatsapp-test [phone]             preflight + first live message
@@ -209,24 +208,18 @@ def main(argv):
         for task, n in sorted(r["by_task"].items(), key=lambda kv: -kv[1]):
             print("  %-20s %d" % (task, n))
     elif cmd == "model-shadow":
-        from backend.pepper.navigator import model_shadow
-        limit = next((int(a) for a in args if a.isdigit()), 0)
-        words = [a for a in args if not a.isdigit()]
-        cand = next((w for w in words if w in (p.cfg.llm_candidates or {})), None)
-        only = next((w for w in words if w != cand), None)
-        r = model_shadow.run(ROOT, p.cfg, limit=limit, only_task=only, candidate=cand)
-        if r.get("error"):
-            print("model-shadow: %s" % r["error"]); return 1
-        print("shadow report -> %s  (model %s, %d calls)" % (
-            r["path"], r.get("shadow_model", "?"), r.get("shadow_calls", 0)))
-        for task, t in sorted(r["tasks"].items()):
-            print("  %-18s n=%-4d agree=%-4d label=%-3d safe=%-3d WRONG=%-3d err=%-2d "
-                  "legacy=%-3d -> decision %5.1f%% (strict %5.1f%%) schema %5.1f%% "
-                  "%4.1fs/call  %s"
-                  % (task, t["n"], t["agree"], t["label"], t["safe"], t["disagree"],
-                     t["error"], t["legacy"], t["agreement_pct"], t["strict_pct"],
-                     t["schema_pct"], t["secs_per_call"],
-                     "CLEARED" if t["cleared"] else "not cleared"))
+        print("model-shadow was REMOVED.\n"
+              "\n"
+              "It evaluated a candidate by sending the SAME payload to a second model —\n"
+              "including reply_interpret and question_word, the two lanes production\n"
+              "deliberately refuses to send to the cloud. The harness that measured a\n"
+              "model's fitness for private work was breaking that privacy to do it.\n"
+              "\n"
+              "Evidence still gates routing. books/model_shadow_report.json is read by\n"
+              "the Switchboard exactly as before, and a license is still bound to the\n"
+              "MODEL that earned it. Produce that report from a testing run on data you\n"
+              "control — not from a live shadow over customer traffic.")
+        return 1
     elif cmd == "liveness":
         from backend.pepper.governance import liveness as lv
         r = lv.report(ROOT)
