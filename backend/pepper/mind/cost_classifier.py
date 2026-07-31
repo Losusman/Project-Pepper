@@ -34,6 +34,7 @@ import re
 from datetime import datetime, timezone
 
 from ..unknown import is_unknown, unknown
+from ..mesh.vendor_mind import looks_personal
 
 FUNCTIONS = ("cost_of_sales", "r_and_d", "selling", "distribution", "administrative")
 
@@ -262,7 +263,6 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
         return p["function"], "principle"
     # Same guard as the IAS 16 rung: a person is not a vendor, and their name is not
     # embedding fodder. The enricher already refuses them; this path did not.
-    from ..mesh.vendor_mind import looks_personal
     if semantic is not None and not looks_personal(headline):   # fuzzy retrieval,
         sm = semantic.match(text)                               # deterministic finish
         if sm:
@@ -279,6 +279,24 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
     if df in FUNCTIONS:
         cache.put(key, rel_id, ess, canon, df, "library")
         return df, "library"
+    # A PERSON'S NAME NEVER LEAVES THE MACHINE — and this path walked around the guard.
+    #
+    # looks_personal() is applied to the semantic rung twenty lines above, and then the
+    # refiner below it was handed the raw headline regardless. Verified live against the
+    # real feed: "MISS D WU" (25.00) and "MR J DOME" (175.00) both had their names put
+    # in a prompt and sent to a third party. That is the identical shape as the embedder
+    # bug — the rule existed, was written down, was enforced on one rung, and the next
+    # rung down did not inherit it.
+    #
+    # Refusing is the right answer rather than sending a redacted version. A payment to a
+    # person may be salary, a contractor, or drawings, and those are DIFFERENT functions
+    # with different captions; stripping the name removes the only thing that would let
+    # anyone tell them apart. So this halts for a human instead of guessing, which is
+    # also what the founder would have to do.
+    if looks_personal(headline):
+        return (unknown("payment to a person — the name must not reach a model, and "
+                        "salary / contractor / drawings cannot be told apart without it"),
+                "person-halt")
     fn, reason = deepseek_function(headline, ess, vendor_profile, entity, client)
     if is_unknown(fn):
         # Never LEARN an absence. A cached UNKNOWN would be served forever with no LLM,
