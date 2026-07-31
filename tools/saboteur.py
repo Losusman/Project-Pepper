@@ -135,6 +135,11 @@ SABOTAGES = [
              "from backend.pepper.mind import principle_memory as p\n"
              "p._LICENCE_FEES = __import__('re').compile(r'(?!x)x')\n",
              "a TV licence becomes an intangible-asset candidate again"),
+    Sabotage("person.guard.kernel.off",
+             "kernel._residual person check",
+             "from backend.pepper.mesh import vendor_mind as v\n"
+             "v.looks_personal = lambda desc: False\n",
+             "the kernel residual sends a person's name to a model (3rd rung to do it)"),
     Sabotage("person.guard.off",
              "vendor_mind.looks_personal",
              "from backend.pepper.mesh import vendor_mind as v\n"

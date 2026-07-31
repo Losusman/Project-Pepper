@@ -429,6 +429,20 @@ class ParsingClerk:
         missing = [k for k in ROUTING_FACTS if not fb.has(k)]
         if not missing or self.client is None:
             return
+        # A PERSON'S NAME NEVER LEAVES THE MACHINE — third rung to need telling.
+        #
+        # looks_personal() was written for the enricher, then the semantic rung walked
+        # around it, then cost_classifier's refiner walked around it, and this one did
+        # too. Verified live: extract("MISS D WU", ...) put the name in a prompt and
+        # sent it. The rule keeps being enforced one rung at a time while each new rung
+        # is written as though the guard applies itself.
+        #
+        # Nothing is lost by refusing. The kernel HALTS on missing facts by design, and
+        # a person's name cannot establish purpose or is_lease anyway — the model would
+        # be guessing at substance from a name, which is exactly what it must not do.
+        from ..mesh.vendor_mind import looks_personal
+        if looks_personal(desc):
+            return
         keys = [k.value for k in missing]
         system = ("You extract economic-substance facts for accounting. STRICT JSON only. "
                   "Use null for any value the text does not make clear. NEVER infer the accounting treatment.")

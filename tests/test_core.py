@@ -2750,6 +2750,71 @@ def t_license_belongs_to_the_model_that_earned_it():
     assert any("earned by qwen2.5:3b" in w for w in b2.warnings),         "the refusal must say whose license it was"
 
 
+def t_no_rung_sends_a_person_to_a_model():
+    """One test for EVERY rung, because the rule kept being enforced one rung at a time.
+
+    looks_personal() was written for the enricher. Then the semantic rung walked around
+    it and "MISS D WU" was embedded and sent to a third party. That was fixed. Then
+    cost_classifier's refiner was found doing the same on real data — "MISS D WU"
+    (25.00) and "MR J DOME" (175.00) both had their names put in a prompt. That was
+    fixed. Then the cognitive kernel's _residual was found doing it too.
+
+    Three rungs, one rule, three separate discoveries. Each new rung was written as
+    though the guard applied itself. So this test does not check a rung — it checks
+    EVERY path that can reach a model, and a fourth rung added later must be added here
+    or it is not covered.
+
+    The check is EGRESS, not the return value. A rung that halts AFTER the name entered
+    a prompt has already failed; the name is gone. So the spy records what was sent."""
+    from backend.pepper.mind import cost_classifier as cc
+    from backend.pepper.cognitive import kernel as ck
+    from backend.pepper.mesh.vendor_mind import looks_personal
+
+    class Spy:
+        def __init__(self):
+            self.seen = []
+            self.model, self.base_url = "spy", "http://127.0.0.1:1/v1"
+
+        def chat_json(self, system, user, max_tokens=300):
+            self.seen.append(user)
+            return {"function": "administrative", "reason": "x"}
+
+    people = ("MISS D WU", "MR J DOME", "R LAWRENCE")
+    merchants = ("SAINSBURYS S/MKTS", "TRAVELIUM LLC")
+
+    for p in people:
+        assert looks_personal(p), "fixture must look personal: %r" % p
+    for m in merchants:
+        assert not looks_personal(m), "fixture must NOT look personal: %r" % m
+
+    # ---- rung: cost_classifier refiner ----
+    for p in people:
+        spy = Spy()
+        cache = cc.FunctionCache(os.path.join(tempfile.mkdtemp(), "f.jsonl"))
+        fn, src = cc.classify("r" + p, p, {"canonical_name": p}, "e", cache, spy,
+                              semantic=None)
+        assert not any(p in u for u in spy.seen), \
+            "cost_classifier sent %r to a model" % p
+        assert src == "person-halt", "expected a halt, got %r" % src
+
+    # ---- rung: cognitive kernel residual ----
+    for p in people:
+        spy = Spy()
+        ck.ParsingClerk(spy).extract(p, {"canonical_name": p,
+                                         "business_type": "unknown"}, 25.00)
+        assert not any(p in u for u in spy.seen), "the kernel sent %r to a model" % p
+
+    # ---- and the guard must not have swallowed ordinary merchants ----
+    reached = 0
+    for m in merchants:
+        spy = Spy()
+        ck.ParsingClerk(spy).extract(m, {"canonical_name": m,
+                                         "business_type": "retail"}, 25.00)
+        reached += 1 if any(m in u for u in spy.seen) else 0
+    assert reached == len(merchants), \
+        "the person guard is refusing merchants — it has stopped discriminating"
+
+
 def t_the_question_put_to_the_owner_invents_nothing():
     """Coverage restored after removing the shadow harness.
 
@@ -2940,6 +3005,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_llm_conversation_boundary, t_ias38_intangibles,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report,
+         t_no_rung_sends_a_person_to_a_model,
          t_the_question_put_to_the_owner_invents_nothing,
          t_an_off_schema_answer_never_becomes_a_plausible_caption, t_provenance_on_learned_records,
          t_license_belongs_to_the_model_that_earned_it,
