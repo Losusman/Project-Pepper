@@ -162,6 +162,11 @@ SABOTAGES = [
              "from backend.pepper.governance import data_class as d\n"
              "d.redact = lambda text: (text, {})\n",
              "identifiers stop being stripped from the LLM payload"),
+    Sabotage("minimise.mask_known.noop",
+             "email_in.mask_known",
+             "from backend.pepper.ingestion import email_in as e\n"
+             "e.mask_known = lambda payload, known: payload\n",
+             "facts the scrape already holds leave the machine as collateral"),
     Sabotage("minimise.sends_everything",
              "email_in.relevant_lines",
              "from backend.pepper.ingestion import email_in as e\n"

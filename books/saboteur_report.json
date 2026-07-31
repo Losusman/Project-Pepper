@@ -35,7 +35,8 @@
    "verdict": "CAUGHT",
    "killed": [
     "t_corroboration_triangle",
-    "t_invoice_scrape_precision"
+    "t_invoice_scrape_precision",
+    "t_the_llm_payload_carries_no_personal_data"
    ],
    "why": "the shipped _ISO bug: deterministic dates silently stop, LLM covers"
   },
@@ -45,7 +46,8 @@
    "verdict": "CAUGHT",
    "killed": [
     "t_corroboration_triangle",
-    "t_invoice_scrape_precision"
+    "t_invoice_scrape_precision",
+    "t_the_llm_payload_carries_no_personal_data"
    ],
    "why": "invoice references stop being found"
   },
@@ -55,7 +57,8 @@
    "verdict": "CAUGHT",
    "killed": [
     "t_email_in_spine",
-    "t_corroboration_triangle"
+    "t_corroboration_triangle",
+    "t_the_llm_payload_carries_no_personal_data"
    ],
    "why": "the TOTAL stops being scraped \u2014 the one fact that must never be guessed"
   },
@@ -184,6 +187,15 @@
     "t_redaction_does_not_eat_the_fields_it_sits_beside"
    ],
    "why": "identifiers stop being stripped from the LLM payload"
+  },
+  {
+   "id": "minimise.mask_known.noop",
+   "target": "email_in.mask_known",
+   "verdict": "CAUGHT",
+   "killed": [
+    "t_the_llm_payload_carries_no_personal_data"
+   ],
+   "why": "facts the scrape already holds leave the machine as collateral"
   },
   {
    "id": "minimise.sends_everything",

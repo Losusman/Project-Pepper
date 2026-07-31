@@ -2485,6 +2485,27 @@ def t_the_llm_payload_carries_no_personal_data():
     for keep in ("INV-2026-0417", "1,842.00", "14 May 2026", "13 June 2026"):
         assert keep in sent, "%r was destroyed by minimisation or redaction" % keep
 
+    # THE REAL FLOW SENDS LESS AGAIN. Above, every field was requested. In production the
+    # deterministic scrape runs FIRST and the LLM is asked only what is left, so the
+    # invoice number, date and total are neither requested nor selected.
+    #
+    # What survives that is COLLATERAL: "Total due: GBP 1,842.00" is dragged in by the
+    # CURRENCY signal long after the scrape read the total, because the identifier and
+    # the wanted signal share a line. Choosing lines better cannot fix that; the value
+    # has to be blanked. A fact already held deterministically is one the model must
+    # never be asked about and cannot improve.
+    scraped = e.scrape("Invoice from Northwind", SAMPLE_INVOICE_EMAIL)
+    assert {"total", "invoice_no", "invoice_date"} <= set(scraped), scraped
+    still_wanted = [f for f in e._FIELDS if f not in scraped]
+    real, _ = dc.redact(e.relevant_lines(SAMPLE_INVOICE_EMAIL, still_wanted))
+    real = e.mask_known(real, scraped)
+
+    for held in ("INV-2026-0417", "14 May 2026", "1,842.00", "1842.00"):
+        assert held not in real,             "%r was already known deterministically and still left the machine" % held
+    # ...while the questions genuinely still open remain answerable
+    assert "GBP" in real, "currency is still unknown — it must stay askable"
+    assert "13 June" in real, "the due date is still unknown — it must stay askable"
+
     # nothing is asked for that the scrape already found
     assert e.llm_extract(None, "subject", SAMPLE_INVOICE_EMAIL,
                          known=e._FIELDS) == {}, \

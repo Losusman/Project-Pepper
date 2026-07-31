@@ -272,6 +272,40 @@ def relevant_lines(text, wanted, max_chars=MAX_PAYLOAD_CHARS):
     return out[:max_chars]
 
 
+def mask_known(payload, known):
+    """Blank out values the deterministic scrape ALREADY established.
+
+    Line selection selects whole lines, and a line chosen to answer one field carries
+    whatever else sits on it. "Total due: GBP 1,842.00" is pulled in by the CURRENCY
+    signal long after the scrape has read the total — so the amount leaves the machine
+    to answer a question about the letters "GBP".
+
+    That is the same shape as the "Remit to:" line surviving on the word "account", and
+    it is the residue minimisation cannot reach by choosing lines better: the identifier
+    and the wanted signal are on the SAME line. The only remaining lever is to blank the
+    value, and it costs nothing — a fact already held deterministically is one the model
+    must never be asked about, and cannot improve."""
+    out = payload
+    for field, value in (known or {}).items():
+        v = str(value).strip()
+        if len(v) < 4:                       # too short to mask without eating prose
+            continue
+        variants = {v, v.replace(",", "")}
+        # The scrape NORMALISES on the way in — "1,842.00" is stored as "1842.00" — so
+        # masking the stored form alone matches nothing in the source text. The variant
+        # has to be generated back TOWARDS the document, not away from it. Missing this
+        # is why the amount survived the first attempt while the mask looked applied.
+        bare = v.replace(",", "")
+        if re.fullmatch(r"\d+\.\d{2}", bare):
+            whole, frac = bare.split(".")
+            grouped = "{:,}".format(int(whole))
+            variants.add("%s.%s" % (grouped, frac))
+        for variant in sorted(variants, key=len, reverse=True):
+            if len(variant) >= 4 and variant in out:
+                out = out.replace(variant, "[KNOWN_%s]" % field.upper())
+    return out
+
+
 def llm_extract(client, subject, text, known=()):
     """The LLM fills GAPS only; output whitelisted and length-capped like every other
     model output in Pepper.
@@ -295,6 +329,8 @@ def llm_extract(client, subject, text, known=()):
     # total does not require the payee's bank details, and "[SORT_CODE]" answers the
     # question "is there an amount on this line" exactly as well as the digits do.
     payload, _redacted = data_class.redact(payload)
+    if isinstance(known, dict):          # blank facts we already hold
+        payload = mask_known(payload, known)
     try:
         out = client.chat_json(
             "You extract invoice facts from an email. STRICT JSON only; use null for "
