@@ -2287,6 +2287,135 @@ def t_unknown_cannot_pass_as_an_answer():
             pass
 
 
+def t_cwip_accumulates_and_closes_on_the_available_for_use_date():
+    """A building is forty invoices, none of which is an asset.
+
+    The engine's PP&E path was Bank -> Capitalise -> Depreciate, which is correct for a
+    machine that arrives working and wrong for everything that gets built. IAS 16.55
+    starts depreciation when the asset is AVAILABLE FOR USE, so cost arriving before
+    that date needs somewhere to accumulate that is neither an expense nor a
+    depreciating asset.
+
+    The date the project closes is NOT the date of the last invoice. Snagging and final
+    billing trail completion by weeks, and taking the last invoice date would start
+    depreciation late on every project the system ever sees."""
+    from backend.pepper.ledger import cwip as cw
+    from backend.pepper.ledger import double_entry as de
+
+    led = de.Ledger({"Bank": "asset", "Capital work in progress": "asset",
+                     "PPE — structure": "asset", "PPE — roof": "asset",
+                     "Repairs and maintenance": "expense"})
+    reg = cw.CwipRegister()
+    pid = reg.open_project("Warehouse extension", when="2026-03-01",
+                           components={"structure": 300, "roof": 240})
+
+    reg.attach(led, pid, amount="18000.00", when="2026-03-04",
+               memo="Hanson blocks and sand", component="structure")
+    reg.attach(led, pid, amount="7400.00", when="2026-03-19",
+               memo="M. Reid Architects", component="structure")
+    reg.attach(led, pid, amount="9600.00", when="2026-04-02",
+               memo="roofing contractor", component="roof")
+
+    assert reg.control_balance() == cw.money("35000.00")
+    reg.assert_ties(led)                      # GL control == roll-up, never a plug
+    assert cw.money(led.balance("PPE — structure")) == cw.ZERO, \
+        "nothing reaches PPE while the asset is still being built"
+
+    # available for use 12 May; the last invoice landed 2 April. Both dates are real and
+    # only the first one is IAS 16.55's.
+    out = reg.close_project(led, pid, available_for_use="2026-05-12")
+    assert out["available_for_use"] == "2026-05-12"
+    assert out["last_cost"] == "2026-04-02", "the close must not silently use the last invoice"
+    assert out["components"] == {"structure": "25400.00", "roof": "9600.00"}, out["components"]
+
+    assert cw.money(led.balance("Capital work in progress")) == cw.ZERO
+    assert cw.money(led.balance("PPE — structure")) == cw.money("25400.00")
+    assert cw.money(led.balance("PPE — roof")) == cw.money("9600.00")
+    assert reg.control_balance() == cw.ZERO
+
+
+def t_cwip_control_is_a_rollup_and_repairs_can_leave_the_folder():
+    """Two ways CWIP goes wrong quietly, both checked rather than trusted.
+
+    The control account must never be posted from outside the register, or the books
+    grow a second set. And an OPEN project is a folder sitting there — snagging,
+    post-completion tweaks and ordinary repairs get swept in precisely because it is
+    open. IAS 16.20 stops capitalisation when the asset is in the location and
+    condition necessary for use, so taking cost back out has to be as easy as putting
+    it in. Repairs capitalised and never depreciated is the expensive direction."""
+    from backend.pepper.ledger import cwip as cw
+    from backend.pepper.ledger import double_entry as de
+
+    led = de.Ledger({"Bank": "asset", "Capital work in progress": "asset",
+                     "PPE": "asset", "Repairs and maintenance": "expense"})
+    reg = cw.CwipRegister()
+    pid = reg.open_project("Yard resurfacing", when="2026-02-01")
+    reg.attach(led, pid, amount="12000.00", when="2026-02-05", memo="groundworks")
+    wrong = reg.attach(led, pid, amount="480.00", when="2026-02-20",
+                       memo="boiler service — not part of the yard")
+    reg.assert_ties(led)
+
+    # a posting straight at the control account must break the tie
+    led.post("2026-02-25", "someone posts CWIP directly",
+             ("Capital work in progress", cw.money("1000.00"), "dr"),
+             ("Bank", cw.money("1000.00"), "cr"))
+    try:
+        reg.assert_ties(led)
+        raise AssertionError("a direct posting to the control account went unnoticed")
+    except AssertionError as e:
+        assert "CONTROL BREAK" in str(e), e
+    led.post("2026-02-25", "reverse the direct posting",
+             ("Bank", cw.money("1000.00"), "dr"),
+             ("Capital work in progress", cw.money("1000.00"), "cr"))
+    reg.assert_ties(led)
+
+    # the boiler service leaves the project and lands in expense
+    reg.detach(led, pid, wrong, reason="routine servicing, IAS 16.20", when="2026-02-28")
+    assert reg.control_balance() == cw.money("12000.00")
+    assert cw.money(led.balance("Repairs and maintenance")) == cw.money("480.00")
+    reg.assert_ties(led)
+
+
+def t_a_quiet_cwip_project_is_surfaced_before_it_becomes_a_misstatement():
+    """The close is the half that gets audited.
+
+    A project left open past the date its asset became usable means depreciation never
+    started: understated expense and overstated assets, every period, compounding, with
+    nothing raising an error and nothing failing to balance. The books just drift.
+
+    The number that matters is not the project's AGE but its SILENCE. A project still
+    receiving invoices is alive; one that stopped six weeks ago has almost certainly
+    finished and nobody said so."""
+    from backend.pepper.ledger import cwip as cw
+    from backend.pepper.ledger import double_entry as de
+
+    led = de.Ledger({"Bank": "asset", "Capital work in progress": "asset", "PPE": "asset",
+                     "Impairment of assets under construction": "expense"})
+    reg = cw.CwipRegister()
+
+    live = reg.open_project("Mezzanine floor", when="2026-01-10")
+    reg.attach(led, live, amount="5000.00", when="2026-06-20", memo="steelwork")
+
+    finished = reg.open_project("Loading bay", when="2026-01-15")
+    reg.attach(led, finished, amount="22000.00", when="2026-03-02", memo="concrete")
+
+    rows = reg.ageing(as_of="2026-07-01", stale_days=45)
+    by = {r["name"]: r for r in rows}
+    assert by["Loading bay"]["stale"], "spend that stopped in March must be surfaced"
+    assert not by["Mezzanine floor"]["stale"], "a project still being invoiced is alive"
+    assert rows[0]["name"] == "Loading bay", "the quietest project must sort first"
+    assert by["Mezzanine floor"]["age_days"] > by["Loading bay"]["quiet_days"], \
+        "age alone would have flagged the WRONG project — silence is the signal"
+
+    assert [r["project_id"] for r in reg.stale(as_of="2026-07-01")] == [finished]
+
+    # a project that will never produce an asset is written off, not left to sit
+    reg.abandon(led, live, when="2026-07-01", reason="planning refused")
+    assert reg.control_balance() == cw.money("22000.00")
+    assert cw.money(led.balance("Impairment of assets under construction")) == cw.money("5000.00")
+    assert reg.stale(as_of="2026-07-01"), "the finished project is still owed an answer"
+
+
 def t_the_mind_is_thick_live_and_not_fitted_to_its_tests():
     """Coverage was measured reactively and it hid two failures at once.
 
@@ -2604,6 +2733,9 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_semantic_rung_actually_matches,
          t_unknown_cannot_pass_as_an_answer,
          t_the_mind_is_thick_live_and_not_fitted_to_its_tests,
+         t_cwip_accumulates_and_closes_on_the_available_for_use_date,
+         t_cwip_control_is_a_rollup_and_repairs_can_leave_the_folder,
+         t_a_quiet_cwip_project_is_surfaced_before_it_becomes_a_misstatement,
          t_licence_fee_is_not_an_intangible,
          t_a_person_never_reaches_the_embedder,
          t_mesh_quarantine_tombstones]

@@ -7,3 +7,52 @@ roster 21 | done 17 | pending this phase 3
 
 judge calibration:
       ...5/46
+      ...10/46
+      ...15/46
+      ...20/46
+      ...25/46
+      ...30/46
+      ...35/46
+      ...40/46
+      ...45/46
+  off-topic (IAS 19 answer to IAS 16/38/15 questions)     0.0%
+  OK — the judge can fail an answer, so it can pass one
+
+null floor for this subset:
+      ...5/46
+      ...10/46
+      ...15/46
+      ...20/46
+      ...25/46
+      ...30/46
+      ...35/46
+      ...40/46
+      ...45/46
+  always-capitalise       1.8%
+      ...5/46
+      ...10/46
+      ...15/46
+      ...20/46
+      ...25/46
+      ...30/46
+      ...35/46
+      ...40/46
+      ...45/46
+  always-expense         -0.4%
+      ...5/46
+      ...10/46
+      ...15/46
+      ...20/46
+      ...25/46
+      ...30/46
+      ...35/46
+      ...40/46
+      ...45/46
+  waffle                  0.4%
+  FLOOR                   1.8%
+
+deepseek/deepseek-v3.2                         (prior 54.29)
+      83.5% overall | margin +81.7 | 2 contradictions | 1 errors | $0.0088 | 513s
+    -> CLEARED, earns the full exam
+
+google/gemma-4-26b-a4b-it                      (prior -)
