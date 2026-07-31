@@ -157,6 +157,43 @@ def client():
     return llm_client.make_client(ROOT, cfg)
 
 
+def extract_answer(got):
+    """Get the answer out of whatever shape the model returned it in.
+
+    google/gemma-4-26b-a4b-it lost 3 of 12 questions to "[NO ANSWER RETURNED]" and the
+    bench recorded it as a transport failure. It was neither. Asked for
+    {"answer": "..."} it returned valid JSON under ITS OWN keys —
+    {"classification": ..., "amounts": ..., "ifrs_paragraph": ...} — with a completely
+    correct IAS 16 answer inside. We asked for one key, it used three, and we threw
+    the answer away.
+
+    Reading only our key measures schema compliance and reports it as ignorance. That
+    is the house failure mode running backwards: instead of absence looking like
+    success, competence looked like absence, and it would have cost a good model its
+    place in the ranking.
+
+    So: take `answer` when it is there, otherwise flatten whatever came back. Every
+    model is then scored on what it said about IFRS, which is the thing under test."""
+    if not got:
+        return ""
+    if isinstance(got, str):
+        return got
+    a = got.get("answer")
+    if isinstance(a, str) and a.strip():
+        return a
+    if isinstance(a, (dict, list)) and a:
+        return json.dumps(a, ensure_ascii=False)
+    if "_raw" in got:                       # unparseable prose — still the model's answer
+        return str(got["_raw"])
+    parts = []
+    for k, v in got.items():
+        if v is None or v == "":
+            continue
+        parts.append("%s: %s" % (k, v if isinstance(v, str)
+                                 else json.dumps(v, ensure_ascii=False)))
+    return "\n".join(parts)
+
+
 def zero(row, why):
     """A non-answer scores zero WITHOUT consulting the judge.
 
@@ -227,9 +264,7 @@ def sit(cli, rows, subject, canned=None, verbose=False):
                 ANSWER_SYSTEM,
                 row["question"][:4000] + '\n\nReturn JSON: {"answer":"<your full answer>"}',
                 max_tokens=1600)
-            answer = (got or {}).get("answer") or ""
-            if not answer:
-                answer = "[NO ANSWER RETURNED]"
+            answer = extract_answer(got) or "[NO ANSWER RETURNED]"
         r = grade(cli, row, answer)
         r["answer_chars"] = len(answer)
         results.append(r)

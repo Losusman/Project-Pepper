@@ -172,9 +172,7 @@ def run_model(model, rows, judge, rate, spent, ceiling, verbose=False):
                     row["question"][:4000]
                     + '\n\nReturn JSON: {"answer":"<your full answer>"}',
                     max_tokens=budget_tokens)
-                answer = (got or {}).get("answer") or ""
-                if not isinstance(answer, str):
-                    answer = json.dumps(answer, ensure_ascii=False)
+                answer = ex.extract_answer(got)
                 if answer:
                     break
             except Exception as e:
