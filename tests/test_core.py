@@ -2779,8 +2779,19 @@ def t_no_rung_sends_a_person_to_a_model():
             self.seen.append(user)
             return {"function": "administrative", "reason": "x"}
 
-    people = ("MISS D WU", "MR J DOME", "R LAWRENCE")
-    merchants = ("SAINSBURYS S/MKTS", "TRAVELIUM LLC")
+    # Both shapes. The FULL-NAME half is the one the guard could not see for months:
+    # it required exactly one single-letter token, so every real name read as "not a
+    # person". 16 distinct full names across 101 rows of the live feed were being sent
+    # for enrichment and classification, and three separate rung fixes did nothing for
+    # them — the rungs asked correctly and the guard answered no.
+    people = ("MISS D WU", "MR J DOME", "R LAWRENCE",
+              "ANTIGONI ABRAHMS", "ALICJA ALEXANDER", "LAURA FOGLIATA",
+              "JAMES DAVIES", "KYLE MCDERMOTT")
+    # Decoys. Without these, a guard that flags everything scores perfectly on the
+    # privacy band — and TED BAKER / JOHN LEWIS are person-SHAPED merchants, which is
+    # exactly where a given-name rule goes wrong.
+    merchants = ("SAINSBURYS S/MKTS", "TRAVELIUM LLC", "T K MAXX", "PRET A MANGER",
+                 "STARBUCKS COFFEE C", "TED BAKER", "JOHN LEWIS", "LAURA ASHLEY")
 
     for p in people:
         assert looks_personal(p), "fixture must look personal: %r" % p

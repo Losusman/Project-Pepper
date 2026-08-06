@@ -85,15 +85,114 @@ _BIZ = {"media", "payments", "pymts", "bank", "travel", "events", "railway", "ra
         "market", "mkts", "supermarket", "pharmacy", "clinic", "garage", "motors"} | STOP
 _TITLE = re.compile(r"^(mr|mrs|miss|ms|dr|prof|master)\b[\s.]", re.I)
 
+# Given names, for the FULL-NAME shape the initials rule could never see. Not a census
+# — a working list for UK bank feeds, which carry British, Irish, Polish, South Asian,
+# West African, Chinese and Southern European names in roughly that mix. It will need
+# adding to; a name absent from it is a name that leaves the machine, so additions are
+# a privacy fix rather than a tidy-up.
+_GIVEN_NAMES = {
+    # British / Irish
+    "james", "john", "robert", "michael", "william", "david", "richard", "thomas",
+    "charles", "daniel", "matthew", "andrew", "joshua", "peter", "paul", "mark",
+    "george", "kenneth", "steven", "stephen", "edward", "brian", "ronald", "anthony",
+    "kevin", "jason", "jeffrey", "gary", "timothy", "jose", "larry", "scott", "frank",
+    "eric", "raymond", "gregory", "samuel", "patrick", "alexander", "jack", "dennis",
+    "jerry", "tyler", "aaron", "henry", "douglas", "adam", "nathan", "zachary", "kyle",
+    "walter", "harold", "jeremy", "ethan", "carl", "keith", "roger", "gerald", "harry",
+    "terry", "sean", "austin", "arthur", "lawrence", "jesse", "dylan", "bryan", "joe",
+    "jordan", "billy", "bruce", "gabriel", "logan", "albert", "willie", "alan", "juan",
+    "wayne", "elijah", "randy", "roy", "vincent", "ralph", "eugene", "russell", "louis",
+    "philip", "johnny", "bobby", "liam", "noah", "oliver", "leo", "archie", "theo",
+    "oscar", "freddie", "alfie", "arlo", "finley", "callum", "connor", "declan",
+    "mary", "patricia", "jennifer", "linda", "elizabeth", "barbara", "susan", "jessica",
+    "sarah", "karen", "nancy", "lisa", "betty", "margaret", "sandra", "ashley",
+    "kimberly", "emily", "donna", "michelle", "carol", "amanda", "dorothy", "melissa",
+    "deborah", "stephanie", "rebecca", "sharon", "laura", "cynthia", "kathleen", "amy",
+    "angela", "shirley", "anna", "brenda", "pamela", "emma", "nicole", "helen",
+    "samantha", "katherine", "christine", "debra", "rachel", "carolyn", "janet",
+    "catherine", "maria", "heather", "diane", "olivia", "julie", "joyce", "victoria",
+    "ruth", "virginia", "lauren", "kelly", "christina", "joan", "evelyn", "judith",
+    "andrea", "hannah", "megan", "cheryl", "jacqueline", "martha", "madison", "teresa",
+    "gloria", "sara", "janice", "julia", "marie", "grace", "judy", "theresa", "beverly",
+    "denise", "amber", "danielle", "abigail", "sophia", "sophie", "isla", "ava", "mia",
+    "freya", "lily", "chloe", "poppy", "willow", "ella", "rosie", "daisy", "eleanor",
+    "niamh", "siobhan", "aoife", "sinead", "orla", "ciara",
+    # Polish / Eastern European
+    "alicja", "agnieszka", "katarzyna", "malgorzata", "magdalena", "anna", "barbara",
+    "krystyna", "ewa", "elzbieta", "zofia", "janina", "teresa", "joanna", "monika",
+    "piotr", "krzysztof", "andrzej", "tomasz", "pawel", "marcin", "marek", "michal",
+    "grzegorz", "jan", "lukasz", "wojciech", "dariusz", "mateusz", "rafal", "jakub",
+    "adrian", "kamil", "sebastian", "dominik", "damian", "milosz", "ivan", "dmitri",
+    "vladimir", "sergei", "natalia", "olga", "irina", "elena", "svetlana", "tatiana",
+    # South Asian
+    "mohammed", "muhammad", "ahmed", "ali", "hassan", "hussain", "khan", "raj", "rahul",
+    "amit", "sanjay", "vijay", "anil", "sunil", "ravi", "arjun", "rohan", "karan",
+    "aditya", "vikram", "nikhil", "manoj", "deepak", "ashok", "priya", "pooja", "neha",
+    "anjali", "kavita", "sunita", "meera", "divya", "shreya", "ananya", "aisha",
+    "fatima", "zainab", "ayesha", "sana", "hina", "farah", "imran", "bilal", "usman",
+    "tariq", "kamran", "faisal", "asif", "nadia", "sadia", "rabia",
+    # West African
+    "chinedu", "chidi", "emeka", "obinna", "ifeanyi", "kwame", "kofi", "kwaku", "yaw",
+    "adebayo", "olumide", "babatunde", "oluwaseun", "chiamaka", "adaeze", "ngozi",
+    "amara", "chioma", "folake", "yetunde", "abiodun", "temitope", "oluwatobi",
+    # Chinese / East Asian
+    "wei", "ming", "hui", "jing", "yan", "lei", "feng", "ying", "hong", "xiao", "chen",
+    "liang", "yong", "jun", "ling", "mei", "fang", "juan", "ping", "hiroshi", "yuki",
+    "takashi", "kenji", "minjun", "seoyeon", "jihoon",
+    # Southern European / Latin
+    "antonio", "francisco", "manuel", "carlos", "miguel", "rafael", "pedro", "luis",
+    "javier", "sergio", "alberto", "diego", "pablo", "alejandro", "fernando", "ricardo",
+    "eduardo", "roberto", "giuseppe", "giovanni", "marco", "luca", "matteo", "andrea",
+    "francesca", "chiara", "giulia", "valentina", "elena", "sofia", "carmen", "isabel",
+    "pilar", "lucia", "marta", "cristina", "beatriz", "antigoni", "dimitri", "nikos",
+    "yiannis", "eleni", "maria", "katerina", "sofia", "georgios", "konstantinos",
+}
+
+# Person-named BRANDS the given-name rule will wrongly flag. Deliberately SHORT: this is
+# the exception list, and an exception list that grows without evidence is how a guard
+# stops guarding. Each entry should be a merchant actually met in a feed, not a
+# precaution — the cost of a missing entry is one halt, the cost of a wrong entry is a
+# person's name leaving the machine.
+_PERSON_NAMED_BRANDS = {
+    "ted baker", "laura ashley", "jack wills", "harvey nichols", "charles tyrwhitt",
+    "john lewis", "marks spencer", "thomas cook", "george clarke", "james allen",
+    "ann summers", "lily king", "oliver bonas", "paul smith", "jack daniels",
+    "victoria beckham", "emma bridgewater", "sophie allport", "joe browns",
+    "jamie oliver", "gordon ramsay", "mary berry", "david lloyd", "virgin active",
+}
+
 
 def looks_personal(desc):
-    """Conservative person detector for P2P payments ('MISS D WU', 'MR J DOME').
-    A person is NOT a vendor: no LLM enrichment (their name never leaves the machine),
-    no business profile, no library lookup. Conservative on purpose — a false negative
-    just means normal enrichment; a false positive would wrongly skip it. Rule: a title
-    prefix, OR 2-3 all-alpha words in caps with EXACTLY ONE single-letter initial that
-    is NOT the last token (a trailing letter is bank truncation: 'STARBUCKS COFFEE C';
-    two initials are brand-shaped: 'T K MAXX'), and no business vocabulary."""
+    """Person detector for P2P payments. A person is NOT a vendor: no enrichment, no
+    profile, no library lookup, and above all their name never leaves the machine.
+
+    THE ASYMMETRY IN THIS FUNCTION INVERTED, AND THE OLD DOCSTRING RECORDED THE OLD ONE.
+    It read: "conservative on purpose — a false negative just means normal enrichment".
+    That was true when a miss cost an enrichment call. It is not true now. A miss means a
+    real person's name is put in a prompt and sent to a third party, while a false
+    positive means one merchant halts for review. Those costs are not close, so the
+    detector now errs toward flagging.
+
+    IT ONLY EVER RECOGNISED THE INITIALS FORM. "MISS D WU" and "R LAWRENCE" matched;
+    "ROBERT RECORD", "ALICJA ALEXANDER" and "SARAH MITCHELL" did not, because the rule
+    required exactly one single-letter token. Found on the live feed: 15 distinct full
+    names across 117 rows were being sent for enrichment and function classification.
+    Three separate rung fixes had no effect on them — the rungs were asking correctly
+    and the guard was answering "not a person".
+
+    Two shapes are now recognised:
+      INITIALS   a title prefix, or 2-3 caps words with exactly one single-letter
+                 initial that is not last (a trailing letter is bank truncation:
+                 "STARBUCKS COFFEE C"; two initials are brand-shaped: "T K MAXX")
+      FULL NAME  2-3 caps alpha words, no business vocabulary, where the FIRST token is
+                 a known given name
+
+    The given-name list is the part that will need maintaining, and person-named brands
+    are its known cost: TED BAKER and LAURA ASHLEY are merchants that will halt. That is
+    the direction to fail in, and _PERSON_NAMED_BRANDS exists to buy them back one at a
+    time as they are met — deliberately a short list of exceptions rather than a long
+    list of names, because an over-broad exception list is how the guard quietly stops
+    guarding again."""
     d = (desc or "").strip()
     if _TITLE.match(d):
         return True
@@ -102,14 +201,20 @@ def looks_personal(desc):
         return False
     if any(not t.isalpha() for t in w):
         return False
+    if any(t.lower() in _BIZ for t in w):
+        return False
+    if d.lower() in _PERSON_NAMED_BRANDS:
+        return False
+
     initials = [i for i, t in enumerate(w) if len(t) == 1]
-    if len(initials) != 1 or initials[0] == len(w) - 1:
-        return False
-    # a middle connector letter is BRAND grammar, not an initial: PRET A MANGER,
-    # DOSA N CHUTNEY, FISH N CHIPS — but MISS D WU keeps its true initial
-    if len(w) == 3 and initials[0] == 1 and w[1].lower() in ("a", "n", "o"):
-        return False
-    return not any(t.lower() in _BIZ for t in w)
+    if len(initials) == 1 and initials[0] != len(w) - 1:
+        # a middle connector letter is BRAND grammar, not an initial: PRET A MANGER,
+        # DOSA N CHUTNEY, FISH N CHIPS — but MISS D WU keeps its true initial
+        if not (len(w) == 3 and initials[0] == 1 and w[1].lower() in ("a", "n", "o")):
+            return True
+    if initials:
+        return False                     # any other initial pattern is brand-shaped
+    return w[0].lower() in _GIVEN_NAMES
 
 
 # Vendor-identity evidence ladder (same vocabulary as FER events): an LLM claim is
