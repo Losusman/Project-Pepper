@@ -17,3 +17,13 @@ Research is an ACTIVITY, so the triggers must name activities and compounds
 ("research project", "research costs"), never the bare topic. The activity list from
 IAS 38.56 lives in [research-activities]; this rule keeps the compounds.
 
+
+IAS 38.55 states the reason rather than the rule: "In the research phase of an internal
+project, an entity CANNOT DEMONSTRATE that an intangible asset exists that will generate
+probable future economic benefits. Therefore, this expenditure is recognised as an expense
+when it is incurred."
+
+Research is expensed because nothing has been shown to exist yet — not because research is
+worthless, and not as a penalty. That distinction decides the borderline cases: the question
+is never "was this valuable" but "could an asset be demonstrated at the time the money was
+spent".
