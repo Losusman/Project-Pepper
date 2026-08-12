@@ -1,0 +1,19 @@
+============================================================================
+reply_interpret — the owner's own words, scored on our own machine
+============================================================================
+cases 54 x2 = 108 rows | 36 are genuinely ambiguous (NOT_SURE is correct)
+floor 85% (SENSITIVE lane)
+
+NULL BASELINES
+  always-NOT_SURE         33.3%  (missed 72, wrong-commit 0)
+  always-first-option     18.5%  (missed 0, wrong-commit 88)
+  always-PERSONAL         11.1%  (missed 10, wrong-commit 86)
+  ----------------------------------------
+  NULL FLOOR              33.3%
+
+SUBJECT meta/muse-glimmer-30b at openrouter.ai (*** NOT OURS ***)
+  (remote endpoint permitted: the corpus is synthetic — see
+   CORPUS_IS_SYNTHETIC. A licence is NOT written from a remote score.)
+   33.3% correct | missed 72 | WRONG COMMIT 0 | 313.7s (2.90s/row)
+  abstained correctly on 100.0% of the 36 ambiguous rows (floor 80%)
+  accuracy FAIL | abstention PASS -> NOT CLEARED

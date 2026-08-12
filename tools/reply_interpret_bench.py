@@ -198,6 +198,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--null", action="store_true")
     ap.add_argument("--factor", type=int, default=4, help="surface-variant multiplier")
+    ap.add_argument("--max-tokens", type=int, default=80, dest="max_tokens",
+                    help="production interpret_reply uses 80. A model that emits "
+                         "reasoning before its JSON needs more, and TRUNCATION IS NOT "
+                         "AN ANSWER: meta/muse-glimmer-30b scored exactly the "
+                         "always-NOT_SURE null (33.3%%, 72 missed, 0 wrong) because "
+                         "every row raised at 80 and interpret_reply catches that as "
+                         "UNSURE. A harness limit recorded as the model declining.")
     ap.add_argument("--candidate",
                     help="openrouter model id to TRY before deciding to self-host")
     ap.add_argument("--write", action="store_true",
@@ -263,7 +270,7 @@ def main():
         q = {"bank_id": "bench", "amount": "-42.00", "options": opts}
         system, user = ev.reply_prompt(q, reply)
         try:
-            out = local.chat_json(system, user, 80)
+            out = local.chat_json(system, user, args.max_tokens)
         except Exception:
             return "NOT_SURE"
         return str((out or {}).get("choice", "NOT_SURE")).upper().replace(" ", "_")
