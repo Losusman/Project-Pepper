@@ -178,6 +178,19 @@ SABOTAGES = [
              "e.relevant_lines = lambda text, wanted, max_chars=700: text\n",
              "the whole email body goes back to being the payload"),
 
+    Sabotage("mesh.registers_failures",
+             "_resolve failure path",
+             "from backend.pepper.orchestrator import pipeline as p\n"
+             "_o = p.Pepper._resolve\n"
+             "def _f(self, desc, allow_llm=True, ctx=None):\n"
+             "    r = _o(self, desc, allow_llm=allow_llm, ctx=ctx)\n"
+             "    if r[2] == 'enrich-failed':\n"
+             "        rec = self.mind.register(desc, desc, dict(r[0]), 'deepseek')\n"
+             "        return dict(rec['profile']), rec['relationship_id'], 'deepseek'\n"
+             "    return r\n"
+             "p.Pepper._resolve = _f\n",
+             "an outage is written back into the mesh as a vendor fact"),
+
     # ---- the router: ownership must be decided, not assumed ----
     Sabotage("router.edges.empty",
              "router.EDGES",

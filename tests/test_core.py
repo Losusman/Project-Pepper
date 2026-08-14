@@ -2750,6 +2750,66 @@ def t_license_belongs_to_the_model_that_earned_it():
     assert any("earned by qwen2.5:3b" in w for w in b2.warnings),         "the refusal must say whose license it was"
 
 
+def t_a_failed_enrichment_never_becomes_a_vendor_fact():
+    """UNKNOWN IS NOT A CLASSIFICATION.
+
+    It means "we have not found out yet". It must never mean "this vendor is of type
+    unknown", because the resolver treats a stored profile as knowledge and will not
+    ask again. The difference decides whether the system ever recovers.
+
+    It shipped the wrong way. _enrich built a default of business_type="unknown", tried
+    the model, and on ANY exception fell through to register() with that default still
+    in hand — tagged src="deepseek" as though a model had answered. One outage wrote 423
+    of 614 mesh records that way, and every one of those vendors was then permanently
+    un-enrichable. The engine learned its own outage and served it back as vendor data.
+
+    A failure must cost ONE RETRY, not one permanent gap. So a failed enrichment
+    registers nothing at all: this run uses the unenriched profile, the mesh is left
+    untouched, and the next encounter tries again."""
+    from backend.pepper.mesh import vendor_mind as vm
+
+    root = tempfile.mkdtemp()
+    os.makedirs(os.path.join(root, "the_mind"), exist_ok=True)
+    mesh = vm.VendorMind(os.path.join(root, "the_mind", "vendor_mind.jsonl"))
+    before = len(mesh.by_ckey)
+
+    class Boom:
+        """The outage."""
+        def resolve(self, desc, api_fn):
+            raise OSError("[Errno 11002] getaddrinfo failed")
+
+    class P:
+        client = object()
+        learner = Boom()
+        enrich_failures = 0
+        mind = mesh
+        _clean = staticmethod(lambda d: d.strip())
+        _enrich_fn = staticmethod(lambda ctx: (lambda raw: {}))
+        _lib_lookup = staticmethod(lambda d: None)
+        _unenriched = staticmethod(lambda p: True)
+
+    from backend.pepper.orchestrator import pipeline as pl
+    prof, rel, src = pl.Pepper._resolve(P, "NEWVENDOR LTD", allow_llm=True, ctx={})
+
+    assert src == "enrich-failed", "a failure must be labelled as one, got %r" % src
+    assert rel is None, "a failed enrichment must not mint a relationship id"
+    assert P.enrich_failures == 1, "the failure must still be counted"
+    assert len(mesh.by_ckey) == before, \
+        "the outage was written into the mesh — that vendor can never be re-enriched"
+
+    # ...and a SUCCESSFUL enrichment must still register, or the fix has broken learning
+    class Fine:
+        def resolve(self, desc, api_fn):
+            return {"canonical_name": "New Vendor", "business_type": "software",
+                    "sells": ["saas"]}, "deepseek", 1.0
+
+    P.learner = Fine()
+    prof2, rel2, src2 = pl.Pepper._resolve(P, "NEWVENDOR LTD", allow_llm=True, ctx={})
+    assert rel2, "a real answer must still be registered"
+    assert prof2.get("business_type") == "software"
+    assert len(mesh.by_ckey) == before + 1, "the successful enrichment did not persist"
+
+
 def t_no_rung_sends_a_person_to_a_model():
     """One test for EVERY rung, because the rule kept being enforced one rung at a time.
 
@@ -3016,6 +3076,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_llm_conversation_boundary, t_ias38_intangibles,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report,
+         t_a_failed_enrichment_never_becomes_a_vendor_fact,
          t_no_rung_sends_a_person_to_a_model,
          t_the_question_put_to_the_owner_invents_nothing,
          t_an_off_schema_answer_never_becomes_a_plausible_caption, t_provenance_on_learned_records,

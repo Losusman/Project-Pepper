@@ -424,6 +424,21 @@ class Pepper:
                 prof, src = dict(out), ("learner" if psrc == "learner" else "deepseek")
             except Exception:
                 self.enrich_failures += 1              # visible, never silent
+                # UNKNOWN IS NOT A CLASSIFICATION. It means "we have not found out yet",
+                # never "this vendor is of type unknown" — and the difference decides
+                # whether the system ever tries again.
+                #
+                # This line used to fall through to register() with the failure default
+                # still in `prof`, tagged src="deepseek" as though a model had answered.
+                # 423 of 614 mesh records carry `_error: getaddrinfo failed` from one
+                # network outage, frozen as facts, and the resolver treats a stored
+                # profile as knowledge — so those vendors are never re-enriched. The
+                # engine learned its own outage.
+                #
+                # Returning WITHOUT registering leaves the mesh untouched: this run uses
+                # the unenriched profile, and the next encounter with the same vendor
+                # tries again. A failure must cost one retry, not one permanent gap.
+                return dict(prof), None, "enrich-failed"
         r = self.mind.register(desc, prof.get("canonical_name") or self._clean(desc), prof, src)
         return dict(r["profile"]), r["relationship_id"], src
 
