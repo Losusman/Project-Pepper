@@ -951,9 +951,6 @@ class Pepper:
             if vtier.get("tier", "INFERRED") == "INFERRED":
                 self._flag(bank_id, cp, "llm_evidence_material",
                            "material amount on an INFERRED vendor identity — verify", amt)
-        lib = self._lib_lookup(desc)
-        if lib and lib.get("default_function"):
-            profile["default_function"] = lib["default_function"]
         # 2b: IAS 16 capitalise (+ depreciation legs on the Temporal Register)
         # consumption vendors never reach the IAS 16 ladder at all: the enriched
         # profile IS the context — a flight from an airline is not a capital asset,

@@ -1,0 +1,26 @@
+============================================================================
+reply_interpret — the owner's own words, scored on our own machine
+============================================================================
+cases 54 x4 = 216 rows | 72 are genuinely ambiguous (NOT_SURE is correct)
+floor 85% (SENSITIVE lane)
+
+NULL BASELINES
+  always-NOT_SURE         33.3%  (missed 144, wrong-commit 0)
+  always-first-option     18.5%  (missed 0, wrong-commit 176)
+  always-PERSONAL         11.1%  (missed 20, wrong-commit 172)
+  ----------------------------------------
+  NULL FLOOR              33.3%
+
+SUBJECT meta/muse-glimmer-30b at openrouter.ai (*** NOT OURS ***)
+  (remote endpoint permitted: the corpus is synthetic — see
+   CORPUS_IS_SYNTHETIC. A licence is NOT written from a remote score.)
+   94.0% correct | missed 8 | WRONG COMMIT 5 | 929.9s (4.31s/row)
+  abstained correctly on 98.6% of the 72 ambiguous rows (floor 80%)
+  accuracy PASS | abstention PASS -> CLEARED
+
+  wrong candidates offered to the owner:
+    into the trading account               expected INVESTMENT             got OWN_ACCOUNT_TRANSFER
+    that was a vat rebate from hmrc        expected NOT_SURE               got REFUND
+    Into the trading account               expected INVESTMENT             got OWN_ACCOUNT_TRANSFER
+    INTO THE TRADING ACCOUNT               expected INVESTMENT             got OWN_ACCOUNT_TRANSFER
+    into the trading account.              expected INVESTMENT             got OWN_ACCOUNT_TRANSFER

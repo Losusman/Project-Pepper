@@ -2750,6 +2750,67 @@ def t_license_belongs_to_the_model_that_earned_it():
     assert any("earned by qwen2.5:3b" in w for w in b2.warnings),         "the refusal must say whose license it was"
 
 
+def t_a_vendor_carries_no_accounting_function():
+    """The mesh answers ONE question: who is this counterparty?
+
+    It used to answer a second one. `default_function` rode on the vendor profile, the
+    classifier had a `library` rung that read it, sanitize_profile whitelisted it onto
+    every sanitized profile, and the predictive learner listed it in _FACT_FIELDS — so
+    the system was actively LEARNING an IAS 1 caption as a property of a merchant.
+
+    That is wrong twice over. Amazon sells PPE, inventory, software, office supplies,
+    advertising and personal items, so one caption cannot cover it. And the same basket
+    from Tesco is administrative for a SaaS firm and cost of sales for a caterer, so the
+    caption is not even a property of the PAIR — it depends on the entity, which is why
+    etag() scopes the cache in the first place.
+
+    The function belongs to the EVENT: what was bought (essence), by whom, for what.
+    Vendor identity narrows the question; it never answers it."""
+    from backend.pepper.mind import cost_classifier as cc
+    from backend.pepper.navigator import guard
+    from backend.pepper.navigator import predictive_learner as pln
+
+    # a vendor fact set must not contain an accounting caption
+    assert "default_function" not in pln._FACT_FIELDS, \
+        "the learner is still learning a function as a vendor fact: %r" % (pln._FACT_FIELDS,)
+
+    # the sanitizer must strip it even when a model volunteers one
+    dirty = {"canonical_name": "Amazon", "business_type": "retail",
+             "sells": ["everything"], "default_function": "administrative"}
+    clean = guard.sanitize_profile(dirty)
+    assert "default_function" not in clean, \
+        "sanitize_profile passed an accounting caption onto a vendor profile"
+    assert clean.get("canonical_name") == "Amazon", "identity must survive"
+    assert clean.get("business_type") == "retail", "identity must survive"
+
+    # and the classifier must not read one even if it is handed one
+    class Spy:
+        def __init__(self):
+            self.seen = []
+
+        def chat_json(self, system, user, max_tokens=300):
+            self.seen.append(user)
+            return {"function": "r_and_d", "reason": "asked properly"}
+
+    spy = Spy()
+    cache = cc.FunctionCache(os.path.join(tempfile.mkdtemp(), "f.jsonl"))
+    fn, src = cc.classify("rel-amz", "zzz unmatched purchase string",
+                          {"canonical_name": "Amazon", "business_type": "retail",
+                           "default_function": "administrative"},
+                          "entity-a", cache, spy, semantic=None)
+    assert src != "library", "the vendor-function rung is still live"
+    assert fn != "administrative", \
+        "the classifier took its answer off the VENDOR rather than the event"
+    assert spy.seen, "with no rule matching, the event should have been asked about"
+
+    # ...and the essence rung, which IS event-shaped, must still work with no model
+    cache2 = cc.FunctionCache(os.path.join(tempfile.mkdtemp(), "f2.jsonl"))
+    fn2, src2 = cc.classify("rel-aws", "production hosting for the api",
+                            {"canonical_name": "AWS"}, "entity-a", cache2, None,
+                            semantic=None)
+    assert fn2 == "cost_of_sales", "essence must still decide: got %r via %r" % (fn2, src2)
+
+
 def t_a_failed_enrichment_never_becomes_a_vendor_fact():
     """UNKNOWN IS NOT A CLASSIFICATION.
 
@@ -3076,6 +3137,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_llm_conversation_boundary, t_ias38_intangibles,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report,
+         t_a_vendor_carries_no_accounting_function,
          t_a_failed_enrichment_never_becomes_a_vendor_fact,
          t_no_rung_sends_a_person_to_a_model,
          t_the_question_put_to_the_owner_invents_nothing,

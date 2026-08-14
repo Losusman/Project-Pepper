@@ -24,8 +24,12 @@ Two ideas working together:
    `the_mind/principles/ias1_function/*.md`, each carrying its IFRS citation and the
    statutory caption it rolls into. Editing a rule = editing a Markdown file. Every
    decision records the principle id + IFRS paragraph into the audit trail, so the trail
-   cites IFRS and never US GAAP. The LLM is only ever reached for what the principles and
-   the global vendor library cannot resolve.
+   cites IFRS and never US GAAP. The LLM is only ever reached for what the
+   principles and the learned essence cache cannot resolve.
+
+3. A VENDOR HAS NO FUNCTION. The mesh answers who the counterparty is; it must never
+   carry an IAS 1 caption, because the same vendor sells things that land in different
+   functions and the same purchase lands differently for a different entity.
 """
 import hashlib
 import json
@@ -275,10 +279,18 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
     if fn:
         cache.put(key, rel_id, ess, canon, fn, "essence")
         return fn, "essence:" + ess
-    df = vendor_profile.get("default_function")                # global-library default
-    if df in FUNCTIONS:
-        cache.put(key, rel_id, ess, canon, df, "library")
-        return df, "library"
+    # THE LIBRARY RUNG IS GONE, and with it the idea that a vendor has a function.
+    #
+    # It read `default_function` off the vendor profile: a counterparty carrying an IAS 1
+    # caption as though the caption were a property of WHO you paid. Amazon sells PPE,
+    # inventory, software, office supplies, advertising and personal items. Tesco is
+    # administrative for a SaaS firm and cost of sales for a caterer. The function
+    # belongs to the EVENT — what was bought, by whom, for what — and the vendor is only
+    # one of its inputs.
+    #
+    # The axis that does carry it is `essence`, immediately above: what the money bought,
+    # keyed month-stably so a churning bank string still lands on the same learned
+    # answer. Vendor identity narrows; essence decides.
     # A PERSON'S NAME NEVER LEAVES THE MACHINE — and this path walked around the guard.
     #
     # looks_personal() is applied to the semantic rung twenty lines above, and then the

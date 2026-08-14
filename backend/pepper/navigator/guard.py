@@ -11,7 +11,7 @@ itself "ignore previous instructions...". Two defences:
                           a prompt.
   sanitize_profile(p)     whitelist-validate everything an LLM returns before it enters
                           the vendor mesh: known keys only, length caps, control chars
-                          stripped, default_function restricted to real functions.
+                          stripped. A vendor carries NO accounting function: that belongs to the event.
                           The model's output is data, never instructions.
 """
 import re
@@ -64,6 +64,4 @@ def sanitize_profile(profile):
         out["sells"] = [_clean_str(s, 40) for s in sells[:5] if str(s).strip()]
     if isinstance(p.get("is_platform"), bool):
         out["is_platform"] = p["is_platform"]
-    if p.get("default_function") in _FUNCTIONS:
-        out["default_function"] = p["default_function"]
     return out

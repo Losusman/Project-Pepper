@@ -53,7 +53,10 @@ def _fresh(vk):
             "facts": {}, "samples": 0, "shadow_seen": 0, "shadow_agreed": 0}
 
 
-_FACT_FIELDS = ("business_type", "default_function", "is_platform")
+# A vendor FACT answers "who is this?". An IAS 1 function answers "what was this
+# spend for?", which the vendor cannot know — so default_function was removed
+# from the learned fact set rather than merely stopped being read.
+_FACT_FIELDS = ("business_type", "is_platform")
 
 
 class NavigationLog:
