@@ -14,3 +14,17 @@ NULL BASELINES
 SUBJECT qwen/qwen-2.5-7b-instruct at openrouter.ai (*** NOT OURS ***)
   (remote endpoint permitted: the corpus is synthetic — see
    CORPUS_IS_SYNTHETIC. A licence is NOT written from a remote score.)
+   70.8% correct | missed 39 | WRONG COMMIT 24 | 306.8s (1.42s/row)
+  abstained correctly on 84.7% of the 72 ambiguous rows (floor 80%)
+  accuracy FAIL | abstention PASS -> NOT CLEARED
+
+  wrong candidates offered to the owner:
+    food for the office kitchen            expected STAFF_WELFARE          got GROCERIES
+    took the team out for pizza            expected STAFF_WELFARE          got CLIENT_ENTERTAINING
+    milk and biscuits for the kitchen      expected STAFF_WELFARE          got GROCERIES
+    food                                   expected NOT_SURE               got GROCERIES
+    shopping                               expected NOT_SURE               got GROCERIES
+    moved some money                       expected NOT_SURE               got OWN_ACCOUNT_TRANSFER
+    Food for the office kitchen            expected STAFF_WELFARE          got GROCERIES
+    Took the team out for pizza            expected STAFF_WELFARE          got CLIENT_ENTERTAINING
+DONE

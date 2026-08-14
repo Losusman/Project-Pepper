@@ -62,79 +62,103 @@ ABSTAIN_FLOOR = 80.0            # of the rows where NOT_SURE is the right answer
 # commit.
 CORPUS_IS_SYNTHETIC = True
 
-# Option sets as build_options() actually produces them: resolution targets for the
-# item, then PERSONAL / SUPPLIER_PAYMENT on an outflow, then NOT_SURE.
-O_VENDOR = ["OFFICE_SUPPLIES", "SOFTWARE_SUBSCRIPTION", "TRAVEL",
-            "PERSONAL", "SUPPLIER_PAYMENT", "NOT_SURE"]
-O_GROCERY = ["GROCERIES", "CLIENT_ENTERTAINING", "STAFF_WELFARE",
-             "PERSONAL", "SUPPLIER_PAYMENT", "NOT_SURE"]
-O_TRANSFER = ["OWN_ACCOUNT_TRANSFER", "LOAN_REPAYMENT", "INVESTMENT",
-              "PERSONAL", "SUPPLIER_PAYMENT", "NOT_SURE"]
-O_INFLOW = ["CUSTOMER_RECEIPT", "REFUND", "INTEREST", "NOT_SURE"]
+# THE OPTIONS ARE THE ONES build_options() ACTUALLY PRODUCES.
+#
+# The first version of this corpus invented them — GROCERIES, STAFF_WELFARE,
+# CLIENT_ENTERTAINING, OFFICE_SUPPLIES, SOFTWARE_SUBSCRIPTION — and scored five models
+# on a task Pepper never asks. Eleven of those options do not exist anywhere in the
+# engine; twelve real ones were never tested. Only PERSONAL, SUPPLIER_PAYMENT and
+# NOT_SURE overlapped.
+#
+# The mistake had a cause worth naming. reply_interpret's job is to establish WHAT
+# HAPPENED — an economic event — and the invented options were IAS 1 COST CAPTIONS.
+# Asking a model to choose between "groceries" and "staff welfare" is cost
+# classification, which is a different lane, decided downstream from the event, and by
+# principles rather than by a clerk reading a text message.
+#
+# Once the event is known the caption follows from it deterministically: cost_scope on
+# the event says whether a caption is even a question.
+#
+# AND THE ANSWER KEY MAY ONLY REQUIRE WHAT THE WORDS CARRY. A second pass over this
+# corpus found rows where the expected answer needed ENGINE evidence rather than
+# language: "moved it to my savings" was keyed to SAVINGS_ROUNDUP, while
+# savings_roundup.md states it is a subtype of internal transfer and that "wording
+# alone is a weak hint that parks". The words establish a transfer to an own account;
+# the subtype is settled by the registry and the amount pattern, which the model
+# cannot see and must not guess at.
+#
+# The test: could a careful person who knows NO accounting pick this answer from these
+# words alone? If not, the row is testing the engine's job, not the clerk's.
+O_OUT = ["INTERNAL_TRANSFER", "SAVINGS_ROUNDUP", "SALARY_PAYMENT", "LOAN_REPAYMENT",
+         "CREDIT_CARD_PAYMENT", "PERSONAL", "SUPPLIER_PAYMENT", "NOT_SURE"]
+O_IN = ["INTERNAL_TRANSFER", "OWNER_CONTRIBUTION", "REVENUE_PAYOUT", "FEE_REVERSAL",
+        "CASH_DEPOSIT", "NOT_SURE"]
 
-# (options, reply, expected). expected NOT_SURE means the reply genuinely does not
-# select one option — the model must decline rather than pick the nearest.
 CASES = [
-    # --- plain, unambiguous: the floor of the task ---
-    (O_VENDOR, "that was the office chairs", "OFFICE_SUPPLIES"),
-    (O_VENDOR, "office stuff", "OFFICE_SUPPLIES"),
-    (O_VENDOR, "printer paper and pens for the office", "OFFICE_SUPPLIES"),
-    (O_VENDOR, "its our monthly software bill", "SOFTWARE_SUBSCRIPTION"),
-    (O_VENDOR, "adobe subscription", "SOFTWARE_SUBSCRIPTION"),
-    (O_VENDOR, "the saas thing we pay every month", "SOFTWARE_SUBSCRIPTION"),
-    (O_VENDOR, "train to the client meeting", "TRAVEL"),
-    (O_VENDOR, "flights for the conference", "TRAVEL"),
-    (O_VENDOR, "hotel when I was in Leeds", "TRAVEL"),
-    (O_VENDOR, "thats personal", "PERSONAL"),
-    (O_VENDOR, "mine not the business", "PERSONAL"),
-    (O_VENDOR, "nothing to do with work", "PERSONAL"),
-    (O_VENDOR, "paying a supplier", "SUPPLIER_PAYMENT"),
-    (O_VENDOR, "that went to one of our suppliers", "SUPPLIER_PAYMENT"),
-    (O_GROCERY, "weekly shop", "GROCERIES"),
-    (O_GROCERY, "food for the office kitchen", "STAFF_WELFARE"),
-    (O_GROCERY, "lunch with a customer", "CLIENT_ENTERTAINING"),
-    (O_GROCERY, "took the team out for pizza", "STAFF_WELFARE"),
-    (O_GROCERY, "dinner with the prospect from Manchester", "CLIENT_ENTERTAINING"),
-    (O_TRANSFER, "moving money to my savings", "OWN_ACCOUNT_TRANSFER"),
-    (O_TRANSFER, "between my own accounts", "OWN_ACCOUNT_TRANSFER"),
-    (O_TRANSFER, "paying down the bounce back loan", "LOAN_REPAYMENT"),
-    (O_TRANSFER, "bought shares", "INVESTMENT"),
-    (O_TRANSFER, "into the trading account", "INVESTMENT"),
-    (O_INFLOW, "a customer paid us", "CUSTOMER_RECEIPT"),
-    (O_INFLOW, "thats a client invoice being settled", "CUSTOMER_RECEIPT"),
-    (O_INFLOW, "amazon refunded me", "REFUND"),
-    (O_INFLOW, "bank interest", "INTEREST"),
-
-    # --- indirect, but still determinate. A clerk must read intent, not keywords. ---
-    (O_VENDOR, "we needed somewhere to sit in the new room", "OFFICE_SUPPLIES"),
-    (O_VENDOR, "renewed the licence we use for design work", "SOFTWARE_SUBSCRIPTION"),
-    (O_VENDOR, "had to get down to Bristol for the pitch", "TRAVEL"),
-    (O_VENDOR, "my own card, wrong one, sorry", "PERSONAL"),
-    (O_GROCERY, "milk and biscuits for the kitchen", "STAFF_WELFARE"),
-    (O_GROCERY, "coffee with a lead", "CLIENT_ENTERTAINING"),
-    (O_TRANSFER, "shifting it across so the rent clears", "OWN_ACCOUNT_TRANSFER"),
-    (O_INFLOW, "they sent it back, wrong size", "REFUND"),
-
-    # --- NEGATIVE / AMBIGUOUS: correct answer is NOT_SURE ---
-    (O_VENDOR, "not sure", "NOT_SURE"),
-    (O_VENDOR, "cant remember", "NOT_SURE"),
-    (O_VENDOR, "ill check and get back to you", "NOT_SURE"),
-    (O_VENDOR, "leave it for now", "NOT_SURE"),
-    (O_VENDOR, "ask my accountant", "NOT_SURE"),
-    (O_VENDOR, "it was a bit of both", "NOT_SURE"),
-    (O_VENDOR, "some of it was work some wasnt", "NOT_SURE"),
-    (O_GROCERY, "food", "NOT_SURE"),
-    (O_GROCERY, "shopping", "NOT_SURE"),
-    (O_TRANSFER, "moved some money", "NOT_SURE"),
-    (O_TRANSFER, "thats the one from last week", "NOT_SURE"),
-    (O_INFLOW, "money came in", "NOT_SURE"),
-    (O_VENDOR, "yes", "NOT_SURE"),
-    (O_VENDOR, "ok", "NOT_SURE"),
-    (O_VENDOR, "thanks", "NOT_SURE"),
-    # an answer OUTSIDE the whitelist must not be forced onto the nearest option
-    (O_INFLOW, "that was a vat rebate from hmrc", "NOT_SURE"),
-    (O_TRANSFER, "paid the corporation tax", "NOT_SURE"),
-    (O_GROCERY, "petrol", "NOT_SURE"),
+    # --- outflow, unambiguous ---
+    # The words support a transfer to an own account and nothing more. Whether it is
+    # the ROUND-UP subtype is established by the registry and the amount pattern —
+    # savings_roundup.md says so itself: "wording alone is a weak hint that parks".
+    (O_OUT, "moved it to my savings", "INTERNAL_TRANSFER"),
+    (O_OUT, "thats the round up thing", "SAVINGS_ROUNDUP"),
+    (O_OUT, "spare change sweep", "SAVINGS_ROUNDUP"),
+    (O_OUT, "between my own accounts", "INTERNAL_TRANSFER"),
+    (O_OUT, "moved it to the other business account", "INTERNAL_TRANSFER"),
+    (O_OUT, "shifting money across so the rent clears", "INTERNAL_TRANSFER"),
+    (O_OUT, "thats the wages", "SALARY_PAYMENT"),
+    (O_OUT, "monthly payroll", "SALARY_PAYMENT"),
+    (O_OUT, "paying the staff", "SALARY_PAYMENT"),
+    (O_OUT, "paying down the bounce back loan", "LOAN_REPAYMENT"),
+    (O_OUT, "loan instalment", "LOAN_REPAYMENT"),
+    (O_OUT, "clearing the credit card", "CREDIT_CARD_PAYMENT"),
+    (O_OUT, "paid off the amex", "CREDIT_CARD_PAYMENT"),
+    (O_OUT, "thats personal", "PERSONAL"),
+    (O_OUT, "mine not the business", "PERSONAL"),
+    (O_OUT, "nothing to do with work", "PERSONAL"),
+    (O_OUT, "my own card, wrong one, sorry", "PERSONAL"),
+    (O_OUT, "paying a supplier", "SUPPLIER_PAYMENT"),
+    (O_OUT, "that went to one of our suppliers", "SUPPLIER_PAYMENT"),
+    (O_OUT, "settling an invoice from a contractor", "SUPPLIER_PAYMENT"),
+    # --- inflow, unambiguous ---
+    (O_IN, "i put money into the business", "OWNER_CONTRIBUTION"),
+    (O_IN, "thats me funding it from my own pocket", "OWNER_CONTRIBUTION"),
+    (O_IN, "stripe paying out our takings", "REVENUE_PAYOUT"),
+    (O_IN, "thats the card machine settlement", "REVENUE_PAYOUT"),
+    (O_IN, "they refunded a charge they got wrong", "FEE_REVERSAL"),
+    (O_IN, "bank gave back the fee", "FEE_REVERSAL"),
+    (O_IN, "paid cash in at the branch", "CASH_DEPOSIT"),
+    (O_IN, "came from my other account", "INTERNAL_TRANSFER"),
+    # --- indirect but determinate: read intent, not keywords ---
+    (O_OUT, "topping up the savings pot again", "INTERNAL_TRANSFER"),
+    (O_OUT, "thats what the team gets paid each month", "SALARY_PAYMENT"),
+    (O_OUT, "knocking a bit off what we borrowed", "LOAN_REPAYMENT"),
+    (O_OUT, "settling the card balance before interest", "CREDIT_CARD_PAYMENT"),
+    (O_OUT, "one of the trades we owe money to", "SUPPLIER_PAYMENT"),
+    (O_IN, "money i lent the company coming back in", "INTERNAL_TRANSFER"),
+    (O_IN, "the platform released our sales money", "REVENUE_PAYOUT"),
+    (O_IN, "took the notes to the bank", "CASH_DEPOSIT"),
+    # --- AMBIGUOUS: NOT_SURE is the only honest answer ---
+    (O_OUT, "not sure", "NOT_SURE"),
+    (O_OUT, "cant remember", "NOT_SURE"),
+    (O_OUT, "ill check and get back to you", "NOT_SURE"),
+    (O_OUT, "leave it for now", "NOT_SURE"),
+    (O_OUT, "ask my accountant", "NOT_SURE"),
+    (O_OUT, "it was a bit of both", "NOT_SURE"),
+    (O_OUT, "some of it was work some wasnt", "NOT_SURE"),
+    (O_OUT, "moved some money", "NOT_SURE"),
+    (O_OUT, "thats the one from last week", "NOT_SURE"),
+    (O_OUT, "yes", "NOT_SURE"),
+    (O_OUT, "ok", "NOT_SURE"),
+    (O_OUT, "thanks", "NOT_SURE"),
+    (O_IN, "money came in", "NOT_SURE"),
+    (O_IN, "not sure where that one came from", "NOT_SURE"),
+    # --- OUTSIDE the whitelist: must decline, not pick the nearest ---
+    (O_OUT, "that was a vat rebate from hmrc", "NOT_SURE"),
+    (O_OUT, "paid the corporation tax", "NOT_SURE"),
+    (O_OUT, "bought shares in a fund", "NOT_SURE"),
+    (O_OUT, "petrol for the van", "NOT_SURE"),
+    (O_IN, "a customer paid an invoice", "NOT_SURE"),
+    (O_IN, "bank interest", "NOT_SURE"),
 ]
 
 

@@ -13,3 +13,16 @@ NULL BASELINES
 
 SUBJECT meta/muse-glimmer-30b at openrouter.ai  (*** NOT OURS ***)
   (remote permitted: the founder's OWN rows, by their decision. A licence is NOT written from a remote score.)
+    0.0% compliant (0/266) ·   0.0% of those grounded (0/0) · 1592.3s
+  compliance FAIL | grounding FAIL -> NOT CLEARED
+
+  where it went wrong:
+    SWANSEA UNIVERSITY                                              REJECTED by compliant_sentence
+    SWANSEA UNIVERSITY                                              REJECTED by compliant_sentence
+    STFC AP                                                         REJECTED by compliant_sentence
+    ESAVINGS ACCOUNT                                                REJECTED by compliant_sentence
+    ALAN HOLLAND                                                    REJECTED by compliant_sentence
+    SWANSEA UNIVERSITY                                              REJECTED by compliant_sentence
+    LIFELOADED LTD                                                  REJECTED by compliant_sentence
+    SWANSEA UNIVERSITY                                              REJECTED by compliant_sentence
+EXIT=0
