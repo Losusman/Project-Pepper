@@ -94,6 +94,7 @@ class Switchboard:
         self.warnings = []
         self.last_provenance = None
         self._chained_routes = set()
+        self._task_clients = {}
         self._health = (0.0, False)
 
     # ---- passthrough aggregates (runners read client.calls / cost) ----
@@ -172,6 +173,39 @@ class Switchboard:
         primary however good the shadow score looks. Evidence can grant a license —
         it cannot promote a 3.8B model into an expert."""
         return True if self.local_class == "generalist" else task in CLOSED_WORLD
+
+    def task_client(self, task):
+        """A REMOTE model chosen for one task, or None to use the default primary.
+
+        `llm_task_models: {"reply_interpret": "glimmer"}` names an entry in
+        `llm_candidates`. This routes a task to a better remote model — it does NOT make
+        the task private, and the distinction matters enough to say twice:
+
+            a task override changes WHICH third party sees the payload
+            a licence changes WHETHER a third party sees it at all
+
+        Only the second is a privacy improvement, and only Gate 3 and a self-hosted lane
+        deliver it. An override sits UNDER Gate 3, exactly like the default primary, so
+        a payload above the allowance is still held or refused."""
+        name = (getattr(self.cfg, "llm_task_models", None) or {}).get(task)
+        if not name:
+            return None
+        if name in self._task_clients:
+            return self._task_clients[name]
+        block = dict((getattr(self.cfg, "llm_candidates", None) or {}).get(name) or {})
+        if not block:
+            self.warnings.append("task %s names candidate %r which is not in "
+                                 "llm_candidates — using the primary" % (task, name))
+            self._task_clients[name] = None
+            return None
+        try:
+            cli = llm.make_client(self.root, type("C", (), {"llm": block})())
+        except Exception as e:
+            self.warnings.append("candidate %r failed to build (%s) — using the primary"
+                                 % (name, type(e).__name__))
+            cli = None
+        self._task_clients[name] = cli
+        return cli
 
     def _route(self, task):
         if getattr(self.cfg, "llm_force_primary", False):
@@ -285,15 +319,19 @@ class Switchboard:
                 if task in SENSITIVE:
                     raise                              # never bounce private text to cloud
                 route = "primary"                      # quality tasks may fall back
+        # A task may name a better REMOTE model. Still remote, still under Gate 3 —
+        # which has already run above, so a payload that must stay home never reaches
+        # this line whichever third party is on the other end of it.
+        chosen = self.task_client(task) or self.primary
+        pname = "task-model" if chosen is not self.primary else "deepseek"
         try:
-            out = self.primary.chat_json(system, user, max_tokens)
-            self._record("deepseek", getattr(self.primary, "model", "?"), task, "primary")
+            out = chosen.chat_json(system, user, max_tokens)
+            self._record(pname, getattr(chosen, "model", "?"), task, "primary")
             return out
         except Exception:
             try:
-                out = self.primary.chat_json(system, user, max_tokens)   # one retry
-                self._record("deepseek", getattr(self.primary, "model", "?"), task,
-                             "primary")
+                out = chosen.chat_json(system, user, max_tokens)         # one retry
+                self._record(pname, getattr(chosen, "model", "?"), task, "primary")
                 return out
             except Exception:
                 if self.local is not None and task not in SENSITIVE \

@@ -38,7 +38,10 @@ _DEFAULTS = {
     # Models available for OFFLINE shadow scoring ONLY. The Switchboard cannot
     # reach these: a candidate earns a lane by being SCORED, never by being
     # reachable. Promotion is a separate, deliberate config change.
-    "llm_candidates": {},                 # {name: block} — offline scoring only
+    "llm_candidates": {},
+    # {task: candidate-name} — route ONE task to a better REMOTE model. Changes WHICH
+    # third party sees the payload, never WHETHER one does. Sits under Gate 3.
+    "llm_task_models": {},                 # {name: block} — offline scoring only
     # A candidate EMBEDDER that runs alongside the active one and is only LOGGED.
     # {"model": "mxbai-embed-large", "base_url": "http://127.0.0.1:11434/v1"}
     "semantic_shadow": {},
@@ -77,6 +80,7 @@ class Settings:
     llm: dict = field(default_factory=lambda: {"provider": "deepseek"})
     llm_shadow: dict = field(default_factory=dict)
     llm_candidates: dict = field(default_factory=dict)
+    llm_task_models: dict = field(default_factory=dict)
     semantic_shadow: dict = field(default_factory=dict)
     llm_tasks: dict = field(default_factory=dict)
     llm_force_primary: bool = False
@@ -115,6 +119,7 @@ def load(root):
                     evidence_users=[dict(u) for u in cfg["evidence_users"]],
                     llm=dict(cfg["llm"]), llm_shadow=dict(cfg["llm_shadow"]),
                     llm_candidates=dict(cfg["llm_candidates"]),
+                    llm_task_models=dict(cfg["llm_task_models"]),
                     semantic_shadow=dict(cfg["semantic_shadow"]),
                     llm_tasks=dict(cfg["llm_tasks"]),
                     llm_force_primary=bool(cfg["llm_force_primary"]),
