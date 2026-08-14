@@ -428,12 +428,14 @@ def t_fer_normalizer_dialects():
 
 def t_fer_event_registry_dynamic():
     assert len(REGISTRY) >= 14 and any(e.name == "UNKNOWN" for e in REGISTRY)
-    assert not fev.lint(REGISTRY, {"Bank": "asset", "Bank charges": "expense",
-                                   "Other Income": "income", "Petty cash": "asset",
-                                   "Other own accounts": "asset", "Owner's funding": "equity",
-                                   "Revenue": "income", "Staff costs": "expense",
-                                   "Finance costs": "expense"}), \
-        "shipped taxonomy must lint clean against the COA"
+    # Lint against the REAL chart, not a copy of it. This assertion used to carry a
+    # hand-written nine-account COA, which drifts the moment an event needs an account
+    # the copy does not have — it failed on `Investments` and `Tax payable` the day the
+    # scope veto gave those events somewhere to post. A test that duplicates production
+    # data tests the duplicate.
+    from backend.pepper.orchestrator.pipeline import COA as REAL_COA
+    assert not fev.lint(REGISTRY, REAL_COA), \
+        "shipped taxonomy must lint clean against the REAL chart of accounts"
     d = tempfile.mkdtemp()                              # the founder EDITS the taxonomy:
     _write(os.path.join(d, "x.md"),
            '---\nid: EV-X\nname: MY_EVENT\ndescription: test\n'

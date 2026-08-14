@@ -144,4 +144,34 @@ def lint(events, coa):
                     findings.append("%s posts to unknown account '%s'" % (e.name, acct))
     if not any(e.name == "UNKNOWN" and e.enabled for e in events):
         findings.append("no enabled UNKNOWN fallback event — reconstruction cannot abstain")
+
+    # ---- THE SCOPE VETO, checked rather than assumed ----
+    #
+    # Today the veto is enforced STRUCTURALLY: only the `purchase` handler reaches
+    # _handle_purchase, which is the only place cost_classifier runs, and
+    # MERCHANT_PURCHASE is the only event carrying it. Nothing else can reach the
+    # classifier even if it wanted to.
+    #
+    # That is a good property and an invisible one. It holds because of how the
+    # dispatch happens to be written, so a future event given the purchase handler —
+    # a plausible thing to do for a new kind of spend — would silently put a
+    # balance-sheet move in front of a model that classifies P&L captions. The engine
+    # would then caption a savings sweep "administrative" and nothing would object.
+    #
+    # So the structural fact is asserted here as an explicit rule. An event that the
+    # Mind declares NOT_COST must never be routed to the classifier, and an event
+    # whose caption the event itself determines has nothing to ask about either.
+    for e in events:
+        if e.handler == "purchase" and e.cost_scope in ("NOT_COST", "KNOWN_COST"):
+            findings.append(
+                "%s is declared %s but uses the `purchase` handler, which reaches the "
+                "cost classifier — a %s must never be given an IAS 1 function (%s)"
+                % (e.name, e.cost_scope, e.cost_scope.lower().replace("_", " "),
+                   e.cost_scope_why or "no reason recorded"))
+        if e.cost_scope not in ("COST", "KNOWN_COST", "NOT_COST", "ASK"):
+            findings.append("%s declares an unknown cost_scope %r — it must be one of "
+                            "COST / KNOWN_COST / NOT_COST / ASK" % (e.name, e.cost_scope))
+        if e.cost_scope in ("NOT_COST", "KNOWN_COST") and not e.cost_scope_why:
+            findings.append("%s vetoes the classifier without recording WHY — the reason "
+                            "must travel with the rule" % e.name)
     return findings

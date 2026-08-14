@@ -62,6 +62,12 @@ COA = {
     "Suspense": "asset",                  # FER parking: unproven events live here, visibly;
     "Other own accounts": "asset",        # material items BLOCK the close
     "Petty cash": "asset",
+    # Both exist so the scope veto has somewhere to POST TO rather than merely a reason
+    # to refuse. A veto that stops a savings sweep reaching the P&L and then has no
+    # account for it would park every one of them in Suspense, which trades a
+    # misstatement for a backlog.
+    "Investments": "asset",               # IFRS 9 — cash exchanged for a financial asset
+    "Tax payable": "liability",           # IAS 12 / VAT / PAYE — settled, not incurred
     "Trade receivables": "asset",
     "Contract asset": "asset",                     # IFRS 15.107 (performance before right)
     "Processor clearing": "asset",                 # Stripe: gross sale -> fee -> payout
