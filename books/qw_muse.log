@@ -1,0 +1,15 @@
+==========================================================================
+question_word — the sentence Pepper puts on the owner's phone
+==========================================================================
+cases 266 | floors: 85% compliant, 70% of those GROUNDED
+corpus: the real rows from the founder's own feed
+
+NULL BASELINES
+  always-generic     100.0% compliant ·   0.0% grounded
+  always-template    100.0% compliant ·   6.8% grounded
+  ----------------------------------------------
+  a fixed sentence can clear COMPLIANCE outright — which is exactly why
+  grounding is scored separately.
+
+SUBJECT meta/muse-glimmer-30b at openrouter.ai  (*** NOT OURS ***)
+  (remote permitted: the founder's OWN rows, by their decision. A licence is NOT written from a remote score.)

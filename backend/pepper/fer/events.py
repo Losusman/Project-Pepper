@@ -53,6 +53,21 @@ class Event:
     text: str
     path: str
     via: str = ""                  # "receivables": route the receipt THROUGH the control
+    # THE SCOPE VETO. Whether the cost classifier may run at all once this event is
+    # established. Declared per event in the Mind rather than as a list in code, so the
+    # reason travels with the rule that carries it.
+    #
+    #   NOT_COST    a balance-sheet move or income. The classifier must NEVER see it —
+    #               a round-up sweep captioned "administrative" is a misstatement, and
+    #               asking a model to pick a caption for it can only produce one.
+    #   KNOWN_COST  a real cost whose caption the EVENT already determines (bank fees
+    #               are finance costs; salary is IAS 19). Asking adds a chance of being
+    #               wrong and no chance of being more right.
+    #   COST        a genuine purchase. This is the classifier's actual job.
+    #   ASK         the event cannot tell them apart (a payment to a person may be
+    #               salary, a contractor or drawings). A human decides.
+    cost_scope: str = "ASK"
+    cost_scope_why: str = ""
     problems: list = field(default_factory=list)
 
 
@@ -107,6 +122,8 @@ def load_events(directory):
             enabled=bool(rule.get("enabled", True)) and not problems,
             handler=handler, min_status=min_status, posting=posting,
             ask=rule.get("ask", ""), text=body, via=via,
+            cost_scope=str(rule.get("cost_scope", "ASK")).upper(),
+            cost_scope_why=rule.get("cost_scope_why", ""),
             path=os.path.join(directory, fn), problems=problems))
     return sorted(out, key=lambda e: -e.priority)
 

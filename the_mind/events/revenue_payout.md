@@ -2,7 +2,7 @@
 id: EV-REVENUE
 name: REVENUE_PAYOUT
 description: A settlement payout from a declared payment provider (Stripe et al).
-rule: {"priority": 60, "enabled": true, "handler": "simple", "min_status": "CORROBORATED", "via": "receivables", "posting": {"inflow": ["Bank", "Revenue"]}}
+rule: {"priority": 60, "enabled": true, "handler": "simple", "min_status": "CORROBORATED", "via": "receivables", "posting": {"inflow": ["Bank", "Revenue"]}, "cost_scope": "NOT_COST", "cost_scope_why": "a processor releasing our own revenue"}
 ---
 IFRS 15 cash-settled v1 (Stripe-first). Evidence: inflow + a provider named in the config
 payout_providers registry. Obligation Engine: the receivable was never observably
