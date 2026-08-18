@@ -402,3 +402,65 @@ Brainstormed and agreed, not yet code:
    transaction, it is a symptom of an unrecorded contract; the books are missing the
    asset, the liability at inception, and every prior accrual and depreciation charge —
    IAS 8.41 if it crosses a reporting date).
+
+---
+
+# TOMORROW — 2026-08-20
+
+## The founder's plan
+
+1. Lease schedule + entries (worked by hand), then **close IFRS 16**
+2. Run the **4 new synthetic companies** and see where suspense goes
+
+## THE NEW CORPUS — checked, and the harness will NOT run it as-is
+
+`Testing Data/` now holds **meedee, nctech, nehby, smartwear** — 5,185 transactions,
+26 accounts, 139 distinct categories. `part_A` is gone.
+
+**Verified good:** the sign convention is unchanged — negative == credit/inflow, checked
+against the labels' own `direction` field on all 5,185 rows, **0 disagreements**. The
+existing `plaid_synth_v1` dialect still reads it.
+
+**The harness breaks on shape, not content.** `tools/testdata_run.py` reads
+`entities.json` + `manifest.json` inside a single `part_X` directory. The new corpus has
+a top-level `INDEX.json` and one directory PER COMPANY, with renamed fields:
+
+| harness expects | corpus has |
+|---|---|
+| `entities.json`, `manifest.json` | `INDEX.json` (with a `companies` array) |
+| one `part_X/` dir | one dir per company |
+| `entity_id` | `company_id` |
+| account `subtype` | account `kind` |
+| account `name` | account `label` |
+| synthesised entity description | **`INTRO.md`** — the real thing, per company |
+
+**Two gifts in the new shape:**
+
+* Accounts carry `bank` AND a label naming the company — "Barclays Nehby Co", "Wise
+  Business Mee Dee Co". That is exactly what the per-bank sub-GLs consume, and exactly the
+  signal the SELF-NAMED transfer rung was built for. `legal_name` should be bound from
+  `company_name` per entity.
+* `INTRO.md` is a real business description, far better than the string that was
+  synthesised for part_A. It goes straight into `bind_entity`.
+
+## WHAT THE CORPUS IS ABOUT TO TEST
+
+The top categories land directly on this week's work and this week's gap:
+
+| category | rows | state |
+|---|---|---|
+| **Net wages** | **888** | **the #1 category and still 100% unresolved — the payroll rail** |
+| Software | 500 | cost classifier, working |
+| Bank charges | 300 | working |
+| Supplier settlement | 285 | working |
+| Interest received | 192 | built (phase 3 interest routing) |
+| **Internal transfer** | **162** | **built today — paired + self-named** |
+| **Mortgage interest / principal** | **112 + 112** | **built today — and the corpus splits them exactly as `loans.settle` does** |
+
+Net wages being the largest single category means the payroll rail is now the highest-value
+unbuilt thing in the system, ahead of everything else. Sales income (`meedee`'s INTRO
+describes deferred income and constrained variable consideration under IFRS 15) remains the
+open founder decision.
+
+Capex thresholds differ per company (500 / 5000 / 5000 / 500) — `bind_entity` already
+carries that.
