@@ -2098,12 +2098,16 @@ def t_ifrs16_worked_examples_execute():
     from tools import ifrs16_examples as ie
 
     recs = ie.load()
-    assert len(recs) >= 88, "the bank shrank: %d" % len(recs)
+    # PRUNED TO THE GOLD STANDARD. 91 -> 53: hedged answers ("if the conditions are
+    # met"), figures the source never states, and duplicate arithmetic were removed. An
+    # example that restates a rule without applying it to determinate facts teaches
+    # nothing and dilutes the ones that do.
+    assert len(recs) >= 53, "the bank shrank: %d" % len(recs)
 
     rows = ie.check()
     failed = [(i, t, d) for i, ok, t, _p, d in rows if ok is False]
     assert not failed, "examples the engine cannot reproduce: %s" % failed[:4]
-    assert len([r for r in rows if r[1] is not None]) >= 43, "executable examples vanished"
+    assert len([r for r in rows if r[1] is not None]) >= 23, "executable examples vanished"
 
     # EVERY PRINCIPLE MUST CARRY A WORKED CASE. A criterion with no application is a
     # sentence; the founder's requirement is that the Mind can reach the worked case from
