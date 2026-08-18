@@ -1604,7 +1604,14 @@ def t_llm_conversation_boundary():
             self.calls += 1
             if "friendly question" in system or "sentence" in user:
                 return {"sentence": "Was this you moving money between your accounts?"}
-            return {"choice": "INTERNAL_TRANSFER", "why": "owner says own savings"}
+            # FACTS, not a choice. The fake used to return
+            # {"choice": "INTERNAL_TRANSFER"} because interpret_reply used to ask the
+            # model which event it was. It no longer does: the clerk reports who was on
+            # the other side and reply_facts.to_event() decides. So the assertion below
+            # that interpreted_as == INTERNAL_TRANSFER now proves the TABLE produced it
+            # from own_account — a fake that named the event could not prove that.
+            return {"counterparty": "own_account", "nature": "business",
+                    "settles_existing": "no", "whose_money": "unknown"}
 
     fake = FakeDeepSeek()
     p.client = fake
@@ -1650,6 +1657,219 @@ def t_llm_conversation_boundary():
     assert inj["action"] == "note_recorded" and fake.calls == before, \
         "injected text is recorded as evidence and NEVER reaches the model"
     assert p.suspense[bid2]["state"] == "open"
+
+
+def t_ask_is_the_last_resort_not_the_first():
+    """Two corrections made while wiring the IAS 16 kernel in, both caught by this suite,
+    both now guarded so they cannot return.
+
+    1. ASK MUST NOT SHORT-CIRCUIT IAS 38. Placed before the intangible branch, a
+       capital-nature ASK swallowed a trademark licence — a purchase IAS 38 capitalises
+       correctly — because the IAS 16 kernel had no tangible/purpose facts for it. Asking
+       is only right once EVERY standard has had its turn.
+
+    2. NEEDS_FACT IS NOT SILENCE. IAS 38.57 expenses development spend pending the six
+       criteria and asks about the criteria on its own path. That is a standard engaging,
+       not failing to engage. Treating it as "nobody could conclude" turned correctly
+       expensed development into a capital-nature question.
+
+    Both are the same underlying mistake — reading an active deterministic conclusion as
+    an absence — which is the exact bug class the ASK path exists to remove."""
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16"),
+                os.path.join("principles", "ias38")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"),
+           json.dumps({"own_accounts": ["savings pot"], "capitalisation_floor": 250}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    feed = os.path.join(root, "feed.csv")
+    _write(feed, "Type,Date,Description,Reference,Amount\n"
+                 "CARD,2026-07-02,IP REGISTRY LTD,Trademark licence acquisition,-900\n"
+                 "CARD,2026-07-03,DEVSHOP LTD,App development sprint 4,-700\n")
+    s = p.ingest_statement(feed)
+
+    assert s.get("capitalise_intangible") == 1,         "correction 1: the ASK must not short-circuit the IAS 38 branch"
+    assert p.ledger.balance("Intangible assets") == D(900),         "an acquired licence still reaches Intangible assets"
+    assert not s.get("ASK(CAPITAL_NATURE)"),         "correction 2: NEEDS_FACT is a standard engaging — development spend is "         "expensed pending IAS 38.57, never turned into a capital-nature question"
+
+
+def t_banking_multi_account():
+    """The banking build: accounts are real objects, transfers have two legs, and the
+    account decides what interest IS.
+
+    Before this, every posting landed on one hard-coded "Bank", `own_accounts` was a
+    global SUBSTRING list shared by all tenants, and `TRANSFER FROM CURRENT` parked at
+    100% because nothing knew the entity owned a second account."""
+    import shutil
+    from backend.pepper.ledger.accounts import Account
+    from backend.pepper.fer import transfers as tfr
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({"own_accounts": []}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    for aid, st, mask, al in (("cur", "current", "2111", ["current"]),
+                              ("sav", "savings", "9410", ["savings pot"]),
+                              ("cc", "credit_card", "6051", ["mastercard"])):
+        p.register_account(Account(aid, subtype=st, mask=mask, aliases=al))
+    # NO reload. An account has to be declarable while the books are LIVE — a business
+    # connects a new feed in month seven — and its control must appear in the chart at
+    # that instant or the first posting to it dies on "account not in chart".
+
+    assert "Bank savings ·9410" in p.ledger.coa, "each account gets its own control"
+    assert p.ledger.coa["Credit card ·6051"] == "liability",         "a credit card is a LIABILITY, never negative cash (IAS 1.66)"
+
+    def feed(name, rows):
+        fp = os.path.join(root, name)
+        _write(fp, "Date,Description,Reference,Debit,Credit\n"
+                   + "".join(r + "\n" for r in rows))
+        return fp
+
+    cur = feed("cur.csv", ["2024-09-01,TRANSFER TO SAVINGS POT,,500.00,",
+                           "2024-09-03,PAYMENT TO MASTERCARD,,250.00,",
+                           "2024-09-07,TRANSFER TO SAVINGS POT,,400.00,"])
+    sav = feed("sav.csv", ["2024-09-02,TRANSFER IN FROM CURRENT,,,500.00"])
+    cc = feed("cc.csv", ["2024-09-03,PAYMENT RECEIVED,,,250.00"])
+    s = p.ingest_accounts([(cur, "cur"), (sav, "sav"), (cc, "cc")])
+
+    assert s.get("INTERNAL_TRANSFER") == 1, "both legs seen -> one transfer, no P&L"
+    assert s.get("CREDIT_CARD_PAYMENT") == 1, "account TYPES decide the event"
+    assert s.get("TRANSFER(IN_TRANSIT)") == 1,         "a named leg whose counterpart was never fed parks in transit, not in expenses"
+    assert p.ledger.balance("Transfers in transit") == D("400.00"),         "transit holds the unpaired leg and must zero at close"
+
+    # the register replaced a substring match that fired on any merchant containing it
+    assert p.accounts.match_alias("VAULTED WINE CO LTD") is None,         "aliases are whole-word: 'vault' must not match VAULTED WINE"
+
+    # AN ALIAS MUST DISTINGUISH, not merely be long enough.
+    #
+    # MIN_ALIAS was a length rule and length was the wrong axis. On real data an account
+    # named "Monzo Business Card" claimed 76 ordinary expenses — Nandos, Costa, council
+    # rates — because "card" is four characters and sits in every CARD PAYMENT TO row,
+    # and "business" is eight and sits in COUNCIL BUSINESS RATES. Each one parked in
+    # transit as half of a transfer that never happened.
+    p.register_account(Account("card", subtype="credit_card", mask="8126",
+                               name="Monzo Business Card",
+                               aliases=["monzo business card", "business", "card"]))
+    biz = p.accounts.get("card")
+    assert biz.aliases == ("monzo business card",),         "banking's own vocabulary cannot name one account: %s" % (biz.aliases,)
+    assert set(biz.dropped_aliases) == {"business", "card"},         "what was refused stays VISIBLE — a silently ignored alias looks accepted"
+    for noise in ("CARD PAYMENT TO NANDOS GLASGOW", "COUNCIL BUSINESS RATES DD",
+                  "AMAZON BUSINESS 0193 MANCHESTER"):
+        assert p.accounts.match_alias(noise) is None,             "%r is a purchase, not my own account" % noise
+    assert p.accounts.match_alias("TRANSFER TO MONZO BUSINESS CARD").account_id == "card",         "the DISTINCTIVE name still identifies the account"
+
+    # interest is decided by the ACCOUNT, which is why no fifth clerk fact was needed
+    class _T:
+        def __init__(self, d, dr):
+            self.description, self.direction = d, dr
+    assert tfr.interest_event(_T("BANK INTEREST", "inflow"),
+                              p.accounts.get("sav"))[0] == "INTEREST_EARNED"
+    assert tfr.interest_event(_T("BANK INTEREST", "outflow"),
+                              p.accounts.get("cc"))[0] == "INTEREST_CHARGED"
+    assert tfr.interest_event(_T("BANK INTEREST", "inflow"), None) is None,         "unknown account -> cannot tell income from expense -> do not guess"
+
+    # THE CLOSE ACTUALLY RUNS ITS STEPS.
+    #
+    # A close-step registry that nothing calls is the failure the production contract
+    # exists to catch: built, tested in isolation, and never consulted by the live path.
+    # So the close is asked to run with 400.00 stranded in transit, and it must refuse —
+    # the missing leg means the cash position is understated by that amount and no
+    # trial balance can see it, because the entry that made it balanced perfectly.
+    try:
+        p.close(anchor_external=False)
+        raise AssertionError("the close accepted a stranded transit balance")
+    except AssertionError as e:
+        assert "transit" in str(e), "the close must BLOCK on transit, not on something else: %s" % e
+
+    did = "testclear001"
+    p.ledger.begin(did)
+    p.ledger.post("2024-09-30", "counterpart leg arrives",
+                  ("Bank savings ·9410", D("400.00"), "dr"),
+                  ("Transfers in transit", D("400.00"), "cr"))
+    p._log(decision_id=did, ref="2024-09-30", route="close_step", standard="—",
+           paragraph="missing leg supplied", detail="counterpart leg arrives")
+    res = p.close(anchor_external=False)
+    names = [n for n, _, _ in res["steps"]]
+    assert names == ["transit_zero", "fx_retranslate", "interest_accrue", "unmeasured_fv"],         "every step runs, in the declared order, and reports whether or not it found anything"
+    assert all(ok for _, ok, _ in res["steps"]), res["steps"]
+
+
+def t_two_businesses_never_transfer_to_each_other():
+    """An equal-and-opposite pair across TWO entities is not an internal transfer.
+
+    Every docstring in transfers.py said "of the same entity" and nothing enforced it. In
+    a single-tenant root that is true by construction, so the gap was invisible — but a
+    payment from one company to another is equal, opposite and days apart, which is
+    exactly the shape the matcher looks for. Paired, it books no expense and no income,
+    nets to zero and balances perfectly: a real intercompany transaction erased by a
+    fabrication that no trial balance can see."""
+    from backend.pepper.ledger.accounts import Account, AccountRegister
+    from backend.pepper.fer import transfers as tfr
+
+    class T:
+        def __init__(self, aid, d, direc, amt, desc):
+            self.account_id, self.date, self.direction = aid, d, direc
+            self.magnitude, self.description = D(amt), desc
+            self.bank_id = aid + d + amt
+
+    reg = AccountRegister()
+    reg.add(Account("a_cur", subtype="current", mask="1111",
+                    aliases=["acme current"], entity_id="ent_A"), save=False)
+    reg.add(Account("a_sav", subtype="savings", mask="2222",
+                    aliases=["acme reserve"], entity_id="ent_A"), save=False)
+    reg.add(Account("b_cur", subtype="current", mask="3333",
+                    aliases=["beta current"], entity_id="ent_B"), save=False)
+
+    same = tfr.find_pairs([T("a_cur", "2024-05-01", "outflow", "1200.00", "TO RESERVE"),
+                           T("a_sav", "2024-05-02", "inflow", "1200.00", "FROM CURRENT")], reg)
+    assert len(same) == 1 and same[0][2] == "INTERNAL_TRANSFER",         "one business moving its own money is still a transfer"
+
+    cross = tfr.find_pairs([T("a_cur", "2024-05-01", "outflow", "9000.00", "PAYMENT"),
+                            T("b_cur", "2024-05-02", "inflow", "9000.00", "RECEIPT")], reg)
+    assert cross == [],         "two BUSINESSES: equal and opposite is a real transaction, not an internal move"
+
+    # and the alias side of the same boundary
+    row = T("b_cur", "2024-05-03", "outflow", "500.00", "TRANSFER TO ACME RESERVE")
+    assert tfr.named_account(row, reg) is None,         "entity B naming entity A's account names nothing of its OWN"
+    row_a = T("a_cur", "2024-05-03", "outflow", "500.00", "TRANSFER TO ACME RESERVE")
+    assert getattr(tfr.named_account(row_a, reg), "account_id", None) == "a_sav",         "entity A naming its own account still resolves"
+
+
+def t_amortising_schedule_and_fx():
+    """Reducing-balance borrowing, and IAS 21 rates that are declared rather than guessed.
+
+    Straight-lining a loan overstates early profit and understates the liability. The same
+    arithmetic is IFRS 16.36(b) lease unwinding, which is why it is built once."""
+    from backend.pepper.ledger.terms import Terms
+    from backend.pepper.ledger.fx import RateRegister, MissingRate, is_monetary
+    t = Terms("l1", account_id="loan", principal="30000", annual_rate="0.06",
+              months=36, start_date="2024-01-01")
+    sched = t.schedule()
+    assert t.level_payment() == D("912.66")
+    assert sched[-1][-1] == D("0.00"), "the final period must clear the balance exactly"
+    assert sum(r[3] for r in sched) == D("30000.00"), "capital repaid == principal"
+    assert sched[0][2] > sched[-1][2] * 10, "reducing balance: early interest dominates"
+
+    r = RateRegister()
+    r.put("USDGBP", "2024-09-01", "0.79", "ECB daily", save=False)
+    assert r.get("USDGBP", "2024-09-05")[0] == D("0.79"), "a rate rolls forward"
+    try:
+        r.get("EURGBP", "2024-09-01")
+        raise AssertionError("an undeclared rate must HALT, never be estimated")
+    except MissingRate:
+        pass
+    assert is_monetary("Bank FX ·7788 (USD)") and not is_monetary("PPE"),         "IAS 21.23(b): non-monetary items at historical cost do NOT retranslate"
 
 
 def t_ias38_intangibles():
@@ -3017,6 +3237,26 @@ def t_an_off_schema_answer_never_becomes_a_plausible_caption():
         "offline operation must not halt — the ladder already had its say"
 
 
+def t_benchmark_measures_production():
+    """A green benchmark that is not measuring production is worse than a red one.
+
+    reply_interpret_bench scored `reply_facts` — four facts through a deterministic
+    table — while `evidence.interpret_reply` was still asking the model for
+    {"choice": <EVENT>} and never importing reply_facts at all. Every number the bench
+    produced was real and none of it described the live path. Nothing in this suite
+    could notice, because nothing compared the two.
+
+    So the contract is asserted here rather than trusted: production must build its
+    prompt with reply_facts.prompt, whitelist with reply_facts.clean, and resolve with
+    reply_facts.to_event — and must not name the event itself. Proven by sabotage: each
+    of those three reverted individually is caught."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import production_contract
+    rows = production_contract.check()
+    bad = ["%s: %s" % (label, detail) for ok, label, detail in rows if not ok]
+    assert not bad, "PRODUCTION CONTRACT DRIFTED — " + " | ".join(bad)
+
+
 def t_model_shadow_report():
     """The live shadow harness is GONE, and the evidence gate it fed is not.
 
@@ -3137,8 +3377,11 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_corroboration_triangle, t_key_fails_closed_on_foreign_runtime,
          t_whatsapp_suspense_loop, t_human_evidence_rules,
          t_llm_conversation_boundary, t_ias38_intangibles,
+         t_ask_is_the_last_resort_not_the_first,
+         t_banking_multi_account, t_amortising_schedule_and_fx,
+         t_two_businesses_never_transfer_to_each_other,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
-         t_model_shadow_report,
+         t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,
          t_a_failed_enrichment_never_becomes_a_vendor_fact,
          t_no_rung_sends_a_person_to_a_model,

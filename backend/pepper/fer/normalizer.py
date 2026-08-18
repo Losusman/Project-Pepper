@@ -46,6 +46,13 @@ class Txn:
     raw: dict
     dialect: str
     country: str = ""              # from the feed when the dialect declares the column
+    # WHICH ACCOUNT THIS ROW BELONGS TO.
+    #
+    # A statement file IS one account, and the engine could not tell: every row arrived
+    # account-less, so a savings->current movement looked like two unrelated payments and
+    # `TRANSFER FROM CURRENT` parked at 100%. Set by ingest for a single-account file, or
+    # by the dialect for an aggregator feed that carries an account column.
+    account_id: str = ""
 
     @property
     def magnitude(self):
@@ -95,7 +102,40 @@ def bank_id(raw_row):
     return hashlib.sha256(json.dumps(raw_row, sort_keys=True).encode()).hexdigest()[:12]
 
 
-def normalize_row(r, d):
+# THE RAIL IS OFTEN IN THE NARRATIVE, NOT IN A COLUMN.
+#
+# A dialect maps a Type column to a rail. Aggregator feeds (Plaid and friends) have no
+# such column, so every row arrived as rail:unknown — and the FER detectors take rail as
+# EVIDENCE. Across 6,866 rows, not one carried a rail, which weakened every event the
+# detectors could earn.
+#
+# The bank writes it in the description instead: "DIRECT DEBIT", "FASTER PAYMENT TO",
+# "BGC", "CHAPS". Reading it there is free and deterministic, and turns a blank evidence
+# slot into a real one. Anchored at the START, like the merchant prefix stripper, because
+# these words appear inside trading names — CARD FACTORY, PAYMENTSENSE.
+_NARRATIVE_RAIL = (
+    (r"^direct\s+debit\b", "direct_debit"),
+    (r"^standing\s+order\b", "standing_order"),
+    (r"^(faster\s+payment|fps|fp)\b", "faster_payment"),
+    (r"^(bank\s+giro\s+credit|bgc)\b", "bank_giro_credit"),
+    (r"^chaps\b", "chaps"),
+    (r"^bacs\b", "bacs"),
+    (r"^(card\s+payment|pos)\b", "card"),
+    (r"^atm\b", "atm"),
+    (r"^(transfer|tfr)\b", "transfer"),
+)
+
+
+def rail_from_narrative(desc):
+    """The payment rail the bank named in the description, or None."""
+    low = (desc or "").strip().lower()
+    for pattern, rail in _NARRATIVE_RAIL:
+        if re.search(pattern, low):
+            return rail
+    return None
+
+
+def normalize_row(r, d, account_id=""):
     cols = d["columns"]
     desc = (r.get(cols.get("description", "")) or "").strip()
     ref = (r.get(cols.get("reference", "")) or "").strip()
@@ -111,6 +151,9 @@ def normalize_row(r, d):
         b = (r.get(cols["balance"]) or "").strip().replace(",", "")
         bal = money(b) if b else None
     rail = d.get("rail_map", {}).get(code, "unknown")
+    if rail == "unknown":
+        # no Type column, or a code the dialect does not map — read the narrative
+        rail = rail_from_narrative(desc) or "unknown"
     if rail in ("faster_payment",):                    # direction-split rails
         rail += "_out" if amt < 0 else "_in"
     return Txn(bank_id=bank_id(r),
@@ -120,7 +163,8 @@ def normalize_row(r, d):
                merchant_hint=_clean_hint(desc),
                screened=guard.screen_text(desc + " " + ref),
                balance_after=bal, raw=dict(r), dialect=d["id"],
-               country=(r.get(cols.get("country", "")) or "").strip())
+               country=(r.get(cols.get("country", "")) or "").strip(),
+               account_id=account_id)
 
 
 def _xlsx_rows(path, sheet="xl/worksheets/sheet1.xml"):
@@ -172,7 +216,7 @@ def _xlsx_rows(path, sheet="xl/worksheets/sheet1.xml"):
             for g in grid[1:]]
 
 
-def normalize_file(path, dialects):
+def normalize_file(path, dialects, account_id=""):
     """Read a bank file (.csv/.tsv/.xlsx), auto-detect its dialect, return
     (txns, dialect_id, anomalies). `anomalies` counts rows whose running balance does
     not walk (a torn or missing row in the SOURCE data — reported, never repaired)."""
@@ -189,7 +233,11 @@ def normalize_file(path, dialects):
     d = detect(rows[0].keys(), dialects)
     if d is None:
         raise ValueError("unrecognised bank dialect: headers %s" % list(rows[0].keys())[:6])
-    txns = [normalize_row(r, d) for r in rows]
+    # the ACCOUNT column, when the dialect declares one (aggregator feeds carry many
+    # accounts in one file); otherwise every row belongs to the file's own account
+    acc_col = d.get("columns", {}).get("account")
+    txns = [normalize_row(r, d, (r.get(acc_col) or account_id) if acc_col else account_id)
+            for r in rows]
     txns = [t for t in txns if t.amount != 0]
     anomalies = walk_check(txns, d)
     if d.get("order") == "reverse":

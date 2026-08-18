@@ -31,6 +31,7 @@ Two ideas working together:
    carry an IAS 1 caption, because the same vendor sells things that land in different
    functions and the same purchase lands differently for a different entity.
 """
+import collections
 import hashlib
 import json
 import os
@@ -41,6 +42,45 @@ from ..unknown import is_unknown, unknown
 from ..mesh.vendor_mind import looks_personal
 
 FUNCTIONS = ("cost_of_sales", "r_and_d", "selling", "distribution", "administrative")
+
+# THE CLOSED WORLD HAD AN OPEN BACK DOOR.
+#
+# FUNCTIONS is the declared vocabulary, and nothing enforced it. A live run learned 35
+# `g_and_a` and 10 `sales_marketing` decisions — names retired long ago — because the
+# LLM rung can answer with anything and the cache will store whatever it is handed. The
+# founder's own live cache holds 42 of 79 entries in the retired vocabulary. A closed
+# vocabulary that is never checked is just a comment.
+#
+# Retired names are READ (so old caches keep working) but never WRITTEN. Every migration
+# is counted, so drift is a number on a report rather than a discovery months later.
+RETIRED = {"g_and_a": "administrative",
+           "sales_marketing": "selling",
+           "general_admin": "administrative",
+           "admin": "administrative",
+           "marketing": "selling",
+           "cogs": "cost_of_sales",
+           "research_and_development": "r_and_d"}
+MIGRATIONS = collections.Counter()          # what we had to translate, and how often
+HEALED = collections.Counter()              # model guesses later upgraded to a cited rule
+REJECTED = collections.Counter()            # what we refused outright
+
+
+def canonical_function(fn, where=""):
+    """A declared function, a migrated one, or None. Never an invented one.
+
+    None means "this is not a function I recognise" — the caller must treat that as
+    UNKNOWN and ask, exactly as it would for an unclassifiable cost. Silently passing an
+    unrecognised name through is how the vocabulary drifted in the first place."""
+    if fn is None:
+        return None
+    name = str(fn).strip().lower()
+    if name in FUNCTIONS:
+        return name
+    if name in RETIRED:
+        MIGRATIONS[(name, where)] += 1
+        return RETIRED[name]
+    REJECTED[(name, where)] += 1
+    return None
 
 # Month-stable product essence — used as the CACHE KEY, not the decision.
 _ESSENCE = (
@@ -192,6 +232,16 @@ class FunctionCache:
         return rec
 
     def put(self, key, rel, ess, vendor, function, source, reason="", provenance=None):
+        # NOTHING OUTSIDE THE VOCABULARY IS EVER LEARNED. The cache is the durable half
+        # of the closed world: an off-list name written here is served forever, with no
+        # LLM call and no second chance to catch it. Migrating on read is kindness to old
+        # data; writing an unrecognised name is how the vocabulary drifted.
+        canon = canonical_function(function, "cache.put/" + str(source))
+        if canon is None:
+            raise ValueError(
+                "refusing to learn %r: not in FUNCTIONS %s (source=%s)"
+                % (function, FUNCTIONS, source))
+        function = canon
         rec = {"key": key, "rel": rel, "essence": ess, "vendor": vendor,
                "function": function, "source": source, "reason": reason,
                "ts": datetime.now(timezone.utc).isoformat()}
@@ -216,19 +266,53 @@ def deepseek_function(headline, ess, vendor_profile, entity, client):
             'distribution (moving the product to the customer — delivery, courier, freight, postage, '
             'warehousing, fulfilment); administrative (running the company — finance, legal, HR, audit, '
             'executive, corporate IT).\n'
-            'Return JSON: {"function": one of cost_of_sales|r_and_d|selling|distribution|administrative, "reason": short}')
+            'If the item does not clearly serve ONE of those five, answer "unsure" -- '
+            'that is a correct and useful answer, and far better than a guess: an '
+            'unsure cost is asked about, a guessed one is posted. Do NOT reach for '
+            'administrative because nothing else fits.\n'
+            'Name the definition you applied in "matched", quoting the words from '
+            'the list above that decided it. If you cannot quote one, the answer '
+            'is unsure.\n'
+            'Return JSON: {"function": one of cost_of_sales|r_and_d|selling|'
+            'distribution|administrative|unsure, "matched": the words you applied, '
+            '"reason": short}')
     if client is None:
         # NO MODEL CONFIGURED is not the same as a model that failed. Pepper runs
         # offline by design, and the deterministic ladder above has already had its
         # say; falling back here is a DECLARED choice, recorded as such. UNKNOWN is
         # reserved for "we asked and could not get an answer".
+        #
+        # (Briefly changed to UNKNOWN while tightening the LLM rung's defaults, which
+        # broke the offline contract this codebase tests for explicitly. The default
+        # worth removing is the one a model reaches for under uncertainty — "unsure" now
+        # exists for that — not the one taken when there is deliberately no model.)
         return "administrative", "no model configured (declared fallback)"
     try:
         r = client.chat_json(system, user, max_tokens=90)
         raw = r.get("function")
         fn = str(raw or "").lower().replace(" ", "_").replace("&", "and")
+        if fn == "unsure":
+            # THE MODEL IS ALLOWED TO DECLINE, and declining means ASK — never a
+            # plausible default. Offering no exit is what makes a model guess: the reply
+            # clerk answered "business_takings" on almost every row for exactly that
+            # reason, until its question was given a door marked unknown.
+            return (unknown("model was unsure which IAS 1 function this serves"),
+                    r.get("reason", ""))
         if fn in FUNCTIONS:
-            return fn, r.get("reason", "")
+            # THE CITATION IS RECORDED, NOT REQUIRED.
+            #
+            # First cut rejected any answer without "matched", which overrode valid
+            # classifications and broke the contract that a schema-valid answer must be
+            # USED, not second-guessed. Rejecting a good answer for missing paperwork is
+            # its own failure mode.
+            #
+            # So an uncited answer still stands — and is marked, so the INFERRED gate can
+            # weigh it and the basis report can count it. Weaker evidence, not no answer.
+            matched = str(r.get("matched") or "").strip()
+            reason = r.get("reason", "")
+            if matched:
+                return fn, "%s -- matched: %s" % (reason, matched[:80])
+            return fn, "%s -- uncited (model named no definition)" % reason
         # A MISSING or unrecognised key is not "administrative". The old default made a
         # schema failure indistinguishable from a real classification — the model that
         # answered {"costFunctionType": ...} was scored as having said "administrative",
@@ -238,8 +322,8 @@ def deepseek_function(headline, ess, vendor_profile, entity, client):
         return unknown("refiner unavailable: " + type(e).__name__), "refiner unavailable"
 
 
-def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=None,
-             facet=None):
+def _classify_inner(rel_id, headline, vendor_profile, entity, cache, client,
+                    semantic=None, facet=None):
     """Return (function, source). Resolution order: cache -> keyword PRINCIPLES (exact, fast)
     -> SEMANTIC nearest-principle (fuzzy retrieval, deterministic finish) -> product essence
     -> vendor library -> LLM (last resort, then learned). Every principle hit records its IFRS
@@ -252,13 +336,39 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
     if ess == "general" and facet and facet != "core":
         ess = "facet:" + facet
     key = cache_key(entity, rel_id, ess)               # entity-scoped: functions never
-    canon = vendor_profile.get("canonical_name", "")   # leak across tenants
+    canon = vendor_profile.get("canonical_name") or ""   # leak across tenants
     cached = cache.get(key, legacy="%s|%s" % (rel_id, ess))
     if cached:
+        # HEAL ON ENCOUNTER. A cached answer sourced from the MODEL is re-tested against
+        # the deterministic principles every time it is met again.
+        #
+        # The vendor mesh already does this for fossilised unknown profiles. The function
+        # cache did not, so an LLM guess made when principle coverage was thin was served
+        # forever afterwards — 63.7% of decisions came from inference, and none of them
+        # could ever improve. Now, when a principle grows to cover a cost, the old guess
+        # is upgraded to a cited answer the next time that cost appears, and the
+        # inference share falls on its own instead of only being lamented.
+        #
+        # Only ever UPGRADES: model -> principle. A cited answer is never re-opened by a
+        # later model, and a principle that disagrees with a cited principle is a real
+        # conflict, not something to silently overwrite.
+        if str(cached.get("source", "")).startswith(("deepseek", "llm")):
+            text_now = "%s %s %s" % (headline, vendor_profile.get("business_type") or "",
+                                     " ".join(vendor_profile.get("sells") or []))
+            better = _principle_match(text_now)
+            if better and better.get("function"):
+                reason = "[%s] %s | %s -- healed from %s on re-encounter" % (
+                    better.get("id", ""), better.get("ifrs", ""),
+                    better.get("caption", ""), cached.get("source"))
+                cache.put(key, rel_id, ess, canon, better["function"], "principle", reason)
+                HEALED[(cached.get("function"), better["function"])] += 1
+                return better["function"], "principle+healed"
         return cached["function"], "cached"
 
-    text = "%s %s %s" % (headline, vendor_profile.get("business_type", ""),
-                         " ".join(vendor_profile.get("sells", [])))
+    # %s would render a null field as the literal "None" and feed that to the
+    # classifier as if it were a business type
+    text = "%s %s %s" % (headline, vendor_profile.get("business_type") or "",
+                         " ".join(vendor_profile.get("sells") or []))
     p = _principle_match(text)                                  # the purpose test — exact triggers
     if p:
         reason = "[%s] %s | %s -- %s" % (p.get("id", ""), p.get("ifrs", ""),
@@ -318,3 +428,24 @@ def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=N
     prov = client.provenance() if hasattr(client, "provenance") else None
     cache.put(key, rel_id, ess, canon, fn, "deepseek", reason, provenance=prov)
     return fn, "deepseek"
+
+
+def classify(rel_id, headline, vendor_profile, entity, cache, client, semantic=None,
+             facet=None):
+    """THE SINGLE EXIT. Seven rungs return from the inner function; every one of them
+    leaves through here, and nothing leaves carrying a name the vocabulary does not
+    declare.
+
+    A rung that answers with a retired name is migrated (and counted). A rung that
+    invents a name entirely gets UNKNOWN — because an unrecognised function is not a
+    classification, and passing it on would put a caption in the books that no chart of
+    accounts contains."""
+    fn, src = _classify_inner(rel_id, headline, vendor_profile, entity, cache, client,
+                              semantic=semantic, facet=facet)
+    if is_unknown(fn):
+        return fn, src
+    canon = canonical_function(fn, "classify/" + str(src))
+    if canon is None:
+        return (unknown("classifier returned %r, which is not one of %s"
+                        % (fn, ", ".join(FUNCTIONS))), src + "+rejected")
+    return canon, src

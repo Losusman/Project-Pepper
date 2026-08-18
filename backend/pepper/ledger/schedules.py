@@ -65,6 +65,44 @@ class TemporalRegister:
         return months
 
     # ---- the heartbeat ----
+    def add_amortising(self, source, terms, dr_interest="Interest expense",
+                       cr_bank="Bank", liability="Loan", memo=""):
+        """Schedule a REDUCING-BALANCE arrangement, not a straight line.
+
+        `add_monthly` spreads a total evenly, which is right for a prepayment and wrong
+        for borrowing: early payments are mostly interest and later ones mostly capital.
+        Booking a loan straight-line overstates early profit and understates the
+        liability, and the error reverses over the term so no year is stated correctly.
+
+        Each period registers TWO legs — interest (P&L) and capital (balance sheet) —
+        because they are different accounts, not two halves of one number. The same
+        arithmetic serves IFRS 16.36(b) lease unwinding; only the captions differ, which
+        is why leases become a caption change rather than a new engine.
+
+        Idempotent by source, like its siblings: re-ingesting a feed re-registers nothing.
+        """
+        if self.has_source(source) or terms.months <= 0:
+            return 0
+        y, m = int(str(terms.start_date)[:4]), int(str(terms.start_date)[5:7])
+        n = 0
+        for period, opening, interest, principal, payment, closing in terms.schedule():
+            mm = m + period - 1
+            when = "%04d-%02d-28" % (y + mm // 12, (mm % 12) + 1)
+            if interest:
+                self.legs.append({"source": source, "date": when, "dr": dr_interest,
+                                  "cr": cr_bank, "amount": str(interest),
+                                  "memo": memo or "interest period %d" % period,
+                                  "posted": False})
+                n += 1
+            if principal:
+                self.legs.append({"source": source, "date": when, "dr": liability,
+                                  "cr": cr_bank, "amount": str(principal),
+                                  "memo": memo or "capital period %d" % period,
+                                  "posted": False})
+                n += 1
+        self._save()
+        return n
+
     def tick(self, ledger, as_of):
         """Post every unposted leg with date <= as_of. Idempotent. Returns posted legs."""
         as_of = str(as_of)[:10]

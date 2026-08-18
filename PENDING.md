@@ -1,0 +1,341 @@
+# Pending — updated 2026-08-17 after the part_A run
+
+## WHERE WE STAND
+
+Nine entities of part_A ran clean: **6,866 rows, 53.1% resolved, 41% parked, 0 wrong
+direction, double entry balanced to the penny (dr = cr = £18,245,486.33)**. Two entities
+(Kingsway 863 rows, Selby 795) were lost to a DNS fault in the semantic rung — now fixed
+with retry + park-and-continue. Suspended deliberately at 9; the remaining 27 were not run.
+
+Consolidated workbook: `output/testdata/part_A_20260817_210306/CONSOLIDATED_part_A.xlsx`
+— P&L, balance sheet, nature note and IAS 1 compliance are the ENGINE's own output via
+`presentation.py` / `ias1.py`, not recomputed.
+
+**The statements show the real cost of the gap:** Revenue **0** across nine trading
+businesses, Suspense **-£4.2m**, Administration £3.6m of £3.9m total expense. They balance
+and pass IAS 1 compliance, and they are not usable accounts.
+
+### Suspense by sector — the nightmare list
+
+| sector | rows | parked | suspense |
+|---|---|---|---|
+| **ecommerce** | 1,958 | 1,268 | **64.8%** |
+| **hospitality** | 981 | 577 | **58.8%** |
+| logistics | 1,493 | 613 | 41.1% |
+| property | 1,123 | 331 | 29.5% |
+| consultancy | 1,310 | 386 | 29.5% |
+
+### Suspense by CAUSE (from the taxonomy)
+
+| cause | share | what it needs |
+|---|---|---|
+| NOT_A_MERCHANT | 53% | detectors for payroll / tax / revenue / transfer rails |
+| VENDOR_ABSENT | 44% | library coverage or probe-side enrichment |
+| SIGNATURE_NOISE | 2% | fixed today |
+| AMBIGUOUS | 0.5% | nothing — correctly parked |
+
+### Verified NOT broken
+
+Vendor mesh is clean: **745 ckeys -> 745 relationships, zero split identities.** The
+apparent duplicates ("2 notion, 2 ikea") were the workbook printing append-only records —
+`vendor_mind.jsonl` appends one record per sighting/facet/heal. IKEA has 15 records and
+one relationship. Report defect, not engine defect; the workbook's Vendor mesh sheet still
+needs deduping by relationship_id.
+
+---
+
+## TOMORROW — the founder's plan, in order
+
+**1. MULTI-ACCOUNT FEED STRUCTURE.** A business has more than one account: part_A averages
+**3.5 accounts per entity, up to 6** (checking 62, savings 34, credit card 31). The rig
+currently pools every account of an entity into ONE csv, so the engine cannot tell which
+account a row came from. Needs a per-account feed with the account identity carried
+through, and the entity's account list declared so the engine knows what "own account"
+means.
+
+**2. WITHIN-ACCOUNT TRANSFER.** No rules exist for it. `TRANSFER FROM CURRENT` is 50 rows,
+**100% parked**. Depends on (1): a savings->current movement is only recognisable as a
+transfer if both accounts are known to belong to the same entity. Both legs must net to
+zero in the P&L and must not double-count cash.
+
+**3. IAS 21 — FX GAIN AND LOSS.** `IAS21_FX_COST` exists in the labels (455 rows in the
+full part). Today only `FX_TRANSACTION_FEE` is recognised — the fee, not the retranslation
+gain/loss.
+
+**4. INTEREST.** Interest EARNED on savings and interest PAID on loans. Related to the
+open `bank interest` vocabulary gap in the reply clerk — the same distinction (a bank
+paying interest vs the bank returning a fee) is unresolved there too.
+
+**5. HEDGES, SWAPS and other instruments.**
+
+**Tomorrow's goal state: the BANKING side finished.** Multi-account first, then everything
+that is a property of how money moved — transfers, FX, interest, instruments. Nothing
+below is touched until banking is done.
+
+---
+
+## DEFERRED BY DECISION — misrouted rails, not classifier faults (2026-08-17)
+
+The cost classifier is working: **1,878 decisions in one run, 54% with NO LLM call** (623
+by principle, 387 semantic), 99.4% precision, and it splits one vendor category three ways
+by purpose — Software to Administration (733), Cost of sales (133) and Selling (88). The
+discrimination is real.
+
+What dilutes it is what gets ROUTED to it. Inside the Administration bucket:
+
+| label category | rows | why it is wrong |
+|---|---|---|
+| PAYE and NIC | 214 | payroll tax expensed as admin overhead |
+| Pension contributions | 135 | payroll cost, not admin |
+| Vehicle lease | 86 | IFRS 16 — right-of-use asset + lease liability |
+| VAT payment | 59 | a LIABILITY settlement, not an expense at all |
+
+**~494 rows, 17% of Administration.** None of these should reach a cost classifier: it
+answered the question it was asked, correctly, and the question was wrong. VAT is the
+clearest — booking it as expense overstates expenses AND leaves the liability unsettled.
+
+Same finding as NOT_A_MERCHANT from another angle. Fixing the upstream rails makes the
+classifier's numbers better without touching the classifier. **Deliberately deferred until
+the banking side is done.**
+
+---
+
+Then the pending items below.
+
+---
+
+## CARRIED OVER
+
+**Engine**
+- The cognitive kernel runs in SHADOW only. It derived complete facts for IKEA and said
+  `IAS16.owns() = True`, while the posting was decided by a cosine fallback that expensed
+  it. 10 CAPITALISE + 40 HALT verdicts in entity 1 alone, none of which drive a posting.
+- Capitalisation rests on the semantic rung: `LENOVO` matched IAS16.07 at 0.341, `IKEA`,
+  `CURRYS`, `APPLE` got NO MATCH and were expensed. PPE recall 20%, false positives 0.
+- `_PROPERTY` matches by substring: `"unit"` matches `"LENOVO UNITED KINGDOM"`, which is
+  why Lenovo got a 480-month (40-year) benefit period and no PURPOSE fact.
+- Cost classifier writes `g_and_a` / `sales_marketing`, which are NOT in `cc.FUNCTIONS`,
+  and `classify()` never validates its output against its own closed list.
+- `created_by_rule` on subledger entries carries model PROSE instead of an IFRS citation
+  on a large share of entries — an auditor cannot tell a cited decision from an opinion.
+- Option 2 (probe calls enrichment for genuinely new vendors) — now SAFE to build, since
+  the person guard no longer leaks; it was leaking 456 payroll rows before today.
+
+**Reply clerk**
+- `"legal cost"` -> PERSONAL, an adversarial wrong commit.
+- `settles_existing` regressed 76.8% -> 60.7%.
+- `bank interest` vocabulary gap — founder decision open (see item 4 above).
+- Holdout is 22 rows authored by Claude; real owner replies would be worth more.
+
+**Governance**
+- Gate 3 coverage: `may_leave` at 2 sites against 9 model-calling modules.
+- Multi-tenancy on hold. `bind_entity` now exists and binds description + capex floor per
+  statement, which also makes the function cache genuinely entity-scoped.
+- OCR evidence tier before adopting any OCR engine.
+
+**Machine**
+- 7.7 GB with ~1 GB free and 15.2 GB committed — it pages constantly. Two silent
+  process kills traced to memory spikes. Report throttle and dropped labels reduced it;
+  it remains the limiting factor on long runs.
+
+---
+
+# BANKING BUILD — progress log (2026-08-18)
+
+## PHASE 0 — multi-account foundation  ✅ DONE
+
+- `backend/pepper/ledger/accounts.py` — Account + AccountRegister. Subtypes
+  current/savings/credit_card/loan/overdraft/broker/fx, each with currency, mask, aliases
+  and its OWN GL control. `FAMILY` maps subtype→asset/liability so a credit card can never
+  share a line with cash (IAS 1.66).
+- `Txn.account_id` threaded through `normalize_file`/`normalize_row`; a dialect may declare
+  an `account` column for aggregator feeds, otherwise the file's own account is used.
+- `Pepper.accounts` register + chart built as `COA + per-account controls +
+  "Transfers in transit"`. `Pepper.bank_gl(txn)` resolves a row to its control, defaulting
+  to "Bank" so single-account installs are unchanged.
+- `ingest_statement(path, account_id="")`.
+- Subledger and expense-engine posting helpers take `bank="Bank"`; the pipeline passes the
+  resolved control at all 5 call sites.
+- REPLACES `cfg.own_accounts`, which was a global SUBSTRING list shared by every tenant
+  ("vault" matched "VAULTED WINE CO"). Register aliases are whole-word and length-gated
+  (min 4 chars), longest alias wins.
+
+Proven: card spend → `Credit card ·6051` (liability), current spend → `Bank ·2111`,
+shared "Bank" stays at zero.
+
+## PHASE 1 — own-account transfers  ✅ DONE
+
+- `backend/pepper/fer/transfers.py` — evidence ladder: PAIRED (both legs, opposite
+  directions, equal magnitude, ≤3 days, both accounts registered) > NAMED (one leg whose
+  description names another own account) > not a transfer. Deterministic ordering so a
+  re-run reproduces the same pairing.
+- Account SUBTYPES decide the event: depository→depository INTERNAL_TRANSFER,
+  →credit_card CREDIT_CARD_PAYMENT, →loan LOAN_REPAYMENT, →broker INVESTMENT. All four
+  already existed in the Mind; what was missing was the evidence to earn them.
+- `Pepper.ingest_accounts([(path, account_id), ...])` — TWO PHASES: normalise every file
+  first, then settle transfers, then process the rest in global date order. Ingesting
+  account-by-account can never see a pair, because the outflow posts before the inflow is
+  read.
+- A settled transfer NEVER reaches the merchant resolver / cost classifier / IAS 16
+  ladder — those would give an internal movement a caption, i.e. an invented expense.
+- Unpaired NAMED leg → `Transfers in transit` + review flag. Transit must ZERO at close;
+  a balance means legs are missing and is reported, never absorbed.
+- Transfer postings call `ledger.begin(did)` — the ledger refuses unattributed entries,
+  which caught the first version.
+
+Proven: INTERNAL_TRANSFER 1, CREDIT_CARD_PAYMENT 1 (settles the liability),
+TRANSFER(IN_TRANSIT) 1 (400.00 parked, flagged), real purchase still expensed.
+
+## PHASE 2 — rail from the narrative  ✅ DONE
+
+`normalizer.rail_from_narrative()` — nine rails read from the description when the dialect
+has no Type column (aggregator feeds). Anchored at the START, so CARD FACTORY and
+PAYMENTSENSE stay unknown.
+
+**Rail evidence 0% → 53.9% of all 25,000 rows** (bacs 18.6, faster_payment 9.7, card 7.7,
+direct_debit 6.9, bgc 6.6, chaps 3.0, standing_order 0.9, transfer 0.6). The FER detectors
+take rail as evidence, so this upgrades every event they can earn.
+
+## PHASE 3 — interest and amortising terms  ✅ DONE
+
+- `backend/pepper/ledger/terms.py` — Terms + TermsRegister. `level_payment()` (annuity),
+  `schedule()` with the final period absorbing rounding so the balance closes to exactly
+  0.00, `split()` (interest vs principal on the OPENING balance), `accrue()` for the
+  part-period at close. Verified: £30,000 @ 6% over 36 months → £912.66/month, total
+  interest £2,855.65, closing balance 0.00.
+- `transfers.interest_event()` — the ACCOUNT decides what interest IS. Credited to a
+  depository account it is income; debited on a card, loan or overdraft it is a finance
+  cost. Unknown account returns None: without knowing asset from borrowing there is no
+  way to tell income from expense, and guessing puts the wrong sign in the P&L.
+- This closes the `bank interest` gap the reply clerk could not close. No fifth clerk
+  fact could separate "interest earned" from "interest charged" because the words are
+  identical — the arrangement settles it, not the narrative. Engine-side, not a question.
+- **Reducing-balance amortisation IS IFRS 16.36(b) lease unwinding** — same arithmetic,
+  so the vehicle-lease rail can reuse this when the deferred rail work is picked up.
+
+## PHASE 5 — IAS 21  ✅ DONE
+
+`backend/pepper/ledger/fx.py` — RateRegister, `MissingRate`, `is_monetary()`,
+`retranslate()`. The three moments are separated: 21.21 spot at initial recognition,
+21.28 realised difference on settlement, 21.23(a) retranslation at the closing rate of
+**monetary items only** — `MONETARY_PREFIXES` deliberately excludes PPE and Prepayments,
+which are measured at historical cost and never move with the rate.
+
+A missing closing rate raises rather than returning zero. "No rate" and "no movement" are
+different facts and only one of them means the books are ready.
+
+## PHASE 6 — instruments  ✅ DONE
+
+`backend/pepper/ledger/instruments.py` — `classify_instrument()` returns INVESTMENT /
+DERIVATIVE_PREMIUM / MARGIN_COLLATERAL / DERIVATIVE_SETTLEMENT. Margin is a RECEIVABLE,
+not an expense — it is the single most common way a derivative is silently expensed.
+
+**Hedge accounting is deferred by decision, not overlooked.** IFRS 9.6 needs designation
+documentation at inception, an effectiveness assessment and a hedge ratio. None of that
+is derivable from a bank feed, and a system that inferred hedge designation from a
+payment would be inventing the one document the standard requires.
+
+## CLOSE STEPS — the registry, wired into the actual close  ✅ DONE
+
+`backend/pepper/ledger/close_steps.py` — `transit_zero`, `fx_retranslate`,
+`interest_accrue`, `unmeasured_fv`, in that order, and the order is the accounting order:
+transit first (an incomplete cash position makes every balance below it provisional),
+then retranslation, then accrual on the retranslated balance, then disclosure gaps.
+
+`Pepper.close()` now RUNS them, posts their entries through the same attributed
+hash-chained ledger as everything else, and reports every step by name in `result["steps"]`
+whether or not it found anything. `BLOCKING = ("transit_zero",)` — a stranded leg is a
+completeness invariant in the same family as the trial balance, and it stops the close.
+The others fail on missing INPUTS (no rate, no terms, no fair value), which is a gap to
+report, not a broken book.
+
+Pinned by `t_banking_multi_account`, which asks the close to run with 400.00 in transit
+and requires it to refuse. A registry nothing calls is the exact failure the production
+contract exists to catch.
+
+---
+
+# RELATED-ARCHITECTURE IMPROVEMENTS  ✅ DONE
+
+**1. The harness stops pooling accounts.** `testdata_run.py` now writes one CSV per
+account and calls `ingest_accounts([(path, account_id), ...])`, and declares the entity's
+real accounts from the corpus's own `accounts.json`. Pooling is what made transfers
+invisible: both halves arrived as unrelated rows with no account on them.
+
+**2. Accounts are registerable while the books are LIVE.** `Pepper.register_account()` +
+`Ledger.open_account()`. The chart was built once at construction, so an account added
+later died on `account not in chart` at its first posting — and a business connects a new
+feed in month seven. Registration is recorded as its own hash-chained decision
+(`ACCOUNT_REGISTERED`), because it changes what "my own money" means and therefore which
+movements are transfers rather than expenses.
+
+**3. Books that will not reopen now say why.** A journal line naming an account the
+register does not declare used to surface as a bare `KeyError` three frames inside a
+constructor, reading like a posting bug. It names the entry, the date and the cause.
+
+**4. Subledger carries the IAS 21 fields** — `currency`, `fx_rate`, `original_fc`. A
+payable is the textbook monetary item (IAS 21.16). Partial FX is refused at construction:
+all three or none, because a half-filled record LOOKS like FX is being tracked.
+**Schema only — nothing populates or retranslates them yet.** Payable-level retranslation
+is a feature, not wiring, and is not claimed as done.
+
+---
+
+# THREE DEFECTS THE WIRING EXPOSED (2026-08-18)
+
+None of these were visible until the pieces were connected to each other, which is the
+argument for connecting them early rather than building further in isolation.
+
+### 1. Two businesses could transfer to each other
+
+Every docstring in `transfers.py` said "of the same entity" and **nothing enforced it**.
+Single-tenant roots made it true by construction, so the gap was invisible. But a payment
+from one company to another is equal, opposite and days apart — exactly the shape the
+matcher looks for. Paired, it books no expense and no income, nets to zero and balances
+perfectly: a real intercompany transaction erased by a fabrication no trial balance can
+see. `_same_entity()` now enforces it, `match_alias(text, entity_id=...)` is scoped, and
+undeclared entity means undeclared rather than "matches everything".
+
+### 2. An ordinary overdraft blocked the close
+
+`NB_EXEMPT = ("Suspense", "Bank")` was an exact-name list written when there was one
+control called "Bank". Phase 0 gave every account its own — `Bank ·2111`,
+`Credit card ·6051` — so an overdrawn current account or a card in credit after a refund
+tripped the abnormal-balance invariant and **stopped the close in every multi-account
+install**. The exemption now follows the account register, not a hardcoded string.
+
+### 3. An alias must DISTINGUISH, not merely be long enough  ← the expensive one
+
+Measured on real part_A rows: **76 ordinary expenses parked in transit as halves of
+transfers that never happened.**
+
+```
+COUNCIL BUSINESS RATES DD ...      names own account
+CARD PAYMENT TO NANDOS GLASGOW     names own account
+COSTA COFFEE NEWCASTLE GB CARD     names own account
+AMAZON BUSINESS 0193 MANCHESTER    names own account
+```
+
+`MIN_ALIAS = 4` was a LENGTH rule and length was the wrong axis. "card" is four characters
+and appears in every `CARD PAYMENT TO` row a bank ever wrote; "business" is eight and sits
+inside COUNCIL BUSINESS RATES. An account named "Monzo Business Card" claimed all of them.
+
+This is the `vault` / `VAULTED WINE CO` bug wearing a different hat — the register fixed
+the substring half and never the generic-word half. `GENERIC_ALIAS` + `distinctive()` now
+refuse any alias whose every word is banking's own vocabulary, and refused aliases stay
+visible on `Account.dropped_aliases` rather than being silently ignored.
+
+**The rig was also at fault and is fixed separately**: it split account names into words
+(`"TSB Business Current"` -> `business`, `current`), which is INVENTING evidence. It now
+transcribes the declared name and mask and nothing else.
+
+---
+
+# STILL OPEN AFTER BANKING
+
+- **Payable-level IAS 21** — fields exist, nothing populates them (above).
+- **The 494 misrouted rails**, deferred by decision: PAYE 214, pension 135, vehicle lease
+  86, VAT 59. The vehicle lease can now reuse `terms.py` — same arithmetic as IFRS 16.36(b).
+- **Gate 3 coverage** — `may_leave` at 2 sites against 9 model-calling modules.
+- `"legal cost"` -> PERSONAL in the reply clerk; `settles_existing` at 60.7%.
+- The consolidated workbook still needs the Vendor mesh sheet deduped by relationship_id.

@@ -28,6 +28,7 @@ GUARDS (beyond the base spec, required for correctness):
 Stdlib only: a dataclass per Open Item, stored as JSON per counterparty.
 """
 import json
+import re
 import os
 import uuid
 from dataclasses import dataclass, field, asdict
@@ -54,12 +55,67 @@ class OpenItem:
     account: str                          # the Dr side (expense/asset) the Mind chose
     ifrs_classification: str              # inherits from the Mind, e.g. "IAS_16_PPE"
     created_by_rule: str                  # cites the IFRS paragraph that created the item
+    # BASIS IS MACHINE-CHECKABLE. RATIONALE IS PROSE. THEY ARE NOT THE SAME FIELD.
+    #
+    # created_by_rule was carrying both, and a live run showed what that costs: 121
+    # entries reading "Pension contributions are employee benefits, ..." and 92 reading
+    # "Google Workspace is a general productivity suite ..." sat alongside
+    # "[ADM-finance] IAS 1.103 | Administrative expense". Every one of them stamped
+    # ifrs_classification IAS_1_103, so from the audit trail a cited decision and a
+    # model's opinion were indistinguishable.
+    #
+    # basis answers "on whose authority" in a form a machine can count — a rule id, an
+    # IFRS paragraph, or honestly "llm:deepseek-v4". rationale is the sentence a human
+    # reads. A model may write the rationale; it may never write the basis.
+    basis: str = ""                       # rule id | IFRS para | llm:<model> | derived
+    rationale: str = ""                   # the prose explanation, model-written or not
     invoice_no: str = ""
     invoice_date: str = ""
     due_date: str = ""
     status: str = "OPEN"                  # OPEN | PARTIALLY_SETTLED | CLOSED | GHOST
     inception_type: str = "INVOICE"       # INVOICE | BANK_INFERRED
+    # WHAT CURRENCY THIS DEBT IS IN, and what it was worth when it arose.
+    #
+    # A payable is the textbook MONETARY item (IAS 21.16): a fixed number of foreign
+    # currency units, so its value in the functional currency moves with the rate even
+    # though nothing about the invoice changes. Without these three fields the item is a
+    # bare functional-currency number and the retranslation at 21.23(a) has nothing to
+    # retranslate — and the difference on settlement at 21.28 has no original rate to
+    # measure against. Blank currency means "functional", so nothing changes for the
+    # single-currency case.
+    currency: str = ""                    # ISO code; blank = functional currency
+    fx_rate: str = ""                     # the 21.21 spot rate at initial recognition
+    original_fc: str = ""                 # the amount in that currency, never restated
     item_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
+
+    def __post_init__(self):
+        """Split created_by_rule into basis + rationale ONCE, at construction.
+
+        Doing it here rather than at each of the five call sites means every item —
+        invoice, ghost, receivable, and anything added later — is classified the same
+        way, and an old record loaded from disk is classified too. A CITED basis looks
+        like "[ADM-finance] IAS 1.103 | ..." or names a standard; anything else is a
+        model's sentence and is recorded as such rather than allowed to pass as a rule."""
+        if self.basis or self.rationale:
+            return                                   # already split; respect it
+        text = str(self.created_by_rule or "")
+        cited = re.match(r"^\s*(\[[^\]]+\]|IAS\s?\d+[\d.]*|IFRS\s?\d+[\d.]*)", text)
+        if cited:
+            self.basis = cited.group(1).strip()
+            self.rationale = text[cited.end():].lstrip(" |-").strip()
+        elif text:
+            self.basis = "llm:unattributed"          # prose with no citation — say so
+            self.rationale = text
+        # ALL THREE OR NONE. A foreign-currency payable carrying a currency but no rate
+        # cannot be retranslated and cannot be settled at a measurable difference, and
+        # the half-filled record is worse than the empty one: it LOOKS like FX is being
+        # tracked. Refuse at construction, where the caller is still on the stack.
+        fx = [bool(self.currency), bool(self.fx_rate), bool(self.original_fc)]
+        if any(fx) and not all(fx):
+            raise ValueError(
+                "PARTIAL FX ON AN OPEN ITEM: currency=%r rate=%r original=%r — a monetary "
+                "item in a foreign currency needs all three (IAS 21.21) or none"
+                % (self.currency, self.fx_rate, self.original_fc))
     settlement_history: list = field(default_factory=list)
 
     def out(self):
@@ -125,7 +181,7 @@ class CounterpartySubledger:
         """Return the open item this bank line would settle (or None) WITHOUT posting."""
         return self._match(counterparty_id, money(amount), when, desc, matcher)
 
-    def settle(self, ledger, item, amount, when, bank_id):
+    def settle(self, ledger, item, amount, when, bank_id, bank="Bank"):
         """Settle (or partially settle) a specific open item against a bank payment."""
         amount = money(amount)
         pay = min(amount, item.out())
@@ -133,12 +189,12 @@ class CounterpartySubledger:
         item.settlement_history.append({"bank_id": bank_id, "date": when, "amount": str(pay)})
         item.status = "CLOSED" if item.out() == ZERO else "PARTIALLY_SETTLED"
         ledger.post(when, "Settle %s %s" % (item.invoice_no or item.item_id, item.counterparty_id),
-                    ("Trade payables", pay, "dr"), ("Bank", pay, "cr"))
+                    ("Trade payables", pay, "dr"), (bank, pay, "cr"))
         self._save()
         return pay
 
     def book_ghost(self, ledger, *, counterparty_id, amount, when, desc, bank_id, account,
-                   ifrs_classification, created_by_rule):
+                   ifrs_classification, created_by_rule, bank="Bank"):
         """Cash-to-Ghost: a purchase whose obligation was NEVER observably outstanding
         (the bank line already shows it settled). Obligation Engine ruling: an
         economic obligation that lives for a moment is not a recognisable liability,
@@ -157,7 +213,7 @@ class CounterpartySubledger:
                          settlement_history=[{"bank_id": bank_id, "date": when, "amount": str(amount)}])
         self.items.append(ghost)
         ledger.post(when, "Cash purchase %s" % desc[:40],
-                    (account, amount, "dr"), ("Bank", amount, "cr"))
+                    (account, amount, "dr"), (bank, amount, "cr"))
         self._save()
         return ghost
 
@@ -188,7 +244,7 @@ class CounterpartySubledger:
         """The open receivable this bank RECEIPT would settle (or None) — no posting."""
         return self._match(counterparty_id, money(amount), when, desc, None, kind="RECEIVABLE")
 
-    def settle_receivable(self, ledger, item, amount, when, bank_id):
+    def settle_receivable(self, ledger, item, amount, when, bank_id, bank="Bank"):
         """Customer cash extinguishes the receivable: Dr Bank / Cr Trade receivables."""
         amount = money(amount)
         pay = min(amount, item.out())
@@ -196,12 +252,12 @@ class CounterpartySubledger:
         item.settlement_history.append({"bank_id": bank_id, "date": when, "amount": str(pay)})
         item.status = "CLOSED" if item.out() == ZERO else "PARTIALLY_SETTLED"
         ledger.post(when, "Receipt %s %s" % (item.invoice_no or item.item_id, item.counterparty_id),
-                    ("Bank", pay, "dr"), ("Trade receivables", pay, "cr"))
+                    (bank, pay, "dr"), ("Trade receivables", pay, "cr"))
         self._save()
         return pay
 
     def book_ghost_receivable(self, ledger, *, counterparty_id, amount, when, desc, bank_id,
-                              account, ifrs_classification, created_by_rule):
+                              account, ifrs_classification, created_by_rule, bank="Bank"):
         """RECEIVABLE mirror of cash-to-ghost — a receipt whose receivable was never
         observably outstanding posts DIRECT (Dr Bank / Cr income); the register keeps
         the counterparty item. Trade receivables will move only when the IFRS 15
@@ -214,7 +270,7 @@ class CounterpartySubledger:
                          settlement_history=[{"bank_id": bank_id, "date": when, "amount": str(amount)}])
         self.items.append(ghost)
         ledger.post(when, "Receipt %s" % desc[:40],
-                    ("Bank", amount, "dr"), (account, amount, "cr"))
+                    (bank, amount, "dr"), (account, amount, "cr"))
         self._save()
         return ghost
 

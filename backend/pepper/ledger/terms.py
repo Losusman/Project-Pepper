@@ -1,0 +1,148 @@
+"""TERMS REGISTER — the rates and schedules a bank feed can never tell you.
+
+WHY THIS IS FOUNDER-SUPPLIED AND NEVER MODEL-DERIVED
+
+A statement shows £1,247.30 leaving on the 5th. It cannot show which part is interest and
+which is principal, what rate applies, or what the remaining balance is. Those live in a
+loan agreement, and inventing them would put a number in the accounts that no document
+supports — the exact failure the whole system is built to avoid. So terms are DECLARED,
+carry their own basis, and a missing term is a HALT rather than an estimate.
+
+THE INCREMENTAL BORROWING RATE is here for the same reason, and does double duty: it is
+the IFRS 16.26 discount rate for lease liabilities as well as the rate for loans. One
+declared rate, two standards, one place to audit it.
+
+THE AMORTISING SCHEDULE IS THE SAME MATHEMATICS AS A LEASE LIABILITY
+
+Reducing balance: each period's interest is opening balance x rate, the rest of the
+payment reduces principal. That is IAS 23 / IFRS 9 effective interest for a loan and
+IFRS 16.36(b) unwinding for a lease — identical arithmetic, different captions. Building
+it here means the lease work later is a caption change, not a new engine.
+"""
+import json
+import os
+from decimal import Decimal, ROUND_HALF_UP
+
+ZERO = Decimal("0.00")
+
+
+def _m(x):
+    return Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+class Terms:
+    """One borrowing or deposit arrangement."""
+
+    __slots__ = ("terms_id", "account_id", "kind", "principal", "annual_rate", "months",
+                 "payment", "start_date", "day_count", "basis", "declared_by", "at")
+
+    def __init__(self, terms_id, account_id="", kind="loan", principal="0",
+                 annual_rate="0", months=0, payment=None, start_date="", day_count=365,
+                 basis="", declared_by="founder", at=""):
+        self.terms_id, self.account_id, self.kind = terms_id, account_id, kind
+        self.principal, self.annual_rate = _m(principal), Decimal(str(annual_rate))
+        self.months, self.start_date = int(months or 0), start_date
+        self.payment = _m(payment) if payment is not None else None
+        self.day_count, self.basis = int(day_count), basis
+        self.declared_by, self.at = declared_by, at
+
+    def to_dict(self):
+        d = {k: getattr(self, k) for k in self.__slots__}
+        for k in ("principal", "annual_rate", "payment"):
+            d[k] = str(d[k]) if d[k] is not None else None
+        return d
+
+    def level_payment(self):
+        """The constant payment that amortises the principal over the term. Used only
+        when the agreement does not state one."""
+        if self.payment is not None:
+            return self.payment
+        r = self.annual_rate / Decimal(12)
+        n = self.months
+        if n <= 0:
+            return ZERO
+        if r == 0:
+            return _m(self.principal / n)
+        f = (1 + r) ** n
+        return _m(self.principal * r * f / (f - 1))
+
+    def schedule(self):
+        """[(period, opening, interest, principal, payment, closing)] — reducing balance.
+
+        The final period absorbs rounding so the balance closes at exactly zero. A
+        schedule that leaves a penny outstanding produces a liability that never settles
+        and a close that never balances."""
+        rows, bal, pay = [], self.principal, self.level_payment()
+        rate = self.annual_rate / Decimal(12)
+        for p in range(1, self.months + 1):
+            interest = _m(bal * rate)
+            principal = _m(pay - interest)
+            if p == self.months:                     # last period clears the balance
+                principal = bal
+                pay_p = _m(principal + interest)
+            else:
+                pay_p = pay
+            closing = _m(bal - principal)
+            rows.append((p, bal, interest, principal, pay_p, closing))
+            bal = closing
+        return rows
+
+    def split(self, amount, outstanding=None):
+        """Split ONE payment into (interest, principal) at the current balance.
+
+        Used when a bank row is matched to this arrangement: interest is whatever the
+        balance earns this period, and the remainder repays capital. The bank tells us
+        the total; the terms tell us the division."""
+        bal = _m(outstanding if outstanding is not None else self.principal)
+        interest = _m(bal * self.annual_rate / Decimal(12))
+        amount = _m(amount)
+        if interest > amount:                        # payment does not even cover interest
+            return amount, ZERO
+        return interest, _m(amount - interest)
+
+    def accrue(self, balance, days):
+        """Interest earned/charged over `days` on `balance` — for close accruals, where
+        no payment row exists yet."""
+        return _m(Decimal(str(balance)) * self.annual_rate * Decimal(days)
+                  / Decimal(self.day_count))
+
+
+class TermsRegister:
+    def __init__(self, path=None):
+        self.path, self.terms, self.ibr = path, {}, {}
+        if path and os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                blob = json.load(fh)
+            for rec in blob.get("terms", []):
+                t = Terms(**rec)
+                self.terms[t.terms_id] = t
+            self.ibr = blob.get("ibr", {})
+
+    def add(self, terms, save=True):
+        self.terms[terms.terms_id] = terms
+        if save:
+            self._save()
+        return terms
+
+    def for_account(self, account_id):
+        return next((t for t in self.terms.values() if t.account_id == account_id), None)
+
+    def set_ibr(self, entity_id, rate, basis, at=""):
+        """The incremental borrowing rate is a POLICY ELECTION, not a derivation. Stored
+        with its basis so an auditor can see who set it and on what grounds — and it is
+        the IFRS 16.26 discount rate as well as the loan rate."""
+        self.ibr[entity_id] = {"rate": str(rate), "basis": basis, "at": at}
+        self._save()
+        return self.ibr[entity_id]
+
+    def get_ibr(self, entity_id):
+        rec = self.ibr.get(entity_id)
+        return Decimal(rec["rate"]) if rec else None
+
+    def _save(self):
+        if not self.path:
+            return
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        with open(self.path, "w", encoding="utf-8") as fh:
+            json.dump({"terms": [t.to_dict() for t in self.terms.values()],
+                       "ibr": self.ibr}, fh, indent=1)

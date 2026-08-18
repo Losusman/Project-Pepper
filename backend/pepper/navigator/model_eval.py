@@ -74,7 +74,7 @@ def _vendor_context(root):
     mind = vm.VendorMind(os.path.join(root, "the_mind", "vendor_mind.jsonl"))
 
     def line(prof):
-        sells = ("; sells " + ", ".join(prof.get("sells", [])[:3])) if prof.get("sells") else ""
+        sells = ("; sells " + ", ".join(prof.get("sells") or [][:3])) if prof.get("sells") else ""
         return "%s (%s%s)" % (prof.get("canonical_name", "unknown"),
                               prof.get("business_type", "unknown"), sells)
 
@@ -85,7 +85,7 @@ def _vendor_context(root):
     def known_for_raw(raw):
         """Just the business_type — what draft_question passes as `known`."""
         k = mind.resolve(raw or "")
-        return (k["profile"].get("business_type", "") if k else "") or None
+        return (k["profile"].get("business_type") or "" if k else "") or None
 
     by_name = {}
     for rec in mind.by_ckey.values():

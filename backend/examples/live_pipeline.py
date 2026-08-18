@@ -105,7 +105,7 @@ def money(x):
 
 
 def is_service(p):
-    s = (p.get("business_type", "") + " " + " ".join(p.get("sells", []))).lower()
+    s = " ".join([p.get("business_type") or "", " ".join(p.get("sells") or [])]).lower()
     return False if any(g in s for g in GOODS) else any(h in s for h in SERVICE)
 
 

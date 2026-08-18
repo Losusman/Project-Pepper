@@ -1,0 +1,172 @@
+"""The ACCOUNT REGISTER — which accounts the entity owns, and what each one IS.
+
+WHY THIS EXISTS
+
+A business has more than one account. The test corpus averages 3.5 per entity and runs to
+6 — current, savings, credit card — and the engine could not tell them apart, because a
+statement arrived as a bare list of rows with no account on them. Three consequences, all
+measured:
+
+  * `TRANSFER FROM CURRENT` parked at 100% (50 rows). An own-account movement is only
+    recognisable if both accounts are known to belong to the same entity, and nothing
+    knew that.
+  * "own account" was decided by SUBSTRING against a config list of three strings
+    ("savings pot", "vault", "reserve") shared by every tenant — the same bug class as
+    `unit` matching `LENOVO UNITED KINGDOM`.
+  * Every posting went to one hard-coded "Bank". A credit card is a LIABILITY, not
+    negative cash, and IAS 1.66 will not let them be the same line.
+
+So an account is a first-class object with a type, a currency and its own GL control.
+Everything the banking work needs — transfers, overdraft presentation, interest,
+retranslation — is a property of the ACCOUNT, not of the description text.
+
+WHAT IT REFUSES
+
+An alias that is not a whole word, and an alias short enough to match half a merchant.
+The register decides what "my own account" means, and a loose match here silently turns a
+supplier payment into a transfer, which is a misstatement that balances.
+"""
+import json
+import os
+import re
+
+DEPOSITORY = ("current", "savings")
+SUBTYPES = ("current", "savings", "credit_card", "loan", "overdraft", "broker", "fx")
+
+# Which GL family each account subtype posts to. A credit card in credit is not cash, and
+# a loan is never an asset — this mapping is why per-account controls exist at all.
+FAMILY = {"current": "asset", "savings": "asset", "fx": "asset", "broker": "asset",
+          "credit_card": "liability", "loan": "liability", "overdraft": "liability"}
+
+
+# WORDS THAT CANNOT IDENTIFY AN ACCOUNT, however long they are.
+#
+# MIN_ALIAS was a LENGTH rule, and length was the wrong axis. "card" is four characters
+# and appears in every `CARD PAYMENT TO ...` row a bank ever wrote; "business" is eight
+# and sits inside COUNCIL BUSINESS RATES and AMAZON BUSINESS. An account named "Monzo
+# Business Card" therefore claimed 76 ordinary expenses as its own — Nandos, Costa, Xero,
+# council rates — and each one parked in transit as half of a transfer that never existed.
+#
+# What matters is not how long the word is but whether it DISTINGUISHES. These are the
+# vocabulary of banking itself: they describe what kind of thing an account is, which
+# every other account and half the narrative text shares.
+GENERIC_ALIAS = frozenset((
+    "account", "accounts", "bank", "banking", "business", "card", "cards", "cash",
+    "checking", "credit", "current", "debit", "deposit", "direct", "gbp", "limited",
+    "ltd", "main", "money", "payment", "payments", "personal", "plus", "reserve",
+    "saver", "savings", "standard", "sterling", "transfer", "transfers"))
+
+
+def distinctive(alias):
+    """Can this alias identify ONE account? False if every word in it is banking's own
+    vocabulary — "business card" names a category, "savings pot" names a thing."""
+    words = [w for w in re.split(r"[^a-z0-9]+", str(alias).lower()) if w]
+    return bool(words) and not all(w in GENERIC_ALIAS for w in words)
+
+
+class Account:
+    __slots__ = ("account_id", "subtype", "currency", "mask", "name", "aliases",
+                 "opening_balance", "limit", "rate_ref", "entity_id", "dropped_aliases")
+
+    def __init__(self, account_id, subtype="current", currency="GBP", mask="", name="",
+                 aliases=(), opening_balance="0", limit=None, rate_ref="", entity_id=""):
+        if subtype not in SUBTYPES:
+            raise ValueError("unknown account subtype %r (known: %s)"
+                             % (subtype, ", ".join(SUBTYPES)))
+        self.account_id, self.subtype, self.currency = account_id, subtype, currency
+        self.mask, self.name, self.entity_id = mask, name or account_id, entity_id
+        # Aliases that cannot distinguish are DROPPED, not silently honoured. Kept
+        # visible so the register can say what it refused rather than appearing to have
+        # accepted a name the owner gave it.
+        given = [a.strip().lower() for a in aliases if str(a).strip()]
+        self.aliases = tuple(a for a in given if distinctive(a))
+        self.dropped_aliases = tuple(a for a in given if not distinctive(a))
+        self.opening_balance, self.limit, self.rate_ref = opening_balance, limit, rate_ref
+
+    @property
+    def family(self):
+        return FAMILY[self.subtype]
+
+    @property
+    def is_depository(self):
+        return self.subtype in DEPOSITORY
+
+    @property
+    def gl(self):
+        """The account's OWN control. Named so a human reading the trial balance can tell
+        which real-world account a balance belongs to."""
+        base = {"current": "Bank", "savings": "Bank savings", "fx": "Bank FX",
+                "credit_card": "Credit card", "loan": "Loan", "overdraft": "Bank overdraft",
+                "broker": "Broker account"}[self.subtype]
+        tail = (" ·%s" % self.mask) if self.mask else ""
+        cur = (" (%s)" % self.currency) if self.currency and self.currency != "GBP" else ""
+        return base + tail + cur
+
+    def to_dict(self):
+        return {"account_id": self.account_id, "subtype": self.subtype,
+                "currency": self.currency, "mask": self.mask, "name": self.name,
+                "aliases": list(self.aliases), "opening_balance": self.opening_balance,
+                "limit": self.limit, "rate_ref": self.rate_ref, "entity_id": self.entity_id}
+
+
+class AccountRegister:
+    """Every account the entity owns. Replaces cfg.own_accounts, which was a global
+    substring list shared across tenants."""
+
+    MIN_ALIAS = 4          # shorter than this matches inside merchant names
+
+    def __init__(self, path=None):
+        self.path = path
+        self.accounts = {}
+        if path and os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                for rec in json.load(fh):
+                    a = Account(**rec)
+                    self.accounts[a.account_id] = a
+
+    def add(self, account, save=True):
+        self.accounts[account.account_id] = account
+        if save:
+            self._save()
+        return account
+
+    def get(self, account_id):
+        return self.accounts.get(account_id)
+
+    def gl_accounts(self):
+        """{gl_name: family} for every registered account — the chart additions."""
+        return {a.gl: a.family for a in self.accounts.values()}
+
+    def match_alias(self, text, entity_id=""):
+        """The account a description NAMES, or None.
+
+        WHOLE WORDS ONLY, and never an alias shorter than MIN_ALIAS. The predecessor
+        tested `alias in description.lower()`, so "vault" matched "VAULTED WINE CO" and
+        every tenant shared one list. A false positive here reclassifies a supplier
+        payment as an internal transfer: the books still balance and the P&L is wrong,
+        which is the worst shape of error this system can make."""
+        if not text:
+            return None
+        low = str(text).lower()
+        best = None
+        for a in self.accounts.values():
+            # SCOPED. An alias only means "my own account" to the business that owns it;
+            # matched across entities it turns one company's payment to another into an
+            # internal transfer.
+            if entity_id and a.entity_id and a.entity_id != entity_id:
+                continue
+            for al in a.aliases:
+                if len(al) < self.MIN_ALIAS:
+                    continue
+                if re.search(r"\b" + re.escape(al) + r"\b", low):
+                    # longest alias wins: "savings pot" beats "savings"
+                    if best is None or len(al) > best[1]:
+                        best = (a, len(al))
+        return best[0] if best else None
+
+    def _save(self):
+        if not self.path:
+            return
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        with open(self.path, "w", encoding="utf-8") as fh:
+            json.dump([a.to_dict() for a in self.accounts.values()], fh, indent=1)

@@ -70,3 +70,13 @@ books/email_drafts.jsonl
 /*.xlsx
 Sample dataset*.txt
 books/messaging_questions.jsonl
+
+# the synthetic labelled corpus — 25,000 rows of generated statements. Big, and it must
+# never be mistaken for client history or reach the production mind.
+Testing Data/
+output_examples/
+books/_*.log
+books/_*.err
+books/*.log
+books/clerk_transcript*.txt
+the_mind/*.bak-*

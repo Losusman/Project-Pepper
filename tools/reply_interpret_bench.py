@@ -100,8 +100,8 @@ CASES = [
     # the ROUND-UP subtype is established by the registry and the amount pattern —
     # savings_roundup.md says so itself: "wording alone is a weak hint that parks".
     (O_OUT, "moved it to my savings", "INTERNAL_TRANSFER"),
-    (O_OUT, "thats the round up thing", "SAVINGS_ROUNDUP"),
-    (O_OUT, "spare change sweep", "SAVINGS_ROUNDUP"),
+    (O_OUT, "thats the round up thing", "INTERNAL_TRANSFER"),
+    (O_OUT, "spare change sweep", "INTERNAL_TRANSFER"),
     (O_OUT, "between my own accounts", "INTERNAL_TRANSFER"),
     (O_OUT, "moved it to the other business account", "INTERNAL_TRANSFER"),
     (O_OUT, "shifting money across so the rent clears", "INTERNAL_TRANSFER"),
@@ -195,6 +195,8 @@ def score(rows, ask):
             t["correct"] += 1
             if exp == "NOT_SURE":
                 t["abstain_ok"] += 1
+            else:
+                t["commit_ok"] += 1               # the only thing accuracy may count
         elif got == "NOT_SURE":
             t["missed"] += 1                      # declined a determinate reply: safe
         else:
@@ -210,8 +212,23 @@ def score(rows, ask):
     # A single accuracy number is clearable by answering everything, which is the wrong
     # shape for a lane whose output becomes "sounds like X — reply YES" on the owner's
     # phone. So the floor is now BOTH: accurate enough, AND able to say it does not know.
+    #
+    # AND "DON'T KNOW" DOES NOT SCORE FOR ACCURACY. pct used to be correct/n with the
+    # abstention wins folded in, so the two floors were never independent: 20 of the 56
+    # rows are ambiguous, and a model that said NOT_SURE to everything collected all 20
+    # and posted 35.7% "accuracy" having answered nothing. That is the null floor sitting
+    # INSIDE the accuracy number, and it made every headline flattering — the qwen
+    # baseline read 69.6% when it had got 21 of 36 real answers right, which is 58.3%.
+    #
+    # So accuracy is now the determinate rows ONLY, and abstention keeps the ambiguous
+    # ones. Always-NOT_SURE now scores 0% accuracy / 100% abstention and always-commit
+    # scores 0% abstention, which is what two independent floors are supposed to look
+    # like: neither is reachable by a degenerate strategy, and clearing both means the
+    # clerk can tell the two kinds of row apart.
     amb = [r for r in rows if r[2] == "NOT_SURE"]
-    return {"n": n, "pct": round(100.0 * t["correct"] / n, 1),
+    det = n - len(amb)
+    return {"n": n, "pct": round(100.0 * t["commit_ok"] / det, 1) if det else None,
+            "n_determinate": det, "commit_ok": t["commit_ok"],
             "correct": t["correct"], "missed": t["missed"],
             "wrong_commit": t["wrong_commit"], "n_ambiguous": len(amb),
             "abstain_pct": round(100.0 * t["abstain_ok"] / len(amb), 1) if amb else None,
@@ -291,15 +308,44 @@ def main():
     from backend.pepper.messaging import evidence as ev
 
     def ask(opts, reply):
-        q = {"bank_id": "bench", "amount": "-42.00", "options": opts}
-        system, user = ev.reply_prompt(q, reply)
+        """THE CLERK RETURNS FACTS. The event comes from a deterministic table.
+
+        The model is asked three questions a person with no accounting could answer —
+        who was on the other side, business or private, was it settling something owed —
+        and reply_facts.to_event() maps the answers. So this bench now scores
+        TRANSLATION, and any error in the facts-to-event step is the engine's to fix
+        rather than something a bigger model could paper over."""
+        from backend.pepper.messaging import reply_facts as rf
+        direction = "inflow" if "OWNER_CONTRIBUTION" in opts else "outflow"
+        system, user = rf.prompt({"amount": "42.00", "desc": "BANK LINE"},
+                                 reply, direction)
         try:
             out = local.chat_json(system, user, args.max_tokens)
-        except Exception:
+        except Exception as exc:
+            # A DEAD SOCKET IS NOT A CAUTIOUS CLERK.
+            #
+            # This used to `return "NOT_SURE"`, so a refused connection was scored as the
+            # model declining. On 2026-08-15 ollama was down for a whole licence run and
+            # this printed "0.0% correct | missed 36 | abstained 100%" — which is exactly
+            # the always-NOT_SURE null — as though it had measured something. It failed
+            # safe only because an outage happens to score LOW; nothing here guaranteed
+            # that, and the same swallow in the prompt harness manufactured a plausible
+            # 13.9% earlier the same day.
+            transport.append("%s: %s" % (type(exc).__name__, str(exc)[:90]))
             return "NOT_SURE"
-        return str((out or {}).get("choice", "NOT_SURE")).upper().replace(" ", "_")
+        ev_name, _why = rf.to_event(out if isinstance(out, dict) else {},
+                                    direction, options=opts)
+        return ev_name or "NOT_SURE"
 
+    transport = []
     s = score(rows, ask)
+    if transport:
+        # VOID, not scored. No number, no licence, non-zero exit.
+        print("\n  VOID — %d of %d rows never reached the model." % (len(transport), s["n"]))
+        print("  first error: %s" % transport[0])
+        print("\n  This run measured nothing. Check the endpoint is up and re-run;")
+        print("  a partially-errored run must not leave a quotable number behind.")
+        return 1
     margin = s["pct"] - floor_null
     print("  %5.1f%% correct | missed %d | WRONG COMMIT %d | %.1fs (%.2fs/row)"
           % (s["pct"], s["missed"], s["wrong_commit"], s["secs"], s["secs"] / s["n"]))

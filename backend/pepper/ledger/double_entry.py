@@ -31,6 +31,20 @@ class Ledger:
         self.journal = []
         self.bal = {a: ZERO for a in coa}
 
+    def open_account(self, name, family):
+        """Add a GL line to a LIVE chart, at zero. Returns False if it already exists.
+
+        `post` rejects any account not in `self.bal`, which is the guard that stops a
+        typo silently becoming a new GL line. But the chart is not actually static: a
+        business connects a new bank account mid-year and its control has to exist from
+        that moment. Extending `coa` alone is not enough — the balance dict is built once
+        at construction, so an account added to `coa` and not to `bal` still raises."""
+        if name in self.coa:
+            return False
+        self.coa[name] = family
+        self.bal[name] = ZERO
+        return True
+
     def post(self, date, narrative, *lines):
         """lines: (account, amount, "dr"|"cr"). Rejected unless Dr == Cr."""
         dr = sum((amt for _, amt, side in lines if side == "dr"), ZERO)

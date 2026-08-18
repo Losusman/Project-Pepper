@@ -101,7 +101,7 @@ def enrich(vendor):
 
 
 def is_service(profile):
-    s = (profile.get("business_type", "") + " " + " ".join(profile.get("sells", []))).lower()
+    s = " ".join([profile.get("business_type") or "", " ".join(profile.get("sells") or [])]).lower()
     if any(g in s for g in GOODS):
         return False
     return any(h in s for h in SERVICE)

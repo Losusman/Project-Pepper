@@ -21,6 +21,8 @@ single-founder mode); configuring even one user switches to strict role authorit
 """
 import json
 
+from . import reply_facts
+
 RESERVED = ("PERSONAL", "SUPPLIER_PAYMENT", "NOT_SURE", "OTHER")
 MAX_OPTIONS = 8                                        # + reserved rows <= 10 (list cap)
 
@@ -218,19 +220,39 @@ def draft_question(pepper, item, fact_body):
 def interpret_reply(pepper, question, text):
     """Map free text INTO the question's whitelist — or UNSURE. The returned choice
     is only ever a CANDIDATE: the caller must route it through the confirmation
-    flow; it can never post by itself. Returns (choice, why)."""
+    flow; it can never post by itself. Returns (choice, why).
+
+    THE MODEL NO LONGER NAMES THE EVENT. It used to: the old prompt asked for
+    {"choice": one allowed answer}, so a language model picked the accounting answer
+    straight off the whitelist and the deterministic table was not consulted at all.
+    reply_facts exists precisely to end that — the clerk writes four FACTS and
+    to_event() maps them. Same signature, same candidate-only contract, but the
+    decision now belongs to a table that cannot hallucinate.
+
+    A TRANSPORT FAILURE IS NOT A DECLINE. The old body returned a bare "UNSURE" from
+    its except clause, which is indistinguishable from the clerk honestly not knowing —
+    so a dead endpoint read as a careful reader, and every reply silently became UNSURE
+    with nobody the wiser. The harness had the identical bug and it manufactured a
+    44-point regression out of a stopped service. The `why` now says which happened.
+    """
     if pepper.client is None:
         return "UNSURE", "no interpreter available"
     opts = list(question.get("options", []))
+    direction = question.get("direction") or (
+        "inflow" if any(o in opts for o in ("OWNER_CONTRIBUTION", "REVENUE_PAYOUT",
+                                            "CASH_DEPOSIT", "FEE_REVERSAL"))
+        else "outflow")
+    item = {"amount": question.get("amount", "?"),
+            "desc": question.get("desc") or question.get("bank_id", "")}
     try:
         lane = pepper.llm("reply_interpret") if hasattr(pepper, "llm") else pepper.client
-        system, user = reply_prompt(question, text)
+        system, user = reply_facts.prompt(item, text, direction)
         out = lane.chat_json(system, user, 80)
-        choice = str(out.get("choice", "UNSURE")).upper().replace(" ", "_")
-        if choice not in opts:
-            choice = "UNSURE"
-        return choice, str(out.get("why", ""))[:120]
-    except Exception:
-        return "UNSURE", "interpreter unavailable"
+    except Exception as exc:
+        return "UNSURE", "INTERPRETER UNAVAILABLE (%s) — not the owner's answer" % (
+            type(exc).__name__,)
+    facts = reply_facts.clean(out if isinstance(out, dict) else {})
+    choice, why = reply_facts.to_event(facts, direction, options=opts)
+    return (choice or "UNSURE"), str(why or "")[:120]
 
 

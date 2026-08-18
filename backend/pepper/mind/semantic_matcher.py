@@ -39,6 +39,15 @@ def _feats(text):
     return feats
 
 
+class EmbedderUnavailable(RuntimeError):
+    """The embedding service could not be reached after retrying.
+
+    Deliberately its own type. "I could not ask" and "I asked and there is no match" are
+    different facts, and the IAS 16 semantic rung turns the second into "not a capital
+    asset". If the first were allowed to look like the second, an outage would quietly
+    expense every asset bought while it lasted."""
+
+
 def _norm(v):
     n = math.sqrt(sum(x * x for x in v)) or 1.0
     return [x / n for x in v]
@@ -75,20 +84,55 @@ class OpenAIEmbedder:
         self.calls = 0
         self._mem = {}
 
-    def embed(self, text):
+    def embed(self, text, retries=10, wait=10):
+        """Embed, retrying a TRANSPORT failure before giving up.
+
+        A single `getaddrinfo failed` here used to abort the whole statement ingest: the
+        exception rose through _semantic_rung and _handle_purchase and out of
+        ingest_statement, and two entities of 863 and 795 rows were lost to one DNS blip
+        each. A momentary network fault is not an accounting event and must not cost a
+        run.
+
+        Retries only what is worth retrying. A DNS/connection/timeout fault is transient
+        and gets 10 attempts 10 seconds apart; a 401 or a 400 is a configuration error
+        that will fail identically for a hundred more minutes, so it raises at once.
+
+        When the retries are exhausted it raises EmbedderUnavailable — a DISTINCT type,
+        so the caller can tell "the embedder is down" from "this text has no match". They
+        are not the same answer: the second is evidence, the first is the absence of it,
+        and treating one as the other is how a network fault silently becomes an
+        accounting decision."""
         if text in self._mem:
             return self._mem[text]
+        import time
+        import urllib.error
         import urllib.request
-        self.calls += 1
-        req = urllib.request.Request(
-            self.base + "/embeddings",
-            data=json.dumps({"input": text, "model": self.model}).encode(),
-            headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            v = json.loads(r.read().decode())["data"][0]["embedding"]
-        v = _norm(v)
-        self._mem[text] = v
-        return v
+        last = None
+        for attempt in range(1, max(1, retries) + 1):
+            self.calls += 1
+            req = urllib.request.Request(
+                self.base + "/embeddings",
+                data=json.dumps({"input": text, "model": self.model}).encode(),
+                headers={"Authorization": "Bearer " + self.key,
+                         "Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    v = json.loads(r.read().decode())["data"][0]["embedding"]
+                v = _norm(v)
+                self._mem[text] = v
+                return v
+            except urllib.error.HTTPError as e:
+                # 429/5xx are worth waiting out; 4xx auth/shape errors never resolve
+                if e.code not in (429, 500, 502, 503, 504):
+                    raise
+                last = e
+            except Exception as e:                     # URLError, socket timeout, DNS
+                last = e
+            if attempt < retries:
+                time.sleep(wait)
+        raise EmbedderUnavailable(
+            "embedder unreachable after %d attempts %ds apart: %s: %s"
+            % (retries, wait, type(last).__name__, str(last)[:120]))
 
 
 # Plain-language description of WHAT each function covers, in transaction terms — this is

@@ -31,7 +31,7 @@ def _money(x):
 def post_expense(ledger, ppbook, *, date, vendor, signature, headline, amount,
                  currency="GBP", basis="accrual", prepay=None, client=None,
                  function=None, cc=None, rid=None, profile=None, entity=None, fcache=None,
-                 semantic=None):
+                 semantic=None, bank="Bank"):
     """Post one expense payment. `function` may be given directly, otherwise the
     cost classifier `cc` is used (with optional `semantic` matcher). Returns a dict
     describing what was posted."""
@@ -46,14 +46,14 @@ def post_expense(ledger, ppbook, *, date, vendor, signature, headline, amount,
 
     if info["prepay"]:
         ledger.post(date, "%s — %s (prepaid %d mo)" % (vendor, headline, info["term"]),
-                    ("Prepayments", amount, "dr"), ("Bank", amount, "cr"))
+                    ("Prepayments", amount, "dr"), (bank, amount, "cr"))
         sched = ppbook.open(date, vendor, acct, amount, info["term"], info.get("plan", ""))
         return {"mode": "prepaid", "function": function, "account": acct,
                 "term": info["term"], "monthly": _money(amount / info["term"]),
                 "plan": info.get("plan"), "schedule_id": sched["id"]}
 
     ledger.post(date, "%s — %s" % (vendor, headline),
-                (acct, amount, "dr"), ("Bank", amount, "cr"))
+                (acct, amount, "dr"), (bank, amount, "cr"))
     return {"mode": "expense", "function": function, "account": acct, "term": 1}
 
 

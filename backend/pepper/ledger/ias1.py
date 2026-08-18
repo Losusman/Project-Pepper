@@ -94,6 +94,17 @@ def sofp(ledger):
             continue
         amount = ledger.balance(acc) if t == "asset" else -ledger.balance(acc)
         section, para = classify(acc, t)
+        # OVERDRAFT: A BANK ACCOUNT IN CREDIT IS A LIABILITY, NOT NEGATIVE CASH.
+        #
+        # Presentation only — no reclassification posting, because nothing economic
+        # happened: the same account simply sits on the other side at this date and may
+        # sit back tomorrow. IAS 1.66/69 puts it in current liabilities, and IAS 1.32
+        # forbids netting it against other bank balances, so a group with one overdrawn
+        # and one positive account shows BOTH, not the difference.
+        if t == "asset" and amount < 0 and acc.startswith(("Bank", "Broker")):
+            section, para = "Current liabilities", "IAS 1.69 (bank overdraft)"
+            acc = acc + " — overdrawn"
+            amount = -amount
         sections[section].append((acc, amount, para))
     net = _result_for_period(ledger)                            # rolls P&L result into equity
     if net != 0:

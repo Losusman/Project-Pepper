@@ -16,6 +16,7 @@ The current classifier remains the authoritative decision-maker; the cognitive k
 in SHADOW on every purchase (kernel_authoritative stays False until agreement earns it).
 """
 import csv
+import dataclasses
 import hashlib
 import json
 import os
@@ -23,6 +24,8 @@ import uuid
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 
+from ..ledger import accounts as acct
+from ..ledger import close_steps as cs
 from ..ledger import subledger as sl
 from ..ledger import expense_engine as ee
 from ..ledger import schedules as sch
@@ -47,6 +50,7 @@ from ..navigator import guard
 from ..agents import immune_system as imm
 from ..fer import normalizer as norm
 from ..fer import events as fev
+from ..fer import transfers as tfr
 from ..fer import detectors as fdet
 from ..fer import obligation as fob
 from ..fer import reconciliation as frec
@@ -134,7 +138,17 @@ class Pepper:
         self.policy = ck.Policy(functional_currency=self.cfg.functional_currency,
                                 **self.cfg.policy)    # client accounting-policy elections
         self.secret = crypto.get_secret(root)
-        self.ledger = posting.ChainedLedger(COA, os.path.join(bk, "journal.jsonl"),
+        # THE ACCOUNT REGISTER, and the per-account GL controls it implies.
+        #
+        # Every posting used to land on one hard-coded "Bank". A business has 3.5 accounts
+        # on average and up to 6, and a credit card is a LIABILITY — IAS 1.66 will not let
+        # it share a line with cash. So the chart is COA plus one control per registered
+        # account, built before the ledger so the ledger accepts postings to them.
+        self.accounts = acct.AccountRegister(os.path.join(bk, "accounts.json"))
+        chart = dict(COA)
+        chart.update(self.accounts.gl_accounts())
+        chart.setdefault("Transfers in transit", "asset")   # unpaired leg parking, phase 1
+        self.ledger = posting.ChainedLedger(chart, os.path.join(bk, "journal.jsonl"),
                                             secret=self.secret, contra=CONTRA)
         self.sub = sl.CounterpartySubledger(os.path.join(tm, "subledger.json"))
         self.register = sch.TemporalRegister(os.path.join(tm, "temporal_register.json"))
@@ -273,6 +287,67 @@ class Pepper:
                 return json.load(fh)
         return default
 
+    def bind_entity(self, description=None, capitalisation_floor=None):
+        """Bind WHOSE books these are, for the statement about to be ingested.
+
+        `cfg.entity` is one string in pepper.config.json, and it is read in five places
+        that decide accounting: the cost classifier's context, and the cache key that is
+        supposed to keep one tenant's learned functions away from another's. With a
+        single global value that isolation cannot happen — every tenant shares the key,
+        and cost_classifier's own comment ("entity-scoped: functions never leak across
+        tenants") describes an intention the configuration silently defeats.
+
+        It also decided capitalisation wrongly for anyone who is not the configured
+        entity. A joinery firm's van and a SaaS startup's laptop were both judged against
+        "an AI/SaaS startup ... no physical inventory", and `capitalisation_floor` is
+        likewise global while real businesses set their own — the test data alone spans
+        £250 to £2,500.
+
+        Binding is per-instance and explicit: a caller that does not bind gets exactly
+        the old behaviour, so nothing silently changes for a single-tenant install.
+        """
+        kw = {}
+        if description:
+            kw["entity"] = str(description)
+        if capitalisation_floor is not None:
+            kw["capitalisation_floor"] = money(Decimal(str(capitalisation_floor)))
+        if kw:
+            self.cfg = dataclasses.replace(self.cfg, **kw)
+        return self.cfg
+
+    def register_account(self, account, save=True):
+        """Declare an account the entity owns, AFTER the books already exist.
+
+        The chart is built once at construction from the register, and the ledger raises
+        `account not in chart` for anything it has not been told about. That is right —
+        it is what stops a typo becoming a new GL line — but it made the register a
+        construction-time-only thing, and accounts are not: a business connects a new
+        bank feed in month seven, opens a savings account, takes a card. The account has
+        to be addable while the books are live, with its control appearing in the chart
+        at the same instant, or the first posting to it dies.
+
+        Registering an account is also a POLICY act, not bookkeeping — it changes what
+        "my own money" means, and therefore which movements are transfers rather than
+        expenses. So it is recorded as its own decision rather than slipped in silently."""
+        self.accounts.add(account, save=save)
+        self.ledger.open_account(account.gl, account.family)
+        self._log(kind="ACCOUNT_REGISTERED", account_id=account.account_id,
+                  subtype=account.subtype, gl=account.gl, currency=account.currency,
+                  basis="account register")
+        return account
+
+    def bank_gl(self, txn=None):
+        """The GL control for the account a row belongs to, or the default "Bank".
+
+        Eighteen sites posted the literal "Bank". That was correct while an entity had
+        one account and wrong the moment it had two: a credit-card payment credited cash
+        that never moved, and a savings balance was indistinguishable from a current one.
+        Unregistered rows still land on "Bank", so nothing changes for a single-account
+        install."""
+        aid = getattr(txn, "account_id", "") if txn is not None else ""
+        a = self.accounts.get(aid) if aid else None
+        return a.gl if a else "Bank"
+
     def _save(self, key, value):
         with open(self._paths[key], "w", encoding="utf-8") as fh:
             json.dump(value, fh, indent=1, default=str)
@@ -371,7 +446,7 @@ class Pepper:
                     'Vendor: "%s" (%s). Descriptor: "%s"%s.\nWhich product line is this? '
                     'Return JSON like: {"product_line": "third-party marketplace goods", '
                     '"sells": ["household goods"]}'
-                    % (profile.get("canonical_name", ""), profile.get("business_type", ""),
+                    % (profile.get("canonical_name") or "", profile.get("business_type") or "",
                        self._clean(desc),
                        (" (country: %s)" % (ctx or {}).get("country")) if (ctx or {}).get("country") else ""),
                     120)
@@ -450,7 +525,7 @@ class Pepper:
 
     @staticmethod
     def _is_service(p):
-        s = (p.get("business_type", "") + " " + " ".join(p.get("sells", []))).lower()
+        s = " ".join([p.get("business_type") or "", " ".join(p.get("sells") or [])]).lower()
         return False if any(g in s for g in GOODS) else any(h in s for h in SERVICE)
 
     def _ias38_decide(self, ref, amt, profile=None):
@@ -527,7 +602,7 @@ class Pepper:
         p = profile or {}
         vline = "%s (%s%s)" % (p.get("canonical_name", "unknown"),
                                p.get("business_type", "unknown"),
-                               ("; sells " + ", ".join(p.get("sells", [])[:3]))
+                               ("; sells " + ", ".join(p.get("sells") or [][:3]))
                                if p.get("sells") else "")
         return pm.deepseek_refiner(self.llm("ias16_refine"), context=vline)
 
@@ -553,7 +628,7 @@ class Pepper:
             p = profile or {}
             vline = "%s (%s%s)" % (p.get("canonical_name", "unknown"),
                                    p.get("business_type", "unknown"),
-                                   ("; sells " + ", ".join(p.get("sells", [])[:3]))
+                                   ("; sells " + ", ".join(p.get("sells") or [][:3]))
                                    if p.get("sells") else "")
             refiner = pm.deepseek_refiner(self.llm("ias16_refine"), context=vline)
         d = pm.decide(ref, self.ias16, cache=self.ias16_cache, refiner=refiner)
@@ -706,15 +781,149 @@ class Pepper:
         sig = vm.raw_signature(desc)
         return (sig.split(" ")[0] if sig else "") or "unknown"
 
-    def ingest_statement(self, path):
-        txns, dialect, breaks = norm.normalize_file(path, self.dialects)
+    def ingest_accounts(self, feeds):
+        """Ingest SEVERAL accounts as one movement of money. feeds: [(path, account_id)].
+
+        TWO PHASES, and the order is the whole point. Every file is normalised FIRST, then
+        the rows are considered together, because a transfer is only visible when both
+        halves are in view at once. Ingesting account-by-account can never see it: the
+        outflow is processed and posted long before the matching inflow is read, and the
+        pair is gone.
+
+        Transfers are settled before anything else runs. A row that is half of a movement
+        between the entity's own accounts is not a purchase, and must never reach the
+        merchant resolver, the cost classifier or the IAS 16 ladder — those would give it
+        a caption, and a caption on an internal movement is an invented expense."""
+        batches, summary = [], {"accounts": len(feeds)}
+        for path, aid in feeds:
+            txns, dialect, breaks = norm.normalize_file(path, self.dialects, aid)
+            summary["dialect"] = dialect
+            if breaks:
+                summary["source_balance_breaks"] = summary.get("source_balance_breaks", 0) + breaks
+            batches.append(txns)
+        allrows = [t for b in batches for t in b]
+
+        handled = self._settle_transfers(allrows, summary)
+
+        # everything that was not half of an own-account movement takes the normal path,
+        # in global date order so cross-account context is consistent
+        self._run_flags = 0
+        for i, txn in enumerate(sorted(allrows, key=lambda t: (t.date, t.account_id,
+                                                               t.bank_id))):
+            if txn.bank_id in handled:
+                continue
+            if txn.bank_id in self.processed:
+                route = "duplicate_skipped"
+            else:
+                try:
+                    route = self._process_txn(txn)
+                except smx.EmbedderUnavailable as exc:
+                    self.suspense[txn.bank_id] = {
+                        "date": txn.date, "desc": txn.description[:60],
+                        "amount": str(txn.amount), "event": "UNKNOWN",
+                        "status": "UNKNOWN", "missing": ["embedder unavailable"],
+                        "detail": str(exc)[:160]}
+                    route = "SUSPENSE(EMBEDDER_DOWN)"
+                self.processed.add(txn.bank_id)
+            summary[route] = summary.get(route, 0) + 1
+        for k in ("processed", "halts", "suspense"):
+            self._save(k, sorted(self.processed) if k == "processed" else getattr(self, k))
+        if self._run_flags:
+            summary["review_flags"] = self._run_flags
+        return summary
+
+    def _settle_transfers(self, allrows, summary):
+        """Post own-account movements and return the bank_ids they consumed."""
+        handled = set()
+        for out, inn, event in tfr.find_pairs(allrows, self.accounts):
+            src, dst = self.accounts.get(out.account_id), self.accounts.get(inn.account_id)
+            did = uuid.uuid4().hex[:12]
+            self.ledger.begin(did)      # no journal entry may exist unattributed
+            # BOTH LEGS, ONE POSTING. Money left src and arrived at dst; there is no P&L
+            # here at all, and posting each leg separately is how cash gets double-counted.
+            self.ledger.post(out.date, "%s %s -> %s" % (event, src.name, dst.name),
+                             (dst.gl, out.magnitude, "dr"), (src.gl, out.magnitude, "cr"))
+            for t in (out, inn):
+                handled.add(t.bank_id)
+                self.processed.add(t.bank_id)
+                self.suspense.pop(t.bank_id, None)
+            self._log(decision_id=did, ref=out.bank_id, route="transfer",
+                      standard="—", paragraph="own-account movement (both legs evidenced)",
+                      detail="%s %s->%s %s [pair %s/%s]" % (event, src.account_id,
+                                                            dst.account_id, out.magnitude,
+                                                            out.bank_id, inn.bank_id))
+            summary[event] = summary.get(event, 0) + 1
+
+        for t in allrows:
+            if t.bank_id in handled or t.bank_id in self.processed:
+                continue
+            named = tfr.named_account(t, self.accounts)
+            if named is None:
+                continue
+            # ONE LEG EVIDENCED. The description names another of the entity's own
+            # accounts but that account's feed was not supplied, so the other half is
+            # unproven. It posts through TRANSIT rather than being called a completed
+            # transfer — and transit must zero at close, which is what turns a missing
+            # feed into a visible question instead of a silent hole.
+            own = self.bank_gl(t)
+            did = uuid.uuid4().hex[:12]
+            self.ledger.begin(did)
+            if t.direction == "outflow":
+                self.ledger.post(t.date, "TRANSFER OUT (in transit) " + t.description[:30],
+                                 ("Transfers in transit", t.magnitude, "dr"),
+                                 (own, t.magnitude, "cr"))
+            else:
+                self.ledger.post(t.date, "TRANSFER IN (in transit) " + t.description[:30],
+                                 (own, t.magnitude, "dr"),
+                                 ("Transfers in transit", t.magnitude, "cr"))
+            handled.add(t.bank_id)
+            self.processed.add(t.bank_id)
+            self._flag(t.bank_id, named.account_id, "transfer_leg_unpaired",
+                       "names own account %s but that feed was not supplied — parked in "
+                       "transit until the other leg arrives" % named.account_id,
+                       t.magnitude)
+            self._log(decision_id=did, ref=t.bank_id, route="transfer_in_transit",
+                      standard="—", paragraph="one leg evidenced; transit must zero at close",
+                      detail="%s names own account %s" % (t.description[:40], named.account_id))
+            summary["TRANSFER(IN_TRANSIT)"] = summary.get("TRANSFER(IN_TRANSIT)", 0) + 1
+        return handled
+
+    def ingest_statement(self, path, account_id=""):
+        """A statement file IS one account. `account_id` names which — every row inherits
+        it, so a transfer between two of the entity's own accounts becomes recognisable
+        (phase 1) and each posting reaches its own GL control rather than one shared
+        "Bank". Omitted: behaves exactly as before, on the default control."""
+        txns, dialect, breaks = norm.normalize_file(path, self.dialects, account_id)
         summary = {"dialect": dialect}
         self._run_flags = 0
         for i, txn in enumerate(txns):
             if txn.bank_id in self.processed:
                 route = "duplicate_skipped"
             else:
-                route = self._process_txn(txn)
+                try:
+                    route = self._process_txn(txn)
+                except smx.EmbedderUnavailable as exc:
+                    # THE EMBEDDER IS DOWN. Park this row and keep going.
+                    #
+                    # One `getaddrinfo failed` used to abort the entire ingest: it rose
+                    # out of _semantic_rung, through _handle_purchase, and out of
+                    # ingest_statement, losing two entities of 863 and 795 rows to a
+                    # momentary DNS fault. A network blip is not an accounting event.
+                    #
+                    # The row is PARKED, not expensed. The rung it failed in is the one
+                    # that decides capitalisation, so "could not ask" must not become
+                    # "not a capital asset" — that is how an outage silently expenses
+                    # every asset bought while it lasts. Suspense with a stated reason is
+                    # the honest answer, and the item is recoverable once the service is
+                    # back.
+                    self.suspense[txn.bank_id] = {
+                        "date": txn.date, "desc": txn.description[:60],
+                        "amount": str(txn.amount), "event": "UNKNOWN",
+                        "status": "UNKNOWN", "missing": ["embedder unavailable"],
+                        "detail": str(exc)[:160]}
+                    self._flag(txn.bank_id, self._cp(txn.description),
+                               "embedder_unavailable", str(exc)[:120], txn.magnitude)
+                    route = "SUSPENSE(EMBEDDER_DOWN)"
                 self.processed.add(txn.bank_id)
             summary[route] = summary.get(route, 0) + 1
             if i % 200 == 199:                      # crash-safe on long LIVE runs: dedupe
@@ -752,7 +961,7 @@ class Pepper:
         ok_tier = fev.tier_rank(status) >= fev.tier_rank(e.min_status)
         if e.handler == "settle" and cand["detail"] is not None:
             m = cand["detail"]
-            self.sub.settle(self.ledger, m, txn.magnitude, txn.date, txn.bank_id)
+            self.sub.settle(self.ledger, m, txn.magnitude, txn.date, txn.bank_id, bank=self.bank_gl(txn))
             self._log(decision_id=did, ref=txn.bank_id, route="settle", standard="IFRS 9",
                       paragraph="IFRS 9.3.3.1 (liability extinguished)",
                       event=e.name, event_hash=erec["hash"],
@@ -761,7 +970,7 @@ class Pepper:
             return e.name
         if e.handler == "settle_receivable" and cand["detail"] is not None:
             m = cand["detail"]
-            self.sub.settle_receivable(self.ledger, m, txn.magnitude, txn.date, txn.bank_id)
+            self.sub.settle_receivable(self.ledger, m, txn.magnitude, txn.date, txn.bank_id, bank=self.bank_gl(txn))
             self._log(decision_id=did, ref=txn.bank_id, route="customer_receipt",
                       standard="IFRS 15", paragraph="IFRS 15.108 (receivable settled)",
                       event=e.name, event_hash=erec["hash"],
@@ -792,7 +1001,7 @@ class Pepper:
                         # clearing as an unidentified batch — a payout of 5 mixed
                         # customers must never be guessed into Revenue
                         self.ledger.post(txn.date, "Payout settles clearing " + txn.description[:24],
-                                         ("Bank", txn.magnitude, "dr"),
+                                         (self.bank_gl(txn), txn.magnitude, "dr"),
                                          (clr, txn.magnitude, "cr"))
                         if clearing <= 0:
                             self._flag(txn.bank_id, self._cp(txn.description),
@@ -838,10 +1047,10 @@ class Pepper:
         amt = txn.magnitude
         if txn.direction == "outflow":
             self.ledger.post(txn.date, "SUSPENSE " + txn.description,
-                             ("Suspense", amt, "dr"), ("Bank", amt, "cr"))
+                             ("Suspense", amt, "dr"), (self.bank_gl(txn), amt, "cr"))
         else:
             self.ledger.post(txn.date, "SUSPENSE " + txn.description,
-                             ("Bank", amt, "dr"), ("Suspense", amt, "cr"))
+                             (self.bank_gl(txn), amt, "dr"), ("Suspense", amt, "cr"))
         ask = e.ask or "What economic event was this?"
         self.suspense[txn.bank_id] = {"date": txn.date, "desc": txn.description,
                                       "amount": str(txn.amount), "event": e.name,
@@ -933,9 +1142,9 @@ class Pepper:
                                    ctx={"country": txn.country})
         if fdata.get("product_line"):
             profile = {**profile,
-                       "business_type": (profile.get("business_type", "") + " — " +
+                       "business_type": (profile.get("business_type") or "" + " — " +
                                          fdata["product_line"]).strip(" —"),
-                       "sells": fdata.get("sells") or profile.get("sells", [])}
+                       "sells": fdata.get("sells") or profile.get("sells") or []}
         sig = vm.raw_signature(desc)                    # api/learner paths log themselves,
         cp = self._cp(desc)                             # unknown/injected never pollute it
         # kernel SHADOW (observe-only; user answers act as document facts = memory
@@ -943,7 +1152,7 @@ class Pepper:
         facts = self.clerk.extract(desc, profile, amt, document=self.answers.get(cp),
                                    use_llm=not hits)
         kr = ck.reason(facts, self.policy)              # policy elections shape measurement
-        self._shadow(bank_id, desc, cp, kr)
+        self._shadow(bank_id, desc, cp, kr, amt)
         # IMMUNE SYSTEM: review this purchase against the vendor's history, then record it
         ess = cc.essence(ref)
         for kind, detail in self.immune.review(cp, amt, ess, dt):
@@ -962,24 +1171,56 @@ class Pepper:
         # profile IS the context — a flight from an airline is not a capital asset,
         # whatever a poisoned cache or an eager model might say
         routed = None
+        ask_facts = None
         if self._is_service(profile):
             cap, driver, dsource = False, None, "consumption-vendor"
         elif amt < self.cfg.capitalisation_floor:
             cap, driver, dsource = False, "IAS 8.8 (immaterial)", "materiality_floor"
         else:
-            routed = self._ifrs_route(ref, amt, profile)
-            cap = (routed["owner"] == "IAS 16"
-                   and routed["effect"] in ("CAPITALISE", "ATTACH",
-                                            "CAPITALISE_REPLACEMENT"))
-            driver, dsource = routed.get("driver"), routed.get("source", "router")
-            if not cap and routed["owner"] is None:
-                # nobody claimed — the semantic rung is the last deterministic word,
-                # and the person guard still applies to it
-                cap, driver, dsource = self._semantic_rung(ref)
+            # THE KERNEL DECIDES WHEN IT HAS THE FACTS. It used to run in shadow only:
+            # for IKEA it derived tangible/control/own_use/36-months and answered
+            # IAS16.owns() = True, while a cosine score between the bank string and IFRS
+            # prose sent the £7,064 to Administration. Fifty of sixty-three capital rows
+            # (£173,064) were decided that way against a kernel that had complete facts
+            # and was right on every one of them.
+            #
+            # So the order of authority is now explicit:
+            #   complete facts   -> the kernel's verdict, full stop
+            #   missing facts    -> NOT a verdict; the weaker rungs may fill the gap
+            #   still unresolved -> ASK. Never "expense because nothing proved otherwise".
+            verdict = ck.IAS16().adjudicate(facts)
+            if verdict.state == ck.OWNS:
+                cap, driver, dsource = True, "IAS 16.7", "kernel(complete-facts)"
+            elif verdict.state == ck.NOT_OWNS:
+                cap, driver, dsource = False, verdict.why, "kernel(complete-facts)"
+            else:
+                # INSUFFICIENT — the kernel named what it lacks. Weaker rungs try now.
+                routed = self._ifrs_route(ref, amt, profile)
+                cap = (routed["owner"] == "IAS 16"
+                       and routed["effect"] in ("CAPITALISE", "ATTACH",
+                                                "CAPITALISE_REPLACEMENT"))
+                driver, dsource = routed.get("driver"), routed.get("source", "router")
+                if not cap and routed["owner"] is None:
+                    # nobody claimed — the semantic rung is the last deterministic word,
+                    # and the person guard still applies to it
+                    cap, driver, dsource = self._semantic_rung(ref)
+                # NEEDS_FACT IS NOT SILENCE. A standard that raises it has engaged and
+                # already settled what happens now — IAS 38.57 expenses development spend
+                # pending the six criteria and asks about the criteria on its own path.
+                # Treating that as "nobody could conclude" turned a correctly expensed
+                # development sprint into a capital-nature question.
+                engaged = any(c.get("status") == "NEEDS_FACT"
+                              for c in (routed or {}).get("claims", []))
+                if not cap and not engaged:
+                    # NOTHING could conclude, and nothing even tried. A material amount
+                    # whose capital nature is genuinely unknown is a QUESTION, not an
+                    # expense — the missing facts are named so the owner can be asked one
+                    # plain thing.
+                    ask_facts = [k.value for k in verdict.missing]
         if not self._is_service(profile) and cap:
             self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                                 bank_id=bank_id, account="PPE", ifrs_classification="IAS_16_PPE",
-                                created_by_rule=driver or "IAS 16.7")
+                                created_by_rule=driver or "IAS 16.7", bank=self.bank_gl(txn))
             self.register.add_monthly("dep:" + bank_id, dt, self.cfg.ppe_life_months, amt,
                                       "Depreciation", "Accumulated depreciation",
                                       "depreciation %s" % ref[:30])
@@ -1011,7 +1252,7 @@ class Pepper:
             self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt,
                                 desc=ref, bank_id=bank_id, account="Intangible assets",
                                 ifrs_classification="IAS_38_INTANGIBLE",
-                                created_by_rule=idriver or "IAS 38.21")
+                                created_by_rule=idriver or "IAS 38.21", bank=self.bank_gl(txn))
             self.register.add_monthly("amort:" + bank_id, dt,
                                       self.cfg.intangible_life_months, amt,
                                       "Amortisation", "Accumulated amortisation",
@@ -1024,6 +1265,25 @@ class Pepper:
                               for c in (routed or {}).get("claims", [])],
                       detail="%s [%s]" % (ref, isrc))
             return "capitalise_intangible"
+
+        # THE ASK IS THE LAST RESORT, AFTER IAS 38 HAS ALSO DECLINED.
+        # Placed before the intangible branch it short-circuited it: a trademark
+        # licence, which IAS 38 capitalises correctly, became a question instead
+        # because the IAS 16 kernel had no tangible/purpose facts for it. Asking is
+        # only right once every standard has had its turn and none could conclude.
+        if ask_facts and amt >= self.cfg.capitalisation_floor:
+            self.halts[bank_id] = {
+                "desc": ref[:60], "counterparty": cp, "missing": ask_facts,
+                "ask": "is this for the business's own long-term use? (%s, %s)"
+                       % (cp, amt), "amount": str(amt)}
+            self._save("halts", self.halts)
+            self._flag(bank_id, cp, "capital_nature_unresolved",
+                       "material amount, capital nature undetermined: missing %s"
+                       % ", ".join(ask_facts), amt)
+            self._log(decision_id=did, ref=bank_id, route="ask_capital_nature",
+                      standard="IAS 16", paragraph="IAS 16.7 (facts incomplete)",
+                      detail="%s [missing %s]" % (ref, ",".join(ask_facts)))
+            return "ASK(CAPITAL_NATURE)"
         if isrc == "six-criteria-ask":
             self._flag(bank_id, cp, "ias38_development",
                        "development spend expensed pending IAS 38.57 — capitalise ONLY "
@@ -1067,22 +1327,52 @@ class Pepper:
         if ess == "general" and facet and facet != "core":
             ess = "facet:" + facet
         rec = self.fcache.get(cc.cache_key(self.cfg.entity, rid, ess))
+        # CONFIDENCE x MATERIALITY, pointed at the FUNCTION.
+        #
+        # The same gate already guards vendor IDENTITY: a material amount resting on a
+        # merely-INFERRED vendor flags for review. The function was ungated, so a £9,000
+        # cost whose caption came from a model's sentence posted as quietly as a £9 one
+        # backed by IAS 1.103. Which caption a cost lands in IS the accounting answer, so
+        # it deserves the gate more than the vendor name does.
+        #
+        # Flagging, never blocking: the posting stands, and a human is told where to look.
+        src_used = str((rec or {}).get("source", how or ""))
+        inferred = src_used.startswith(("deepseek", "llm")) or "uncited" in             str((rec or {}).get("reason", ""))
+        if inferred and amt >= self.cfg.review_threshold:
+            self._flag(bank_id, cp, "llm_function_material",
+                       "material cost classified as %s by %s, not by a cited rule"
+                       % (ee.FN_ACCT[fn], src_used or "model"), amt)
+        if ess == "general":
+            # ESSENCE QUALITY. A 'general' essence means the cache key degenerated to
+            # vendor-level, so ONE purchase's function answers every future purchase from
+            # that vendor — the Amazon problem. Counted so weak keys are visible rather
+            # than silently widening the cache's authority.
+            self._flag(bank_id, cp, "weak_essence",
+                       "essence 'general' — function keyed on the vendor, not on what "
+                       "was bought", amt)
         self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                             bank_id=bank_id, account=ee.FN_ACCT[fn], ifrs_classification="IAS_1_103",
-                            created_by_rule=(rec or {}).get("reason", "IAS 1.103")[:160])
+                            created_by_rule=(rec or {}).get("reason", "IAS 1.103")[:160], bank=self.bank_gl(txn))
         self._log(decision_id=did, ref=bank_id, route="expense", standard="IAS 1",
                   paragraph="IAS 1.103", detail="%s -> %s [%s]" % (ref, ee.FN_ACCT[fn], how),
                   rejections=kr.get("rejections", []))
         return "expense"
 
-    def _shadow(self, bank_id, desc, cp, kr):
+    def _shadow(self, bank_id, desc, cp, kr, amt=None):
         krec = next((d for d in kr["decisions"] if d.get("layer") == "recognition"), None)
         tag = kr["status"] if kr["status"] != "OK" else \
             (("CAPITALISE " + krec["account"]) if krec and krec["effect"] == "CAPITALISE" else "EXPENSE")
         with open(self._paths["shadow"], "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"bank_id": bank_id, "desc": desc, "kernel": tag,
                                  "missing": kr.get("missing", [])}) + "\n")
-        if kr["status"] == "HALT":
+        if kr["status"] == "HALT" and (amt is None
+                                       or amt >= self.cfg.capitalisation_floor):
+            # MATERIALITY GATES THE QUESTION, not just the posting. Without this the
+            # kernel halted on £30 of kitchen roll for a missing benefit_period_months —
+            # a real question, about an amount no one would ever capitalise. Entity 1
+            # produced 40 halts against 10 capitalisations; asking the owner about every
+            # immaterial unknown is how a confirmation flow gets ignored, and an ignored
+            # confirmation flow is worse than none. IAS 8.8 already decides these.
             self.halts[bank_id] = {"desc": desc, "counterparty": cp,
                                    "missing": kr.get("missing", []), "ask": kr.get("ask", "")}
         else:
@@ -1107,6 +1397,27 @@ class Pepper:
         if posted:
             self._log(decision_id=did, ref=as_of, route="close_tick", standard="IAS 1",
                       paragraph="IAS 1.27 (accrual)", detail="%d schedule legs posted" % len(posted))
+        # THE CALENDAR'S OWN POSTINGS, before the invariants judge the books.
+        #
+        # These are the entries nothing in the bank feed asks for: a monetary balance is
+        # worth a different number at the closing rate whether or not anything moved
+        # (IAS 21.23(a)), interest accrues between payment dates (IAS 1.27), and a leg
+        # stranded in transit means a feed is missing. Run here, in one declared order,
+        # and posted through the SAME attributed ledger as everything else — a close
+        # entry written behind the ledger would be an unchained journal line.
+        steps = cs.run(self.ledger, register=getattr(self, "rates", None),
+                       accounts=self.accounts, terms=getattr(self, "terms", None),
+                       as_of=as_of, days=int(getattr(self.cfg, "close_accrual_days", 0) or 0))
+        for name, ok, detail, postings in steps:
+            for p in postings:
+                self.ledger.post(as_of, p["narrative"],
+                                 *[(a, money(Decimal(str(x))), sd) for a, x, sd in p["lines"]])
+                self._log(decision_id=did, ref=as_of, route="close_step", standard=name,
+                          paragraph=p.get("basis", ""), detail=p["narrative"])
+        blocked = [(n, d) for n, ok, d, _ in steps if not ok and n in cs.BLOCKING]
+        if blocked:
+            raise AssertionError("CLOSE BLOCKED — " +
+                                 "; ".join("%s: %s" % b for b in blocked))
         checks = self.verify()
         bad = [c for c in checks if not c[1]]
         if bad:
@@ -1118,6 +1429,7 @@ class Pepper:
                          payables=str(self.sub.control_balance()),
                          prepayments=str(self.ledger.balance("Prepayments")))
         result = {"as_of": as_of, "legs_posted": len(posted), "checks": checks,
+                  "steps": [(n, ok, d) for n, ok, d, _ in steps],
                   "seal": seal["hash"], "git": None, "tsa": "skipped"}
         if anchor_external:
             os.makedirs(self._paths["seals"], exist_ok=True)
@@ -1149,7 +1461,15 @@ class Pepper:
         material = [i for i in open_items
                     if abs(Decimal(i["amount"])) >= self.cfg.review_threshold]
         ok_events, n_events, bad_ev = self.events_log.verify()
-        abnormal = self.ledger.abnormal_balances(exempt=NB_EXEMPT)
+        # Every REGISTERED bank account is a legitimate swinger, not just the literal
+        # "Bank". A current account goes overdrawn; a credit card sits in debit after a
+        # refund. NB_EXEMPT was an exact-name list written when there was one control
+        # called "Bank", so the moment phase 0 gave each account its own — "Bank ·2111",
+        # "Credit card ·6051" — an ordinary overdraft began BLOCKING the close as an
+        # abnormal balance. The register knows which accounts are real bank accounts;
+        # the exemption follows it rather than a hardcoded string.
+        abnormal = self.ledger.abnormal_balances(
+            exempt=NB_EXEMPT + tuple(self.accounts.gl_accounts()))
         recs = list(self.decisions.records() or [])
         reversed_ids = {r.get("reverses") for r in recs if r.get("route") == "reversal"}
         rogue = sorted({r.get("route", "?") for r in recs

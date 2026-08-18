@@ -13,6 +13,7 @@ The knowledge still lives in the_mind/principles/<std>; an expert is the reasoni
 consumes facts and cites the paragraph. This grafts onto the existing pipeline (the Navigator
 is the Clerk; the double-entry engine is downstream); nothing here posts a journal.
 """
+import re
 from dataclasses import dataclass, field
 from decimal import Decimal
 from enum import Enum
@@ -86,11 +87,49 @@ class Policy:
 
 
 # ── the IFRS experts (recognition layer) ─────────────────────────────────────────────────
+# A standard's answer to "is this mine?" has THREE states, not two.
+#
+# owns() returning a bare False meant both "I have every required fact and this is not
+# PPE" and "I cannot tell without PURPOSE". Live consequence: LENOVO lost its purpose fact
+# to a substring bug, owns() said False, and the caller read that as "not a capital asset"
+# and expensed a £6,305 laptop. A missing fact is not a negative finding, and a component
+# that cannot say so will always be misread by its callers.
+OWNS, NOT_OWNS, INSUFFICIENT = "OWNS", "NOT_OWNS", "INSUFFICIENT"
+
+
+class Verdict:
+    """(state, missing, why). Truthy ONLY when state is OWNS, so existing `if owns(...)`
+    callers keep working and an INSUFFICIENT never reads as a yes."""
+
+    __slots__ = ("state", "missing", "why")
+
+    def __init__(self, state, missing=(), why=""):
+        self.state, self.missing, self.why = state, tuple(missing), why
+
+    def __bool__(self):
+        return self.state == OWNS
+
+    def __repr__(self):
+        return "Verdict(%s%s)" % (self.state,
+                                  ", missing=%s" % list(self.missing) if self.missing else "")
+
+
 class Standard:
     code, name = "IAS-XX", ""
     def owns(self, fb): return False
     def why_not(self, fb): return "not applicable"
     def required_facts(self): return []
+
+    def adjudicate(self, fb):
+        """THE three-state entry point. Facts missing -> INSUFFICIENT, naming them, so the
+        caller can fill the gap or ask the owner. Never a silent no."""
+        missing = [k for k in self.required_facts() if not fb.has(k)]
+        if missing:
+            return Verdict(INSUFFICIENT, missing,
+                           "%s cannot decide without: %s"
+                           % (self.code, ", ".join(k.value for k in missing)))
+        return (Verdict(OWNS, (), "%s recognises this" % self.code) if self.owns(fb)
+                else Verdict(NOT_OWNS, (), self.why_not(fb)))
     def recognise(self, fb, policy): return {}
     def measure(self, fb, policy): return {}
     def disclose(self, fb, policy): return {}
@@ -335,7 +374,9 @@ def facts_from_profile(profile, item_text, amount):
     stand-in for the LLM Parsing Clerk (which will populate the FactBase with confidence and
     null-on-uncertain). Shows the existing pipeline plugging into the kernel."""
     fb = FactBase()
-    bt = (profile.get("business_type", "") + " " + " ".join(profile.get("sells", []))).lower()
+    # same null-vs-missing trap as _derive: an explicit None is normal vendor data
+    bt = " ".join([profile.get("business_type") or "",
+                   " ".join(profile.get("sells") or [])]).lower()
     it = (item_text or "").lower()
     tangible = (any(w in bt for w in ("hardware", "equipment", "furniture", "computer", "electronics", "manufactur"))
                 or any(w in it for w in ("laptop", "macbook", "monitor", "printer", "server rack", "desk", "chair", "machine")))
@@ -352,13 +393,36 @@ def facts_from_profile(profile, item_text, amount):
 _GOODS = ("hardware", "equipment", "furniture", "computer", "electronics", "manufactur",
           "appliance", "machinery", "vehicle", "tool", "device")
 _HARDWARE_ITEM = ("laptop", "macbook", "monitor", "printer", "server rack", "desk", "chair",
-                  "machine", "vehicle", " van", "equipment", "furniture", "handset")
-_PROPERTY = ("building", "property", " land", "office block", "premises", "warehouse", "unit")
+                  "machine", "vehicle", "van", "equipment", "furniture", "handset")
+_PROPERTY = ("building", "property", "land", "office block", "premises", "warehouse", "unit")
 _SERVICE = ("hosting", "cloud", "subscription", "saas", "software", " api", "consulting",
             "advertis", "insurance", "service", "licence", "license", "platform",
             # deriver fusion phase 1: vocabulary the shadow run showed we were missing —
             "365", "workspace", "courier", "delivery", "postage", "freight", "logistics",
             "campaign", "marketing", "agency", "accounting", "analytics", "telecom", "email")
+
+
+BOUND = chr(92) + "b"      # a regex word boundary, built from chr() so no
+                           # quoting layer between here and the file can eat it
+
+
+def _has(text, words):
+    """Whole-word match. The tuples below are read WITH WORD BOUNDARIES, not as substrings.
+
+    `"unit" in "lenovo united kingdom"` is True, and that one substring sent every Lenovo
+    purchase down the PROPERTY branch: a 480-month (40-year) benefit period, and PURPOSE
+    deliberately not derived — so IAS16.owns() answered False for a missing fact and the
+    laptop was expensed. `"land"` matched "Ireland", `"van"` matched "advance", `"api"`
+    matched "capital".
+
+    The original author knew: several entries carry a leading space (" land", " van",
+    " api") as a hand-rolled left boundary. That fixes the left side only, misses the
+    right, and silently fails for the first word in a string. A real boundary on both
+    sides makes the hack unnecessary, so the spaces are gone from the tuples above.
+
+    Multi-word entries ("office block", "server rack") still work — the boundary wraps
+    the whole phrase."""
+    return any(re.search(BOUND + re.escape(w) + BOUND, text) for w in words)
 
 
 class ParsingClerk:
@@ -398,21 +462,28 @@ class ParsingClerk:
             return v
 
     def _derive(self, fb, desc, profile, amount):
-        text = (desc + " " + profile.get("business_type", "") + " " + " ".join(profile.get("sells", []))).lower()
+        # `.get(k, "")` returns the DEFAULT only when the key is missing. A profile that
+        # carries an explicit business_type=None — which the library and the enricher both
+        # produce — returns None, and "str" + None raises TypeError, killing the whole
+        # statement ingest. A vendor record with a null field is normal data, not a fault,
+        # so read it as absent rather than trusting the default to cover it.
+        text = " ".join([desc or "",
+                         profile.get("business_type") or "",
+                         " ".join(profile.get("sells") or [])]).lower()
         it = (desc or "").lower()
         fb.put(F.CONSIDERATION, Decimal(str(amount)), source="bank_feed")
         fb.put(F.IS_LEASE, False, source="derived", confidence=0.8)          # a purchase unless a document says otherwise
-        if any(w in it for w in _PROPERTY):
+        if _has(it, _PROPERTY):
             fb.put(F.TANGIBLE, True, source="derived", confidence=0.9)
             fb.put(F.CONTROL_OBTAINED, True, source="derived", confidence=0.7)
             fb.put(F.BENEFIT_PERIOD_MONTHS, 480, source="derived", confidence=0.5)
             # PURPOSE deliberately NOT derived: own-use vs rental vs resale is unknowable from the string
-        elif any(w in text for w in _GOODS) or any(w in it for w in _HARDWARE_ITEM):
+        elif _has(text, _GOODS) or _has(it, _HARDWARE_ITEM):
             fb.put(F.TANGIBLE, True, source="derived", confidence=0.9)
             fb.put(F.CONTROL_OBTAINED, True, source="derived", confidence=0.85)
             fb.put(F.PURPOSE, "own_use", source="derived", confidence=0.75)
             fb.put(F.BENEFIT_PERIOD_MONTHS, 36, source="derived", confidence=0.6)
-        elif any(w in text for w in _SERVICE):
+        elif _has(text, _SERVICE):
             fb.put(F.TANGIBLE, False, source="derived", confidence=0.9)
             fb.put(F.CONTROL_OBTAINED, False, source="derived", confidence=0.8)   # SaaS = service, no control (IFRIC)
             fb.put(F.PURPOSE, "service", source="derived", confidence=0.85)

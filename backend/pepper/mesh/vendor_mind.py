@@ -26,8 +26,78 @@ FILLER = {"the", "store", "online", "direct", "business", "payments", "technolog
 STOP = LEGAL | FILLER
 
 
+# RAIL PREFIXES. How the money moved, never who was paid.
+#
+# A UK statement writes the same merchant a dozen ways — "WEWORK LONDON" one line and
+# "STANDING ORDER TO WEWORK LONDON" the next — and the signature used to keep the prefix,
+# so the two became different vendors and only the bare one matched the library:
+#
+#     WEWORK LONDON                    -> "wework london"            HIT
+#     STANDING ORDER TO WEWORK LONDON  -> "standing order to wework" MISS
+#
+# Anchored at the START and only there, because these words are legitimate inside a
+# trading name — CARD FACTORY, STANDING STONE BREWERY, PAYMENTSENSE — and dropping them
+# as free-floating stopwords would erase real merchants to fix a prefix problem.
+_RAIL_PREFIX = re.compile(
+    r"^(?:"
+    r"card\s+payment\s+to|card\s+payment|"
+    r"faster\s+payment\s+to|faster\s+payment|fps|fp|"
+    r"standing\s+order\s+to|standing\s+order|s\s*/\s*o|"
+    r"direct\s+debit|"          # bare dd/ddr NOT stripped as a prefix: the tail
+                                 # rule below handles "DDR 3555560253", and a
+                                 # leading DD is a real name more often than a rail
+
+    r"bank\s+giro\s+credit|bgc|"
+    r"chaps\s+payment|chaps|bacs|"
+    r"transfer\s+to|transfer\s+from|tfr|"
+    r"payment\s+to|paid\s+to|"
+    r"pos(?:\s+\d+)?|atm|"
+    # A DIRECTION WORD left behind by "FASTER PAYMENT FROM X": the alternative
+    # above consumes "faster payment" and leaves "from x", so the same counterparty
+    # arrives as two identities depending which way the money moved. The trailing
+    # word-boundary keeps TOTAL FITNESS and FROMAGERIE whole.
+    r"from|to|"
+    r"purchase\s+at|debit\s+card\s+payment"
+    r")\b[\s:-]*", re.I)
+
+
+# RAIL TAILS. The bank's own bookkeeping, appended after the merchant.
+#
+# Prefixes were only half of it. "BRITISH GAS DDR 3555560253" keeps "ddr" and
+# "FASTER PAYMENT TO HARBOUR & VINE LLP REF 0V2FPL2N" keeps "ref 0v2fpl2n", so the same
+# merchant splits into as many identities as the bank has reference numbers — 48 British
+# Gas rows parked behind one trailing token.
+#
+# Matched as whole anchored TAILS rather than as stopwords: "ref" and "card" and "on" are
+# ordinary words inside trading names (Card Factory, Refresco, Onfido), and deleting them
+# wherever they appear would cost more merchants than it recovers.
+_RAIL_TAIL = re.compile(
+    r"(?:"
+    r",?\s*\d[\d,]*\.\d{2}\s*(?:gbp|eur|usd)\b.*"          # ",67.13 GBP ON 20-01-2025"
+    r"|\bref[\s:.-]*[a-z0-9]{4,}\s*$"                       # "REF 0V2FPL2N"
+    r"|\bdd[rs]?[\s:.-]*\d{4,}\s*$"                         # "DDR 3555560253"
+    r"|\bcard[\s:.-]*\d{3,}\s*$"                            # "CARD 5330"
+    r"|\b\d{2}[-/]\d{2}[-/]\d{2,4}\s*$"                     # trailing date
+    r")", re.I)
+
+
+# Bare rail tokens, stripped only when they trail. "cr"/"dr" are the bank's own
+# debit/credit markers ("CORDWELL JOINERY U8FU96 FP CR"), not part of any trading name
+# once they sit at the end of the string.
+_RAIL_TOKENS = {"dd", "ddr", "dds", "fp", "fps", "cr", "dr", "so", "bgc", "bacs",
+                "chaps", "tfr", "ref", "gbp", "eur", "usd"}
+
+
 def _strip(s):
     s = s.split("*")[0].lower()                                   # drop "*REF" tail
+    prev = None
+    while prev != s:                       # "CARD PAYMENT TO FPS ..." can stack
+        prev = s
+        s = _RAIL_PREFIX.sub("", s, count=1).strip()
+    prev = None
+    while prev != s:                       # a tail can carry a date AND an amount
+        prev = s
+        s = _RAIL_TAIL.sub("", s, count=1).strip(" ,-:")
     s = re.sub(r"\b([a-z0-9-]+)\.(com|co\.uk|co|io|net|org|us)\b.*", r"\1", s)  # domain -> base
     s = re.sub(r"[^a-z0-9 ]", " ", s)
     toks = []
@@ -38,6 +108,21 @@ def _strip(s):
             continue                                              # ref codes: 4471, r042, t01ab
         # (note: a digit-LED brand like '1password' is kept — not a code)
         toks.append(t)
+    # A BARE RAIL TOKEN LEFT AT THE END, with no reference number to anchor it.
+    #
+    # "COUNCIL BUSINESS RATES DD" and "BRITISH GAS DD GZ53MUDB" both end in a lone "dd"
+    # once the ref code is dropped, and the tail regex above needs digits, so it misses
+    # them. The cost is one vendor becoming two, every month, forever:
+    #
+    #     council rates x455   vs   council rates dd x63
+    #     nest pension  x303   vs   nest pension dd  x33
+    #     severn trent  x162   vs   severn trent dd  x21
+    #
+    # Only from the END, only whole tokens, and never the last one standing — a signature
+    # that strips to nothing would match every other empty signature, which is a far worse
+    # failure than a stray "dd".
+    while len(toks) > 1 and toks[-1] in _RAIL_TOKENS:
+        toks.pop()
     return toks
 
 
@@ -104,6 +189,11 @@ _GIVEN_NAMES = {
     "wayne", "elijah", "randy", "roy", "vincent", "ralph", "eugene", "russell", "louis",
     "philip", "johnny", "bobby", "liam", "noah", "oliver", "leo", "archie", "theo",
     "oscar", "freddie", "alfie", "arlo", "finley", "callum", "connor", "declan",
+    # Added 2026-08-16 from a real payroll run: 456 rows across 8 employees were being
+    # reported as "not a person" purely because these three were absent. NEST also
+    # appeared in that scan and is deliberately NOT here — NEST Pension is a provider,
+    # and a false positive on it would halt a legitimate merchant every month.
+    "ryan", "owen", "luke",
     "mary", "patricia", "jennifer", "linda", "elizabeth", "barbara", "susan", "jessica",
     "sarah", "karen", "nancy", "lisa", "betty", "margaret", "sandra", "ashley",
     "kimberly", "emily", "donna", "michelle", "carol", "amanda", "dorothy", "melissa",
@@ -193,11 +283,30 @@ def looks_personal(desc):
     time as they are met — deliberately a short list of exceptions rather than a long
     list of names, because an over-broad exception list is how the guard quietly stops
     guarding again."""
+    # RAIL PLUMBING IS STRIPPED FIRST, CASE PRESERVED.
+    #
+    # The checks below need 2-3 words and ALL CAPS, and a real feed hands this function
+    # "BACS DANIEL NASSER" and "BACS OWEN OKONKWO D8975D". The first has three words but
+    # its FIRST token is "BACS", so the given-name rule tested the rail and answered no;
+    # the second has four tokens and failed the count outright. Both were reported as not
+    # a person, which is the one answer this function must never get wrong — every path
+    # that sends text to a third party asks it first.
+    #
+    # Case is preserved because the ALL-CAPS test is doing real work: bank feeds shout,
+    # and prose does not. Lowercasing here would make every ordinary sentence name-shaped.
     d = (desc or "").strip()
+    prev = None
+    while prev != d:
+        prev = d
+        d = _RAIL_PREFIX.sub("", d, count=1).strip()
+        d = _RAIL_TAIL.sub("", d, count=1).strip(" ,-:")
     if _TITLE.match(d):
         return True
     w = d.split()
-    if not (2 <= len(w) <= 3) or d != d.upper():
+    # a trailing reference code is bank plumbing, not a third name: "OWEN OKONKWO D8975D"
+    while len(w) > 2 and not w[-1].isalpha():
+        w.pop()
+    if not (2 <= len(w) <= 3) or " ".join(w) != " ".join(w).upper():
         return False
     if any(not t.isalpha() for t in w):
         return False
@@ -417,7 +526,7 @@ class VendorMind:
         Returns findings only; never mutates."""
         orphan_aliases = [s for s, ck in self.alias.items() if ck not in self.by_ckey]
         person_vendors = [ck for ck, r in self.by_ckey.items()
-                          if looks_personal(r.get("canonical_name", ""))]
+                          if looks_personal(r.get("canonical_name") or "")]
         unenriched = [ck for ck, r in self.by_ckey.items()
                       if (r.get("profile") or {}).get("business_type") in (None, "", "unknown")]
         tokens = {}

@@ -37,8 +37,22 @@ class ChainedLedger(de.Ledger):
                     line = line.strip()
                     if line:
                         r = json.loads(line)
-                        super().post(r["date"], r["narrative"],
-                                     *[(a, Decimal(x), s) for a, x, s in r["lines"]])
+                        try:
+                            super().post(r["date"], r["narrative"],
+                                         *[(a, Decimal(x), s) for a, x, s in r["lines"]])
+                        except KeyError as e:
+                            # The books will not OPEN. Say why, because a bare
+                            # "account not in chart" three frames inside a constructor
+                            # reads like a posting bug when it is a chart bug: an
+                            # account was registered while the books were live, posted
+                            # to, and the register was never persisted — so the line
+                            # exists in history and the account it names does not.
+                            raise KeyError(
+                                "BOOKS WILL NOT REOPEN: journal entry of %s ('%s') posts "
+                                "to %s, which the account register does not declare. The "
+                                "register must be saved before anything is posted to a "
+                                "runtime-registered account."
+                                % (r.get("date"), str(r.get("narrative"))[:60], e.args[0]))
                         self.head = r.get("hash", self.head)
         self._loading = False
 
