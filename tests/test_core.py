@@ -2083,6 +2083,54 @@ def t_pepper_builds_its_own_mortgage_schedule():
     assert (interest, capital) == (D("700.00"), D("550.00")) and from_accrual,         "Dr Interest 700 / Dr Mortgage payable 550 / Cr Bank 1,250"
 
 
+def t_ifrs16_worked_examples_execute():
+    """The IFRS 16 example bank is a SPECIFICATION, not documentation.
+
+    88 worked examples across all seventeen principles, 43 of them carrying a computation
+    that this executes. A principle file asserting how IFRS 16.26 works proves nothing
+    about what the engine computes — that gap is the failure this codebase keeps meeting,
+    and executing the examples is what closes it.
+
+    Precision travels with each example because the source mixes conventions: most work to
+    2dp, Example 45 rounds each discounted term before summing, Example 44 states its own
+    approximate annuity factor. Judged at one fixed precision, CORRECT examples fail and
+    the failure looks like an engine defect."""
+    from tools import ifrs16_examples as ie
+
+    recs = ie.load()
+    assert len(recs) >= 88, "the bank shrank: %d" % len(recs)
+
+    rows = ie.check()
+    failed = [(i, t, d) for i, ok, t, _p, d in rows if ok is False]
+    assert not failed, "examples the engine cannot reproduce: %s" % failed[:4]
+    assert len([r for r in rows if r[1] is not None]) >= 43, "executable examples vanished"
+
+    # EVERY PRINCIPLE MUST CARRY A WORKED CASE. A criterion with no application is a
+    # sentence; the founder's requirement is that the Mind can reach the worked case from
+    # the rule and the rule from the worked case.
+    import os, json, io as _io
+    pdir = os.path.join(ROOT, "the_mind", "principles", "ifrs16")
+    ids = set()
+    for fn in os.listdir(pdir):
+        if not fn.endswith(".md"):
+            continue
+        for line in _io.open(os.path.join(pdir, fn), encoding="utf-8"):
+            if line.startswith("id: "):
+                ids.add(line[4:].strip())
+                break
+    covered = set(r["principle"] for r in recs)
+    assert ids, "no IFRS 16 principles found"
+    assert not (ids - covered), "principles with NO worked example: %s" % sorted(ids - covered)
+    assert not (covered - ids), "examples citing a principle that does not exist: %s" % sorted(covered - ids)
+
+    # THE CORRECTION IS RECORDED, NOT SILENT. Example 13's source total is 3p out at its
+    # own 2dp precision. Loading the wrong figure would teach the Mind wrong arithmetic;
+    # fixing it without saying so would hide a real defect in the source.
+    ex13 = next(r for r in recs if r["id"] == 13)
+    assert ex13["note"].startswith("SOURCE CORRECTED"), "the correction must be traceable"
+    assert ex13["compute"]["expect"] == "77312.91", ex13["compute"]
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -3662,6 +3710,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_ias21_does_not_fire_when_nothing_spans_two_rates,
          t_a_transfer_names_the_business_itself,
          t_pepper_builds_its_own_mortgage_schedule,
+         t_ifrs16_worked_examples_execute,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,

@@ -3,23 +3,26 @@
   "vendor_key": "aws",
   "canonical": "AWS",
   "signatures": {
-   "aws": 8
+   "aws": 8,
+   "aws emea london": 1
   },
   "tokens": {
-   "aws": 8
+   "aws": 9,
+   "emea": 1,
+   "london": 1
   },
   "facts": {
    "business_type": {
-    "cloud services": 8
+    "cloud services": 9
    },
    "is_platform": {
-    "False": 8
+    "False": 9
    },
    "sells": {
-    "[\"cloud computing\", \"storage\", \"database\"]": 8
+    "[\"cloud computing\", \"storage\", \"database\"]": 9
    }
   },
-  "samples": 8,
+  "samples": 9,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -27,23 +30,29 @@
   "vendor_key": "xero",
   "canonical": "Xero",
   "signatures": {
-   "xero": 3
+   "xero": 3,
+   "xero accounting nottingham gb": 1,
+   "xero accounting belfast": 1
   },
   "tokens": {
-   "xero": 3
+   "xero": 5,
+   "accounting": 2,
+   "nottingham": 1,
+   "gb": 1,
+   "belfast": 1
   },
   "facts": {
    "business_type": {
-    "SaaS": 3
+    "SaaS": 5
    },
    "is_platform": {
-    "False": 3
+    "False": 5
    },
    "sells": {
-    "[\"accounting software\"]": 3
+    "[\"accounting software\"]": 5
    }
   },
-  "samples": 3,
+  "samples": 5,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -170,24 +179,26 @@
   "vendor_key": "microsoft",
   "canonical": "Microsoft",
   "signatures": {
-   "microsoft annual": 2
+   "microsoft annual": 2,
+   "microsoft wxs7ap": 1
   },
   "tokens": {
-   "microsoft": 2,
-   "annual": 2
+   "microsoft": 3,
+   "annual": 2,
+   "wxs7ap": 1
   },
   "facts": {
    "business_type": {
-    "software": 2
+    "software": 3
    },
    "is_platform": {
-    "False": 2
+    "False": 3
    },
    "sells": {
-    "[\"software\", \"cloud services\", \"hardware\"]": 2
+    "[\"software\", \"cloud services\", \"hardware\"]": 3
    }
   },
-  "samples": 2,
+  "samples": 3,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -275,6 +286,138 @@
    },
    "sells": {
     "[]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "google": {
+  "vendor_key": "google",
+  "canonical": "Google",
+  "signatures": {
+   "google gsuite coventry": 1,
+   "google gsuite london": 1
+  },
+  "tokens": {
+   "google": 2,
+   "gsuite": 2,
+   "coventry": 1,
+   "london": 1
+  },
+  "facts": {
+   "business_type": {
+    "technology": 2
+   },
+   "is_platform": {
+    "False": 2
+   },
+   "sells": {
+    "[\"advertising\", \"cloud services\", \"software\"]": 2
+   }
+  },
+  "samples": 2,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "adobe": {
+  "vendor_key": "adobe",
+  "canonical": "Adobe",
+  "signatures": {
+   "adobe creativecloud": 1
+  },
+  "tokens": {
+   "adobe": 1,
+   "creativecloud": 1
+  },
+  "facts": {
+   "business_type": {
+    "software": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"creative software\", \"document cloud\", \"marketing software\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "intuit": {
+  "vendor_key": "intuit",
+  "canonical": "Intuit",
+  "signatures": {
+   "intuit quickbooks leicester": 1
+  },
+  "tokens": {
+   "intuit": 1,
+   "quickbooks": 1,
+   "leicester": 1
+  },
+  "facts": {
+   "business_type": {
+    "software": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"accounting software\", \"tax software\", \"financial tools\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "virgin_media": {
+  "vendor_key": "virgin_media",
+  "canonical": "Virgin Media",
+  "signatures": {
+   "virgin media ddr": 1
+  },
+  "tokens": {
+   "virgin": 1,
+   "media": 1,
+   "ddr": 1
+  },
+  "facts": {
+   "business_type": {
+    "Telecommunications": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"Broadband\", \"TV\", \"Phone\", \"Mobile\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "linkedin": {
+  "vendor_key": "linkedin",
+  "canonical": "LinkedIn",
+  "signatures": {
+   "linkedin ads london gb": 1
+  },
+  "tokens": {
+   "linkedin": 1,
+   "ads": 1,
+   "london": 1,
+   "gb": 1
+  },
+  "facts": {
+   "business_type": {
+    "social network": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"subscriptions\", \"ads\", \"recruitment\"]": 1
    }
   },
   "samples": 1,
