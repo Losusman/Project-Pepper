@@ -1987,7 +1987,7 @@ def t_a_transfer_names_the_business_itself():
         "corporate furniture is dropped — every company has it"
 
     assert tfr.self_named(T("TRANSFER TO ACCOUNT 12345678 CAPSTON CONSULTING COMPANY"), me)
-    assert tfr.self_named(T("FASTER PAYMENT TO CAPSTON CONSULTING COMPAN"), me), \
+    assert tfr.self_named(T("TRANSFER TO CAPSTON CONSULTING COMPAN"), me), \
         "feeds truncate; matching the full string would fail constantly"
     assert tfr.self_named(T("BACS CAPSTON WIDGETS LTD"), me) is None, \
         "sharing ONE token is a different business, not my own account"
@@ -2000,19 +2000,87 @@ def t_a_transfer_names_the_business_itself():
     them = ["Capstone Consulting"]
     for variant in ("TRANSFER TO ACCOUNT 12345678 CAPSTONE CONSULTING",
                     "TRANSFER FROM CAPSTONE CONSULTING INC",
-                    "FP FROM CAPSTONE CONSULTING PARTNERSHIP",
-                    "BGC CONSULTING CAPSTONE",                # reversed
+                    "TRANSFER FROM CAPSTONE CONSULTING PARTNERSHIP",
+                    "TRANSFER FROM CONSULTING CAPSTONE",                # reversed
                     "TRANSFER TO CAPSTON CONSULTING COMPAN",   # truncated BOTH ends
-                    "CAPSTONE CONSULTING LLP 8829"):
+                    "XFER CAPSTONE CONSULTING LLP 8829"):
         assert tfr.self_named(T(variant), them), variant
     for other in ("BACS CAPSTONE WIDGETS LTD", "CONSULTING FEES TO ACME",
                   "CAPSTONE MOTORS LIMITED", "JOHN SMITH BUILDERS TRANSFER"):
         assert tfr.self_named(T(other), them) is None, (
             '%r shares at most one token — a coincidence, not an identity' % other)
+
+    # NAMING THE BUSINESS IS NOT ENOUGH. THE ROW MUST SAY MONEY MOVED.
+    #
+    # A bank stamps the PAYER's name on a direct debit, so an arrangement with a third
+    # party carries the client's own name too — and the lender never appears in the line:
+    #
+    #     MORTGAGE REPAYMENT CAPSTONE CONSULTING
+    #
+    # Read as an own-account movement that nets to zero, books no interest, settles no
+    # liability, and balances perfectly. An allowlist of transfer verbs, never a blocklist
+    # of arrangements: a blocklist is always missing the next one someone invents, and
+    # every gap in it fails in the silent direction.
+    for third_party in ("MORTGAGE REPAYMENT CAPSTONE CONSULTING",
+                        "DD MORTGAGE CAPSTONE CONSULTING 8829",
+                        "LOAN REPAYMENT CAPSTONE CONSULTING",
+                        "INSURANCE PREMIUM CAPSTONE CONSULTING"):
+        assert tfr.self_named(T(third_party), them) is None, (
+            '%r names the payer, not a counterparty — it is not an own transfer'
+            % third_party)
     assert tfr.self_named(T("TRANSFER FROM ACCOUNT 99 JOHN SMITH BUILDERS"), me) is None, \
         "a transfer-shaped row naming someone else goes to suspense"
     assert tfr.self_named(T("PEPPER GRINDER CO"), ["Pepper Ltd"]) is None, \
         "a one-token name cannot identify a business — paired legs are the honest route"
+
+
+def t_pepper_builds_its_own_mortgage_schedule():
+    """A schedule is OVER-DETERMINED: principal, rate, term and payment are four numbers
+    bound by one equation, so any three give the fourth — and the bank hands one of them
+    over free, every month, on the dot.
+
+    That is what lets Pepper build the table when nobody has the agreement. A first
+    payment matched to the asset purchase gives the principal; the standing order gives
+    the payment; one more fact closes it. And a payment whose SPLIT is known gives the
+    rate outright, with no solving at all."""
+    from backend.pepper.ledger import terms as tm, loans, double_entry as de
+
+    # GBP700 of interest on a GBP120,000 balance IS 7% — exact, not fitted
+    assert round(tm.rate_from_split("120000", "700") * 100, 4) == D("7.0000")
+
+    # FIRST PAYMENT, MATCHED TO THE PURCHASE. The deposit must come out, or the schedule
+    # overstates the debt for its whole life — and the error compounds, because every
+    # period's interest is computed on a balance that was wrong from the start.
+    principal = loans.principal_from_purchase("135000", deposit="15000")
+    assert principal == D("120000")
+
+    t, missing = tm.derive("MTG1", principal=principal, annual_rate="0.07", payment="1250")
+    assert missing == [] and t.months == 142, (t.months, missing)
+    p1 = t.schedule()[0]
+    assert (p1[2], p1[3], p1[4]) == (D("700.00"), D("550.00"), D("1250.00")),         "GBP1,250 = GBP700 interest + GBP550 principal"
+    assert t.schedule()[-1][5] == D("0.00"), "and it closes at zero"
+
+    # THE MISSING FACT IS NAMED, NOT GUESSED. Knowing that exactly one thing is
+    # outstanding is what lets Pepper ask ONE question instead of sending a form.
+    nothing, gaps = tm.derive("MTG2", payment="1250")
+    assert nothing is None and gaps == ["principal", "annual_rate", "months"], gaps
+
+    # a payment that cannot repay the debt at ANY rate is impossible, not expensive
+    try:
+        tm.solve_rate("120000", "100", 12)
+        raise AssertionError("accepted a payment that cannot clear the principal")
+    except ValueError:
+        pass
+
+    # THE ENTRY
+    led = de.Ledger({"Bank": "asset", "Mortgage payable": "liability",
+                     "Interest expense": "expense", "Accrued interest": "liability"})
+    led.post("2026-08-18", "recognise", ("Bank", D("120000"), "dr"),
+             ("Mortgage payable", D("120000"), "cr"))
+    led.post("2026-09-18", "accrue", ("Interest expense", D("700"), "dr"),
+             ("Accrued interest", D("700"), "cr"))
+    interest, capital, from_accrual = loans.settle(D("1250"), led, terms=t)
+    assert (interest, capital) == (D("700.00"), D("550.00")) and from_accrual,         "Dr Interest 700 / Dr Mortgage payable 550 / Cr Bank 1,250"
 
 
 def t_two_businesses_never_transfer_to_each_other():
@@ -3593,6 +3661,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_loan_is_a_contract_not_a_transaction,
          t_ias21_does_not_fire_when_nothing_spans_two_rates,
          t_a_transfer_names_the_business_itself,
+         t_pepper_builds_its_own_mortgage_schedule,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,

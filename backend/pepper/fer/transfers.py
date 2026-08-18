@@ -81,6 +81,21 @@ _CORP = frozenset((
 
 MIN_TOKENS_MATCHED = 2      # one shared word is a coincidence; two is an identification
 
+# The narrative must SAY a transfer happened. Naming the business is not enough on its
+# own, because a bank stamps the payer's name on a direct debit too:
+#
+#     MORTGAGE REPAYMENT CAPSTONE CONSULTING
+#
+# There the client's own name is a PAYER REFERENCE, not a counterparty — the lender is not
+# in the line at all — and read as an own-account movement it nets to zero, books no
+# interest, settles no liability and hides itself perfectly.
+#
+# An ALLOWLIST of transfer verbs, never a blocklist of mortgage/loan/insurance/rent: a
+# blocklist is always missing the next arrangement someone invents, and every gap in it
+# fails in the silent direction.
+TRANSFER_SHAPE = ("transfer", "xfer", "trf ", "to account", "from account", "sweep",
+                  "own account", "between accounts", "acc transfer", "internal")
+
 
 def name_core(name):
     """The DISTINCTIVE tokens of a business name — what a bank narrative must contain.
@@ -115,6 +130,8 @@ def self_named(txn, names):
     desc = str(getattr(txn, "description", "") or "").lower()
     if not desc:
         return None
+    if not any(v in desc for v in TRANSFER_SHAPE):
+        return None                        # names me, but nothing says money MOVED — see above
     words = [w for w in re.split(r"[^a-z0-9]+", desc) if w]
     for name in names or ():
         core = name_core(name)

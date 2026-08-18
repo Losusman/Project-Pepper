@@ -49,6 +49,7 @@ TEMPLATES = {
     "LOAN_ACCRUAL":   ("Interest expense", "Accrued interest", "IAS 1.27 accrual basis"),
     "LOAN_REPAYMENT": ("Loans (non-current)", "Bank", "settlement"),
     "LOAN_ADVANCE":   ("Loan receivable", "Bank", "IFRS 9.5.1.1 (lender side)"),
+    "MORTGAGE_REPAYMENT": ("Mortgage payable", "Bank", "settlement"),
 }
 
 
@@ -126,3 +127,38 @@ def schedule_legs(terms, control="Loans (non-current)", accrual="Accrued interes
                                                       terms.rate_at(period - 1) * 12),
                      "narrative": "interest accrued period %d on %s" % (period, opening)})
     return legs
+
+
+# ---------------------------------------------------------------------------
+# THE FIRST PAYMENT — where a schedule comes from when nobody has the agreement
+# ---------------------------------------------------------------------------
+
+def principal_from_purchase(cost, deposit="0", fees="0"):
+    """What was actually FINANCED: the asset's cost, less anything paid up front.
+
+    A first mortgage or hire-purchase payment is the one moment the principal is
+    knowable without the agreement, because the asset was recognised days earlier and the
+    borrowing is what was left after the deposit. Take the deposit out or the schedule
+    over-states the debt for its whole life — and the error compounds, because every
+    period's interest is computed on a balance that was wrong from the start.
+
+    Fees rolled INTO the facility are added: they are borrowed too, whatever they were
+    for."""
+    return (Decimal(str(cost)) - Decimal(str(deposit or 0))
+            + Decimal(str(fees or 0)))
+
+
+def is_first_payment(txn, prior_rows):
+    """Is this the FIRST of a series, or one of many?
+
+    A recurring payment with no earlier sibling is an inception; one with siblings means
+    the contract has been running and the books are missing everything before it. The two
+    need different handling, and telling them apart is a lookback, not a question."""
+    amt = Decimal(str(getattr(txn, "magnitude", 0) or 0))
+    date = str(getattr(txn, "date", ""))[:10]
+    for r in prior_rows or ():
+        if str(getattr(r, "date", ""))[:10] >= date:
+            continue
+        if abs(Decimal(str(getattr(r, "magnitude", 0) or 0)) - amt) <= TOLERANCE:
+            return False
+    return True

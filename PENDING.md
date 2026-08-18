@@ -339,3 +339,66 @@ transcribes the declared name and mask and nothing else.
 - **Gate 3 coverage** — `may_leave` at 2 sites against 9 model-calling modules.
 - `"legal cost"` -> PERSONAL in the reply clerk; `settles_existing` at 60.7%.
 - The consolidated workbook still needs the Vendor mesh sheet deduped by relationship_id.
+
+---
+
+# MORTGAGE / FINANCING — 2026-08-18 (end of day)
+
+## Pepper builds its own schedule
+
+A schedule is OVER-DETERMINED: principal, rate, term and payment are four numbers bound
+by one equation, so **any three give the fourth** — and a bank feed hands one of them
+over free, every month, on the dot. That is what lets Pepper build the table when nobody
+has the agreement.
+
+- `terms.rate_from_split()` — GBP700 interest on a GBP120,000 balance IS 7%. Exact, no
+  iteration. The cheapest way Pepper ever learns a rate.
+- `terms.solve_rate()` / `solve_months()` — bisection, and a payment that cannot clear
+  the debt at ANY rate raises rather than returning some large rate and putting a
+  fabricated finance cost in the P&L.
+- `terms.derive()` — returns `(Terms, missing)`. Knowing that exactly ONE fact is
+  outstanding is what lets Pepper ask one question instead of sending the owner a form.
+- `loans.principal_from_purchase()` — first payment matched to the asset purchase, less
+  the deposit. Leave the deposit in and the schedule overstates the debt for its whole
+  life, and the error COMPOUNDS: every period's interest sits on a balance that was wrong
+  from the start.
+
+Verified against the founder's own figures: GBP135,000 asset less GBP15,000 deposit ->
+GBP120,000 financed, 7%, GBP1,250/month -> 142 periods, period 1 = **GBP700 interest +
+GBP550 principal**, closing at exactly zero.
+
+    Dr  Interest expense      700.00
+    Dr  Mortgage payable      550.00
+        Cr  Bank                      1,250.00
+
+## THE DEFECT THE MORTGAGE EXAMPLE EXPOSED
+
+`MORTGAGE REPAYMENT CAPSTONE CONSULTING` was being read as an **own-account transfer**.
+
+The self-name rung was built hours earlier and was right about the signal — banks write
+the counterparty, and on an own transfer that is you. What it missed is that a bank also
+stamps the **payer's** name on a direct debit. There the client's own name is a payer
+reference and the lender is not in the line at all. Read as a transfer it nets to zero,
+books no interest, settles no liability and balances perfectly.
+
+Fixed with an ALLOWLIST of transfer verbs (`TRANSFER_SHAPE`), never a blocklist of
+mortgage/loan/insurance: a blocklist is always missing the next arrangement someone
+invents, and every gap in it fails in the silent direction.
+
+## STILL OPEN — the financing-payment gate (designed, not built)
+
+Brainstormed and agreed, not yet code:
+
+1. A financing row parks in **`Financing — unallocated`**, not generic Suspense. Pepper
+   knows it is not an expense; generic suspense discards that.
+2. **Search the books before asking a human.** A mortgage is a standing order — if this is
+   month 7, six identical rows exist. The series gives inception date, period count, and
+   WHERE THE SIBLINGS WENT (suspense = arrears; expense = an error found for free).
+3. Four closed facts on WhatsApp — whose obligation / what it finances / deposit? /
+   agreement? — and the real ask is **send the agreement**: the answer ROUTES, only the
+   agreement MEASURES.
+4. **Three worlds, not two**: asset+liability (routine) | asset, no liability (the
+   ORIGINAL recognition was wrong — surface it) | neither (the payment is not the
+   transaction, it is a symptom of an unrecorded contract; the books are missing the
+   asset, the liability at inception, and every prior accrual and depreciation charge —
+   IAS 8.41 if it crosses a reporting date).
