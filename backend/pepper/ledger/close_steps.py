@@ -41,12 +41,16 @@ def fx_retranslate(ledger, register=None, accounts=None, as_of=None, **_):
     if register is None or accounts is None:
         return ("fx_retranslate", True, "no FX accounts registered", [])
     try:
-        rows = fxmod.retranslate(ledger, register, accounts, as_of)
+        rows, refused = fxmod.retranslate(ledger, register, accounts, as_of)
     except fxmod.MissingRate as e:
         # a missing closing rate does not mean "no movement"
         return ("fx_retranslate", False, str(e), [])
     if not rows:
-        return ("fx_retranslate", True, "no foreign-currency monetary balances", [])
+        # SAY WHY NOTHING HAPPENED. For most businesses IAS 21 correctly does nothing, and
+        # "did nothing" must be distinguishable from "did not run" — so the gate's own
+        # reasons are reported instead of a bare zero.
+        why = "; ".join("%s: %s (%s)" % (g, w, c) for g, _s, w, c in refused[:3])             if refused else "no foreign-currency balances"
+        return ("fx_retranslate", True, "nothing to retranslate — " + why, [])
     postings = []
     for gl, native, old, new, delta, rate, source in rows:
         side = "dr" if delta > 0 else "cr"

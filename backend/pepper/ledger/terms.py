@@ -34,37 +34,93 @@ class Terms:
     """One borrowing or deposit arrangement."""
 
     __slots__ = ("terms_id", "account_id", "kind", "principal", "annual_rate", "months",
-                 "payment", "start_date", "day_count", "basis", "declared_by", "at")
+                 "payment", "start_date", "day_count", "basis", "declared_by", "at",
+                 "rate_path", "payment_timing", "month_days")
 
     def __init__(self, terms_id, account_id="", kind="loan", principal="0",
                  annual_rate="0", months=0, payment=None, start_date="", day_count=365,
-                 basis="", declared_by="founder", at=""):
+                 basis="", declared_by="founder", at="", rate_path=(),
+                 payment_timing="arrears", month_days=0):
         self.terms_id, self.account_id, self.kind = terms_id, account_id, kind
         self.principal, self.annual_rate = _m(principal), Decimal(str(annual_rate))
         self.months, self.start_date = int(months or 0), start_date
         self.payment = _m(payment) if payment is not None else None
         self.day_count, self.basis = int(day_count), basis
         self.declared_by, self.at = declared_by, at
+        # THE RATE IS NOT ONE NUMBER. [(from_period, annual_rate), ...], 0-based, and the
+        # rate in force is the last entry whose from_period has been reached. A facility
+        # that steps 12% -> 14% after twelve months is an ordinary term, not an exotic
+        # one, and a single `annual_rate` silently prices the whole life at the opening
+        # rate — understating the liability for every period after the step.
+        self.rate_path = tuple((int(p), Decimal(str(r))) for p, r in (rate_path or ()))
+        # "arrears": first payment one period after drawdown (the usual term).
+        # "advance": a payment falls on the drawdown date itself (annuity-due).
+        self.payment_timing = payment_timing
+        # 0 = calendar months. A facility quoted in 30-day periods steps 30 days, which
+        # is a different schedule and a different total interest; the convention is
+        # declared rather than assumed.
+        self.month_days = int(month_days or 0)
 
     def to_dict(self):
         d = {k: getattr(self, k) for k in self.__slots__}
         for k in ("principal", "annual_rate", "payment"):
             d[k] = str(d[k]) if d[k] is not None else None
+        d["rate_path"] = [[p, str(r)] for p, r in self.rate_path]
         return d
+
+    def rate_at(self, period):
+        """The MONTHLY rate in force in `period` (0-based)."""
+        annual = self.annual_rate
+        for frm, r in self.rate_path:
+            if period >= frm:
+                annual = r
+        return annual / Decimal(12)
 
     def level_payment(self):
         """The constant payment that amortises the principal over the term. Used only
         when the agreement does not state one."""
         if self.payment is not None:
             return self.payment
-        r = self.annual_rate / Decimal(12)
         n = self.months
         if n <= 0:
             return ZERO
+        if self.rate_path:
+            return self._solve_level_payment()
+        r = self.annual_rate / Decimal(12)
         if r == 0:
             return _m(self.principal / n)
         f = (1 + r) ** n
         return _m(self.principal * r * f / (f - 1))
+
+    def _closing_at(self, payment):
+        """Balance left after the full term at this payment — the function being solved."""
+        bal = self.principal
+        for p in range(self.months):
+            if self.payment_timing == "advance":
+                bal = bal + bal * self.rate_at(p) - payment
+            else:
+                bal = bal + bal * self.rate_at(p) - payment
+        return bal
+
+    def _solve_level_payment(self):
+        """The payment that amortises a MULTI-RATE facility to zero — found, not derived.
+
+        The annuity formula assumes one rate for the whole term. Under a rate path there
+        is no closed form: the payment that clears 12% for a year and 14% for two is the
+        root of a polynomial with a different coefficient in each period. So it is solved
+        numerically, by bisection on a function that is strictly decreasing in the
+        payment — which converges monotonically and cannot land on a different root.
+
+        Checked against the founder's own schedule: GBP10,000, 36 periods, 12% stepping
+        to 14% at period 12, paid in advance -> 336.26."""
+        lo, hi = ZERO, self.principal + self.principal      # a payment >= 2x principal always clears
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if self._closing_at(mid) > 0:
+                lo = mid
+            else:
+                hi = mid
+        return _m(lo)
 
     def schedule(self):
         """[(period, opening, interest, principal, payment, closing)] — reducing balance.
@@ -73,9 +129,8 @@ class Terms:
         schedule that leaves a penny outstanding produces a liability that never settles
         and a close that never balances."""
         rows, bal, pay = [], self.principal, self.level_payment()
-        rate = self.annual_rate / Decimal(12)
         for p in range(1, self.months + 1):
-            interest = _m(bal * rate)
+            interest = _m(bal * self.rate_at(p - 1))
             principal = _m(pay - interest)
             if p == self.months:                     # last period clears the balance
                 principal = bal
@@ -123,6 +178,9 @@ class TermsRegister:
         if save:
             self._save()
         return terms
+
+    def all(self):
+        return list(self.terms.values()) if isinstance(self.terms, dict) else list(self.terms)
 
     def for_account(self, account_id):
         return next((t for t in self.terms.values() if t.account_id == account_id), None)

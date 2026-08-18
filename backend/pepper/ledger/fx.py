@@ -90,7 +90,18 @@ class RateRegister:
 
 
 def is_monetary(account):
+    """Prefix test — for CHART accounts only.
+
+    Never for a registered bank account: once the sub-GL is the bank's own name ("Citi
+    Checking"), no prefix identifies it, and a string test would quietly answer "not
+    monetary" for cash. A registered account's answer comes from what it IS — units of
+    currency held, IAS 21.16 — which `account_is_monetary` reads off the register."""
     return str(account).startswith(MONETARY_PREFIXES)
+
+
+def account_is_monetary(account):
+    """A registered bank/loan/card account is ALWAYS monetary — 21.16."""
+    return getattr(account, "family", None) in ("asset", "liability")
 
 
 def retranslate(ledger, register, accounts, as_of, presentation="GBP"):
@@ -102,16 +113,28 @@ def retranslate(ledger, register, accounts, as_of, presentation="GBP"):
 
     A missing rate raises rather than returning zero: 'no movement' and 'we could not
     look' are different facts, and only one of them is an accounting answer."""
-    out = []
+    from . import ias21
+    out, refused = [], []
     for acc in accounts.accounts.values():
-        if acc.currency == presentation or not is_monetary(acc.gl):
-            continue
-        bal = ledger.balance(acc.gl)
+        bal = ledger.balance(acc.gl) if acc.gl in ledger.coa else ZERO
         if bal == 0:
+            continue
+        # THE GATE DECIDES, not this function's own prefix list.
+        #
+        # `is_monetary` is a string test on an account name and it was the only thing
+        # standing between PPE and a retranslation. IAS 21 is a judgement — foreign,
+        # monetary, and outstanding across two rate moments — so it is asked, per balance,
+        # and its refusals are returned rather than dropped. A balance silently skipped
+        # cannot be told from one that was never looked at.
+        v = ias21.assess(account=acc, as_of=as_of, functional=presentation,
+                         recognised_on=getattr(acc, "opened_on", "") or "1900-01-01",
+                         monetary=account_is_monetary(acc))
+        if v.state != ias21.APPLIES:
+            refused.append((acc.gl, v.state, v.why, v.cite))
             continue
         pair = "%s%s" % (acc.currency, presentation)
         new_carrying, rate, source = register.convert(bal, pair, as_of)
         delta = _m(new_carrying - bal)
         if delta:
             out.append((acc.gl, bal, bal, new_carrying, delta, rate, source))
-    return out
+    return out, refused

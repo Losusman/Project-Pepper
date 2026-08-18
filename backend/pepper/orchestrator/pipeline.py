@@ -287,7 +287,8 @@ class Pepper:
                 return json.load(fh)
         return default
 
-    def bind_entity(self, description=None, capitalisation_floor=None):
+    def bind_entity(self, description=None, capitalisation_floor=None,
+                    legal_name=None, trading_names=None):
         """Bind WHOSE books these are, for the statement about to be ingested.
 
         `cfg.entity` is one string in pepper.config.json, and it is read in five places
@@ -311,6 +312,10 @@ class Pepper:
             kw["entity"] = str(description)
         if capitalisation_floor is not None:
             kw["capitalisation_floor"] = money(Decimal(str(capitalisation_floor)))
+        if legal_name:
+            kw["legal_name"] = str(legal_name)       # the name a bank writes, from onboarding
+        if trading_names:
+            kw["trading_names"] = tuple(trading_names)
         if kw:
             self.cfg = dataclasses.replace(self.cfg, **kw)
         return self.cfg
@@ -335,6 +340,14 @@ class Pepper:
                   subtype=account.subtype, gl=account.gl, currency=account.currency,
                   basis="account register")
         return account
+
+    def _own_names(self):
+        """The names this business is known by on a bank statement — legal name first,
+        then any trading names. Empty by default, so an install that never onboarded a
+        name behaves exactly as before rather than matching everything."""
+        names = [getattr(self.cfg, "legal_name", "") or ""]
+        names += list(getattr(self.cfg, "trading_names", ()) or ())
+        return [n for n in names if str(n).strip()]
 
     def bank_gl(self, txn=None):
         """The GL control for the account a row belongs to, or the default "Bank".
@@ -857,7 +870,25 @@ class Pepper:
         for t in allrows:
             if t.bank_id in handled or t.bank_id in self.processed:
                 continue
-            named = tfr.named_account(t, self.accounts)
+            # THE LADDER, second rung: does the row name the ENTITY ITSELF?
+            #
+            # A bank never writes "INTERNAL TRANSFER". It writes the counterparty, and on
+            # a movement between your own accounts the counterparty is you —
+            # "TRANSFER TO ACCOUNT 12345678 CAPSTON CONSULTING COMPANY". So the onboarding
+            # name is checked BEFORE account aliases: it is the evidence that actually
+            # appears in feeds, and it is stronger, because an alias describes an account
+            # while the legal name identifies the business.
+            #
+            # A transfer-shaped row naming ANYONE ELSE gets no rung at all and falls
+            # through to suspense. That is the founder's rule and it is the safe
+            # direction: an unrecognised own transfer sits visibly in suspense, while a
+            # third party mistaken for one nets to zero and disappears.
+            named = None
+            me = tfr.self_named(t, self._own_names())
+            if me is not None:
+                named = self.accounts.get(getattr(t, "account_id", "")) or None
+            if named is None:
+                named = tfr.named_account(t, self.accounts)
             if named is None:
                 continue
             # ONE LEG EVIDENCED. The description names another of the entity's own
@@ -1447,7 +1478,7 @@ class Pepper:
     def verify(self):
         rows, tdr, tcr = self.ledger.trial_balance()
         total = self.ledger.total("asset", "liability", "equity", "income", "expense")
-        sections, ta, te, tl = ias1.sofp(self.ledger)
+        sections, ta, te, tl = ias1.sofp(self.ledger, self.accounts.gl_accounts())
         ok_chain, n_chain, bad_at = self.decisions.verify()
         books_ok, books_detail = posting.verify_books(self.ledger.path, self.decisions.path,
                                                       self.secret)

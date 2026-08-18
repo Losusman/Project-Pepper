@@ -52,6 +52,8 @@ _DEFAULTS = {
     "revenue_guarantee_days": 0,          # money-back window: >0 defers revenue until
     "own_accounts": ["savings pot", "vault", "reserve"],   # the obligation is finished
     "payout_providers": ["stripe"],                        # declared once, proven forever
+    "legal_name": "",
+    "trading_names": [],
     "policy": {"ias16_model": "cost", "ias40_model": "fair_value", "inventory": "FIFO"},
 }
 
@@ -59,6 +61,15 @@ _DEFAULTS = {
 @dataclass
 class Settings:
     entity: str = _DEFAULTS["entity"]
+    # THE NAME ON THE BANK STATEMENT, from onboarding — not the description above.
+    #
+    # `entity` is prose for the cost classifier ("an AI/SaaS startup delivering..."). It
+    # is not what a bank writes. A real feed renders an own-account movement as
+    # "TRANSFER TO ACCOUNT 12345678 CAPSTON CONSULTING COMPANY" — the counterparty on the
+    # transfer is the CLIENT'S OWN LEGAL NAME. That is the strongest own-account evidence
+    # there is, and nothing in the system knew the name to match it against.
+    legal_name: str = ""
+    trading_names: tuple = ()
     functional_currency: str = "GBP"
     ppe_life_months: int = 36
     intangible_life_months: int = 36
@@ -99,6 +110,8 @@ def load(root):
         cfg.update({k: v for k, v in user.items() if k in cfg})
         cfg["policy"] = policy
     return Settings(entity=str(cfg["entity"]),
+                    legal_name=str(cfg.get("legal_name", "") or ""),
+                    trading_names=tuple(cfg.get("trading_names", ()) or ()),
                     functional_currency=str(cfg["functional_currency"]),
                     ppe_life_months=int(cfg["ppe_life_months"]),
                     intangible_life_months=int(cfg["intangible_life_months"]),

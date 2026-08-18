@@ -35,6 +35,7 @@ evidenced. At close, transit must be zero — a non-zero balance means legs are 
 is reported, never absorbed. That is the completeness invariant applied to transfers.
 """
 import collections
+import re
 
 MATCH_WINDOW_DAYS = 3
 
@@ -63,6 +64,83 @@ def event_for(src, dst):
     if src is not None and src.subtype == "broker":
         return "INVESTMENT"
     return "INTERNAL_TRANSFER"
+
+
+# Words that survive in a company name but identify nothing. A feed truncates
+# ("CAPSTON CONSULTING COMPAN"), abbreviates ("CO", "LTD") and upper-cases, so matching
+# the full string fails constantly; matching one leftover word matches everyone.
+_CORP = frozenset((
+    "ltd", "limited", "plc", "llp", "llc", "inc", "incorporated", "co", "company",
+    "corp", "corporation", "group", "holdings", "holding", "the", "and",
+    # legal FORMS. The same business is written a dozen ways across a bank's fields —
+    # "Capstone Consulting", "Capstone Consulting Inc", "Capstone Consulting Partnership"
+    # — and the part that changes is always the form, never the identity.
+    "partnership", "partners", "lp", "gmbh", "sa", "sas", "sarl", "bv", "nv", "ag",
+    "oy", "ab", "pty", "pte", "sdn", "bhd", "srl", "spa", "cic", "cio", "trust",
+    "trading", "enterprises", "ventures", "associates"))
+
+MIN_TOKENS_MATCHED = 2      # one shared word is a coincidence; two is an identification
+
+
+def name_core(name):
+    """The DISTINCTIVE tokens of a business name — what a bank narrative must contain.
+
+    "Capston Consulting Company" -> ("capston", "consulting"). Corporate furniture is
+    dropped because every company has it, and banking's own vocabulary is dropped for the
+    same reason an account alias cannot be "card"."""
+    from ..ledger.accounts import GENERIC_ALIAS
+    toks = [t for t in re.split(r"[^a-z0-9]+", str(name or "").lower()) if t]
+    core = [t for t in toks if t not in _CORP and t not in GENERIC_ALIAS and len(t) > 2]
+    return tuple(core)
+
+
+def self_named(txn, names):
+    """Does this row name the ENTITY ITSELF? The real own-account signal.
+
+    Banks do not write "INTERNAL TRANSFER". They write the counterparty, and on a
+    movement between your own accounts the counterparty is YOU:
+
+        TRANSFER TO ACCOUNT 12345678 CAPSTON CONSULTING COMPANY
+
+    So the evidence is the name captured at onboarding. ALL distinctive tokens must be
+    present — "capston" alone would match CAPSTON WIDGETS LTD, a different business, and
+    turn a supplier payment into an internal transfer that nets to zero and hides itself.
+
+    A single-token name is refused outright: a sole trader called "Pepper" cannot be
+    distinguished from PEPPER GRINDER CO by this route, and the paired-legs tier is the
+    honest way to prove that movement.
+
+    (Sole traders make this a PERSON name. It is matched here, locally, and never sent to
+    a model — the person guard on the LLM path is unaffected.)"""
+    desc = str(getattr(txn, "description", "") or "").lower()
+    if not desc:
+        return None
+    words = [w for w in re.split(r"[^a-z0-9]+", desc) if w]
+    for name in names or ():
+        core = name_core(name)
+        if len(core) < MIN_TOKENS_MATCHED:
+            continue                       # too thin to identify anyone — see above
+        hits = sum(1 for t in core if _token_seen(t, words))
+        if hits >= MIN_TOKENS_MATCHED:
+            return name
+    return None
+
+
+def _token_seen(token, words):
+    """Is this name-token present, allowing for how banks mangle names?
+
+    Either direction of truncation counts: a feed writes "CAPSTON" for Capstone and a
+    register writes "Capstone" for a company whose statements say CAPSTON. Both are the
+    same identification, and requiring an exact word would fail whichever way round the
+    truncation happened. Four characters minimum on the shorter side, so "co" and "in"
+    cannot bridge two unrelated names."""
+    for w in words:
+        if w == token:
+            return True
+        short, long = (w, token) if len(w) < len(token) else (token, w)
+        if len(short) >= 4 and long.startswith(short):
+            return True
+    return False
 
 
 def _same_entity(a, b):

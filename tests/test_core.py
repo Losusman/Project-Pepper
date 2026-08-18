@@ -1804,6 +1804,216 @@ def t_banking_multi_account():
     assert names == ["transit_zero", "fx_retranslate", "interest_accrue", "unmeasured_fv"],         "every step runs, in the declared order, and reports whether or not it found anything"
     assert all(ok for _, ok, _ in res["steps"]), res["steps"]
 
+    # ONE SUB-GL PER REAL ACCOUNT, NAMED AFTER IT.
+    #
+    # "Bank .2111" beside "Bank .9410" makes a reader count masks to find out which
+    # account a balance belongs to. The account already carries the name its bank prints,
+    # so that name IS the sub-GL: Citi Checking, Citi Savings, Wells Fargo Clearing.
+    #
+    # The naming had two silent ripples, which is why they are asserted here. Both used a
+    # PREFIX to recognise a bank account, and neither would have raised anything: cash
+    # would have stopped being monetary for IAS 21, and an overdrawn account would have
+    # sat in current assets as negative cash.
+    from backend.pepper.ledger import fx as fxmod, ias1 as ias1mod
+    for aid, st, bank, nm, mk in (("citi_c", "current", "Citi", "Citi Checking", "4021"),
+                                  ("citi_s", "savings", "Citi", "Citi Savings", "7788"),
+                                  ("wf_c", "current", "Wells Fargo", "Wells Fargo Checking", "1190"),
+                                  ("wf_x", "clearing", "Wells Fargo", "Wells Fargo Clearing", "3355")):
+        p.register_account(Account(aid, subtype=st, bank=bank, name=nm, mask=mk))
+    gls = p.accounts.gl_accounts()
+    assert "Citi Checking " + chr(183) + "4021" in gls, sorted(gls)
+    assert "Wells Fargo Clearing " + chr(183) + "3355" in gls, sorted(gls)
+    assert len(set(gls)) == len(gls), "every real account gets its OWN control"
+    assert all(g in p.ledger.coa for g in gls), "and the chart accepts postings to it"
+    assert fxmod.account_is_monetary(p.accounts.get("citi_c")),         "cash is monetary (IAS 21.16) — a name prefix cannot be what decides that"
+    p.ledger.begin("od-test")
+    p.ledger.post("2024-09-30", "overdrawn", ("Suspense", D("500"), "dr"),
+                  ("Citi Checking " + chr(183) + "4021", D("500"), "cr"))
+    sec, _a, _e, _l = ias1mod.sofp(p.ledger, gls)
+    assert any("Citi Checking" in n for n, _amt, _para in sec["Current liabilities"]),         "an overdrawn account is a LIABILITY however it is named (IAS 1.69)"
+
+
+
+def t_loan_is_a_contract_not_a_transaction():
+    """The founder's own amortisation sheet, reproduced by the engine.
+
+    GBP10,000 over 36 months at 12% stepping to 14% after a year, paid in advance. The
+    sheet's level payment is 336.26 and its period-13 interest is 81.709. Neither falls
+    out of the annuity formula, which assumes ONE rate for the whole term — under a rate
+    path there is no closed form and the payment has to be solved for."""
+    from backend.pepper.ledger.terms import Terms, TermsRegister
+    from backend.pepper.ledger import loans, double_entry as de
+
+    t = Terms("L1", principal="10000", annual_rate="0.12", months=36,
+              rate_path=[(12, "0.14")], payment_timing="advance",
+              start_date="2026-08-18", basis="NatWest", kind="loan")
+
+    assert t.level_payment() == D("336.26"), \
+        "the payment that clears a two-rate facility: %s" % t.level_payment()
+    sch = t.schedule()
+    assert sch[0][2] == D("100.00"), "period 1 interest at 12%%/12: %s" % sch[0][2]
+    assert sch[12][2] == D("81.71"), \
+        "period 13 is priced at 14%%, not the opening rate: %s" % sch[12][2]
+    assert sch[-1][5] == D("0.00"), "the final period absorbs rounding and closes at zero"
+
+    # a single-rate facility is untouched by any of this
+    assert Terms("L2", principal="10000", annual_rate="0.12",
+                 months=36).level_payment() == D("332.14")
+
+    # A LOAN IS NEVER INFERRED FROM THE SIZE OF A RECEIPT.
+    #
+    # "Bank inflow -> Dr Bank, Cr Loan payable" cannot be run as written: to a feed, a
+    # customer prepayment, a VAT refund and a term facility are the same row. Booked as
+    # debt, turnover disappears into a liability and the trial balance still balances.
+    reg = TermsRegister()
+    reg.add(t, save=False)
+
+    class T:
+        def __init__(self, direction, amt, desc, date="2026-08-18"):
+            self.direction, self.magnitude, self.description = direction, D(amt), desc
+            self.date, self.account_id = date, ""
+
+    assert loans.drawdown_evidence(T("inflow", "10000", "LOAN ADVANCE NATWEST"),
+                                   reg)[0] == loans.NAMED
+    assert loans.drawdown_evidence(T("inflow", "48000", "BACS CREDIT BIG CUSTOMER"),
+                                   reg)[0] == loans.NONE, \
+        "a large receipt is not a loan — that is the error that hides revenue as debt"
+    assert loans.drawdown_evidence(T("inflow", "10000", "LOAN NATWEST", "2026-01-01"),
+                                   reg)[0] == loans.NONE, \
+        "money cannot be drawn before the facility exists"
+
+    # SETTLEMENT SPLITS AGAINST THE ACCRUAL, NOT THE RATE.
+    #
+    # The rate says what interest ought to be; the accrual says what has actually been
+    # charged to the P&L and is waiting to be paid. Splitting against a freshly computed
+    # rate figure leaves the accrual permanently non-zero — interest expensed twice, and
+    # a liability that never clears.
+    led = de.Ledger({"Bank": "asset", "Loans (non-current)": "liability",
+                     "Interest expense": "expense", "Accrued interest": "liability"})
+    led.post("2026-08-18", "drawdown", ("Bank", D("10000"), "dr"),
+             ("Loans (non-current)", D("10000"), "cr"))
+    led.post("2026-08-18", "accrual", ("Interest expense", D("100.00"), "dr"),
+             ("Accrued interest", D("100.00"), "cr"))
+    interest, principal, from_accrual = loans.settle(D("336.26"), led, terms=t)
+    assert (interest, principal) == (D("100.00"), D("236.26")), \
+        "the sheet's own entry: Dr Interest 100.00, Dr Loan 236.26, Cr Bank 336.26"
+    assert from_accrual, "it must come OUT of the accrual, or the accrual never clears"
+
+    legs = loans.schedule_legs(t)
+    assert len(legs) == 36 and legs[0]["dr"] == "Interest expense"
+    assert all("principal" not in l["dr"].lower() for l in legs), \
+        "only INTEREST is scheduled — posting capital on a calendar invents a repayment"
+
+
+def t_ias21_does_not_fire_when_nothing_spans_two_rates():
+    """The gate. IAS 21 produces a difference ONLY when a monetary item exists across two
+    rate moments — which, on a bank feed, is almost never.
+
+    A card payment converted by the bank is incurred and settled in one instant. IAS 21.29
+    is explicit that a difference arises from a rate change "between the transaction date
+    and the date of settlement"; with no interval there is nothing to compute. Not zero —
+    absent. A system that reached for a rate here would book the gap between its rate and
+    the bank's as a gain, on every foreign card payment ever made."""
+    from backend.pepper.ledger import ias21
+
+    class O:
+        def __init__(self, **kw):
+            for k, v in kw.items():
+                setattr(self, k, v)
+
+    gbp_acc = O(currency="GBP", family="asset")
+    card = O(description="CARD PAYMENT TO ADOBE DUBLIN 45.00 USD", date="2026-03-04",
+             currency=None)
+    usd_payable = O(currency="USD", entry_type="PAYABLE", invoice_date="2026-03-04")
+
+    v = ias21.assess(txn=card, account=gbp_acc,
+                     recognised_on="2026-03-04", settled_on="2026-03-04")
+    assert v.state == ias21.DOES_NOT_APPLY and v.cite == "IAS 21.29", v
+    assert not v, "only APPLIES is truthy"
+
+    # THE ORDER OF THE TWO QUESTIONS IS THE DESIGN.
+    #
+    # Asking "is it foreign?" first answers the commonest row in any feed with a QUESTION
+    # about a currency that cannot matter. With no interval there is nothing for a rate to
+    # move between, whatever currency it was in.
+    assert "no interval" in v.why, v.why
+
+    # what DOES fire
+    assert ias21.assess(item=usd_payable, as_of="2026-03-31").cite == "IAS 21.23(a)", \
+        "an unsettled foreign payable at the reporting date retranslates"
+    assert ias21.assess(item=usd_payable, recognised_on="2026-03-04",
+                        settled_on="2026-05-11").cite == "IAS 21.28", \
+        "settled in a later period: the realised difference"
+
+    # what never fires
+    assert ias21.assess(item=O(currency="GBP", entry_type="PAYABLE",
+                               invoice_date="2026-03-04"),
+                        as_of="2026-03-31").state == ias21.DOES_NOT_APPLY, \
+        "a sterling payable does not move with a rate"
+    ppe = ias21.assess(item=O(currency="USD", entry_type="PPE",
+                              invoice_date="2026-03-04"),
+                       as_of="2026-03-31", monetary=False)
+    assert ppe.state == ias21.DOES_NOT_APPLY and ppe.cite == "IAS 21.23(b)", \
+        "non-monetary at historical cost is translated once and never again"
+
+    # UNKNOWN IS NOT NO. An item that really is outstanding across two dates, whose
+    # currency only the description suggests, is a question — never a guess.
+    amb = ias21.assess(txn=card, account=gbp_acc, recognised_on="2026-03-04",
+                       as_of="2026-03-31")
+    assert amb.state == ias21.INSUFFICIENT and amb.missing == ("transaction_currency",), amb
+
+    # a bank's FX charge is a FEE, not an exchange difference — same line, different thing
+    assert ias21.fee_is_not_a_difference("FX_TRANSACTION_FEE")
+
+
+def t_a_transfer_names_the_business_itself():
+    """Banks do not write "INTERNAL TRANSFER". They write the counterparty — and on a
+    movement between your own accounts the counterparty is YOU:
+
+        TRANSFER TO ACCOUNT 12345678 CAPSTON CONSULTING COMPANY
+
+    So the evidence is the name captured at onboarding, which nothing in the system knew.
+    A transfer-shaped row naming anyone else earns no rung and falls to suspense: an
+    unrecognised own transfer sits visibly in suspense, while a third party mistaken for
+    one nets to zero and disappears."""
+    from backend.pepper.fer import transfers as tfr
+
+    class T:
+        def __init__(self, desc):
+            self.description = desc
+
+    me = ["Capston Consulting Company"]
+    assert tfr.name_core(me[0]) == ("capston", "consulting"), \
+        "corporate furniture is dropped — every company has it"
+
+    assert tfr.self_named(T("TRANSFER TO ACCOUNT 12345678 CAPSTON CONSULTING COMPANY"), me)
+    assert tfr.self_named(T("FASTER PAYMENT TO CAPSTON CONSULTING COMPAN"), me), \
+        "feeds truncate; matching the full string would fail constantly"
+    assert tfr.self_named(T("BACS CAPSTON WIDGETS LTD"), me) is None, \
+        "sharing ONE token is a different business, not my own account"
+
+    # THE SAME BUSINESS, WRITTEN A DOZEN WAYS.
+    #
+    # A bank renders the counterparty from whichever field it holds, so one company
+    # arrives as its bare name, with a legal form appended, with the words reversed, and
+    # truncated mid-word. All of them are the same identification; only the form changes.
+    them = ["Capstone Consulting"]
+    for variant in ("TRANSFER TO ACCOUNT 12345678 CAPSTONE CONSULTING",
+                    "TRANSFER FROM CAPSTONE CONSULTING INC",
+                    "FP FROM CAPSTONE CONSULTING PARTNERSHIP",
+                    "BGC CONSULTING CAPSTONE",                # reversed
+                    "TRANSFER TO CAPSTON CONSULTING COMPAN",   # truncated BOTH ends
+                    "CAPSTONE CONSULTING LLP 8829"):
+        assert tfr.self_named(T(variant), them), variant
+    for other in ("BACS CAPSTONE WIDGETS LTD", "CONSULTING FEES TO ACME",
+                  "CAPSTONE MOTORS LIMITED", "JOHN SMITH BUILDERS TRANSFER"):
+        assert tfr.self_named(T(other), them) is None, (
+            '%r shares at most one token — a coincidence, not an identity' % other)
+    assert tfr.self_named(T("TRANSFER FROM ACCOUNT 99 JOHN SMITH BUILDERS"), me) is None, \
+        "a transfer-shaped row naming someone else goes to suspense"
+    assert tfr.self_named(T("PEPPER GRINDER CO"), ["Pepper Ltd"]) is None, \
+        "a one-token name cannot identify a business — paired legs are the honest route"
+
 
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
@@ -3380,6 +3590,9 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_ask_is_the_last_resort_not_the_first,
          t_banking_multi_account, t_amortising_schedule_and_fx,
          t_two_businesses_never_transfer_to_each_other,
+         t_loan_is_a_contract_not_a_transaction,
+         t_ias21_does_not_fire_when_nothing_spans_two_rates,
+         t_a_transfer_names_the_business_itself,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,

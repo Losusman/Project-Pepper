@@ -85,7 +85,7 @@ def _result_for_period(ledger):
     return income - expense
 
 
-def sofp(ledger):
+def sofp(ledger, bank_accounts=()):
     """IAS 1 statement of financial position: {section: [(account, amount, para)]}, plus
     totals and the balance check. Assets positive; liabilities/equity shown positive."""
     sections = {s: [] for s in SECTIONS}
@@ -101,7 +101,11 @@ def sofp(ledger):
         # sit back tomorrow. IAS 1.66/69 puts it in current liabilities, and IAS 1.32
         # forbids netting it against other bank balances, so a group with one overdrawn
         # and one positive account shows BOTH, not the difference.
-        if t == "asset" and amount < 0 and acc.startswith(("Bank", "Broker")):
+        # WHICH ACCOUNTS MAY GO OVERDRAWN is a fact about the account, not its name.
+        # Once a sub-GL is called "Citi Checking" no prefix finds it, and an overdrawn
+        # balance would sit in current ASSETS as negative cash.
+        is_bank = acc in set(bank_accounts) or acc.startswith(("Bank", "Broker"))
+        if t == "asset" and amount < 0 and is_bank:
             section, para = "Current liabilities", "IAS 1.69 (bank overdraft)"
             acc = acc + " — overdrawn"
             amount = -amount
@@ -125,7 +129,7 @@ def nature_note(ledger):
     return out
 
 
-def compliance(ledger, subledger=None):
+def compliance(ledger, subledger=None, bank_accounts=()):
     """The IAS 1 general features, each with its paragraph and a live check where possible."""
     rows = []
     if subledger is not None and "Trade payables" in ledger.coa:
@@ -146,7 +150,7 @@ def render(ledger, report_date, subledger=None, out=print):
         return f"£{x:,.2f}"
     principles = load_ias1()
     out("IAS 1 PRESENTATION  (%d principles loaded; every line cites its paragraph)" % len(principles))
-    sections, ta, te, tl = sofp(ledger)
+    sections, ta, te, tl = sofp(ledger, bank_accounts)
     out("\nSTATEMENT OF FINANCIAL POSITION @ %s" % report_date)
     for s in SECTIONS:
         if not sections[s]:

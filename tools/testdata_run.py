@@ -294,6 +294,7 @@ def main():
                     a["account_id"], subtype=_SUBTYPE.get(a.get("subtype"), "current"),
                     currency=a.get("iso_currency_code") or "GBP",
                     mask=a.get("mask", ""), name=a.get("name", ""),
+                    bank=a.get("bank", ""),
                     # THE NAME AS GIVEN, not chopped into words. Splitting
                     # "TSB Business Current" into ["business", "current"] made this rig
                     # INVENT evidence: every `CARD PAYMENT TO ...` row then named an own

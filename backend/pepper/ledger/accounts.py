@@ -31,11 +31,13 @@ import os
 import re
 
 DEPOSITORY = ("current", "savings")
-SUBTYPES = ("current", "savings", "credit_card", "loan", "overdraft", "broker", "fx")
+SUBTYPES = ("current", "savings", "credit_card", "loan", "overdraft", "broker", "fx",
+            "clearing")
 
 # Which GL family each account subtype posts to. A credit card in credit is not cash, and
 # a loan is never an asset — this mapping is why per-account controls exist at all.
 FAMILY = {"current": "asset", "savings": "asset", "fx": "asset", "broker": "asset",
+          "clearing": "asset",
           "credit_card": "liability", "loan": "liability", "overdraft": "liability"}
 
 
@@ -66,15 +68,18 @@ def distinctive(alias):
 
 class Account:
     __slots__ = ("account_id", "subtype", "currency", "mask", "name", "aliases",
-                 "opening_balance", "limit", "rate_ref", "entity_id", "dropped_aliases")
+                 "opening_balance", "limit", "rate_ref", "entity_id", "dropped_aliases",
+                 "bank")
 
     def __init__(self, account_id, subtype="current", currency="GBP", mask="", name="",
-                 aliases=(), opening_balance="0", limit=None, rate_ref="", entity_id=""):
+                 aliases=(), opening_balance="0", limit=None, rate_ref="", entity_id="",
+                 bank=""):
         if subtype not in SUBTYPES:
             raise ValueError("unknown account subtype %r (known: %s)"
                              % (subtype, ", ".join(SUBTYPES)))
         self.account_id, self.subtype, self.currency = account_id, subtype, currency
         self.mask, self.name, self.entity_id = mask, name or account_id, entity_id
+        self.bank = bank
         # Aliases that cannot distinguish are DROPPED, not silently honoured. Kept
         # visible so the register can say what it refused rather than appearing to have
         # accepted a name the owner gave it.
@@ -97,7 +102,20 @@ class Account:
         which real-world account a balance belongs to."""
         base = {"current": "Bank", "savings": "Bank savings", "fx": "Bank FX",
                 "credit_card": "Credit card", "loan": "Loan", "overdraft": "Bank overdraft",
-                "broker": "Broker account"}[self.subtype]
+                "broker": "Broker account", "clearing": "Bank clearing"}[self.subtype]
+        # THE BANK'S OWN WORDS, when they are known.
+        #
+        # "Citi Checking", "Citi Savings", "Wells Fargo Checking", "Wells Fargo Clearing" —
+        # a person reading a trial balance has to see WHICH real account a balance belongs
+        # to, and "Bank ·2111" next to "Bank ·9410" makes them count masks. The account
+        # already carries the name its bank prints; that name is the sub-GL.
+        if self.name and self.name != self.account_id:
+            base = str(self.name).strip()
+        elif self.bank:
+            base = "%s %s" % (self.bank, {"current": "Checking", "savings": "Savings",
+                                          "credit_card": "Credit card", "loan": "Loan",
+                                          "overdraft": "Overdraft", "broker": "Broker",
+                                          "fx": "FX", "clearing": "Clearing"}[self.subtype])
         tail = (" ·%s" % self.mask) if self.mask else ""
         cur = (" (%s)" % self.currency) if self.currency and self.currency != "GBP" else ""
         return base + tail + cur
