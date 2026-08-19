@@ -2546,6 +2546,83 @@ def t_lease_recognition_through_the_engine():
     assert -p.ledger.balance("Lease liabilities (non-current)") > D("40000")
 
 
+def t_a_lease_unwinds_to_zero_over_its_life():
+    """Recognition is not enough — a lease has to LIVE.
+
+    Before this the commencement entry posted and nothing else ever happened: an asset
+    that never depreciated and a liability that never fell, both wrong by a little more
+    every month while the accounts still balanced. And the monthly payment on the bank
+    feed had no way back to the lease, so it reached the merchant resolver and became rent
+    expense — the same lease charged twice, once as depreciation and interest and once
+    again as a supplier.
+
+    The test of the whole thing is that everything returns to zero: ROU net nil, liability
+    nil, and total expense equal to total cash."""
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({"own_accounts": []}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    from backend.pepper.ledger.accounts import Account
+    p = Pepper(root, use_llm=False)
+    p.register_account(Account("chk", subtype="current", bank="Barclays",
+                               name="Barclays Nehby Co", mask="2111"))
+
+    r = p.recognise_lease("L1", 1200, 24, timing="arrears", annual_rate="0.06",
+                          asset="Office - Fenwick", lessor="Landmark Estates",
+                          commencement="2026-07-01")
+    assert r["liability"] == D("27075.44")
+
+    # TWO SCHEDULES, TWO SHAPES. Depreciation is straight line so it registers monthly;
+    # interest is a reducing balance, so it is one DATED leg per period — averaging it
+    # would misstate every period except the middle one.
+    dep = [l for l in p.register.legs if l["source"].startswith("leasedep")]
+    it = [l for l in p.register.legs if l["source"].startswith("leaseint")]
+    assert len(dep) == 24 and len(it) == 24
+    assert sum(D(l["amount"]) for l in dep) == D("27075.44")
+    assert sum(D(l["amount"]) for l in it) == D("1724.56")
+    assert D(it[0]["amount"]) == D("135.38") and D(it[1]["amount"]) == D("130.05")
+
+    # the payments arrive on the bank feed
+    rows = []
+    for k in range(24):
+        y, m = 2026 + (6 + k) // 12, (6 + k) % 12 + 1
+        rows.append("%04d-%02d-05,SO LANDMARK ESTATES OFFICE RENT,,1200.00," % (y, m))
+    fp = os.path.join(root, "bank.csv")
+    _write(fp, "Date,Description,Reference,Debit,Credit\n" + "".join(r_ + "\n" for r_ in rows))
+    s = p.ingest_accounts([(fp, "chk")])
+    assert s.get("LEASE_PAYMENT") == 24, s
+
+    p.register.tick(p.ledger, "2028-12-31")
+
+    # EVERYTHING RETURNS TO ZERO
+    assert p.ledger.balance("Right-of-use assets")         + p.ledger.balance("Accumulated depreciation — ROU") == D("0.00")
+    assert p.ledger.balance("Lease liabilities (non-current)") == D("0.00"),         "the liability must clear: %s" % p.ledger.balance("Lease liabilities (non-current)")
+
+    # and total P&L equals total cash — the only check a lease schedule really needs
+    assert p.ledger.balance("Interest expense") + p.ledger.balance("Depreciation")         == D("28800.00")
+    assert p.ledger.balance(p.accounts.get("chk").gl) == D("-28800.00")
+
+    # NOT A PURCHASE. None of these rows may reach the merchant path — a lease payment
+    # booked as rent charges the same lease twice.
+    assert not s.get("PURCHASE") and not s.get("expense"), s
+
+    # AN AMOUNT ALONE IS NOT EVIDENCE. 1,200.00 leaves a bank account for a hundred
+    # reasons a month, so a row matching the amount but naming no lessor is flagged,
+    # never settled.
+    fp2 = os.path.join(root, "other.csv")
+    _write(fp2, "Date,Description,Reference,Debit,Credit\n"
+                "2028-11-06,CARD PAYMENT TO SOME SUPPLIER,,1200.00,\n")
+    p.ingest_accounts([(fp2, "chk")])
+    queue = [json.loads(l) for l in open(p._paths["review"], encoding="utf-8") if l.strip()]
+    assert any(f.get("kind") == "lease_payment_amount_only" for f in queue)
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4132,6 +4209,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_the_standard_switchboard_routes_by_use,
          t_lease_npv_schedule_and_the_discount_rate,
          t_lease_recognition_through_the_engine,
+         t_a_lease_unwinds_to_zero_over_its_life,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,

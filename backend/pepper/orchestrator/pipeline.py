@@ -148,6 +148,17 @@ def money(x):
     return Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
+
+def _month_after(start, n):
+    """The same day-of-month, n months on — how a lease charges interest."""
+    y, m = int(str(start)[:4]), int(str(start)[5:7])
+    d = str(start)[8:10] or "01"
+    total = (m - 1) + int(n)
+    y2, m2 = y + total // 12, total % 12 + 1
+    day = min(int(d), 28)                 # never roll into the next month
+    return "%04d-%02d-%02d" % (y2, m2, day)
+
+
 class Pepper:
     def __init__(self, root, use_llm=True):
         self.root = root
@@ -288,9 +299,11 @@ class Pepper:
                        "shadow": os.path.join(bk, "shadow.jsonl"),
                        "deferred": os.path.join(bk, "deferred.json"),
                        "suspense": os.path.join(bk, "suspense.json"),
+                       "leases": os.path.join(bk, "leases.json"),
                        "review": os.path.join(bk, "review.jsonl"),
                        "books": bk, "seals": os.path.join(root, "seals")}
         self.processed = set(self._load(self._paths["processed"], []))
+        self.leases = self._load(self._paths["leases"], {})   # active leases, for settlement
         self.halts = self._load(self._paths["halts"], {})
         self.answers = self._load(self._paths["answers"], {})
         self.deferred = self._load(self._paths["deferred"], [])     # legacy (pre-FER) display
@@ -370,7 +383,7 @@ class Pepper:
 
     def recognise_lease(self, lease_id, payment, months, timing="advance",
                         annual_rate=None, risk_free=None, spread=None,
-                        asset="", purchase_option=False, low_value=False,
+                        asset="", lessor="", purchase_option=False, low_value=False,
                         commencement="", initial_direct_costs="0",
                         incentives_received="0", restoration="0"):
         """Recognise a lease at commencement — IFRS 16.22, or take the 16.5 exemption.
@@ -412,10 +425,42 @@ class Pepper:
             legs.append(("Bank", paid_now, "cr"))
         self.ledger.post(commencement or "1900-01-01",
                          "LEASE COMMENCEMENT " + (asset or lease_id)[:30], *legs)
+        sched = lz.schedule(payment, rate, months, timing)
+        start = (commencement or "1900-01-01")[:10]
+
+        # THE LEASE MUST UNWIND, or it is recognised once and then frozen — an asset that
+        # never depreciates and a liability that never falls, both wrong by a little more
+        # every month while the accounts still balance.
+        #
+        # Two schedules on two different shapes (16.31/32 straight line, 16.36/37 reducing
+        # balance), so they register differently. Depreciation is `add_monthly`; interest
+        # is one dated leg per period, because a reducing balance has a different amount
+        # every time and averaging it would misstate every period except the middle one.
+        self.register.add_monthly("leasedep:" + lease_id, start, int(months), rou,
+                                  "Depreciation", "Accumulated depreciation — ROU",
+                                  memo="IFRS 16.31/32 %s" % (asset or lease_id)[:40])
+        for period, _open, _pay, interest, _close in sched:
+            if interest <= 0:
+                continue
+            self.register.add_on("leaseint:%s:%d" % (lease_id, period),
+                                 _month_after(start, period), interest,
+                                 "Interest expense", "Lease liabilities (non-current)",
+                                 memo="IFRS 16.36/37 period %d" % period)
+
+        # WHAT THE BANK FEED WILL SHOW. The payment settles this liability, and without a
+        # way back to the lease it lands on the merchant path and becomes an expense —
+        # rent recognised twice, once as depreciation and interest, once as a supplier.
+        self.leases[lease_id] = {
+            "asset": asset, "payment": str(money(Decimal(str(payment)))),
+            "months": int(months), "timing": timing, "commencement": start,
+            "lessor": (lessor or asset or "").lower(),
+            "gl": "Lease liabilities (non-current)"}
+        self._save("leases", self.leases)
+
         out = {"recognised": True, "liability": liability, "rou": rou,
                "rate": str(rate), "provisional": provisional, "basis": basis,
                "monthly_depreciation": lz.depreciation(rou, months),
-               "schedule": lz.schedule(payment, rate, months, timing)}
+               "schedule": sched}
         if provisional:
             # ACT, THEN ASK. The lease is on the balance sheet — 16.22 requires that — but
             # the rate is knowably too low and the error runs one way, so the owner is
@@ -898,6 +943,7 @@ class Pepper:
 
         handled = self._settle_transfers(allrows, summary)
         handled |= self._settle_lender_statements(allrows, summary, handled)
+        handled |= self._settle_lease_payments(allrows, summary, handled)
 
         # everything that was not half of an own-account movement takes the normal path,
         # in global date order so cross-account context is consistent
@@ -1059,6 +1105,59 @@ class Pepper:
                       standard="IFRS 9 / IAS 23", paragraph=basis,
                       detail="%s %s on %s" % (event, amount, acct.gl))
             summary[event] = summary.get(event, 0) + 1
+        return seen
+
+    def _settle_lease_payments(self, allrows, summary, already):
+        """A monthly lease payment SETTLES the liability. It is not a purchase.
+
+        Without this the row reaches the merchant resolver and becomes rent expense, so
+        the same lease is charged twice — once properly as depreciation and interest, once
+        again as a supplier payment — while the liability it should have reduced sits
+        there for the whole term.
+
+        MATCHING NEEDS TWO THINGS, not one. An amount alone is far too weak: 1,200.00
+        leaves a bank account for a hundred reasons a month. So the row must match the
+        payment AND name the lessor declared at recognition. An amount-only match is
+        flagged for review rather than posted — the wrong direction here is silent, and
+        the visible one is a question.
+
+        The commencement payment of a lease paid in ADVANCE is skipped, because
+        `recognise_lease` already credited the bank for it under 16.24(b). Settling it
+        again would count the same cash twice."""
+        if not self.leases:
+            return set()
+        seen = set()
+        for t in sorted(allrows, key=lambda x: (x.date, x.bank_id)):
+            if t.bank_id in already or t.bank_id in self.processed:
+                continue
+            if getattr(t, "direction", "") != "outflow":
+                continue
+            desc = str(t.description or "").lower()
+            for lease_id, L in self.leases.items():
+                if t.magnitude != money(Decimal(L["payment"])):
+                    continue
+                day = str(t.date)[:10]
+                if L["timing"] == "advance" and day <= L["commencement"]:
+                    continue              # already credited at commencement — see above
+                lessor = (L.get("lessor") or "").strip()
+                if not lessor or not any(w in desc for w in lessor.split() if len(w) > 3):
+                    self._flag(t.bank_id, lease_id, "lease_payment_amount_only",
+                               "matches the %s payment on %s but names no lessor — not "
+                               "settled" % (L["payment"], lease_id), t.magnitude)
+                    continue
+                did = uuid.uuid4().hex[:12]
+                self.ledger.begin(did)
+                self.ledger.post(t.date, "LEASE PAYMENT " + (L.get("asset") or lease_id)[:30],
+                                 (L["gl"], t.magnitude, "dr"),
+                                 (self.bank_gl(t), t.magnitude, "cr"))
+                seen.add(t.bank_id)
+                self.processed.add(t.bank_id)
+                self._log(decision_id=did, ref=t.bank_id, route="lease_payment",
+                          standard="IFRS 16", paragraph="IFRS 16.36(b) — payments reduce "
+                                                        "the carrying amount",
+                          detail="%s settles %s" % (t.magnitude, lease_id))
+                summary["LEASE_PAYMENT"] = summary.get("LEASE_PAYMENT", 0) + 1
+                break
         return seen
 
     def ingest_statement(self, path, account_id=""):
