@@ -65,6 +65,19 @@ COA = {
     "Intangible assets": "asset", "Accumulated amortisation": "asset",
     "Prepayments": "asset",
     "Suspense": "asset",                  # FER parking: unproven events live here, visibly;
+    # WHAT A LENDER'S STATEMENT CAN REACH. A mortgage account posts interest, fees,
+    # insurance and escrow, and the ledger refuses any account not in the chart — rightly,
+    # since that guard is what stops a typo becoming a GL line. These are the lines the
+    # mortgage handler is allowed to use, and nothing else.
+    "Interest expense": "expense",
+    "Insurance": "expense",
+    "Property taxes": "expense",
+    "Property costs": "expense",
+    # Escrow is an ASSET: money held by a third party against future tax and insurance,
+    # still the entity's until it is disbursed and the cost is actually incurred.
+    "Escrow account": "asset",
+    "Mortgage payable": "liability",
+    "Accrued interest": "liability",
     "Other own accounts": "asset",        # material items BLOCK the close
     "Petty cash": "asset",
     # Both exist so the scope veto has somewhere to POST TO rather than merely a reason

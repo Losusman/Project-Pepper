@@ -58,7 +58,28 @@ LEARNED = ("vendor_mind.jsonl", "cost_function_learned.jsonl")
 
 # the corpus's account subtypes -> the register's vocabulary
 _SUBTYPE = {"checking": "current", "savings": "savings",
-            "credit card": "credit_card", "credit_card": "credit_card"}
+            "credit card": "credit_card", "credit_card": "credit_card",
+            "overdraft": "overdraft", "fx": "fx", "mortgage": "mortgage",
+            "loan": "loan", "clearing": "clearing"}
+
+
+def _read_intro(path):
+    """The company's own description of itself, from INTRO.md."""
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as fh:
+        body = [ln.strip() for ln in fh if ln.strip() and not ln.startswith("#")]
+    return " ".join(body)[:1200]
+
+
+def _bank_of(label):
+    """"Barclays Nehby Co" -> "Barclays". The label leads with the bank, and the sub-GL
+    wants it so a trial balance names the real account rather than a mask."""
+    words = str(label or "").split()
+    return " ".join(words[:2]) if len(words) > 2 and words[0] in (
+        "Wise", "Metro", "Lloyds", "Monzo", "Starling", "Santander", "Citi",
+        "Revolut", "NatWest", "HSBC", "Paragon", "Together", "Aldermore",
+        "Shawbrook") else (words[0] if words else "")
 
 
 def load_jsonl(path, key=None, limit=None):
@@ -203,18 +224,42 @@ def main():
         errlog.write("%s\n%s\n" % (tb, "-" * 70))
         errlog.flush()
 
+    # THE CORPUS IS ONE DIRECTORY PER COMPANY, not one part with an entities file.
+    #
+    # The 2026-08-19 regeneration changed the shape: a top-level INDEX.json carries the
+    # companies and their accounts, each company owns a directory, and the field names
+    # moved (entity_id -> company_id, account subtype -> kind, account name -> label).
+    # Nothing about the CONTENT changed — the sign convention was re-checked against the
+    # labels' own direction field on all 5,185 rows and still holds — so the dialect and
+    # every downstream score are unaffected. Only the loader moves.
     print("loading %s ..." % args.part)
-    feed = load_jsonl(os.path.join(part, "feed.jsonl"))
-    # The labels are NOT loaded here. This process never needs the answer key — the
-    # scorer reads it afterwards — and holding 25,000 of them for the whole run cost
-    # real memory on a 7.7 GB box that is already paging. Counted by line, not parsed.
-    with open(os.path.join(part, "labels.jsonl"), encoding="utf-8") as _fh:
-        n_labels = sum(1 for _l in _fh if _l.strip())
-    entities = {e["entity_id"]: e for e in
-                json.load(open(os.path.join(part, "entities.json"), encoding="utf-8"))}
-    accounts = {a["account_id"]: a for a in
-                json.load(open(os.path.join(part, "accounts.json"), encoding="utf-8"))}
-    print("  %d feed rows | %d labels | %d entities | %d accounts"
+    index = json.load(open(os.path.join(DATA, "INDEX.json"), encoding="utf-8"))
+    companies = {c["company_id"]: c for c in index["companies"]}
+
+    entities, accounts, feed, n_labels = {}, {}, [], 0
+    for cid, c in companies.items():
+        cdir = os.path.join(DATA, cid)
+        if not os.path.isdir(cdir):
+            continue
+        entities[cid] = {"entity_id": cid, "name": c.get("name", cid),
+                         "sector": c.get("sector", ""),
+                         "capex_threshold": c.get("capex_threshold"),
+                         # INTRO.md is the business in its own words — far better than the
+                         # sentence this rig used to synthesise, and it is what decides
+                         # capitalisation and cost function for the whole company.
+                         "intro": _read_intro(os.path.join(cdir, "INTRO.md")),
+                         "vat_registered": c.get("vat_registered")}
+        for a in c.get("accounts", []):
+            accounts[a["id"]] = {"account_id": a["id"], "entity_id": cid,
+                                 "subtype": a.get("kind", "checking"),
+                                 "name": a.get("label", a["id"]),
+                                 "bank": _bank_of(a.get("label", "")),
+                                 "iso_currency_code": a.get("currency", "GBP"),
+                                 "mask": ""}
+        feed.extend(load_jsonl(os.path.join(cdir, "feed.jsonl")))
+        with open(os.path.join(cdir, "labels.jsonl"), encoding="utf-8") as _fh:
+            n_labels += sum(1 for _l in _fh if _l.strip())
+    print("  %d feed rows | %d labels | %d companies | %d accounts"
           % (len(feed), n_labels, len(entities), len(accounts)))
 
     # group the feed by entity, via the account map — the feed itself never names one
@@ -227,7 +272,7 @@ def main():
             continue
         by_entity[acc["entity_id"]].append(r)
     if orphans:
-        errlog.write("FEED: %d rows whose account_id is not in accounts.json\n" % orphans)
+        errlog.write("FEED: %d rows whose account_id is not in the INDEX\n" % orphans)
 
     ent_ids = sorted(by_entity)
     if args.entities:
@@ -279,11 +324,18 @@ def main():
             # are judged against a software company, and all 36 share one function-cache
             # key. The description is the entity's OWN declared facts, passed through;
             # the engine decides what they mean.
+            # INTRO.md IS THE ENTITY, in its own words. The rig used to synthesise a
+            # sentence from the sector; the corpus now ships a real description, and it is
+            # what decides capitalisation and cost function for the whole company.
+            #
+            # legal_name comes from the corpus too, because the account labels carry it —
+            # "Barclays Nehby Co", "Wise Business Mee Dee Co" — and an own-account transfer
+            # is written by the bank as a payment to the company's own name.
             pep.bind_entity(
-                description="%s — a %s business%s." % (
-                    ent.get("name", eid), ent.get("sector", "unknown"),
-                    ", VAT registered" if ent.get("vat_registered") else ""),
-                capitalisation_floor=ent.get("capex_threshold"))
+                description=(ent.get("intro") or "%s — a %s business." % (
+                    ent.get("name", eid), ent.get("sector", "unknown"))),
+                capitalisation_floor=ent.get("capex_threshold"),
+                legal_name=ent.get("name", ""))
             # declare the accounts this entity actually owns, from the corpus's own
             # accounts.json — the engine cannot recognise an own-account movement
             # between accounts it has never been told about

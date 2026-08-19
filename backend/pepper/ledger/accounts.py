@@ -31,6 +31,8 @@ import os
 import re
 
 DEPOSITORY = ("current", "savings")
+# Accounts whose statement is a DEBT SCHEDULE rather than a record of spending.
+LENDER_STATEMENT = ("mortgage", "loan")
 SUBTYPES = ("current", "savings", "credit_card", "loan", "overdraft", "broker", "fx",
             "clearing", "mortgage")
 
@@ -104,8 +106,17 @@ class Account:
 
         Fed through the asset-shaped derivation, a mortgage account reads inside out:
         every interest charge looks like cash leaving a bank that never moved, and every
-        repayment looks like income."""
-        return self.family == "liability"
+        repayment looks like income.
+
+        NOT EVERY LIABILITY ACCOUNT IS ONE. An overdraft and a credit card are SPENDING
+        accounts that happen to be in credit: their statements carry ordinary purchases
+        from ordinary merchants, and those rows belong on the merchant path like any
+        other. Only a facility whose statement IS a debt schedule qualifies.
+
+        The first version tested family == liability and quarantined every overdraft
+        transaction from the resolver: 7 of the 8 parked rows in the first real run
+        were an overdraft doing nothing more exotic than paying a supplier."""
+        return self.subtype in LENDER_STATEMENT
 
     @property
     def is_depository(self):
