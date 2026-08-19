@@ -526,3 +526,73 @@ a portfolio-level one.
 
 Structurally identical to the Stripe/IFRS 15 problem: the platform statement is the
 missing evidence, and the bank feed alone cannot supply it.
+
+---
+
+# NEXT SESSION — the founder's priority order (set 2026-08-19)
+
+## 1. DISPOSAL ENGINE  ← start here
+
+There is no disposal path at all. `grep DISPOSE|disposal` finds nothing in the pipeline.
+The corpus has **35 `Asset disposal proceeds` rows** across the four companies, so this
+fires on the next run.
+
+What exists and is NOT wired: `backend/pepper/mind/areas/ias16_ppe.py` — a full fixed-asset
+skeleton (ACQUIRE, CWIP_ADD, TRANSFER, DEPRECIATE, REVALUE_UP/DOWN, IMPAIR,
+IMPAIR_REVERSE, DISPOSE, DERECOGNISE, disclosure classes, `asset_register()`). Written
+against a different data model (tenant_id/entity_id), never imported.
+
+What the live engine does instead: every capitalised item posts into ONE `PPE` balance,
+with depreciation scheduled by `bank_id`. No per-asset record.
+
+    1  per-asset register     asset_id, class, cost, acquired, life, accum dep, status
+                              GL control = roll-up of the register (assert, never plug) —
+                              the same discipline as the counterparty subledger
+    2  depreciation keyed to the ASSET, not the bank row, so it can be STOPPED.
+                              TemporalRegister has no cancel(), so a disposed asset
+                              depreciates forever
+    3  disposal entry, IAS 16.67-71:
+                                  Dr Bank                     proceeds
+                                  Dr Accumulated depreciation  that asset's
+                                      Cr PPE                    cost
+                                      Cr/Dr Gain or loss        balancing
+                              **IAS 16.68: gains are NOT revenue.** A disposal inflow
+                              must never reach the revenue path
+    4  the IAS 16.73 note, generated from the register — gross carrying amount and
+                              accumulated depreciation per class, reconciled for
+                              additions, disposals and depreciation
+
+## 2. NEHBY — the corpus contradiction
+
+The IAS 40 question is RESOLVED (69.2% service ratio -> significant -> IAS 16 PPE, derived
+from the books). What remains is the founder's decision on the data: nehby holds a mortgage
+AND pays a 9,438.56 monthly head lease on the same three properties. Owns or leases?
+Leasing is the better test — IAS 40.5 covers a right-of-use asset held to earn rentals and
+that path is untested.
+
+Also unresolvable from the feed: short-stay income names a platform, never a property.
+
+## 3. LEASES — what is left
+
+Recognition, unwinding and payment settlement are DONE and proven to zero over a full life.
+Remaining, all lower:
+
+  * gilt curve has no source wired — needs the BoE-vs-DMO call and a refresh policy.
+    `recognise_lease` currently needs `risk_free=` passed in
+  * remeasurement when a provisional rate is answered (flagged, no path to apply it)
+  * modification / reassessment, IFRS 16.39-46 — principles in the Mind, no code
+  * `capture_contracts` does not route to `recognise_lease`
+
+## 4. RUN THE LIVE SYSTEM TEST
+
+    py tools/testdata_run.py
+
+Harness reads the new corpus. Smoke-tested on meedee at 200 rows: 3 internal transfers,
+4 capitalised, 8 interest earned, 4 overdraft interest, 1 parked lender row.
+
+Run this AFTER the disposal engine, or 35 disposal rows land wrong.
+
+## ALSO OWED
+
+The repository index and transaction-flow document for the frontend developer — asked for,
+started (repo mapped, flow traced), not yet written up.
