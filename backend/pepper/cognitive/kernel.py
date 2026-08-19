@@ -323,6 +323,81 @@ class IFRS16(Standard):
                              "liabilities, and the maturity analysis"}
 
 
+# ---------------------------------------------------------------------------
+# DERIVING ancillary_services — IAS 40.11-13, from the books rather than by asking
+# ---------------------------------------------------------------------------
+#
+# The fact that decides investment property against PPE for a let building is whether the
+# services provided are a significant component of the arrangement. Nobody has to be asked
+# for that: the entity is already paying for those services, and the ratio is in its own
+# ledger.
+#
+# WHICH COSTS COUNT IS THE WHOLE JUDGEMENT. Servicing the OCCUPIER counts — cleaning,
+# linen, housekeeping, guest supplies, the utilities you provide them, the furniture you
+# put in for them. Costs of OWNING the building do not: insurance, structural repairs,
+# ground rent, mortgage interest and property taxes are what any passive landlord pays,
+# and counting them would make every investment property look like a hotel.
+
+# Security and maintenance are IAS 40.11's OWN example of ancillary services, so they are
+# counted — and on a passive office block they come to a few per cent, which is exactly
+# the point the paragraph makes. Leaving them out would give every landlord 0% and prove
+# nothing.
+_SERVICE_COSTS = ("cleaning", "linen", "laundry", "housekeeping", "guest",
+                  "furnishing", "furniture", "utilities", "reception",
+                  "property management", "concierge", "welcome", "consumables",
+                  "security", "maintenance", "porter", "grounds", "waste")
+# Costs that are NOT servicing an occupier, checked FIRST. Two kinds: owning the building
+# (any passive landlord pays these), and running the rest of the business (a van is not a
+# guest amenity — "Motor vehicles - consumables" matched the consumables rule and had to
+# be excluded by name).
+_NOT_SERVICE = ("insurance", "repair", "ground rent", "mortgage", "interest",
+                "property tax", "council tax", "rates", "head lease", "depreciation",
+                "motor", "vehicle", "travel", "software", "wages", "payroll",
+                "office rent", "bank charge", "legal", "audit")
+
+SIGNIFICANT_ABOVE = Decimal("0.30")     # a third of the income spent servicing guests
+INSIGNIFICANT_BELOW = Decimal("0.10")   # security and maintenance on an office block
+
+
+def is_service_cost(category):
+    """Does this cost service the OCCUPIER, or merely own the building?"""
+    c = str(category or "").lower()
+    if any(w in c for w in _NOT_SERVICE):
+        return False
+    return any(w in c for w in _SERVICE_COSTS)
+
+
+def assess_ancillary_services(income, costs):
+    """(verdict, ratio, why) — 'significant' | 'insignificant' | None.
+
+    `income` is the property income; `costs` is {category: amount}. None means the ratio
+    landed in the band where the standard genuinely calls for judgement, and saying so is
+    the honest answer — IAS 40 draws no line, so neither does this. A number invented for
+    the middle would decide fair-value-through-P&L against cost-and-depreciation on a
+    threshold nobody could defend.
+
+    Measured on the founder's corpus, nehby spends 69% of short-stay income on cleaning,
+    linen, furnishings and utilities. That is not a marginal call."""
+    income = Decimal(str(income or 0))
+    if income <= 0:
+        return (None, None, "no property income to measure services against")
+    served = sum(Decimal(str(v)) for k, v in (costs or {}).items() if is_service_cost(k))
+    ratio = (served / income).quantize(Decimal("0.0001"))
+    if ratio >= SIGNIFICANT_ABOVE:
+        return ("significant", ratio,
+                "IAS 40.12 — %.1f%% of property income is spent servicing the occupier; "
+                "the entity is operating a business from the building (owner-managed "
+                "hotel) rather than holding an investment" % (ratio * 100))
+    if ratio <= INSIGNIFICANT_BELOW:
+        return ("insignificant", ratio,
+                "IAS 40.11 — %.1f%% on services; ancillary to the arrangement as a whole"
+                % (ratio * 100))
+    return (None, ratio,
+            "%.1f%% on services falls between the clear cases — IAS 40 draws no line "
+            "here and neither will this; the arrangement needs a human view"
+            % (ratio * 100))
+
+
 EXPERTS = [IAS16(), IAS40(), IAS2(), IAS38(), IFRS16()]
 # facts needed just to ROUTE (which standard owns it) — checked before anything else.
 ROUTING_FACTS = [F.TANGIBLE, F.PURPOSE, F.BENEFIT_PERIOD_MONTHS, F.IS_LEASE]

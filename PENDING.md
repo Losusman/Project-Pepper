@@ -464,3 +464,65 @@ open founder decision.
 
 Capex thresholds differ per company (500 / 5000 / 5000 / 500) — `bind_entity` already
 carries that.
+
+---
+
+# NEHBY — resolved, and one thing for the corpus generator (2026-08-19)
+
+## The IAS 40 question is now answered from the books
+
+`kernel.assess_ancillary_services()` derives the fact the switchboard needs, rather than
+asking for it. Measured on nehby's own ledger: **69.2% of property income is spent
+servicing the occupier** -> `significant` -> IAS 40.12 -> **IAS 16 PPE, not investment
+property**.
+
+The credibility is entirely in which costs count:
+
+  COUNT     cleaning, linen, laundry, housekeeping, guest supplies, furnishings, the
+            utilities provided to the occupier, property management, and — because they
+            are IAS 40.11's own example — security and maintenance
+  EXCLUDE   insurance, repairs, ground rent, mortgage interest, property taxes, head
+            lease. These are what ANY passive landlord pays; counting them would make
+            every investment property look like a hotel
+
+On nehby the excluded costs (insurance 538,953 + mortgage interest 547,366 + head lease
+715,053) are more than double the service costs, so without the split the ratio is
+meaningless. A passive office landlord with security and maintenance comes to 7% and lands
+on `insignificant`, which is what 40.11 describes.
+
+**The middle band returns None.** IAS 40 draws no line, so neither does this — between 10%
+and 30% it is a question. A number invented for that band would decide fair value through
+P&L against cost and depreciation on a threshold nobody could defend.
+
+## THE CORPUS CONTRADICTS ITSELF — for the generator, not the engine
+
+nehby is given a **mortgage advance and a deposit on all four properties**, and ALSO a
+monthly **head lease of 9,438.56** on Fenwick Quay, Bramble Court and Ashcroft Mews.
+
+You cannot buy a property with a mortgage and also pay rack rent on it. At that amount it
+is not ground rent on a leasehold either. It reads as a mortgage portfolio and a
+rent-to-rent portfolio sharing one set of property names.
+
+Per property, what the data actually says:
+
+| property | evidence | position |
+|---|---|---|
+| Mercia House | deposit, mortgage, Insurance, **Rental income x25** | owned, let on a tenancy |
+| Fenwick Quay | **head lease OUT x25**, plus a mortgage advance | contradictory |
+| Ashcroft Mews | **head lease OUT x25**, plus a mortgage advance | contradictory |
+| Bramble Court | head lease OUT, one asset acquisition, plus a mortgage advance | contradictory |
+
+Decide which nehby is. If it OWNS them, drop the head lease rows. If it LEASES them, drop
+the mortgages and the properties become IFRS 16 right-of-use assets — which is a better
+test anyway, since IAS 40.5 covers a ROU asset held to earn rentals and that path is
+untested.
+
+## STILL UNRESOLVABLE FROM THE FEED
+
+Short-stay income cannot be attributed to a property. The descriptions are
+`BOOKING.COM PAYOUT`, `AIRBNB PAYOUT`, `VRBO PAYOUT` — 73 rows, 1,044,636, never a
+property name. So a per-property classification cannot be evidenced by income stream, only
+a portfolio-level one.
+
+Structurally identical to the Stripe/IFRS 15 problem: the platform statement is the
+missing evidence, and the bank feed alone cannot supply it.

@@ -2623,6 +2623,68 @@ def t_a_lease_unwinds_to_zero_over_its_life():
     assert any(f.get("kind") == "lease_payment_amount_only" for f in queue)
 
 
+def t_ancillary_services_derived_from_the_books():
+    """IAS 40.11-13 decides investment property against PPE for a let building, and the
+    fact it turns on is already in the ledger: the entity is paying for those services.
+
+    WHICH COSTS COUNT IS THE WHOLE JUDGEMENT. Servicing the OCCUPIER counts — cleaning,
+    linen, guest supplies, the utilities you provide, the furniture you put in. Costs of
+    OWNING the building do not: insurance, repairs, ground rent, mortgage interest and
+    property taxes are what any passive landlord pays, and counting them would make every
+    investment property look like a hotel."""
+    from backend.pepper.cognitive import kernel as ck
+
+    # nehby, from its own corpus: 69% of property income spent servicing guests
+    verdict, ratio, why = ck.assess_ancillary_services(
+        "1188975.95",
+        {"Cleaning and linen": "143099.75", "Furnishings": "328276.58",
+         "Utilities": "252386.72", "Laundry equipment": "42952.55",
+         "Property management system": "13832.12",
+         # the ownership costs that must NOT count — they are what any landlord pays
+         "Insurance": "538952.77", "Mortgage interest": "547366.29",
+         "Property head lease": "715052.50"})
+    assert verdict == "significant" and ratio > D("0.6"), (verdict, ratio)
+    assert "40.12" in why and "hotel" in why
+
+    # without the exclusion the ratio would be meaningless — insurance, mortgage interest
+    # and head lease together are more than double the service costs
+    assert not ck.is_service_cost("Insurance")
+    assert not ck.is_service_cost("Mortgage interest")
+    assert not ck.is_service_cost("Property head lease")
+    assert not ck.is_service_cost("Motor vehicles - consumables"),         "a van is not a guest amenity — it matched the consumables rule"
+    assert ck.is_service_cost("Cleaning and linen")
+    assert ck.is_service_cost("Laundry equipment")
+
+    # IAS 40.11's OWN example: an office landlord providing security and maintenance.
+    # They are counted — leaving them out would give every landlord 0% and prove nothing.
+    v2, r2, _w = ck.assess_ancillary_services(
+        "500000", {"Security": "20000", "Maintenance": "15000", "Insurance": "30000"})
+    assert v2 == "insignificant" and r2 == D("0.0700"), (v2, r2)
+
+    # THE MIDDLE IS A QUESTION, NOT A COIN TOSS. IAS 40 draws no line, so neither does
+    # this — a number invented for the band would decide fair-value-through-P&L against
+    # cost-and-depreciation on a threshold nobody could defend.
+    v3, r3, w3 = ck.assess_ancillary_services("500000", {"Cleaning": "100000"})
+    assert v3 is None and r3 == D("0.2000") and "no line" in w3
+
+    assert ck.assess_ancillary_services(0, {"Cleaning": "1"})[0] is None
+
+    # AND IT FEEDS THE SWITCHBOARD. The derived fact is what routes the property.
+    def routes(services):
+        fb = ck.FactBase()
+        for k, v in (("tangible", True), ("control_obtained", True), ("is_lease", False),
+                     ("benefit_period_months", 480), ("purpose", "rental"),
+                     ("consideration", D("2036054.62")),
+                     ("ancillary_services", services)):
+            fb.put(getattr(ck.F, k.upper()), v, "derived", "service-cost ratio")
+        r = ck.reason(fb)
+        rec = next((d for d in r["decisions"] if d.get("layer") == "recognition"), {})
+        return rec.get("account")
+
+    assert routes("significant") == "PPE"
+    assert routes("insignificant") == "Investment property"
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4207,6 +4269,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_mortgage_lives_on_its_own_statement,
          t_mortgage_schedule_matches_the_lender,
          t_the_standard_switchboard_routes_by_use,
+         t_ancillary_services_derived_from_the_books,
          t_lease_npv_schedule_and_the_discount_rate,
          t_lease_recognition_through_the_engine,
          t_a_lease_unwinds_to_zero_over_its_life,
