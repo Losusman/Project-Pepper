@@ -86,6 +86,7 @@ ROUTE = {
     "lease_commencement": ADDITION,
     "lender_statement": ADDITION,
     "disposal": DISPOSAL,
+    "lease_termination": DISPOSAL,
     "transfer": TRANSFER,
     "transfer_in_transit": TRANSFER,
     "lease_payment": PAYMENT,

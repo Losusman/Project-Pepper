@@ -82,6 +82,8 @@ COA = {
     "Mortgage payable": "liability",
     "Other income — gain on disposal": "income",     # IAS 16.68 — NOT revenue
     "Other expense — loss on disposal": "expense",
+    "Other income — gain on lease termination": "income",
+    "Other expense — loss on lease termination": "expense",
     "Right-of-use assets": "asset",
     "Accumulated depreciation — ROU": "asset",          # contra
     "Lease liabilities (non-current)": "liability",
@@ -457,11 +459,19 @@ class Pepper:
         # WHAT THE BANK FEED WILL SHOW. The payment settles this liability, and without a
         # way back to the lease it lands on the merchant path and becomes an expense —
         # rent recognised twice, once as depreciation and interest, once as a supplier.
+        # A PER-LEASE SUBLEDGER, not just a payment matcher.
+        #
+        # The GL carries ONE "Lease liabilities" line for every lease in the business, so
+        # a termination cannot be posted from it: 16.46(a) needs THIS lease's liability
+        # and THIS lease's accumulated depreciation. Same reason PPE needed an asset
+        # register. The control is the roll-up of these, asserted and never plugged.
         self.leases[lease_id] = {
             "asset": asset, "payment": str(money(Decimal(str(payment)))),
             "months": int(months), "timing": timing, "commencement": start,
             "lessor": (lessor or asset or "").lower(),
-            "gl": "Lease liabilities (non-current)"}
+            "gl": "Lease liabilities (non-current)",
+            "rou_cost": str(rou), "accumulated_depreciation": "0.00",
+            "liability": str(liability), "status": "active"}
         self._save("leases", self.leases)
 
         out = {"recognised": True, "liability": liability, "rou": rou,
@@ -499,8 +509,91 @@ class Pepper:
             src = leg.get("source", "")
             if src.startswith("dep:"):
                 self.assets.charge(src[4:], leg["amount"], save=False)
+            elif src.startswith("leasedep:"):
+                self._lease_move(src[9:], "accumulated_depreciation", leg["amount"])
+            elif src.startswith("leaseint:"):
+                # interest GROWS the liability (16.36(a)) — one leg per period, so the
+                # lease's own balance follows the schedule instead of a portfolio average
+                self._lease_move(src[9:].rsplit(":", 1)[0], "liability", leg["amount"])
         self.assets._save()
+        self._save("leases", self.leases)
         return posted, did
+
+    def _lease_move(self, lease_id, field, amount):
+        """Move one lease's own balance. Silent on an unknown lease — a leg for a lease
+        that is not in the register is a finding for the close, not a crash mid-tick."""
+        L = self.leases.get(lease_id)
+        if L is None:
+            return
+        L[field] = str(money(Decimal(L.get(field, "0")) + Decimal(str(amount))))
+
+    def terminate_lease(self, lease_id, when, termination_payment="0", reason=""):
+        """End a lease early — IFRS 16.46(a).
+
+            Dr  Lease liability              what is still owed on THIS lease
+            Dr  Accumulated depreciation     what has been charged on THIS lease
+                Cr  Right-of-use asset       the gross cost
+                Cr  Bank                     any termination payment
+                Cr  Gain on termination      the balance
+
+        The balancing figure is the gain or loss, and 16.46(a) is explicit that it goes to
+        profit or loss. It arises because the liability and the asset were never the same
+        number after day one: the liability unwinds on a reducing balance while the asset
+        depreciates straight line, so at any point before the end they have drifted apart —
+        and that drift, plus whatever it costs to walk away, IS the result.
+
+        Both schedules stop. A termination that cancelled only the depreciation would keep
+        charging interest on a liability that no longer exists, and one that cancelled only
+        the interest would keep depreciating an asset the entity no longer has the right to
+        use. Neither would look wrong on the face of the accounts.
+
+        A gain here is NOT revenue, for the same reason a disposal gain is not (IAS 16.68,
+        and IAS 1.34 on not offsetting) — it goes to other income."""
+        L = self.leases.get(lease_id)
+        if L is None:
+            return {"posted": False, "why": "no lease %r" % lease_id}
+        if L.get("status") != "active":
+            return {"posted": False, "why": "%s is already %s" % (lease_id, L.get("status"))}
+        liability = money(Decimal(L.get("liability", "0")))
+        accum = money(Decimal(L.get("accumulated_depreciation", "0")))
+        rou = money(Decimal(L.get("rou_cost", "0")))
+        paid = money(Decimal(str(termination_payment or 0)))
+        result = money(liability + accum - rou - paid)
+
+        legs = []
+        if liability:
+            legs.append((L["gl"], liability, "dr"))
+        if accum:
+            legs.append(("Accumulated depreciation — ROU", accum, "dr"))
+        legs.append(("Right-of-use assets", rou, "cr"))
+        if paid:
+            legs.append(("Bank", paid, "cr"))
+        if result > 0:
+            legs.append(("Other income — gain on lease termination", result, "cr"))
+        elif result < 0:
+            legs.append(("Other expense — loss on lease termination", -result, "dr"))
+
+        did = uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
+        self.ledger.post(str(when)[:10],
+                         "LEASE TERMINATION " + (L.get("asset") or lease_id)[:30], *legs)
+        cancelled = (self.register.cancel("leasedep:" + lease_id, reason or "terminated")
+                     + self.register.cancel("leaseint:" + lease_id, reason or "terminated"))
+        L["status"], L["terminated_on"] = "terminated", str(when)[:10]
+        L["liability"], L["accumulated_depreciation"], L["rou_cost"] = "0.00", "0.00", "0.00"
+        self._save("leases", self.leases)
+        self._log(decision_id=did, ref=lease_id, route="lease_termination",
+                  standard="IFRS 16", paragraph="IFRS 16.46(a) — derecognise on termination; "
+                                                "gain or loss to profit or loss",
+                  detail="liability %s + accum dep %s - ROU %s - payment %s = %s %s; "
+                         "%d schedule legs cancelled"
+                         % (liability, accum, rou, paid,
+                            "gain" if result > 0 else "loss", abs(result), cancelled))
+        return {"posted": True, "liability": liability, "accumulated_depreciation": accum,
+                "rou": rou, "payment": paid, "result": result,
+                "gain": result if result > 0 else ZERO,
+                "loss": -result if result < 0 else ZERO,
+                "legs_cancelled": cancelled}
 
     def t_account(self, account, since="", until=""):
         """The opening -> movements -> closing reconciliation for one account.
@@ -1255,6 +1348,8 @@ class Pepper:
                                  (self.bank_gl(t), t.magnitude, "cr"))
                 seen.add(t.bank_id)
                 self.processed.add(t.bank_id)
+                self._lease_move(lease_id, "liability", -t.magnitude)   # 16.36(b)
+                self._save("leases", self.leases)
                 self._log(decision_id=did, ref=t.bank_id, route="lease_payment",
                           standard="IFRS 16", paragraph="IFRS 16.36(b) — payments reduce "
                                                         "the carrying amount",

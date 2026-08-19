@@ -2858,6 +2858,101 @@ def t_t_accounts_reconcile_opening_to_closing():
     assert not unmapped, "routes with no movement mapping: %s" % sorted(unmapped)
 
 
+def t_lease_termination_derecognises_both_sides():
+    """IFRS 16.46(a) — end a lease early and both sides come off together.
+
+        Dr  Lease liability              what is still owed on THIS lease
+        Dr  Accumulated depreciation     what has been charged on THIS lease
+            Cr  Right-of-use asset       the gross cost
+            Cr  Bank                     any termination payment
+            Cr  Gain on termination      the balance
+
+    The gain or loss exists BECAUSE the two sides were never the same number after day
+    one: the liability unwinds on a reducing balance while the asset depreciates straight
+    line, so before the end they have drifted apart. That drift, plus whatever it costs to
+    walk away, IS the result."""
+    import shutil
+    from backend.pepper.ledger.accounts import Account
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({"own_accounts": []}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    p.register_account(Account("chk", subtype="current", bank="Barclays",
+                               name="Barclays Co", mask="2111"))
+    p.recognise_lease("L1", 1200, 24, timing="arrears", annual_rate="0.06",
+                      asset="Office", lessor="Landmark Estates",
+                      commencement="2026-07-01")
+    rows = []
+    for k in range(12):
+        y, m = 2026 + (6 + k) // 12, (6 + k) % 12 + 1
+        rows.append("%04d-%02d-05,SO LANDMARK ESTATES OFFICE RENT,,1200.00," % (y, m))
+    fp = os.path.join(root, "b.csv")
+    _write(fp, "Date,Description,Reference,Debit,Credit\n" + "".join(r + "\n" for r in rows))
+    p.ingest_accounts([(fp, "chk")])
+    p.tick_schedules("2027-06-30")
+
+    # A PER-LEASE SUBLEDGER. The GL carries ONE lease-liability line for the whole
+    # business, so a termination cannot be posted from it — 16.46(a) needs THIS lease's
+    # liability and THIS lease's accumulated depreciation. Same reason PPE needed a
+    # register.
+    L = p.leases["L1"]
+    assert D(L["rou_cost"]) == D("27075.44")
+    assert D(L["accumulated_depreciation"]) == D("13537.68")
+    assert D(L["liability"]) == D("13867.37")
+
+    # THE DRIFT IS THE POINT: reducing balance against straight line
+    drift = D(L["liability"]) - (D(L["rou_cost"]) - D(L["accumulated_depreciation"]))
+    assert drift == D("329.61"), drift
+
+    r = p.terminate_lease("L1", "2027-07-01", termination_payment="500")
+    assert r["posted"]
+    # 13,867.37 + 13,537.68 - 27,075.44 - 500 = -170.39
+    assert r["result"] == D("-170.39") and r["loss"] == D("170.39"), r
+    assert r["payment"] == D("500.00")
+
+    # BOTH SIDES GONE, in one entry
+    for a in ("Right-of-use assets", "Accumulated depreciation — ROU",
+              "Lease liabilities (non-current)"):
+        assert p.ledger.balance(a) == D("0.00"), (a, p.ledger.balance(a))
+
+    # BOTH SCHEDULES STOP. Cancelling only the depreciation would keep charging interest
+    # on a liability that no longer exists; cancelling only the interest would keep
+    # depreciating an asset the entity can no longer use. Neither looks wrong on the face
+    # of the accounts.
+    assert r["legs_cancelled"] >= 24, r["legs_cancelled"]
+    was = (p.ledger.balance("Depreciation"), p.ledger.balance("Interest expense"))
+    p.tick_schedules("2029-12-31")
+    assert (p.ledger.balance("Depreciation"),
+            p.ledger.balance("Interest expense")) == was, "a terminated lease kept running"
+
+    # terminating twice is refused, not silently repeated
+    assert p.terminate_lease("L1", "2027-08-01")["posted"] is False
+    assert p.terminate_lease("NOPE", "2027-08-01")["posted"] is False
+
+    # WITHOUT A PENALTY THE SAME LEASE SHOWS A GAIN — the drift alone, and a gain here is
+    # NOT revenue (IAS 16.68 reasoning; IAS 1.34 on not offsetting)
+    p.recognise_lease("L2", 1200, 24, timing="arrears", annual_rate="0.06",
+                      asset="Depot", lessor="Landmark Estates",
+                      commencement="2026-07-01")
+    p.leases["L2"].update(liability="13867.37", accumulated_depreciation="13537.68",
+                          rou_cost="27075.44")
+    r2 = p.terminate_lease("L2", "2027-07-01")
+    assert r2["gain"] == D("329.61"), r2
+    assert p.ledger.balance("Other income — gain on lease termination") == D("-329.61")
+    assert p.ledger.balance("Revenue") == D("0.00"), "a termination gain is not revenue"
+
+    # and it shows in the note as a disposal-type movement, not a mystery
+    from backend.pepper.ledger import movements as mvm
+    t = p.t_account("Right-of-use assets", since="2026-07-01", until="2027-12-31")
+    assert t["ties"] and mvm.DISPOSAL in t["movements"]
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4448,6 +4543,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_lease_npv_schedule_and_the_discount_rate,
          t_lease_recognition_through_the_engine,
          t_a_lease_unwinds_to_zero_over_its_life,
+         t_lease_termination_derecognises_both_sides,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,
