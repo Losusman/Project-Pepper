@@ -596,3 +596,41 @@ Run this AFTER the disposal engine, or 35 disposal rows land wrong.
 
 The repository index and transaction-flow document for the frontend developer — asked for,
 started (repo mapped, flow traced), not yet written up.
+
+---
+
+# STATE AT 2026-08-19 CLOSE
+
+Everything committed, 95/95, working tree clean apart from stale books/ logs from Aug 15-17.
+
+## BUILT TODAY
+
+  disposal engine       ledger/assets.py — per-asset register, IAS 16.67-71 entry, gains
+                        to Other income and losses to Other expense (16.68: NOT revenue).
+                        Verified across gain, loss, sale at carrying value and scrapping
+  disposal DETECTED     a feed never says "sale of asset". Auction houses, liquidators,
+                        remarketers, vehicle buyers and scrap merchants are heard; the row
+                        still PARKS and the question carries a shortlist off the register
+  T-account ledger      ledger/movements.py — opening -> typed movements -> closing for
+                        every control, typed by decision ROUTE not narrative, unclassified
+                        shown rather than bucketed, tied to the GL
+  lease termination     16.46(a), from a per-lease subledger; both schedules stop
+  gateway               gateway.py + gateway.bat at the root — the suspense queue asked in
+                        a terminal, 30s per answer, 5 silences ends it
+  ancillary services    derived from the ledger (nehby 69.2% -> IAS 16, not IAS 40)
+  harness               reads `Companies Updated.xlsx`; 11 of 22 columns whitelisted, the
+                        strip asserted against the withheld VALUES
+
+## TOMORROW — the founder is fixing the data first
+
+  1. LABELS. There is no answer key in the new corpus. A run can show what the engine
+     decided and cannot score whether it was right.
+  2. COUNTERPARTY. Disagrees with description on 524 of nehby's 1,607 rows.
+     APPLEGREEN 7668 MANCHESTER -> "British Gas" with pattern_id `nehby_fuel`. Harmless
+     while the harness withholds the column, but fatal if it becomes the answer key.
+
+Then: run the engine, and resolve what parks through `gateway.bat`.
+
+Smaller, still open: INTRO.md is gone so bind_entity falls back to a synthesised sentence;
+INDEX.json is stale and now ignored; nehby's owns-vs-leases contradiction; the gilt source
+for lease IBRs; the repo index for the frontend developer.
