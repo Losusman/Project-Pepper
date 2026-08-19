@@ -2272,6 +2272,57 @@ def t_mortgage_lives_on_its_own_statement():
     assert mtg.asset_cost("380785.75", "1655268.87") == D("2036054.62"),         "the deposit is NOT the asset — cost is deposit + advance"
 
 
+def t_mortgage_schedule_matches_the_lender():
+    """The mortgage schedule, on the same machinery as the loan — and the corpus proves
+    which method a real commercial mortgage actually uses.
+
+    Measured on nehby_mort0: capital of 9,195.94 EVERY month while the payment declines
+    17,075.45 -> 17,031.67 -> 16,987.90, the interest falling by exactly 43.78 each time.
+    That is CONSTANT PRINCIPAL, not the level-payment annuity every textbook shows.
+
+    Fitting an annuity to it reproduces neither number: the total payment is wrong in
+    every period and so is the split, and both errors shrink towards the end — so a check
+    on the final balance passes while every month in between is misstated."""
+    from backend.pepper.ledger import mortgage as mtg
+
+    # the lender declares BOTH the rate and the balance it charged on
+    rate, bal = mtg.parse_interest_narrative(
+        "INTEREST CHARGED @ 5.71% PA ON 1,655,268.87")
+    assert (rate, bal) == (D("0.0571"), D("1655268.87"))
+
+    sl, _t = mtg.schedule("1655268.87", "0.0571", 180, method=mtg.STRAIGHT_LINE)
+    assert sl[0][3] == D("9195.94"), "constant capital: %s" % sl[0][3]
+    assert len({r[3] for r in sl[:-1]}) == 1, "capital is the SAME every period"
+    assert sl[1][1] == D("1646072.93"),         "the opening balance must match the one the lender's next line states"
+    assert sl[0][4] > sl[1][4] > sl[2][4], "the PAYMENT falls as the interest falls"
+    assert sl[-1][5] == D("0.00"), "and it closes at zero"
+
+    # the annuity is the other method and must stay available and different
+    an, t2 = mtg.schedule("45000", "0.06", 36)
+    assert t2.level_payment() == D("1368.99")
+    assert len({r[4] for r in an[:-1]}) == 1, "an annuity holds the PAYMENT constant"
+    assert an[0][3] < an[1][3], "and its capital RISES"
+
+    # THE METHOD IS DECLARED, NEVER INFERRED. Same principal, rate and term, and the two
+    # methods disagree in every period — so guessing from one payment is guessing.
+    sl2, _ = mtg.schedule("45000", "0.06", 36, method=mtg.STRAIGHT_LINE)
+    assert sl2[0][4] != an[0][4], "the two methods must not silently coincide"
+
+    # A DISPLAYED RATE IS A ROUNDED LABEL; THE CHARGE IS THE REAL NUMBER.
+    #
+    # The narrative says 5.71%, the lender charges an implied 5.7123%, and that implied
+    # rate is constant to four decimals across all 24 rows — so it is the printed rate
+    # that is rounded, not the charge that drifts. Recomputing interest from the 2dp rate
+    # misstates every period by about 3.19 and never converges, because the error is in
+    # the rate rather than the arithmetic.
+    rows = [("2024-09-03", "INTEREST CHARGED @ 5.71% PA ON 1,655,268.87", "7879.51"),
+            ("2024-10-05", "INTEREST CHARGED @ 5.71% PA ON 1,646,072.93", "7835.73")]
+    read = mtg.schedule_from_statement(rows)
+    assert len(read) == 2 and read[0]["interest"] == D("7879.51")
+    assert read[0]["implied_annual_rate"] > read[0]["stated_rate"],         "the implied rate exceeds the printed one — the print is rounded"
+    assert abs(read[0]["implied_annual_rate"] - read[1]["implied_annual_rate"]) < D("0.0001"),         "constant across rows, so it is rounding and not drift"
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -3854,6 +3905,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_ifrs16_worked_examples_execute,
          t_only_what_meets_the_definition_capitalises,
          t_mortgage_lives_on_its_own_statement,
+         t_mortgage_schedule_matches_the_lender,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,

@@ -185,3 +185,104 @@ def asset_cost(deposit, advance, attributable="0"):
     """
     return (Decimal(str(deposit)) + Decimal(str(advance))
             + Decimal(str(attributable or 0)))
+
+
+# ---------------------------------------------------------------------------
+# THE SCHEDULE — same machinery as a loan, because it is the same arithmetic
+# ---------------------------------------------------------------------------
+
+_RATE = re.compile(r"@?\s*([0-9]+(?:\.[0-9]+)?)\s*%\s*(?:pa|p\.a\.|per annum|apr)?", re.I)
+_ON = re.compile(r"\bon\s+([0-9][0-9,]*(?:\.[0-9]{2})?)", re.I)
+
+
+def parse_interest_narrative(description):
+    """(annual_rate, balance) the LENDER declared, or (None, None).
+
+    "INTEREST CHARGED @ 5.71% PA ON 1,655,268.87" states both, and a stated rate beats a
+    derived one every time: it is the lender's own number, on the lender's own statement,
+    for the balance the lender actually charged. Deriving a rate from the payment is a
+    fallback for when nobody tells us — not a substitute for being told."""
+    text = str(description or "")
+    r = _RATE.search(text)
+    b = _ON.search(text)
+    rate = (Decimal(r.group(1)) / 100) if r else None
+    bal = Decimal(b.group(1).replace(",", "")) if b else None
+    return (rate, bal)
+
+
+ANNUITY, STRAIGHT_LINE = "annuity", "straight_line"
+
+
+def straight_line_schedule(principal, annual_rate, months, rate_path=()):
+    """CONSTANT PRINCIPAL: the same capital every period, so the payment FALLS as the
+    interest falls. [(period, opening, interest, principal, payment, closing)].
+
+    This is not the annuity every textbook shows, and commercial mortgages use it
+    constantly — the founder's own corpus does. Measured on it: capital of 9,195.94 every
+    month while the payment declines 17,075.45, 17,031.67, 16,987.90, the interest falling
+    by exactly 43.78 each time.
+
+    Fitting an annuity to that schedule reproduces neither number. The total payment is
+    wrong in every period, the split is wrong in every period, and both errors shrink
+    towards the end — so a check on the final balance passes while every month in between
+    is misstated. The METHOD has to be a declared property of the arrangement, never
+    inferred from the first payment."""
+    from .terms import Terms
+    t = Terms("mortgage", principal=principal, annual_rate=annual_rate,
+              months=int(months), rate_path=rate_path, kind="mortgage")
+    n = int(months)
+    rows, bal = [], t.principal
+    capital = _m(t.principal / n)
+    for p in range(1, n + 1):
+        interest = _m(bal * t.rate_at(p - 1))
+        cap = bal if p == n else capital        # the last period clears the rounding
+        closing = _m(bal - cap)
+        rows.append((p, bal, interest, cap, _m(cap + interest), closing))
+        bal = closing
+    return rows, t
+
+
+def _m(x):
+    from decimal import ROUND_HALF_UP
+    return Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def schedule(principal, annual_rate, months, payment=None, timing="arrears",
+             rate_path=(), method=ANNUITY):
+    """The mortgage repayment table: [(period, opening, interest, principal, payment,
+    closing)].
+
+    `method` is DECLARED, never guessed — see straight_line_schedule for why.
+
+    Delegates to `Terms` for the annuity, because a mortgage and a term loan amortise
+    identically there — the
+    difference between them is what secures the debt and which statement it arrives on,
+    neither of which changes the arithmetic. Writing a second implementation would give
+    two tables that agree until the day they do not."""
+    if method == STRAIGHT_LINE:
+        return straight_line_schedule(principal, annual_rate, months, rate_path)
+    from .terms import Terms
+    t = Terms("mortgage", principal=principal, annual_rate=annual_rate,
+              months=int(months), payment=payment, payment_timing=timing,
+              rate_path=rate_path, kind="mortgage")
+    return t.schedule(), t
+
+
+def schedule_from_statement(rows):
+    """Rebuild the schedule from the LENDER'S OWN LINES, when they are available.
+
+    `rows` is [(date, description, amount)] off the mortgage statement. Where the lender
+    states the rate and the balance it charged on, no estimation is needed at all — the
+    schedule is transcribed, not modelled, and any drift between the two is a finding
+    rather than a rounding difference to absorb."""
+    out = []
+    for date, desc, amount in rows:
+        event, _m = classify(desc)
+        if event != INTEREST:
+            continue
+        rate, bal = parse_interest_narrative(desc)
+        implied = (Decimal(str(amount)) / bal * 12) if bal else None
+        out.append({"date": date, "interest": Decimal(str(amount)),
+                    "stated_rate": rate, "balance": bal,
+                    "implied_annual_rate": implied})
+    return out
