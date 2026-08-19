@@ -223,3 +223,81 @@ def disposal_legs(asset, proceeds, bank="Bank", ppe="PPE",
     elif result < 0:
         legs.append((loss, -result, "dr"))
     return legs, cv, result
+
+
+# ---------------------------------------------------------------------------
+# HEARING A DISPOSAL IN A BANK FEED
+# ---------------------------------------------------------------------------
+#
+# A bank feed never says "sale of asset". It says:
+#
+#     FASTER PAYMENT FROM MR ADMIN                          1,500.00
+#     BCA AUTOMOTIVE REMARKETING                            8,750.00
+#     JOHN PYE & SONS LIQUIDATION SALE                     12,400.00
+#
+# The first is an unknown individual and belongs in suspense, where a human can say what
+# it was. The others are not unknown at all — an auctioneer, a remarketer or an insolvency
+# house paying money IN is one of the strongest disposal signals a feed produces, because
+# almost nobody receives money from an auction house for any other reason.
+#
+# WHY THIS MATTERS MORE THAN IT LOOKS. An unrecognised disposal receipt does not sit
+# quietly: it is an unexplained inflow, and unexplained inflows drift toward revenue. That
+# turns a sold van into turnover (IAS 16.68 forbids exactly this), leaves the asset on the
+# balance sheet, and keeps depreciating it. Three errors, one silence.
+
+DISPOSAL_CHANNELS = (
+    ("auction", ("auction", "auctioneer", "bca ", "british car auctions", "john pye",
+                 "wilsons auction", "ritchie bros", "euro auctions", "bonhams",
+                 "aston barclay", "manheim", "copart")),
+    ("remarketing", ("remarketing", "asset disposal", "asset sale", "ex-fleet",
+                     "de-fleet", "fleet disposal")),
+    ("insolvency", ("liquidation", "liquidator", "receivership", "receivers",
+                    "administrators", "insolvency", "winding up")),
+    ("vehicle_buyer", ("webuyanycar", "we buy any car", "motorway.co", "cinch",
+                       "cazoo", "arnold clark", "carwow", "motorpoint")),
+    ("scrap", ("scrap", "salvage", "metal recycling", "weighbridge", "end of life")),
+    ("trade_in", ("part exchange", "part-exchange", "trade in", "trade-in")),
+)
+
+
+def disposal_channel(description):
+    """(channel, matched) when a counterparty is a place assets are SOLD, else (None, "").
+
+    This is evidence that a disposal happened — never evidence of WHICH asset. The amount
+    cannot identify one either: 8,750 could be any of a dozen things on the register, and
+    picking the closest carrying value would be inventing a fact to avoid asking a
+    question."""
+    text = str(description or "").lower()
+    for channel, needles in DISPOSAL_CHANNELS:
+        for n in needles:
+            if n in text:
+                return (channel, n.strip())
+    return (None, "")
+
+
+# Which asset classes a channel plausibly sells — used to ORDER the candidates put to the
+# owner, never to choose among them.
+CHANNEL_CLASSES = {
+    "vehicle_buyer": ("motor_vehicles",),
+    "auction": ("motor_vehicles", "plant_and_equipment", "fixtures_and_fittings"),
+    "scrap": ("motor_vehicles", "plant_and_equipment"),
+    "remarketing": ("motor_vehicles", "plant_and_equipment", "office_equipment"),
+}
+
+
+def candidates(register, proceeds, channel=None, limit=6):
+    """Assets this receipt COULD be, best-ordered — a shortlist for the owner, not a pick.
+
+    Ordered by how close the carrying value is to the proceeds, with assets of a class the
+    channel actually sells brought forward. Everything still held is eligible: an asset can
+    sell for far more or far less than its carrying value, and that gap is the whole point
+    of the gain-or-loss calculation, so a tight filter on amount would hide the disposals
+    worth looking at."""
+    p = Decimal(str(proceeds))
+    classes = CHANNEL_CLASSES.get(channel or "", ())
+
+    def rank(a):
+        near = abs(a.carrying_value - p)
+        return (0 if (classes and a.asset_class in classes) else 1, near)
+
+    return sorted(register.held(), key=rank)[:limit]

@@ -1511,6 +1511,31 @@ class Pepper:
                 return e.name
         return self._park(txn, did, e, cand, erec)
 
+    def disposal_hint(self, txn):
+        """Does this inflow sound like a disposal channel? -> the question and a shortlist.
+
+        A feed never says "sale of asset". It says FASTER PAYMENT FROM MR ADMIN, which is
+        genuinely unknown and belongs in suspense. But it also says BCA AUTOMOTIVE
+        REMARKETING and JOHN PYE LIQUIDATION SALE, and almost nobody receives money from an
+        auction house for any other reason.
+
+        The channel evidences that a disposal HAPPENED. It never evidences WHICH asset —
+        the amount cannot say either, because an asset can sell far above or below its
+        carrying value and that gap is the entire point of the gain-or-loss calculation.
+        So this returns a shortlist to ask about, ordered, and chooses nothing."""
+        if getattr(txn, "direction", "") != "inflow":
+            return None
+        channel, matched = fa.disposal_channel(txn.description)
+        if not channel:
+            return None
+        opts = fa.candidates(self.assets, txn.magnitude, channel)
+        return {"channel": channel, "matched": matched, "amount": str(txn.magnitude),
+                "ask": ("%s paid in %s. That is where assets get sold — is this the "
+                        "disposal of something on the books?" % (matched.upper(), txn.magnitude)),
+                "candidates": [{"asset_id": a.asset_id, "description": a.description,
+                                "class": a.asset_class, "cost": str(a.cost),
+                                "carrying_value": str(a.carrying_value)} for a in opts]}
+
     def _park(self, txn, did, e, cand, erec):
         """Suspense: books stay complete (bank rec still ties) while the question is
         open; a MATERIAL open item blocks the close. The books never close on a guess."""
@@ -1522,10 +1547,22 @@ class Pepper:
             self.ledger.post(txn.date, "SUSPENSE " + txn.description,
                              (self.bank_gl(txn), amt, "dr"), ("Suspense", amt, "cr"))
         ask = e.ask or "What economic event was this?"
-        self.suspense[txn.bank_id] = {"date": txn.date, "desc": txn.description,
-                                      "amount": str(txn.amount), "event": e.name,
-                                      "status": cand["status"], "missing": cand["missing"],
-                                      "ask": ask, "state": "open"}
+        # AN AUCTION HOUSE PAYING MONEY IN IS NOT AN ORDINARY MYSTERY. The row still parks
+        # — the asset is still unidentified and guessing one would be inventing a fact —
+        # but the question put to the owner names the channel and offers a shortlist off
+        # the register, instead of asking "what economic event was this?" about a receipt
+        # from BCA.
+        hint = self.disposal_hint(txn)
+        item = {"date": txn.date, "desc": txn.description,
+                "amount": str(txn.amount), "event": e.name,
+                "status": cand["status"], "missing": cand["missing"],
+                "ask": hint["ask"] if hint else ask, "state": "open"}
+        if hint:
+            item["disposal_hint"] = hint
+            self._flag(txn.bank_id, self._cp(txn.description), "possible_disposal",
+                       "%s (%s) — %d candidate assets on the register"
+                       % (hint["ask"], hint["channel"], len(hint["candidates"])), amt)
+        self.suspense[txn.bank_id] = item
         self.halts[txn.bank_id] = {"desc": txn.description,
                                    "counterparty": self._cp(txn.description),
                                    "missing": cand["missing"], "ask": ask}
@@ -1545,6 +1582,31 @@ class Pepper:
             raise KeyError("no open suspense item %s" % bank_id)
         amt = money(abs(Decimal(item["amount"])))
         outflow = Decimal(item["amount"]) < 0
+
+        # A DISPOSAL IS NOT A RECLASSIFICATION.
+        #
+        # Everything else here moves one amount from Suspense to a caption. A disposal
+        # cannot: it has to derecognise the asset's cost AND its accumulated depreciation
+        # and compute the gain or loss between them. Reclassified to "Other income" the
+        # 1,500 would look settled while the asset stayed on the balance sheet, kept
+        # depreciating, and showed a profit nobody earned.
+        #
+        # The cash leg is SUSPENSE, not Bank — the bank was already debited when the
+        # receipt was parked, and debiting it again would invent money.
+        if str(target).lower().startswith("disposal:"):
+            asset_id = str(target).split(":", 1)[1]
+            out = self.dispose_asset(asset_id, amt, item["date"], bank="Suspense",
+                                     reason="resolved from suspense %s" % bank_id)
+            if not out.get("posted"):
+                raise ValueError(out.get("why", "disposal refused"))
+            item["state"], item["resolved_as"] = "resolved", "DISPOSAL of %s" % asset_id
+            self.halts.pop(bank_id, None)
+            self._save("suspense", self.suspense)
+            self._save("halts", self.halts)
+            self.events_log.append({"bank_id": bank_id, "event": "RESOLVED",
+                                    "as": "DISPOSAL", "asset": asset_id, "by": "user"})
+            return item
+
         ev_obj = next((x for x in self.registry if x.name == target.upper()), None)
         if ev_obj is not None and ev_obj.posting:
             pair = ev_obj.posting.get("outflow" if outflow else "inflow")

@@ -2953,6 +2953,102 @@ def t_lease_termination_derecognises_both_sides():
     assert t["ties"] and mvm.DISPOSAL in t["movements"]
 
 
+def t_a_disposal_is_heard_in_the_bank_feed():
+    """A FEED NEVER SAYS "SALE OF ASSET".
+
+    It says FASTER PAYMENT FROM MR ADMIN 1,500 — an unknown individual, which belongs in
+    suspense where a human can say what it was. And it says BCA AUTOMOTIVE REMARKETING and
+    JOHN PYE LIQUIDATION SALE, where almost nobody receives money for any other reason.
+
+    An unrecognised disposal receipt does not sit quietly: an unexplained inflow drifts
+    toward revenue, which turns a sold van into turnover (IAS 16.68 forbids exactly that),
+    leaves the asset on the balance sheet, and keeps depreciating it. Three errors from
+    one silence."""
+    import shutil
+    from backend.pepper.ledger import assets as fa
+    from backend.pepper.ledger.accounts import Account
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({"own_accounts": []}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    p.register_account(Account("chk", subtype="current", bank="Barclays",
+                               name="Barclays Co", mask="2111"))
+
+    # THE CHANNEL IS EVIDENCE THAT A DISPOSAL HAPPENED, never of WHICH asset
+    assert fa.disposal_channel("BCA AUTOMOTIVE REMARKETING")[0] == "auction"
+    assert fa.disposal_channel("JOHN PYE & SONS LIQUIDATION SALE")[0] == "auction"
+    assert fa.disposal_channel("WEBUYANYCAR.COM PAYMENT")[0] == "vehicle_buyer"
+    assert fa.disposal_channel("SCRAP METAL RECYCLING LTD")[0] == "scrap"
+    assert fa.disposal_channel("FASTER PAYMENT FROM MR ADMIN")[0] is None,         "an unknown individual is genuinely unknown — suspense, not a guessed disposal"
+    assert fa.disposal_channel("STRIPE PAYOUT")[0] is None
+
+    p.assets.add(fa.Asset("VAN1", "Ford Transit", "motor_vehicles", cost="24000",
+                          acquired="2026-01-15", life_months=48))
+    p.assets.add(fa.Asset("LATHE", "CNC lathe", "plant_and_equipment", cost="40000",
+                          acquired="2026-01-15", life_months=60))
+    p.ledger.begin("acq")
+    p.ledger.post("2026-01-15", "buy", ("PPE", D("64000"), "dr"),
+                  ("Barclays Co " + chr(183) + "2111", D("64000"), "cr"))
+    for _ in range(12):
+        p.assets.charge("VAN1", "500", save=False)
+    p.ledger.begin("dep")
+    p.ledger.post("2026-12-31", "dep", ("Depreciation", D("6000"), "dr"),
+                  ("Accumulated depreciation", D("6000"), "cr"))
+
+    fp = os.path.join(root, "b.csv")
+    _write(fp, "Date,Description,Reference,Debit,Credit\n"
+               "2027-01-20,BCA AUTOMOTIVE REMARKETING,,,21000.00\n"
+               "2027-01-22,FASTER PAYMENT FROM MR ADMIN,,,1500.00\n")
+    p.ingest_accounts([(fp, "chk")])
+
+    # BOTH PARK. Neither becomes revenue, and neither is guessed into a disposal.
+    parked = {v["desc"]: v for v in p.suspense.values() if v.get("state") == "open"}
+    assert len(parked) == 2, parked
+    assert p.ledger.balance("Revenue") == D("0.00"),         "an unexplained inflow must never drift into turnover"
+
+    # BUT THE QUESTION IS DIFFERENT. The auction receipt names the channel and carries a
+    # shortlist off the register; the payment from an individual does not.
+    bca = next(v for k, v in parked.items() if "BCA" in k)
+    admin = next(v for k, v in parked.items() if "MR ADMIN" in k)
+    assert "disposal_hint" in bca and bca["disposal_hint"]["channel"] == "auction"
+    assert "BCA" in bca["ask"] and "disposal" in bca["ask"]
+    assert "disposal_hint" not in admin
+
+    # the shortlist is ORDERED by what that channel sells, and chooses nothing
+    ids = [c["asset_id"] for c in bca["disposal_hint"]["candidates"]]
+    assert ids[0] == "VAN1", ids
+    assert set(ids) == {"VAN1", "LATHE"}, "everything still held stays eligible"
+
+    # THE OWNER ANSWERS, and the disposal posts properly — not as a reclassification.
+    bank_id = next(k for k, v in p.suspense.items() if "BCA" in v["desc"])
+    p.resolve_suspense(bank_id, "disposal:VAN1")
+
+    # cost and its OWN accumulated depreciation both gone; the gain is other income
+    assert p.ledger.balance("PPE") == D("40000.00"), "only the van left"
+    assert p.ledger.balance("Accumulated depreciation") == D("0.00")
+    assert p.ledger.balance("Other income — gain on disposal") == D("-3000.00"),         "21,000 proceeds against an 18,000 carrying value"
+    assert p.ledger.balance("Revenue") == D("0.00")
+
+    # THE CASH LEG IS SUSPENSE, NOT BANK. The bank was already debited when the receipt
+    # was parked; debiting it again would invent money.
+    # a parked INFLOW is Dr Bank / Cr Suspense, so what remains is a CREDIT balance
+    assert p.ledger.balance("Suspense") == D("-1500.00"),         "only Mr Admin should be left parked: %s" % p.ledger.balance("Suspense")
+    assert p.suspense[bank_id]["state"] == "resolved"
+    assert p.assets.get("VAN1").status == fa.DISPOSED
+
+    # and a reclassification target still cannot be used for a disposal
+    admin_id = next(k for k, v in p.suspense.items() if "MR ADMIN" in v["desc"])
+    p.resolve_suspense(admin_id, "disposal:LATHE")
+    assert p.assets.get("LATHE").status == fa.DISPOSED
+    assert p.ledger.balance("Suspense") == D("0.00")
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4539,6 +4635,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_the_standard_switchboard_routes_by_use,
          t_ancillary_services_derived_from_the_books,
          t_disposal_engine_end_to_end,
+         t_a_disposal_is_heard_in_the_bank_feed,
          t_t_accounts_reconcile_opening_to_closing,
          t_lease_npv_schedule_and_the_discount_rate,
          t_lease_recognition_through_the_engine,
