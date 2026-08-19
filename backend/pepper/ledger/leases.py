@@ -234,25 +234,58 @@ def implied_spread(all_in_rate, risk_free):
 
 
 def ibr(risk_free=None, spread=None, security="secured"):
-    """(rate, basis) or (None, why) — the IBR built up, never guessed.
+    """(rate, basis, provisional) — the IBR built up, never invented.
 
-    Returns None when either input is missing. That refusal is the point: the discount
-    rate IS the measurement, and a lease liability discounted at an invented rate is
-    wrong by up to a third at long tenors while looking entirely reasonable.
+    THREE OUTCOMES, and the middle one is the founder's call:
+
+      rate + spread known    the IBR proper. provisional=False.
+      rate only              PROVISIONAL: the risk-free rate stands in, the lease is
+                             recognised, and the owner is asked what they actually pay.
+      neither                (None, why, False) — nothing to recognise on.
+
+    Recognising provisionally is the right trade. IFRS 16.22 requires the asset and the
+    liability at commencement, and refusing to measure leaves a real lease off the balance
+    sheet entirely — a bigger misstatement than measuring it at a rate that is too low.
+
+    But it is too low, and knowably so: the risk-free rate is what the GOVERNMENT pays,
+    every company carries its own credit risk on top, and the omission runs one way. It
+    overstates the liability and the right-of-use asset by about 4% at two years and 29%
+    at fifteen. So `provisional` is returned, not inferred — the caller must carry it into
+    the decision record, raise the question, and remeasure when the answer arrives.
 
     `security` records the fourth limb. A lease is secured on the underlying asset, so an
-    unsecured spread overstates the rate and a mortgage spread understates it — the
-    adjustment is a judgement, and it is recorded rather than folded silently into a
-    number."""
+    unsecured spread overstates the rate and a mortgage spread understates it."""
     if risk_free is None:
         return (None, "no risk-free rate for this term — supply the gilt yield or a "
-                      "quoted borrowing rate")
+                      "quoted borrowing rate", False)
     if spread is None:
-        return (None, "no credit spread observed — the entity has no borrowings of a "
-                      "comparable term to imply one from")
+        return (Decimal(str(risk_free)),
+                "PROVISIONAL: risk-free %s with no credit spread — the entity's own "
+                "borrowing rate is unknown, so this understates the IBR and overstates "
+                "both the liability and the right-of-use asset" % risk_free,
+                True)
     rate = Decimal(str(risk_free)) + Decimal(str(spread))
     return (rate, "risk-free %s + observed spread %s (%s)"
-            % (risk_free, spread, security))
+            % (risk_free, spread, security), False)
+
+
+def rate_question(asset="", months=None, provisional_rate=None):
+    """The question to put to the owner when the rate is provisional.
+
+    Closed facts, never an open question, and it never asks the owner to do accounting —
+    it asks what they were charged, which is the one thing they know and Pepper does not."""
+    what = asset or "this lease"
+    return {"topic": "lease_discount_rate",
+            "asset": asset,
+            "term_months": months,
+            "provisional_rate": str(provisional_rate) if provisional_rate is not None else None,
+            "ask": ("We have recorded %s using a provisional interest rate of %s%% because "
+                    "the agreement's rate was not supplied. Do you know the interest rate "
+                    "or APR on it?"
+                    % (what, (Decimal(str(provisional_rate)) * 100).quantize(Decimal("0.01"))
+                       if provisional_rate is not None else "?")),
+            "options": ["I know the rate", "It is on the agreement — I will send it",
+                        "There is no stated rate", "Not sure"]}
 
 
 class GiltCurve:

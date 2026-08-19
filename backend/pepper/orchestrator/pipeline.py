@@ -26,6 +26,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 from ..ledger import accounts as acct
 from ..ledger import mortgage as mtg
+from ..ledger import leases as lz
 from ..ledger import close_steps as cs
 from ..ledger import subledger as sl
 from ..ledger import expense_engine as ee
@@ -77,6 +78,10 @@ COA = {
     # still the entity's until it is disbursed and the cost is actually incurred.
     "Escrow account": "asset",
     "Mortgage payable": "liability",
+    "Right-of-use assets": "asset",
+    "Accumulated depreciation — ROU": "asset",          # contra
+    "Lease liabilities (non-current)": "liability",
+    "Short-term lease expense": "expense",              # the 16.5 exemption lands here
     "Accrued interest": "liability",
     "Other own accounts": "asset",        # material items BLOCK the close
     "Petty cash": "asset",
@@ -110,7 +115,7 @@ COA = {
 # CONTRA accounts (founder's rulebook): they deliberately run AGAINST their family's
 # normal side — returns and discounts are debit-normal income, accumulated
 # depreciation is credit-normal asset, drawings are debit-normal equity.
-CONTRA = ("Accumulated depreciation", "Accumulated amortisation", "Sales returns",
+CONTRA = ("Accumulated depreciation — ROU","Accumulated depreciation", "Accumulated amortisation", "Sales returns",
           "Discounts allowed", "Allowance for doubtful debts", "Owner's drawings")
 NB_EXEMPT = ("Suspense", "Bank")          # legitimate swingers: parking / overdraft
 # Revenue purity: ONLY customer events may credit Revenue — a SaaS selling its own
@@ -362,6 +367,67 @@ class Pepper:
         names = [getattr(self.cfg, "legal_name", "") or ""]
         names += list(getattr(self.cfg, "trading_names", ()) or ())
         return [n for n in names if str(n).strip()]
+
+    def recognise_lease(self, lease_id, payment, months, timing="advance",
+                        annual_rate=None, risk_free=None, spread=None,
+                        asset="", purchase_option=False, low_value=False,
+                        commencement="", initial_direct_costs="0",
+                        incentives_received="0", restoration="0"):
+        """Recognise a lease at commencement — IFRS 16.22, or take the 16.5 exemption.
+
+        A LEASE IS NOT A BANK ROW. It arrives as a contract, so this is a declaration the
+        owner or a document makes, exactly like a loan facility. What the bank feed then
+        shows is the monthly payment, and that settles against the liability this creates.
+
+        Returns the decision, including whether the rate was PROVISIONAL and the question
+        to put to the owner if so."""
+        ok, why = lz.exempt(months, low_value=low_value, purchase_option=purchase_option,
+                            policy_low_value=bool(getattr(self.cfg, "lease_low_value_election",
+                                                          False)))
+        if ok:
+            # 16.6: expensed straight-line. No asset, no liability, and the ELECTION is
+            # recorded — a lease kept off the balance sheet by choice must be visible as
+            # a choice, not as an absence.
+            did = uuid.uuid4().hex[:12]
+            self._log(decision_id=did, ref=lease_id, route="lease_exempt",
+                      standard="IFRS 16", paragraph=why,
+                      detail="%s x %s months expensed straight-line" % (payment, months))
+            return {"recognised": False, "why": why, "monthly_expense": money(Decimal(str(payment)))}
+
+        rate, basis, provisional = (Decimal(str(annual_rate)), "rate stated in the agreement", False)             if annual_rate is not None else lz.ibr(risk_free=risk_free, spread=spread)
+        if rate is None:
+            self._flag(lease_id, asset, "lease_unmeasurable", basis, Decimal(str(payment)))
+            return {"recognised": False, "why": basis, "ask": lz.rate_question(asset, months)}
+
+        liability = lz.liability(payment, rate, months, timing)
+        paid_now = Decimal(str(payment)) if timing == "advance" else ZERO
+        rou = lz.rou_cost(liability, paid_at_commencement=paid_now,
+                          initial_direct_costs=initial_direct_costs,
+                          incentives_received=incentives_received, restoration=restoration)
+        did = uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
+        legs = [("Right-of-use assets", rou, "dr"),
+                ("Lease liabilities (non-current)", liability, "cr")]
+        if paid_now:
+            legs.append(("Bank", paid_now, "cr"))
+        self.ledger.post(commencement or "1900-01-01",
+                         "LEASE COMMENCEMENT " + (asset or lease_id)[:30], *legs)
+        out = {"recognised": True, "liability": liability, "rou": rou,
+               "rate": str(rate), "provisional": provisional, "basis": basis,
+               "monthly_depreciation": lz.depreciation(rou, months),
+               "schedule": lz.schedule(payment, rate, months, timing)}
+        if provisional:
+            # ACT, THEN ASK. The lease is on the balance sheet — 16.22 requires that — but
+            # the rate is knowably too low and the error runs one way, so the owner is
+            # asked and the entry is marked for remeasurement rather than left to settle.
+            out["ask"] = lz.rate_question(asset or lease_id, months, rate)
+            self._flag(lease_id, asset, "lease_rate_provisional",
+                       out["ask"]["ask"], liability)
+        self._log(decision_id=did, ref=lease_id, route="lease_commencement",
+                  standard="IFRS 16", paragraph="IFRS 16.22/24/26",
+                  detail="ROU %s / liability %s at %s%s"
+                         % (rou, liability, rate, " (PROVISIONAL)" if provisional else ""))
+        return out
 
     def bank_gl(self, txn=None):
         """The GL control for the account a row belongs to, or the default "Bank".

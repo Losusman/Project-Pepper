@@ -2451,13 +2451,24 @@ def t_lease_npv_schedule_and_the_discount_rate():
     # is worse than noise: noise averages out, bias accumulates.
     spread = lz.implied_spread(lz.war([(1655268, 7879)]), "0.040")
     assert D("0.017") < spread < D("0.018"), spread      # ~171bps, observed not assumed
-    rate, basis = lz.ibr(risk_free="0.042", spread=spread)
+    rate, basis, prov = lz.ibr(risk_free="0.042", spread=spread)
+    assert prov is False, "a full build-up is not provisional"
     assert rate > D("0.059") and "observed spread" in basis
 
     # REFUSAL IS THE POINT. The discount rate IS the measurement, so a missing input is a
     # question, never a plausible default.
-    assert lz.ibr(risk_free=None, spread=spread)[0] is None
-    assert lz.ibr(risk_free="0.042", spread=None)[0] is None
+    assert lz.ibr(risk_free=None, spread=spread)[0] is None,         "with no risk-free base there is nothing to recognise on"
+
+    # RATE-ONLY IS PROVISIONAL, NOT A REFUSAL. IFRS 16.22 requires the asset and the
+    # liability at commencement, and refusing to measure leaves a real lease off the
+    # balance sheet — a bigger misstatement than measuring it at a rate that is too low.
+    # But it IS too low and the error runs one way, so it is marked and asked about.
+    prov_rate, prov_basis, is_prov = lz.ibr(risk_free="0.042", spread=None)
+    assert prov_rate == D("0.042") and is_prov is True
+    assert "PROVISIONAL" in prov_basis and "overstates" in prov_basis
+    q = lz.rate_question("Ford Transit", 24, "0.042")
+    assert "4.20" in q["ask"] and "Ford Transit" in q["ask"]
+    assert len(q["options"]) >= 3
 
     # A RATE THAT DRIVES A LIABILITY MUST BE REPRODUCIBLE, so it carries a date and a
     # source. This is why it is a register and not a model call: a language model cannot
@@ -2472,6 +2483,67 @@ def t_lease_npv_schedule_and_the_discount_rate():
         raise AssertionError("accepted an undated, unsourced rate")
     except ValueError:
         pass
+
+
+def t_lease_recognition_through_the_engine():
+    """A LEASE IS NOT A BANK ROW. It arrives as a contract, so recognition is a
+    declaration — like a loan facility — and what the feed then shows is the monthly
+    payment settling against the liability this creates.
+
+    The founder's call on a missing rate: recognise PROVISIONALLY at the risk-free rate
+    and ask the owner, rather than refuse. IFRS 16.22 requires the asset and the liability
+    at commencement, so refusing to measure leaves a real lease off the balance sheet —
+    a bigger misstatement than measuring it at a rate that is knowably too low."""
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({"own_accounts": []}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+
+    # THE 16.5 EXEMPTION — recorded as an ELECTION, because a lease kept off the balance
+    # sheet by choice must be visible as a choice rather than as an absence.
+    short = p.recognise_lease("L-short", 800, 12, asset="Printer")
+    assert short["recognised"] is False and "16.5(a)" in short["why"]
+    assert short["monthly_expense"] == D("800.00")
+    assert p.ledger.balance("Right-of-use assets") == D("0.00"), "nothing on the balance sheet"
+
+    # a purchase option disqualifies it however short the term
+    assert p.recognise_lease("L-po", 800, 12, purchase_option=True,
+                             annual_rate="0.06", asset="Van")["recognised"] is True
+
+    # THE FOUNDER'S OWN LEASE, rate stated
+    r = p.recognise_lease("L-1", 1200, 24, timing="advance", annual_rate="0.06",
+                          asset="Office", commencement="2026-07-01")
+    assert r["liability"] == D("26010.82") and r["rou"] == D("27210.82"), r
+    assert r["provisional"] is False and "ask" not in r
+    assert r["monthly_depreciation"] == D("1133.78")
+    assert r["schedule"][0][3] == D("130.05")
+    # the asset and the liability are NOT equal — the day-0 payment sits in the asset
+    assert r["rou"] - r["liability"] == D("1200.00")
+
+    # NO RATE AT ALL -> provisional, recognised, and the owner is asked
+    prov = p.recognise_lease("L-2", 500, 36, timing="arrears", risk_free="0.042",
+                             asset="Forklift", commencement="2026-07-01")
+    assert prov["recognised"] is True and prov["provisional"] is True
+    assert "PROVISIONAL" in prov["basis"] and "overstates" in prov["basis"]
+    assert prov["ask"]["topic"] == "lease_discount_rate"
+    assert "Forklift" in prov["ask"]["ask"] and "4.20" in prov["ask"]["ask"]
+    queue = [json.loads(l) for l in open(p._paths["review"], encoding="utf-8") if l.strip()]
+    assert any(f.get("kind") == "lease_rate_provisional" for f in queue),         "a provisional rate must be flagged for remeasurement, not left to settle"
+
+    # NOTHING TO MEASURE ON -> nothing recognised, and a question rather than a guess
+    none = p.recognise_lease("L-3", 500, 36, asset="Crane")
+    assert none["recognised"] is False and none["ask"]["topic"] == "lease_discount_rate"
+
+    # the balance sheet carries both real leases and neither exempt/unmeasurable one
+    assert p.ledger.balance("Right-of-use assets") > D("40000")
+    assert -p.ledger.balance("Lease liabilities (non-current)") > D("40000")
 
 
 def t_two_businesses_never_transfer_to_each_other():
@@ -4059,6 +4131,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_mortgage_schedule_matches_the_lender,
          t_the_standard_switchboard_routes_by_use,
          t_lease_npv_schedule_and_the_discount_rate,
+         t_lease_recognition_through_the_engine,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,
