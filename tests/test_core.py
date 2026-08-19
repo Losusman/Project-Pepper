@@ -2442,6 +2442,37 @@ def t_lease_npv_schedule_and_the_discount_rate():
     assert lz.rate_risk(1200, 12) < D("0.03")
     assert lz.rate_risk(1200, 180) > D("0.20")
 
+    # THE BUILD-UP: risk-free base + the entity's OWN observed credit spread.
+    #
+    # A gilt yield is what the GOVERNMENT pays; the IBR is what the LESSEE would pay, and
+    # the gap is credit risk. Used unadjusted a gilt rate understates the discount rate
+    # for every lease of every entity, which overstates the liability and the ROU asset —
+    # 4.2% at two years and 29.2% at fifteen, always the same direction. Systematic bias
+    # is worse than noise: noise averages out, bias accumulates.
+    spread = lz.implied_spread(lz.war([(1655268, 7879)]), "0.040")
+    assert D("0.017") < spread < D("0.018"), spread      # ~171bps, observed not assumed
+    rate, basis = lz.ibr(risk_free="0.042", spread=spread)
+    assert rate > D("0.059") and "observed spread" in basis
+
+    # REFUSAL IS THE POINT. The discount rate IS the measurement, so a missing input is a
+    # question, never a plausible default.
+    assert lz.ibr(risk_free=None, spread=spread)[0] is None
+    assert lz.ibr(risk_free="0.042", spread=None)[0] is None
+
+    # A RATE THAT DRIVES A LIABILITY MUST BE REPRODUCIBLE, so it carries a date and a
+    # source. This is why it is a register and not a model call: a language model cannot
+    # know today's gilt yield — its knowledge has a cutoff — so it would answer from stale
+    # training data, differently on different runs, and confidently both times.
+    curve = lz.GiltCurve()
+    assert curve.get(24) is None, "an empty curve yields nothing, not a plausible number"
+    curve.put(24, "0.042", "2026-08-19", "BoE daily gilt yield curve")
+    assert curve.get(24)[0] == D("0.042") and curve.get(24)[2].startswith("BoE")
+    try:
+        curve.put(60, "0.043", "", "")
+        raise AssertionError("accepted an undated, unsourced rate")
+    except ValueError:
+        pass
+
 
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.

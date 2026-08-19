@@ -200,3 +200,90 @@ def exempt(months, low_value=False, purchase_option=False, policy_low_value=Fals
         return (False, "IFRS 16.B3 — a purchase option disqualifies the short-term "
                        "exemption however short the term")
     return (False, "recognise a right-of-use asset and a lease liability (IFRS 16.22)")
+
+
+# ---------------------------------------------------------------------------
+# BUILDING THE IBR: risk-free base + the entity's own credit spread
+# ---------------------------------------------------------------------------
+#
+# A gilt yield is what the GOVERNMENT pays. The IBR is what the LESSEE would pay
+# (Appendix A), and the gap between those is credit risk. Used unadjusted, a gilt rate
+# understates the discount rate for every lease of every entity, which OVERSTATES the
+# liability and the right-of-use asset — 4.2% on a two-year lease and 29.2% on a fifteen-
+# year one, always in the same direction. A systematic bias is worse than a noisy one:
+# noise averages out and bias accumulates.
+#
+# But as a BASE it is exactly right, and it is what a build-up actually does:
+#
+#     IBR  =  risk-free rate at the LEASE'S term  +  the entity's credit spread
+#
+# and Pepper can observe that spread rather than assume it, because the entity's own
+# borrowings show what it really pays. WAR minus the gilt at the same term IS the spread,
+# measured on this business, from its own books.
+
+
+def implied_spread(all_in_rate, risk_free):
+    """The entity's own credit spread, observed rather than assumed.
+
+    A business paying 5.71% on a 15-year mortgage while 15-year gilts yield 4.0% is
+    telling us its secured spread is 171bps. That is a real, auditable, entity-specific
+    number, and far better evidence than any table of typical spreads."""
+    if all_in_rate is None or risk_free is None:
+        return None
+    return Decimal(str(all_in_rate)) - Decimal(str(risk_free))
+
+
+def ibr(risk_free=None, spread=None, security="secured"):
+    """(rate, basis) or (None, why) — the IBR built up, never guessed.
+
+    Returns None when either input is missing. That refusal is the point: the discount
+    rate IS the measurement, and a lease liability discounted at an invented rate is
+    wrong by up to a third at long tenors while looking entirely reasonable.
+
+    `security` records the fourth limb. A lease is secured on the underlying asset, so an
+    unsecured spread overstates the rate and a mortgage spread understates it — the
+    adjustment is a judgement, and it is recorded rather than folded silently into a
+    number."""
+    if risk_free is None:
+        return (None, "no risk-free rate for this term — supply the gilt yield or a "
+                      "quoted borrowing rate")
+    if spread is None:
+        return (None, "no credit spread observed — the entity has no borrowings of a "
+                      "comparable term to imply one from")
+    rate = Decimal(str(risk_free)) + Decimal(str(spread))
+    return (rate, "risk-free %s + observed spread %s (%s)"
+            % (risk_free, spread, security))
+
+
+class GiltCurve:
+    """Risk-free yields by term, each with a DATE and a SOURCE.
+
+    Deliberately a register and not a lookup: a rate that drives a liability has to be
+    reproducible. Re-running the same statement must produce the same lease liability, or
+    the hash-chained ledger is chained to nothing.
+
+    WHY THIS IS NOT A MODEL CALL. A language model cannot know today's gilt yield — its
+    knowledge has a cutoff, so it would answer from training data that may be years stale
+    and would answer differently on different runs. Both failures are silent and both
+    produce a confident number. The model's honest job here is EXTRACTION: reading a yield
+    off a page or a quote the owner supplies, with the source and date captured. That is
+    the clerk pattern this codebase already uses everywhere else — the model reads, the
+    engine decides."""
+
+    def __init__(self):
+        self.points = {}                  # term_months -> (rate, as_of, source)
+
+    def put(self, term_months, rate, as_of, source):
+        if not source or not as_of:
+            raise ValueError("a risk-free rate needs a source and a date to be auditable")
+        self.points[int(term_months)] = (Decimal(str(rate)), as_of, source)
+        return self
+
+    def get(self, term_months):
+        """The yield at the NEAREST published term, or None. Never interpolated into
+        existence — an empty curve returns nothing rather than a plausible number."""
+        if not self.points:
+            return None
+        n = int(term_months)
+        best = min(self.points, key=lambda t: abs(t - n))
+        return self.points[best]
