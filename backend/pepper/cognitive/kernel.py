@@ -25,6 +25,7 @@ class F(str, Enum):
     TANGIBLE = "tangible"                              # bool  physical substance?
     CONTROL_OBTAINED = "control_obtained"              # bool  entity controls the resource?
     PURPOSE = "purpose"                                # own_use|rental|capital_appreciation|resale|construction|consumption|service
+    ANCILLARY_SERVICES = "ancillary_services"          # insignificant|significant (IAS 40.11-13)
     BENEFIT_PERIOD_MONTHS = "benefit_period_months"    # int   expected period of future benefit
     OBLIGATION_CREATED = "obligation_created"          # bool  a present obligation arises?
     PERFORMANCE_OBLIGATION = "performance_obligation"  # bool  promise to transfer goods/services to a customer?
@@ -138,13 +139,20 @@ class Standard:
 class IAS16(Standard):
     code, name = "IAS 16", "Property, Plant and Equipment"
     def owns(self, fb):
+        # LETTING A PROPERTY IS NOT ALWAYS PASSIVE. Where the entity provides SIGNIFICANT
+        # ancillary services the arrangement is an operation, not an investment, and
+        # IAS 40.12 names an owner-managed hotel as the example. A serviced short-let —
+        # cleaning, linen, furnishings, utilities — is the same shape.
+        serviced = (fb.get(F.PURPOSE) == "rental"
+                    and fb.get(F.ANCILLARY_SERVICES) == "significant")
         return (fb.get(F.TANGIBLE) is True and fb.get(F.CONTROL_OBTAINED) is True
-                and fb.get(F.IS_LEASE) is not True and fb.get(F.PURPOSE) in ("own_use", "construction")
+                and fb.get(F.IS_LEASE) is not True
+                and (fb.get(F.PURPOSE) in ("own_use", "construction") or serviced)
                 and (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) > 12)
     def why_not(self, fb):
         if fb.get(F.TANGIBLE) is False: return "IAS 16.6 — not a tangible item"
         if fb.get(F.IS_LEASE) is True: return "IFRS 16 — right-of-use under a lease, not owned PPE"
-        if fb.get(F.PURPOSE) == "rental": return "IAS 16.5 — held to earn rentals -> IAS 40"
+        if fb.get(F.PURPOSE) == "rental": return "IAS 16.5 — held to earn rentals -> IAS 40"   # services insignificant
         if fb.get(F.PURPOSE) == "capital_appreciation": return "IAS 16.5 — held for appreciation -> IAS 40"
         if fb.get(F.PURPOSE) == "resale": return "IAS 2 — held for sale in ordinary course -> inventory"
         if (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) <= 12: return "IAS 16.7 — benefit <= 12 months, not capitalised"
@@ -174,10 +182,23 @@ class IAS16(Standard):
 class IAS40(Standard):
     code, name = "IAS 40", "Investment Property"
     def owns(self, fb):
+        # IAS 40.11-13: ancillary services decide whether letting is an INVESTMENT or an
+        # OPERATION. Insignificant (security, maintenance) -> investment property.
+        # Significant -> the entity is running a business out of the building, and
+        # 40.12 sends an owner-managed hotel to IAS 16.
+        #
+        # Unstated is treated as insignificant, because 40.11 frames that as the ordinary
+        # case for letting — and requiring the fact would HALT every tenancy in the book.
+        # The assumption is narrow, declared, and only ever reached for a let property.
+        if fb.get(F.ANCILLARY_SERVICES) == "significant":
+            return False
         return (fb.get(F.TANGIBLE) is True and fb.get(F.CONTROL_OBTAINED) is True
                 and fb.get(F.IS_LEASE) is not True and fb.get(F.PURPOSE) in ("rental", "capital_appreciation")
                 and (fb.get(F.BENEFIT_PERIOD_MONTHS) or 0) > 12)
     def why_not(self, fb):
+        if fb.get(F.ANCILLARY_SERVICES) == "significant":
+            return ("IAS 40.12 — significant ancillary services; the entity operates a "
+                    "business from the property (owner-managed hotel) -> IAS 16")
         if fb.get(F.PURPOSE) in ("own_use", "construction"): return "IAS 40.5 — owner-occupied -> IAS 16"
         if fb.get(F.PURPOSE) == "resale": return "IAS 2 — held for sale -> inventory"
         if fb.get(F.TANGIBLE) is False: return "IAS 40.5 — not land/building"

@@ -2323,6 +2323,63 @@ def t_mortgage_schedule_matches_the_lender():
     assert abs(read[0]["implied_annual_rate"] - read[1]["implied_annual_rate"]) < D("0.0001"),         "constant across rows, so it is rounding and not drift"
 
 
+def t_the_standard_switchboard_routes_by_use():
+    """WHICH STANDARD OWNS THIS ASSET is decided by what the entity DOES with it, never by
+    what the asset is called or how it was funded.
+
+    A commercial building is PPE, investment property or inventory depending only on use —
+    and a mortgage over it changes nothing, exactly as an arrangement fee is not a cost of
+    the asset. The switchboard routes on economic-substance facts and records why every
+    other standard declined."""
+    from decimal import Decimal as Dec
+    from backend.pepper.cognitive import kernel as ck
+
+    def facts(**kw):
+        b = ck.FactBase()
+        for k, v in kw.items():
+            b.put(getattr(ck.F, k.upper()), v, "document", "test")
+        return b
+
+    base = dict(tangible=True, control_obtained=True, is_lease=False,
+                benefit_period_months=480, consideration=Dec("2036054.62"))
+
+    def routes_to(**kw):
+        r = ck.reason(facts(**dict(base, **kw)))
+        rec = next((d for d in r["decisions"] if d.get("layer") == "recognition"), {})
+        return (", ".join(r["participants"]) or r["status"], rec.get("account"))
+
+    # the founder's example: a commercial building used as the company's own office
+    assert routes_to(purpose="own_use") == ("IAS 16", "PPE")
+    assert routes_to(purpose="construction") == ("IAS 16", "PPE")
+    assert routes_to(purpose="rental") == ("IAS 40", "Investment property")
+    assert routes_to(purpose="capital_appreciation") == ("IAS 40", "Investment property")
+    assert routes_to(purpose="resale")[0] in ("IAS 2", "HALT")
+    assert routes_to(purpose="own_use", is_lease=True, contract_term_months=36,
+                     payment_per_month=Dec("1000"),
+                     discount_rate=Dec("0.06")) == ("IFRS 16", "Right-of-use asset")
+
+    # IAS 40.11-13 — LETTING IS NOT ALWAYS PASSIVE.
+    #
+    # Where the entity provides SIGNIFICANT ancillary services it is running a business
+    # out of the building, and 40.12 names an owner-managed hotel as the example. A
+    # serviced short-let — cleaning, linen, furnishings, utilities — is the same shape,
+    # and this is the case the corpus contains: nehby books short-stay income against
+    # properties labelled "Investment property" while paying for cleaning and linen.
+    #
+    # The difference is not cosmetic. IAS 40 at fair value remeasures through P&L and does
+    # NOT depreciate; IAS 16 depreciates and does not remeasure.
+    assert routes_to(purpose="rental", ancillary_services="significant") == ("IAS 16", "PPE")
+    assert routes_to(purpose="rental", ancillary_services="insignificant") ==         ("IAS 40", "Investment property")
+
+    # and the decline is REASONED, not silent
+    r = ck.reason(facts(**dict(base, purpose="rental", ancillary_services="significant")))
+    why = dict(r["rejections"]).get("IAS 40", "")
+    assert "40.12" in why and "hotel" in why, why
+
+    # EXACTLY ONE standard may own it — a conflict is a question, never a coin toss
+    assert len(r["participants"]) == 1, r["participants"]
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -3906,6 +3963,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_only_what_meets_the_definition_capitalises,
          t_mortgage_lives_on_its_own_statement,
          t_mortgage_schedule_matches_the_lender,
+         t_the_standard_switchboard_routes_by_use,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,
