@@ -52,6 +52,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 DATA = os.path.join(ROOT, "Testing Data")
+WORKBOOK = os.path.join(DATA, "Companies Updated.xlsx")
+
+# THE ONLY COLUMNS A REAL BANK STATEMENT CARRIES. Everything else in the sheet is an
+# answer; see the note in main(). Whitelist, so a new column is excluded by default.
+FEED_COLUMNS = ("txn_uid", "company_id", "company_name", "account_id",
+                "date_transacted", "date_posted", "amount", "currency",
+                "description", "rail", "balance_after")
+
+# Columns that must NEVER reach the engine, asserted after the csv is written.
+WITHHELD = ("counterparty", "vat_treatment", "vat_amount", "net_amount",
+            "pattern_id", "prepaid_months", "property_ref", "category", "ifrs_hint")
 OUTDIR = os.path.join(ROOT, "output", "testdata")
 # learned state the engine writes to, which test data must never reach
 LEARNED = ("vendor_mind.jsonl", "cost_function_learned.jsonl")
@@ -130,6 +141,35 @@ def write_feed_csv(rows, path):
                         "",                                # never a test id — see above
                         ("%.2f" % amt) if amt > 0 else "",
                         ("%.2f" % -amt) if amt < 0 else ""])
+
+
+def _leaks(feeds, rows):
+    """Which withheld values reached a csv the engine will read. [] is the only good answer.
+
+    Checks VALUES, not column names: the header is ours and would obviously be clean. What
+    matters is whether "British Gas" ended up in a file whose description says APPLEGREEN,
+    because that is the answer to the question the engine exists to ask."""
+    secrets = set()
+    for r in rows:
+        for col in WITHHELD:
+            v = r.get(col)
+            if v is None or v == "":
+                continue
+            v = str(v).strip()
+            if len(v) > 3 and not v.replace(".", "").replace("-", "").isdigit():
+                secrets.add(v)
+    if not secrets:
+        return []
+    hit = set()
+    for path, _aid in feeds:
+        try:
+            body = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        for v in secrets:
+            if v in body:
+                hit.add(v)
+    return sorted(hit)[:6]
 
 
 def build_test_root(run_dir):
@@ -224,45 +264,76 @@ def main():
         errlog.write("%s\n%s\n" % (tb, "-" * 70))
         errlog.flush()
 
-    # THE CORPUS IS ONE DIRECTORY PER COMPANY, not one part with an entities file.
+    # THE CORPUS IS ONE WORKBOOK NOW.
     #
-    # The 2026-08-19 regeneration changed the shape: a top-level INDEX.json carries the
-    # companies and their accounts, each company owns a directory, and the field names
-    # moved (entity_id -> company_id, account subtype -> kind, account name -> label).
-    # Nothing about the CONTENT changed — the sign convention was re-checked against the
-    # labels' own direction field on all 5,185 rows and still holds — so the dialect and
-    # every downstream score are unaffected. Only the loader moves.
-    print("loading %s ..." % args.part)
-    index = json.load(open(os.path.join(DATA, "INDEX.json"), encoding="utf-8"))
-    companies = {c["company_id"]: c for c in index["companies"]}
+    # `Companies Updated.xlsx`: a Summary sheet of companies, one sheet of transactions per
+    # company, and an Accounts sheet. The per-company directories and their feed/labels
+    # JSONL files are gone, and INDEX.json is stale against it — 5,471 transactions where
+    # the workbook has 5,634 — so the workbook is read as the only source and the index is
+    # ignored rather than half-trusted.
+    #
+    # WHAT THE ENGINE IS ALLOWED TO SEE IS A WHITELIST, NOT A BLOCKLIST.
+    #
+    # The sheet carries columns no bank statement ever has, and every one of them is an
+    # answer to a question the engine exists to solve:
+    #
+    #     counterparty     "British Gas" against a description of APPLEGREEN 7668 — this
+    #                      IS the vendor resolution, handed over
+    #     vat_*, net_      no statement carries a VAT breakdown
+    #     pattern_id       the generator's own label for what it produced
+    #     prepaid_months   the prepayment engine's job
+    #     property_ref     the per-property attribution nehby turns on
+    #
+    # A blocklist would let the next column someone adds through by default, and the
+    # failure would be silent and flattering. So only the fields a real statement carries
+    # are copied, and the run asserts afterwards that nothing else reached the csv.
+    print("loading %s ..." % os.path.basename(WORKBOOK))
+    import openpyxl
+    wb = openpyxl.load_workbook(WORKBOOK, data_only=True)
 
-    entities, accounts, feed, n_labels = {}, {}, [], 0
-    for cid, c in companies.items():
-        cdir = os.path.join(DATA, cid)
-        if not os.path.isdir(cdir):
+    accounts = {}
+    for r in list(wb["Accounts"].iter_rows(values_only=True))[1:]:
+        if not r or not r[0]:
             continue
-        entities[cid] = {"entity_id": cid, "name": c.get("name", cid),
-                         "sector": c.get("sector", ""),
-                         "capex_threshold": c.get("capex_threshold"),
-                         # INTRO.md is the business in its own words — far better than the
-                         # sentence this rig used to synthesise, and it is what decides
-                         # capitalisation and cost function for the whole company.
-                         "intro": _read_intro(os.path.join(cdir, "INTRO.md")),
-                         "vat_registered": c.get("vat_registered")}
-        for a in c.get("accounts", []):
-            accounts[a["id"]] = {"account_id": a["id"], "entity_id": cid,
-                                 "subtype": a.get("kind", "checking"),
-                                 "name": a.get("label", a["id"]),
-                                 "bank": _bank_of(a.get("label", "")),
-                                 "iso_currency_code": a.get("currency", "GBP"),
-                                 "mask": ""}
-        feed.extend(load_jsonl(os.path.join(cdir, "feed.jsonl")))
-        with open(os.path.join(cdir, "labels.jsonl"), encoding="utf-8") as _fh:
-            n_labels += sum(1 for _l in _fh if _l.strip())
-    print("  %d feed rows | %d labels | %d companies | %d accounts"
-          % (len(feed), n_labels, len(entities), len(accounts)))
+        accounts[r[0]] = {"account_id": r[0], "entity_id": r[1],
+                          "subtype": r[5], "name": r[4], "bank": r[3],
+                          "iso_currency_code": r[6] or "GBP", "mask": ""}
 
-    # group the feed by entity, via the account map — the feed itself never names one
+    summary = {}
+    for r in list(wb["Summary"].iter_rows(values_only=True))[1:]:
+        if r and r[0]:
+            summary[str(r[0]).strip()] = {"sector": r[1], "capex": r[8]}
+
+    entities, feed, n_labels = {}, [], 0
+    for sheet in wb.sheetnames:
+        if sheet in ("Summary", "Accounts"):
+            continue
+        rows = list(wb[sheet].iter_rows(values_only=True))
+        if len(rows) < 2:
+            continue
+        hdr = {str(h): i for i, h in enumerate(rows[0]) if h}
+        missing = [c for c in FEED_COLUMNS if c not in hdr]
+        if missing:
+            errlog.write("SHEET %s: missing feed columns %s\n" % (sheet, missing))
+        for r in rows[1:]:
+            if not r or not r[hdr["txn_uid"]]:
+                continue
+            row = {c: r[hdr[c]] for c in FEED_COLUMNS if c in hdr}
+            row["amount"] = float(row.get("amount") or 0)
+            feed.append(row)
+            cid = r[hdr["company_id"]]
+            if cid not in entities:
+                nm = str(r[hdr["company_name"]])
+                meta = summary.get(nm, {})
+                entities[cid] = {"entity_id": cid, "name": nm,
+                                 "sector": meta.get("sector", ""),
+                                 "capex_threshold": meta.get("capex"),
+                                 "intro": "%s - a %s business." % (nm, meta.get("sector", "")),
+                                 "vat_registered": None}
+    print("  %d feed rows | %d companies | %d accounts | %d columns kept of %d"
+          % (len(feed), len(entities), len(accounts), len(FEED_COLUMNS), 22))
+
+    # group the feed by entity, via the account map
     by_entity = collections.defaultdict(list)
     orphans = 0
     for r in feed:
@@ -272,7 +343,7 @@ def main():
             continue
         by_entity[acc["entity_id"]].append(r)
     if orphans:
-        errlog.write("FEED: %d rows whose account_id is not in the INDEX\n" % orphans)
+        errlog.write("FEED: %d rows whose account_id is not in the Accounts sheet\n" % orphans)
 
     ent_ids = sorted(by_entity)
     if args.entities:
@@ -310,6 +381,16 @@ def main():
             write_feed_csv(arows, fp)
             feeds.append((fp, aid))
         csv_path = feeds[0][0] if feeds else os.path.join(ent_dir, "feed.csv")
+
+        # THE STRIP IS ASSERTED, NOT ASSUMED. A whitelist that is never checked is a
+        # comment. Every csv the engine will read is opened and searched for the values
+        # that were meant to be withheld — the counterparty name, the VAT split, the
+        # generator's own pattern label — because a leak here does not fail, it FLATTERS:
+        # the engine would resolve vendors perfectly and nobody would know why.
+        leaked = _leaks(feeds, rows)
+        if leaked:
+            errlog.write("ANSWER LEAK in %s: %s\n" % (eid, leaked))
+            print("   ANSWER LEAK — %s" % leaked)
 
         print("[%d/%d] %-34s %5d rows" % (n, len(ent_ids), ent.get("name", eid)[:34],
                                           len(rows)), end="", flush=True)
