@@ -32,13 +32,14 @@ import re
 
 DEPOSITORY = ("current", "savings")
 SUBTYPES = ("current", "savings", "credit_card", "loan", "overdraft", "broker", "fx",
-            "clearing")
+            "clearing", "mortgage")
 
 # Which GL family each account subtype posts to. A credit card in credit is not cash, and
 # a loan is never an asset — this mapping is why per-account controls exist at all.
 FAMILY = {"current": "asset", "savings": "asset", "fx": "asset", "broker": "asset",
           "clearing": "asset",
-          "credit_card": "liability", "loan": "liability", "overdraft": "liability"}
+          "credit_card": "liability", "loan": "liability", "overdraft": "liability",
+          "mortgage": "liability"}
 
 
 # WORDS THAT CANNOT IDENTIFY AN ACCOUNT, however long they are.
@@ -93,6 +94,20 @@ class Account:
         return FAMILY[self.subtype]
 
     @property
+    def statement_is_the_lenders(self):
+        """Does a POSITIVE amount on this account mean the holder owes MORE?
+
+        A bank statement and a mortgage statement use the same columns for opposite
+        meanings. On a bank account a debit is money leaving. On a lender's statement a
+        debit is the debt GROWING — an advance drawn, interest charged — and a credit is
+        the debt shrinking as a repayment arrives.
+
+        Fed through the asset-shaped derivation, a mortgage account reads inside out:
+        every interest charge looks like cash leaving a bank that never moved, and every
+        repayment looks like income."""
+        return self.family == "liability"
+
+    @property
     def is_depository(self):
         return self.subtype in DEPOSITORY
 
@@ -102,7 +117,8 @@ class Account:
         which real-world account a balance belongs to."""
         base = {"current": "Bank", "savings": "Bank savings", "fx": "Bank FX",
                 "credit_card": "Credit card", "loan": "Loan", "overdraft": "Bank overdraft",
-                "broker": "Broker account", "clearing": "Bank clearing"}[self.subtype]
+                "broker": "Broker account", "clearing": "Bank clearing",
+                "mortgage": "Mortgage payable"}[self.subtype]
         # THE BANK'S OWN WORDS, when they are known.
         #
         # "Citi Checking", "Citi Savings", "Wells Fargo Checking", "Wells Fargo Clearing" —
@@ -115,7 +131,8 @@ class Account:
             base = "%s %s" % (self.bank, {"current": "Checking", "savings": "Savings",
                                           "credit_card": "Credit card", "loan": "Loan",
                                           "overdraft": "Overdraft", "broker": "Broker",
-                                          "fx": "FX", "clearing": "Clearing"}[self.subtype])
+                                          "fx": "FX", "clearing": "Clearing",
+                                          "mortgage": "Mortgage"}[self.subtype])
         tail = (" ·%s" % self.mask) if self.mask else ""
         cur = (" (%s)" % self.currency) if self.currency and self.currency != "GBP" else ""
         return base + tail + cur

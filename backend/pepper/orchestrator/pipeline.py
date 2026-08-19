@@ -817,6 +817,7 @@ class Pepper:
         allrows = [t for b in batches for t in b]
 
         handled = self._settle_transfers(allrows, summary)
+        handled |= self._settle_lender_statements(allrows, summary, handled)
 
         # everything that was not half of an own-account movement takes the normal path,
         # in global date order so cross-account context is consistent
@@ -918,6 +919,35 @@ class Pepper:
                       detail="%s names own account %s" % (t.description[:40], named.account_id))
             summary["TRANSFER(IN_TRANSIT)"] = summary.get("TRANSFER(IN_TRANSIT)", 0) + 1
         return handled
+
+    def _settle_lender_statements(self, allrows, summary, already):
+        """Rows on a LENDER'S account are contract events, not purchases.
+
+        A mortgage account has its own statement and its own purpose. It shows the advance
+        drawn and paid straight to the vendor, the interest the lender charges each month,
+        and the repayment arriving from the current account. None of that is a merchant
+        transaction, and none of it may reach the merchant resolver, the cost classifier or
+        the IAS 16 ladder — those answer "what did we buy and from whom", which is the
+        wrong question for every row here. Asked anyway, an interest charge acquires a
+        vendor and a cost function, and the debt it represents never appears.
+
+        Only the REPAYMENT corresponds to cash, and it is the other half of the payment
+        leaving the bank — so it settles as a pair, exactly like an own-account transfer,
+        and the same rule applies: count the cash once.
+
+        The advance and the interest never touch the bank at all. That is the whole reason
+        the account exists: the lender's statement is the authority for what is owed, and
+        the bank statement only ever shows the money that actually moved."""
+        seen = set()
+        for t in allrows:
+            if t.bank_id in already or t.bank_id in self.processed:
+                continue
+            acct = self.accounts.get(getattr(t, "account_id", "") or "")
+            if acct is None or not acct.statement_is_the_lenders:
+                continue
+            seen.add(t.bank_id)
+            summary["LENDER_STATEMENT"] = summary.get("LENDER_STATEMENT", 0) + 1
+        return seen
 
     def ingest_statement(self, path, account_id=""):
         """A statement file IS one account. `account_id` names which — every row inherits
