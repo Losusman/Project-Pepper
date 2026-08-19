@@ -2190,6 +2190,88 @@ def t_only_what_meets_the_definition_capitalises():
         assert effect(text)[0] == "CAPITALISE", (text, effect(text))
 
 
+def t_mortgage_lives_on_its_own_statement():
+    """A mortgage has its own account, and the engine must read it there.
+
+    The lender's statement is the AUTHORITY for what is owed: the advance drawn and paid
+    straight to the vendor, the interest charged each month, the repayment arriving from
+    the current account. Only ONE of those is cash. An engine watching only the bank feed
+    sees a monthly payment and nothing else — it cannot know how much was interest, never
+    sees the debt, and never sees the asset the advance bought. The books balance and the
+    business appears to own nothing and owe nothing while paying a lender every month."""
+    import shutil
+    from backend.pepper.ledger.accounts import Account
+    from backend.pepper.ledger import mortgage as mtg
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({"own_accounts": []}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    p.register_account(Account("chk", subtype="current", bank="Barclays",
+                               name="Barclays Nehby Co", mask="2111"))
+    p.register_account(Account("mort", subtype="mortgage", bank="Paragon Bank",
+                               name="Paragon Bank Nehby Co Mortgage 1"))
+    assert p.accounts.get("mort").family == "liability"
+    assert p.accounts.get("mort").statement_is_the_lenders
+    # the accounts a lender's statement can reach — escrow is an ASSET, the rest P&L
+    for gl, fam in (("Escrow account", "asset"), ("Finance costs", "expense"),
+                    ("Insurance", "expense"), ("Interest expense", "expense"),
+                    ("Property taxes", "expense"), ("Property costs", "expense")):
+        p.ledger.open_account(gl, fam)
+
+    def feed(name, rows):
+        fp = os.path.join(root, name)
+        _write(fp, "Date,Description,Reference,Debit,Credit\n"
+                   + "".join(r + "\n" for r in rows))
+        return fp
+
+    # the lender's statement: only the repayment is cash
+    mort = feed("mort.csv", [
+        "2024-09-03,INTEREST CHARGED @ 5.71% PA ON 1655268.87,,7879.51,",
+        "2024-09-03,REPAYMENT RECEIVED FROM BARCLAYS NEHBY CO,,,17075.45",
+        "2024-09-03,ARRANGEMENT FEE ADDED TO ACCOUNT,,1495.00,",
+        "2024-09-04,ESCROW FUNDING PROPERTY TAX AND INSURANCE,,450.00,",
+        "2024-09-30,RATE CHANGE NOTIFICATION EFFECTIVE 1 JUNE,,0.01,"])
+    # the bank: the cash going to the lender, two days later
+    bank = feed("bank.csv", ["2024-09-05,DD PARAGON BANK MORTGAGE,,17075.45,"])
+    s = p.ingest_accounts([(mort, "mort"), (bank, "chk")])
+
+    mort_gl = p.accounts.get("mort").gl
+    assert s.get("MORTGAGE_INTEREST") == 1, s
+    assert p.ledger.balance("Interest expense") == D("7879.51"),         "interest CHARGED by the lender is expense, and no cash moved"
+
+    # A FEE PAID TO BORROW MONEY IS NOT A COST OF THE ASSET (IAS 16.16(b)) — the property
+    # is in the same condition however it was funded.
+    assert p.ledger.balance("Finance costs") == D("1495.00"), "arrangement fee to P&L"
+
+    # ESCROW IS NOT AN EXPENSE. It is still the entity's money, held by a third party
+    # against future tax and insurance, so funding it is a prepayment.
+    assert p.ledger.balance("Escrow account") == D("450.00"), "escrow is an ASSET"
+
+    # THE CASH IS COUNTED ONCE. The lender says money arrived and the bank says money
+    # left; that is one movement, matched across a two-day clearing lag.
+    assert s.get("MORTGAGE_REPAYMENT") == 1, s
+    assert p.ledger.balance(p.accounts.get("chk").gl) == D("-17075.45"),         "the bank is credited once, not once per statement"
+
+    # the debt: advance not yet drawn here, so it is interest + fee + escrow - repayment
+    assert -p.ledger.balance(mort_gl) == D("7879.51") + D("1495.00") + D("450.00") - D("17075.45")
+
+    # AN UNRECOGNISED ROW IS PARKED, NOT GUESSED. A rate-change notice is not a posting.
+    assert s.get("LENDER(PARKED)") == 1, s
+
+    # and none of it reached the merchant path
+    assert not s.get("PURCHASE"), "a lender statement row is never a purchase"
+
+    # the advance refuses to post until the asset it bought is named
+    assert mtg.legs(mtg.ADVANCE, "1655268.87", mort_gl, asset=None) == []
+    assert mtg.asset_cost("380785.75", "1655268.87") == D("2036054.62"),         "the deposit is NOT the asset — cost is deposit + advance"
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -3771,6 +3853,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_pepper_builds_its_own_mortgage_schedule,
          t_ifrs16_worked_examples_execute,
          t_only_what_meets_the_definition_capitalises,
+         t_mortgage_lives_on_its_own_statement,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,

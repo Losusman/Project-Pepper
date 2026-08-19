@@ -59,6 +59,12 @@ def event_for(src, dst):
         return "CREDIT_CARD_PAYMENT"
     if dst.subtype == "loan":
         return "LOAN_REPAYMENT"
+    if dst.subtype == "mortgage":
+        # NOT an internal transfer. Money leaving a bank account for a mortgage account
+        # settles a LIABILITY — cash falls and debt falls with it. Called a transfer, both
+        # legs would net inside the balance sheet as if the money were still the entity's,
+        # and the debt would never come down.
+        return "MORTGAGE_REPAYMENT"
     if dst.subtype == "broker":
         return "INVESTMENT"
     if src is not None and src.subtype == "broker":

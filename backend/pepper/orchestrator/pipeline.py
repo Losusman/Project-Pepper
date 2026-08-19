@@ -25,6 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 
 from ..ledger import accounts as acct
+from ..ledger import mortgage as mtg
 from ..ledger import close_steps as cs
 from ..ledger import subledger as sl
 from ..ledger import expense_engine as ee
@@ -939,14 +940,46 @@ class Pepper:
         the account exists: the lender's statement is the authority for what is owed, and
         the bank statement only ever shows the money that actually moved."""
         seen = set()
-        for t in allrows:
+        for t in sorted(allrows, key=lambda x: (x.date, x.bank_id)):
             if t.bank_id in already or t.bank_id in self.processed:
                 continue
             acct = self.accounts.get(getattr(t, "account_id", "") or "")
             if acct is None or not acct.statement_is_the_lenders:
                 continue
+            event, matched = mtg.classify(t.description)
+            if mtg.is_cash(event):
+                # The repayment is the other half of a payment leaving the bank, and the
+                # TRANSFER LADDER already owns two-legged movements: it pairs on amount
+                # and date and routes by subtype, so a bank->mortgage pair settles as
+                # MORTGAGE_REPAYMENT there. Claiming it a second time here would post the
+                # same cash twice. If it was not paired, it falls through to the normal
+                # path and parks, which is the visible failure rather than the silent one.
+                continue
             seen.add(t.bank_id)
-            summary["LENDER_STATEMENT"] = summary.get("LENDER_STATEMENT", 0) + 1
+            amount = t.magnitude
+            if event == mtg.ESCROW_OUT:
+                legs = mtg.release_escrow(amount, t.description)
+                basis = "escrow released as the cost is incurred"
+            else:
+                asset = None            # an ADVANCE needs the asset named; see mortgage.py
+                legs = mtg.legs(event, amount, acct.gl, bank=self.bank_gl(t), asset=asset)
+                basis = (mtg.TEMPLATES.get(event) or (None, None, ""))[2]
+            if not legs:
+                # UNKNOWN, or an event that cannot be posted without a fact we do not have.
+                # Parked with the reason, never defaulted into the asset or the P&L.
+                self._flag(t.bank_id, acct.account_id, "lender_statement_unposted",
+                           "%s on %s: %s" % (event, acct.gl, t.description[:60]), amount)
+                summary["LENDER(PARKED)"] = summary.get("LENDER(PARKED)", 0) + 1
+                self.processed.add(t.bank_id)
+                continue
+            did = uuid.uuid4().hex[:12]
+            self.ledger.begin(did)
+            self.ledger.post(t.date, event + " " + t.description[:30], *legs)
+            self.processed.add(t.bank_id)
+            self._log(decision_id=did, ref=t.bank_id, route="lender_statement",
+                      standard="IFRS 9 / IAS 23", paragraph=basis,
+                      detail="%s %s on %s" % (event, amount, acct.gl))
+            summary[event] = summary.get(event, 0) + 1
         return seen
 
     def ingest_statement(self, path, account_id=""):
