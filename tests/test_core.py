@@ -2685,6 +2685,87 @@ def t_ancillary_services_derived_from_the_books():
     assert routes("insignificant") == "Investment property"
 
 
+def t_disposal_engine_end_to_end():
+    """PPE -> carrying value -> sold -> transaction price -> gain or loss -> OTHER INCOME.
+
+    Before this there was no disposal path at all. The engine posted every capitalised item
+    into one PPE balance with depreciation keyed to the bank row that bought it, so a
+    disposal could not be computed, a sold asset went on depreciating forever, and the
+    IAS 16.73 note was impossible."""
+    import shutil
+    from backend.pepper.ledger import assets as fa
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({"own_accounts": []}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+
+    p.assets.add(fa.Asset("A1", "Ford Transit van", "motor_vehicles", cost="24000",
+                          acquired="2024-01-15", life_months=48))
+    p.register.add_monthly("dep:A1", "2024-01-15", 48, "24000",
+                           "Depreciation", "Accumulated depreciation")
+    p.tick_schedules("2025-12-31")   # the path close() uses: posts AND updates the register
+    p.ledger.begin("acq")
+    p.ledger.post("2024-01-15", "acquire", ("PPE", D("24000"), "dr"), ("Bank", D("24000"), "cr"))
+
+    a = p.assets.get("A1")
+    assert a.accumulated_depreciation == D("12000.00"), a.accumulated_depreciation
+    assert a.carrying_value == D("12000.00")
+
+    # SOLD ABOVE CARRYING VALUE -> a gain, and the gain is OTHER INCOME.
+    #
+    # IAS 16.68: gains "shall not be classified as revenue". Selling a van is not turnover
+    # however much the bank row resembles a customer receipt — booked as revenue it
+    # inflates the top line and every margin computed from it.
+    out = p.dispose_asset("A1", "14000", "2026-01-20")
+    assert out["posted"] and out["carrying_value"] == D("12000.00")
+    assert out["result"] == D("2000.00") and out["gain"] == D("2000.00")
+    assert p.ledger.balance("Other income — gain on disposal") == D("-2000.00")
+    assert p.ledger.balance("Revenue") == D("0.00"), "a disposal is NEVER revenue"
+
+    # THE ASSET IS GONE FROM THE BOOKS: cost out, its own accumulated depreciation out
+    assert p.ledger.balance("PPE") == D("0.00")
+    assert p.ledger.balance("Accumulated depreciation") == D("0.00")
+
+    # AND IT STOPS DEPRECIATING. A schedule registered at acquisition has no idea the
+    # asset has left; without cancellation it charges depreciation forever, and the charge
+    # looks perfectly ordinary every month.
+    assert out["legs_cancelled"] == 24, out
+    before = p.ledger.balance("Depreciation")
+    p.tick_schedules("2029-12-31")
+    assert p.ledger.balance("Depreciation") == before, "a disposed asset kept depreciating"
+
+    # posted legs are never touched — they happened, and the ledger is append-only
+    assert before == D("12000.00")
+
+    # disposing twice is refused, not silently repeated
+    assert p.dispose_asset("A1", "500", "2026-06-01")["posted"] is False
+    assert p.dispose_asset("NOPE", "500", "2026-06-01")["posted"] is False
+
+    # A SCRAPPING STILL POSTS — 16.67 derecognises on disposal OR when no future economic
+    # benefits are expected, and the whole remaining carrying value becomes the loss.
+    p.assets.add(fa.Asset("A2", "Dead server", "plant_and_equipment", cost="6000",
+                          acquired="2024-01-15", life_months=48))
+    p.ledger.begin("acq2")
+    p.ledger.post("2024-01-15", "acquire", ("PPE", D("6000"), "dr"), ("Bank", D("6000"), "cr"))
+    scrap = p.dispose_asset("A2", "0", "2026-02-01")
+    assert scrap["loss"] == D("6000.00") and p.ledger.balance("Loss on disposal") == D("6000.00")
+
+    # THE CONTROL IS A ROLL-UP. PPE in the GL must equal the register's held cost — a
+    # control account that gets adjusted to agree is where errors go to hide.
+    assert p.ledger.balance("PPE") == p.assets.total_cost(held_only=True) == D("0.00")
+
+    # and the IAS 16.73 note comes off the register, per class
+    note = p.assets.note()
+    assert note["motor_vehicles"]["disposals_cost"] == D("24000.00")
+    assert note["plant_and_equipment"]["disposals_cost"] == D("6000.00")
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4270,6 +4351,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_mortgage_schedule_matches_the_lender,
          t_the_standard_switchboard_routes_by_use,
          t_ancillary_services_derived_from_the_books,
+         t_disposal_engine_end_to_end,
          t_lease_npv_schedule_and_the_discount_rate,
          t_lease_recognition_through_the_engine,
          t_a_lease_unwinds_to_zero_over_its_life,

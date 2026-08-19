@@ -43,6 +43,27 @@ class TemporalRegister:
         self._save()
         return 1
 
+    def cancel(self, source, reason=""):
+        """Stop FUTURE legs for a source. Returns how many were cancelled.
+
+        Legs already POSTED are never touched — they happened, and the ledger is
+        append-only. Only the unposted future is withdrawn.
+
+        Without this a disposed asset depreciates forever: the schedule is registered once
+        at acquisition and has no idea the asset has left. Every month afterwards charges
+        depreciation on something the entity no longer owns, and the charge looks perfectly
+        ordinary."""
+        n = 0
+        for leg in self.legs:
+            if leg["source"] == source or leg["source"].startswith(source + ":"):
+                if not leg.get("posted"):
+                    leg["cancelled"] = True
+                    leg["cancel_reason"] = reason
+                    n += 1
+        if n:
+            self._save()
+        return n
+
     def add_monthly(self, source, start_date, months, total, dr, cr, memo=""):
         """Register `months` straight-line legs from start_date's month. Re-registering
         the same source is a no-op (idempotent), so re-ingesting a feed is safe."""
@@ -108,6 +129,8 @@ class TemporalRegister:
         as_of = str(as_of)[:10]
         posted = []
         for leg in self.legs:
+            if leg.get("cancelled"):
+                continue          # withdrawn — the asset it belonged to has gone
             if not leg["posted"] and leg["date"] <= as_of:
                 amt = _money(leg["amount"])
                 ledger.post(leg["date"], "[tick:%s] %s" % (leg["source"], leg["memo"][:40]),

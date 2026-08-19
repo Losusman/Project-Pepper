@@ -27,6 +27,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from ..ledger import accounts as acct
 from ..ledger import mortgage as mtg
 from ..ledger import leases as lz
+from ..ledger import assets as fa
 from ..ledger import close_steps as cs
 from ..ledger import subledger as sl
 from ..ledger import expense_engine as ee
@@ -78,6 +79,8 @@ COA = {
     # still the entity's until it is disbursed and the cost is actually incurred.
     "Escrow account": "asset",
     "Mortgage payable": "liability",
+    "Other income — gain on disposal": "income",     # IAS 16.68 — NOT revenue
+    "Loss on disposal": "expense",
     "Right-of-use assets": "asset",
     "Accumulated depreciation — ROU": "asset",          # contra
     "Lease liabilities (non-current)": "liability",
@@ -304,6 +307,9 @@ class Pepper:
                        "books": bk, "seals": os.path.join(root, "seals")}
         self.processed = set(self._load(self._paths["processed"], []))
         self.leases = self._load(self._paths["leases"], {})   # active leases, for settlement
+        # THE FIXED ASSET REGISTER. `PPE` in the GL is a roll-up of this, asserted at
+        # close and never plugged — the same discipline as the counterparty subledger.
+        self.assets = fa.AssetRegister(os.path.join(bk, "asset_register.json"))
         self.halts = self._load(self._paths["halts"], {})
         self.answers = self._load(self._paths["answers"], {})
         self.deferred = self._load(self._paths["deferred"], [])     # legacy (pre-FER) display
@@ -473,6 +479,66 @@ class Pepper:
                   detail="ROU %s / liability %s at %s%s"
                          % (rou, liability, rate, " (PROVISIONAL)" if provisional else ""))
         return out
+
+    def tick_schedules(self, as_of, decision_id=None):
+        """Post the calendar's due legs AND teach the asset register what was charged.
+
+        The two used to drift silently. `tick` posted depreciation into the GL while the
+        register's own accumulated depreciation stayed at zero, so every carrying value
+        was the full cost and every disposal would have computed its gain against a
+        number nobody had updated. The GL said 12,000 charged; the register said none.
+
+        A control account and its subledger have to move together or the control is not
+        controlling anything — the same reason the counterparty subledger is asserted
+        against Trade payables at close."""
+        did = decision_id or uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
+        posted = self.register.tick(self.ledger, as_of)
+        for leg in posted:
+            src = leg.get("source", "")
+            if src.startswith("dep:"):
+                self.assets.charge(src[4:], leg["amount"], save=False)
+        self.assets._save()
+        return posted, did
+
+    def dispose_asset(self, asset_id, proceeds, when, bank=None, reason=""):
+        """Sell or scrap an asset — IAS 16.67-71.
+
+            recorded in PPE -> carrying value -> sold -> transaction price
+                            -> gain or loss -> OTHER INCOME
+
+        The balancing figure is the gain or loss BECAUSE the other three numbers are
+        facts: what it cost, what has been charged against it, and what somebody paid.
+        Nothing is estimated.
+
+        Two things happen that a single "PPE" balance could never do. The asset's own
+        accumulated depreciation is released — not an average, not a share of the control
+        account, but the amount charged on THIS asset. And its future depreciation legs
+        are cancelled, because a schedule registered at acquisition has no idea the asset
+        has left and would otherwise charge depreciation on it forever."""
+        a = self.assets.get(asset_id)
+        if a is None:
+            return {"posted": False, "why": "no asset %r in the register" % asset_id}
+        if a.status == fa.DISPOSED:
+            return {"posted": False, "why": "%s was disposed on %s" % (asset_id, a.disposed_on)}
+        legs, cv, result = fa.disposal_legs(a, proceeds, bank=bank or "Bank")
+        did = uuid.uuid4().hex[:12]
+        self.ledger.begin(did)
+        self.ledger.post(str(when)[:10], "DISPOSAL " + (a.description or asset_id)[:34], *legs)
+        self.assets.dispose(asset_id, proceeds, when)
+        cancelled = self.register.cancel("dep:" + asset_id,
+                                         "asset disposed %s" % str(when)[:10])
+        self._log(decision_id=did, ref=asset_id, route="disposal",
+                  standard="IAS 16", paragraph="IAS 16.67-71 (gain/loss on derecognition; "
+                                               "16.68 — NOT revenue)",
+                  detail="cost %s less accum dep %s = carrying %s; proceeds %s -> %s %s; "
+                         "%d future depreciation legs cancelled"
+                         % (a.cost, a.accumulated_depreciation, cv, proceeds,
+                            "gain" if result > 0 else "loss", abs(result), cancelled))
+        return {"posted": True, "carrying_value": cv, "result": result,
+                "gain": result if result > 0 else ZERO,
+                "loss": -result if result < 0 else ZERO,
+                "legs_cancelled": cancelled, "reason": reason}
 
     def bank_gl(self, txn=None):
         """The GL control for the account a row belongs to, or the default "Bank".
@@ -1493,6 +1559,14 @@ class Pepper:
             self.sub.book_ghost(self.ledger, counterparty_id=cp, amount=amt, when=dt, desc=ref,
                                 bank_id=bank_id, account="PPE", ifrs_classification="IAS_16_PPE",
                                 created_by_rule=driver or "IAS 16.7", bank=self.bank_gl(txn))
+            # ONE ROW IN THE REGISTER PER ASSET. Without it the disposal cannot be
+            # posted, because IAS 16.71 needs THIS asset's cost and accumulated
+            # depreciation, and the note in 16.73 needs them class by class.
+            self.assets.add(fa.Asset(
+                bank_id, description=ref[:60],
+                asset_class=fa.CLASSES[1], cost=amt, acquired=dt,
+                life_months=self.cfg.ppe_life_months, bank_id=bank_id,
+                basis=driver or "IAS 16.7"))
             self.register.add_monthly("dep:" + bank_id, dt, self.cfg.ppe_life_months, amt,
                                       "Depreciation", "Accumulated depreciation",
                                       "depreciation %s" % ref[:30])
@@ -1663,9 +1737,7 @@ class Pepper:
     # ---------- the continuous close: tick -> invariants -> SEAL -> ANCHOR ----------
     def close(self, as_of=None, anchor_external=True):
         as_of = str(as_of or date.today())[:10]
-        did = uuid.uuid4().hex[:12]
-        self.ledger.begin(did)
-        posted = self.register.tick(self.ledger, as_of)
+        posted, did = self.tick_schedules(as_of)
         if posted:
             self._log(decision_id=did, ref=as_of, route="close_tick", standard="IAS 1",
                       paragraph="IAS 1.27 (accrual)", detail="%d schedule legs posted" % len(posted))
