@@ -3049,6 +3049,57 @@ def t_a_disposal_is_heard_in_the_bank_feed():
     assert p.ledger.balance("Suspense") == D("0.00")
 
 
+def t_gateway_asks_the_suspense_queue():
+    """The terminal resolver: ask what was parked, take an English reply, post the answer.
+
+    Reading suspense as a JSON file tells you the engine parked something. It does not tell
+    you whether the QUESTION was answerable, whether an ordinary sentence gets understood,
+    or whether the answer lands in the books — which is the whole path this exercises."""
+    import time
+    from tools import gateway as gw
+
+    # A TIMEOUT IS NOT AN ANSWER. Silence must skip and leave the item exactly as it was;
+    # a resolver that recorded silence as a decision would fill the books with answers
+    # nobody gave.
+    started = time.time()
+    assert gw.timed_input("", 1) is None, "an unanswered question must return None"
+    assert 0.9 < time.time() - started < 4, "the window must actually bound the wait"
+
+    # five consecutive silences end the session — somebody has walked away, and a resolver
+    # talking to an empty room should stop rather than march through a hundred items
+    assert gw.SKIP_LIMIT == 5
+
+    class FakeEvent:
+        def __init__(self, name, posting):
+            self.name, self.posting = name, posting
+
+    class FakePepper:
+        registry = [FakeEvent("CUSTOMER_RECEIPT", {"inflow": ("Bank", "Revenue")}),
+                    FakeEvent("OWNER_CONTRIBUTION", {"inflow": ("Bank", "Equity")}),
+                    FakeEvent("SALARY_PAYMENT", {"outflow": ("Wages", "Bank")})]
+
+    # THE WHITELIST IS DIRECTION-AWARE: you cannot answer an inflow with a salary payment
+    inflow_item = {"amount": "1500.00", "desc": "FASTER PAYMENT FROM MR ADMIN"}
+    opts, direction = gw.options_for(FakePepper(), inflow_item)
+    assert direction == "inflow"
+    assert "CUSTOMER_RECEIPT" in opts and "SALARY_PAYMENT" not in opts
+
+    outflow_item = {"amount": "-800.00", "desc": "SOMETHING PAID OUT"}
+    opts2, dir2 = gw.options_for(FakePepper(), outflow_item)
+    assert dir2 == "outflow" and "SALARY_PAYMENT" in opts2
+
+    # AND A DISPOSAL NEEDS AN ANSWER A PERSON CAN GIVE. Without disposal:<asset_id> on the
+    # whitelist there is no reply that means "we sold the van", so an auction receipt
+    # could only ever be answered wrongly.
+    auction = {"amount": "21000.00", "desc": "BCA AUTOMOTIVE REMARKETING",
+               "disposal_hint": {"channel": "auction", "matched": "bca",
+                                 "candidates": [{"asset_id": "VAN1", "description": "Ford Transit",
+                                                 "class": "motor_vehicles", "cost": "24000",
+                                                 "carrying_value": "18000.00"}]}}
+    opts3, _d = gw.options_for(FakePepper(), auction)
+    assert "disposal:VAN1" in opts3, opts3
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4636,6 +4687,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_ancillary_services_derived_from_the_books,
          t_disposal_engine_end_to_end,
          t_a_disposal_is_heard_in_the_bank_feed,
+         t_gateway_asks_the_suspense_queue,
          t_t_accounts_reconcile_opening_to_closing,
          t_lease_npv_schedule_and_the_discount_rate,
          t_lease_recognition_through_the_engine,
