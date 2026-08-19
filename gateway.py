@@ -147,15 +147,13 @@ def main():
     if args.limit:
         queue = queue[:args.limit]
 
-    print("=" * 74)
-    print("PEPPER GATEWAY — %d open suspense item(s), %ds per question%s"
-          % (len(queue), args.seconds, "   [DRY RUN — nothing posts]" if args.dry_run else ""))
-    print("Answer in plain English. Enter alone skips. %d silences in a row ends it."
-          % SKIP_LIMIT)
+    # The banner says what is HERE, not how the tool works. Behaviour shows itself:
+    # the timeout prints when it fires, and the session says why it ended when it does.
+    print("PEPPER GATEWAY   %d open   %ds per answer%s"
+          % (len(queue), args.seconds, "   [DRY RUN]" if args.dry_run else ""))
     if not queue:
-        print("\nNothing parked. The books have no open questions.")
+        print("Nothing parked.")
         return 0
-
     answered = skipped = posted = unsure = 0
     run = 0
     for n, (bank_id, item) in enumerate(queue, 1):
