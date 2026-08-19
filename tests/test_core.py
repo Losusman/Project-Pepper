@@ -2135,6 +2135,61 @@ def t_ifrs16_worked_examples_execute():
     assert ex13["compute"]["expect"] == "77312.91", ex13["compute"]
 
 
+def t_only_what_meets_the_definition_capitalises():
+    """IAS 16.16(b) admits only costs directly attributable to bringing THE ASSET to the
+    condition management intends. The Mind encoded what capitalises and left everything
+    else undefined, so any cost arriving beside an asset purchase drifted into the asset.
+
+    Measured on the live engine before this: "DD AVIVA PLC ANNUAL PREMIUM BUILDINGS
+    INSURANCE" returned CAPITALISE under IAS16.07 — an insurance premium recognised as
+    property and depreciated over the life of a building it merely insures. Word
+    boundaries do not help, because "buildings" IS a whole word there. The fix is that the
+    PURPOSE of a cost outranks the NOUN in its description."""
+    import os
+    from backend.pepper.mind import principle_memory as pm
+    ps = pm.load_principles(os.path.join(ROOT, "the_mind", "principles", "ias16"))
+
+    def effect(text):
+        sel = pm.select(text, ps)
+        return (sel[0].effect, sel[0].id) if sel else ("NO MATCH", "-")
+
+    # A FEE PAID TO BORROW MONEY DOES NOTHING TO THE ASSET. The building is in the same
+    # condition whether it was bought with a mortgage, with cash or with equity.
+    for text in ("NATWEST MORTGAGE ARRANGEMENT FEE", "LENDER COMMITMENT FEE",
+                 "MORTGAGE PROTECTION INSURANCE PREMIUM"):
+        assert effect(text)[0] == "EXPENSE", (text, effect(text))
+
+    # Insuring an asset is not bringing it to working condition — however plainly the
+    # policy names the asset.
+    for text in ("DD AVIVA PLC ANNUAL PREMIUM BUILDINGS INSURANCE",
+                 "FLEET INSURANCE 6 VEHICLES"):
+        eff, pid = effect(text)
+        assert eff == "EXPENSE", "%s -> %s via %s" % (text, eff, pid)
+
+    # Interest defaults to EXPENSE. IAS 23.8 capitalises it only for a QUALIFYING asset,
+    # which is a judgement about the asset's state and never a keyword match.
+    for text in ("INTEREST CHARGED 5.71 PA ON MORTGAGE",
+                 "OVERDRAFT INTEREST 21% APR TO 31-10-24"):
+        assert effect(text)[0] == "EXPENSE", (text, effect(text))
+
+    # What DOES attach: the cost of acquiring the asset itself.
+    for text in ("CONVEYANCING FEES PROPERTY PURCHASE MERCIA HOUSE",
+                 "SURVEYOR VALUATION FEE MERCIA HOUSE", "LAND REGISTRY FEE",
+                 "DELIVERY AND INSTALLATION SMT ASSEMBLY LINE"):
+        assert effect(text)[0] == "ATTACH", (text, effect(text))
+
+    # "STAMP DUTY LAND TAX" was returning NO_DEPRECIATION on the word "land" — true of
+    # land, and not the question asked. A purchase tax is a cost to capitalise
+    # (IAS 16.16(a)), not a depreciation policy.
+    assert effect("STAMP DUTY LAND TAX MERCIA HOUSE") == ("ATTACH", "IAS16.16A")
+    # and land itself is still not depreciated
+    assert effect("FREEHOLD LAND PLOT PURCHASE")[0] == "NO_DEPRECIATION"
+
+    # the ordinary asset purchase is untouched by any of this
+    for text in ("LENOVO THINKPAD X1 LAPTOP", "DEHUMIDIFIER FOR THE WAREHOUSE"):
+        assert effect(text)[0] == "CAPITALISE", (text, effect(text))
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -3715,6 +3770,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_a_transfer_names_the_business_itself,
          t_pepper_builds_its_own_mortgage_schedule,
          t_ifrs16_worked_examples_execute,
+         t_only_what_meets_the_definition_capitalises,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,
