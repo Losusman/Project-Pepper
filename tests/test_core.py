@@ -2754,7 +2754,7 @@ def t_disposal_engine_end_to_end():
     p.ledger.begin("acq2")
     p.ledger.post("2024-01-15", "acquire", ("PPE", D("6000"), "dr"), ("Bank", D("6000"), "cr"))
     scrap = p.dispose_asset("A2", "0", "2026-02-01")
-    assert scrap["loss"] == D("6000.00") and p.ledger.balance("Loss on disposal") == D("6000.00")
+    assert scrap["loss"] == D("6000.00") and p.ledger.balance("Other expense — loss on disposal") == D("6000.00")
 
     # THE CONTROL IS A ROLL-UP. PPE in the GL must equal the register's held cost — a
     # control account that gets adjusted to agree is where errors go to hide.
@@ -2764,6 +2764,98 @@ def t_disposal_engine_end_to_end():
     note = p.assets.note()
     assert note["motor_vehicles"]["disposals_cost"] == D("24000.00")
     assert note["plant_and_equipment"]["disposals_cost"] == D("6000.00")
+
+
+def t_t_accounts_reconcile_opening_to_closing():
+    """A balance is not an answer. "PPE: 2,036,054.62" says nothing about whether the
+    business bought something, revalued it, impaired it or sold half of it — and those are
+    the only questions anyone asks of a fixed-asset balance.
+
+    IAS 16.73(e), IAS 38.118(e), IAS 40.76 and IFRS 16.53 all require the same thing: a
+    reconciliation from opening to closing with each movement shown separately. The
+    movements are TYPED by the decision route that caused them, never read off narrative
+    text — otherwise "DISPOSAL OF OFFICE FURNITURE" and "FURNITURE — DISPOSAL BIN" are the
+    same evidence and one of them is an addition."""
+    import shutil
+    from backend.pepper.ledger import assets as fa, movements as mvm
+    from backend.pepper.ledger.accounts import Account
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events", os.path.join("principles", "ias16")):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"), json.dumps({"own_accounts": []}))
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    p.register_account(Account("chk", subtype="current", bank="Barclays",
+                               name="Barclays Co", mask="2111"))
+
+    p.recognise_lease("L1", 1200, 24, timing="arrears", annual_rate="0.06",
+                      asset="Office", lessor="Landmark Estates",
+                      commencement="2026-07-01")
+    rows = []
+    for k in range(12):
+        y, m = 2026 + (6 + k) // 12, (6 + k) % 12 + 1
+        rows.append("%04d-%02d-05,SO LANDMARK ESTATES OFFICE RENT,,1200.00," % (y, m))
+    fp = os.path.join(root, "b.csv")
+    _write(fp, "Date,Description,Reference,Debit,Credit\n" + "".join(r + "\n" for r in rows))
+    p.ingest_accounts([(fp, "chk")])
+    p.tick_schedules("2027-06-30")
+
+    # THE LEASE LIABILITY, in the founder's own shape:
+    #   Opening | Addition | Interest | Payments | Closing
+    t = p.t_account("Lease liabilities (non-current)", since="2026-07-01",
+                    until="2027-06-30")
+    assert t["ties"], t["tie_detail"]
+    shown = mvm.present(t, t["family"])          # a liability reads positive
+    assert shown["movements"][mvm.ADDITION] == D("27075.44")
+    assert shown["movements"][mvm.INTEREST] == D("1191.93")
+    assert shown["movements"][mvm.PAYMENT] == D("-14400.00"), "payments in brackets"
+    assert shown["closing"] == D("13867.37")
+
+    # THE ARITHMETIC IS ONE CONVENTION, THE PRESENTATION IS ANOTHER. Mixing them inside
+    # the reconciliation is how a movement schedule silently stops adding up.
+    assert t["closing"] == -shown["closing"]
+
+    # a lease's two sides move on different shapes and both must tie
+    for acct in ("Right-of-use assets", "Accumulated depreciation — ROU"):
+        assert p.t_account(acct, since="2026-07-01", until="2027-06-30")["ties"]
+
+    # A DISPOSAL SHOWS AS A DISPOSAL, not as a negative addition
+    p.assets.add(fa.Asset("A1", "Van", "motor_vehicles", cost="24000",
+                          acquired="2026-07-15", life_months=48))
+    p.register.add_monthly("dep:A1", "2026-07-15", 48, "24000",
+                           "Depreciation", "Accumulated depreciation")
+    p.ledger.begin("acq")
+    p.ledger.post("2026-07-15", "buy", ("PPE", D("24000"), "dr"),
+                  ("Barclays Co " + chr(183) + "2111", D("24000"), "cr"))
+    p.tick_schedules("2027-03-31")
+    p.dispose_asset("A1", "21000", "2027-04-10")
+
+    ppe = p.t_account("PPE", since="2026-07-01", until="2027-06-30")
+    assert ppe["ties"] and ppe["movements"][mvm.DISPOSAL] == D("-24000.00")
+    ad = p.t_account("Accumulated depreciation", since="2026-07-01", until="2027-06-30")
+    assert ad["ties"]
+    assert ad["movements"][mvm.DEPRECIATION] == D("-4500.00")
+    assert ad["movements"][mvm.DISPOSAL] == D("4500.00"),         "the disposal releases THIS asset's own depreciation, not a share of the control"
+
+    # UNCLASSIFIED IS A LINE, NOT A SILENCE. Bucketing an unmapped route as "other" would
+    # let the schedule balance while hiding the one thing worth seeing — that the books are
+    # doing something nobody has described. Here the manual acquisition above has no
+    # decision route, so it must SHOW.
+    assert ppe["movements"].get(mvm.UNCLASSIFIED) == D("24000.00")
+    assert ppe["unclassified_detail"], "an untyped movement must be itemised"
+
+    # and every mapped route is a real one the engine emits
+    import re
+    src = open(os.path.join(ROOT, "backend", "pepper", "orchestrator", "pipeline.py"),
+               encoding="utf-8").read()
+    emitted = set(re.findall(r'route="([a-z_]+)"', src))
+    unmapped = emitted - set(mvm.ROUTE) - {"answer", "ask_capital_nature", "close_tick",
+                                           "seal", "lease_exempt"}
+    assert not unmapped, "routes with no movement mapping: %s" % sorted(unmapped)
 
 
 def t_two_businesses_never_transfer_to_each_other():
@@ -4352,6 +4444,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_the_standard_switchboard_routes_by_use,
          t_ancillary_services_derived_from_the_books,
          t_disposal_engine_end_to_end,
+         t_t_accounts_reconcile_opening_to_closing,
          t_lease_npv_schedule_and_the_discount_rate,
          t_lease_recognition_through_the_engine,
          t_a_lease_unwinds_to_zero_over_its_life,

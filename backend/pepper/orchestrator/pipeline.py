@@ -28,6 +28,7 @@ from ..ledger import accounts as acct
 from ..ledger import mortgage as mtg
 from ..ledger import leases as lz
 from ..ledger import assets as fa
+from ..ledger import movements as mv
 from ..ledger import close_steps as cs
 from ..ledger import subledger as sl
 from ..ledger import expense_engine as ee
@@ -80,7 +81,7 @@ COA = {
     "Escrow account": "asset",
     "Mortgage payable": "liability",
     "Other income — gain on disposal": "income",     # IAS 16.68 — NOT revenue
-    "Loss on disposal": "expense",
+    "Other expense — loss on disposal": "expense",
     "Right-of-use assets": "asset",
     "Accumulated depreciation — ROU": "asset",          # contra
     "Lease liabilities (non-current)": "liability",
@@ -500,6 +501,42 @@ class Pepper:
                 self.assets.charge(src[4:], leg["amount"], save=False)
         self.assets._save()
         return posted, did
+
+    def t_account(self, account, since="", until=""):
+        """The opening -> movements -> closing reconciliation for one account.
+
+        Read straight off the journal and the decision records — nothing is re-derived, so
+        the note cannot disagree with the books it describes. Returns the reconciliation
+        plus whether it ties to the ledger balance, because a note that does not tie is a
+        story about the books rather than a reading of them."""
+        entries, routes = [], {}
+        jp = os.path.join(self._paths["books"], "journal.jsonl")
+        if os.path.exists(jp):
+            with open(jp, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        entries.append(json.loads(line))
+        dp = os.path.join(self._paths["books"], "decisions.jsonl")
+        if os.path.exists(dp):
+            with open(dp, encoding="utf-8") as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    d = json.loads(line)
+                    if d.get("decision_id"):
+                        routes[d["decision_id"]] = d.get("route", "")
+        t = mv.t_account(entries, routes, account, since, until)
+        bal = self.ledger.balance(account) if account in self.ledger.coa else ZERO
+        t["ties"], t["tie_detail"] = mv.reconciles(t, bal)
+        # the family travels with the note so a reader gets a liability the right way up
+        t["family"] = self.ledger.coa.get(account, "asset")
+        return t
+
+    def t_accounts(self, accounts=None, since="", until=""):
+        """Every control account worth a note. Defaults to the ones the standards ask for
+        by name: IAS 16.73(e), IAS 38.118(e), IAS 40.76 and IFRS 16.53."""
+        names = accounts or [a for a in mv.NOTED if a in self.ledger.coa]
+        return [self.t_account(a, since, until) for a in names]
 
     def dispose_asset(self, asset_id, proceeds, when, bank=None, reason=""):
         """Sell or scrap an asset — IAS 16.67-71.

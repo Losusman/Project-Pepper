@@ -194,7 +194,7 @@ class AssetRegister:
 def disposal_legs(asset, proceeds, bank="Bank", ppe="PPE",
                   accum="Accumulated depreciation",
                   gain="Other income — gain on disposal",
-                  loss="Loss on disposal"):
+                  loss="Other expense — loss on disposal"):
     """The founder's entry, with the balancing figure computed rather than assumed.
 
         Dr  Accumulated depreciation   everything charged on this asset
