@@ -3056,7 +3056,7 @@ def t_gateway_asks_the_suspense_queue():
     you whether the QUESTION was answerable, whether an ordinary sentence gets understood,
     or whether the answer lands in the books — which is the whole path this exercises."""
     import time
-    from tools import gateway as gw
+    import gateway as gw
 
     # A TIMEOUT IS NOT AN ANSWER. Silence must skip and leave the item exactly as it was;
     # a resolver that recorded silence as a decision would fill the books with answers

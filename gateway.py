@@ -1,11 +1,11 @@
 """GATEWAY — the suspense queue, asked out loud in a terminal.
 
-    py tools/gateway.py                    ask everything open, 30s per question
-    py tools/gateway.py --limit 10         only the first ten
-    py tools/gateway.py --seconds 60       a longer window
-    py tools/gateway.py --dry-run          interpret and show, post nothing
-    py tools/gateway.py --material 500     only items at or above this amount
-    py tools/gateway.py --root <dir>       a different set of books
+    py gateway.py                    ask everything open, 30s per question
+    py gateway.py --limit 10         only the first ten
+    py gateway.py --seconds 60       a longer window
+    py gateway.py --dry-run          interpret and show, post nothing
+    py gateway.py --material 500     only items at or above this amount
+    py gateway.py --root <dir>       a different set of books
 
 WHAT THIS IS FOR
 
@@ -45,7 +45,7 @@ import os
 import sys
 import time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 
 SKIP_LIMIT = 5              # consecutive silences before the session ends

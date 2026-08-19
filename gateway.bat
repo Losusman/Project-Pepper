@@ -24,7 +24,7 @@ if errorlevel 1 set "PY=python"
 if errorlevel 1 goto nopython
 
 echo.
-%PY% tools\gateway.py %*
+%PY% gateway.py %*
 set "RC=%ERRORLEVEL%"
 echo.
 if "%RC%"=="0" goto ok
@@ -46,7 +46,7 @@ goto done
 echo.
 echo   No working Python found.
 echo   Open a terminal where this works:   py --version
-echo   then run:                           py tools\gateway.py
+echo   then run:                           py gateway.py
 set "RC=9009"
 
 :done
