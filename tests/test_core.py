@@ -2380,6 +2380,69 @@ def t_the_standard_switchboard_routes_by_use():
     assert len(r["participants"]) == 1, r["participants"]
 
 
+def t_lease_npv_schedule_and_the_discount_rate():
+    """The founder's own lease sheet, reproduced — and the rate question it raises.
+
+    24 months at 1,200, 6%: in ADVANCE the liability is 26,010.82 while the ROU asset is
+    27,210.82, because 16.26 measures only the payments NOT PAID at commencement and the
+    first one lands in the asset under 16.24(b). In ARREARS both are 27,075.44. First
+    month interest 130.05 one way, 135.38 the other."""
+    from backend.pepper.ledger import leases as lz
+
+    assert lz.npv(1200, "0.06", 24, lz.ADVANCE) == D("27210.82")
+    assert lz.npv(1200, "0.06", 24, lz.ARREARS) == D("27075.44")
+    assert lz.liability(1200, "0.06", 24, lz.ADVANCE) == D("26010.82")
+    assert lz.liability(1200, "0.06", 24, lz.ARREARS) == D("27075.44")
+
+    # THE ASSET IS NOT THE LIABILITY (16.24) — they coincide only in arrears with no
+    # incentive, no direct cost and no restoration.
+    assert lz.rou_cost(D("26010.82"), paid_at_commencement="1200") == D("27210.82")
+    assert lz.rou_cost(D("27075.44")) == D("27075.44")
+
+    adv = lz.schedule(1200, "0.06", 24, lz.ADVANCE)
+    arr = lz.schedule(1200, "0.06", 24, lz.ARREARS)
+    assert adv[0][3] == D("130.05"), adv[0]
+    assert arr[0][3] == D("135.38"), arr[0]
+
+    # BOTH MUST CLOSE AT EXACTLY ZERO. Twenty-four roundings of a penny do not cancel;
+    # the first version closed at -0.02, which is a liability that never clears and a
+    # close that never balances.
+    assert adv[-1][4] == D("0.00") and arr[-1][4] == D("0.00")
+
+    # and the interest must tie to the cash: payments less the liability recognised
+    assert sum(r[3] for r in arr) == D("28800") - D("27075.44")
+    assert sum(r[3] for r in adv) == D("28800") - D("26010.82") - D("1200")
+
+    assert lz.depreciation(D("27210.82"), 24) == D("1133.78")
+    # 16.32: ownership transferring moves depreciation to the USEFUL LIFE
+    assert lz.depreciation(D("27210.82"), 24, transfers_ownership=True,
+                           useful_life_months=60) == D("453.51")
+
+    # THE EXEMPTION, on the founder's election: run the 12-month test only, because
+    # "low value" has no threshold in the standard. Declining it is the conservative
+    # direction — more leases on balance sheet, fewer judgements to defend.
+    assert lz.exempt(12)[0] is True
+    assert lz.exempt(15)[0] is False
+    assert lz.exempt(12, purchase_option=True)[0] is False,         "a purchase option disqualifies short-term however short the term"
+    assert lz.exempt(24, low_value=True, policy_low_value=False)[0] is False
+
+    # THE RATE. WAR is observable and entity-specific, and it is NOT the IBR: the
+    # definition asks for a similar TERM, and a portfolio average has no term at all.
+    assert lz.war([(100000, 500), (100000, 500)]) == D("0.06")
+    assert lz.war([]) is None, "no borrowings means UNDEFINED, never zero"
+
+    # term-matching is the first limb, and having no comparable facility is a FINDING
+    mixed = [(1655268, 7879, 180), (50000, 875, 24)]
+    assert lz.war_by_term(mixed, 24) is not None
+    assert lz.war_by_term(mixed, 6) is None,         "nothing of a similar term — say so rather than blend a 15-year mortgage in"
+
+    # HOW MUCH THE RATE MATTERS DEPENDS ENTIRELY ON THE TERM. 4% vs 8% moves a 12-month
+    # liability by 2% and a 15-year one by 26% — so a blended rate is immaterial on short
+    # leases and the largest number in the measurement on long ones.
+    assert lz.rate_risk(1200, 12) < D("0.03")
+    assert lz.rate_risk(1200, 180) > D("0.20")
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -3964,6 +4027,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_mortgage_lives_on_its_own_statement,
          t_mortgage_schedule_matches_the_lender,
          t_the_standard_switchboard_routes_by_use,
+         t_lease_npv_schedule_and_the_discount_rate,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,
