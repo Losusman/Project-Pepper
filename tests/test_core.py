@@ -3339,6 +3339,112 @@ def t_a_rent_review_does_not_unmatch_the_lease():
     assert not s2.get("LEASE_PAYMENT"), "9,000 against a 1,200 lease is not a payment"
 
 
+def t_a_swallowed_failure_never_reads_as_success():
+    """M4 — 19 `except: pass` sites, triaged by one question: is silence here
+    distinguishable from success?
+
+    Most were benign (temp-file cleanup, console encoding, a OneDrive hydration nudge) and
+    are now commented as such so nobody re-triages them. Four were not."""
+    import inspect
+    from backend.pepper.messaging import whatsapp as wa
+    from backend.pepper.ingestion import email_in
+
+    # A SEND THAT FAILED IS NOT A QUESTION ASKED. These returned ok:True regardless, so a
+    # dead endpoint produced an item Pepper believed it had asked about and the owner had
+    # never seen — parked forever, the queue insisting the ball was in their court.
+    src = inspect.getsource(wa)
+    assert "_delivery_failed" in src
+    assert 'return {"ok": bool(sent), "action": "followup_requested"' in src,         "an undelivered follow-up must not report ok:True"
+    assert '"action": "interpretation_offered"' in src and "bool(offered)" in src
+
+    # the failure is recorded, not merely returned
+    assert "MESSAGE_UNDELIVERED" in src
+
+    class Boom:
+        def __call__(self, *a, **k):
+            raise OSError("endpoint down")
+
+    log = []
+    class Bus:
+        def append(self, rec):
+            log.append(rec)
+
+    w = wa.WhatsAppConnector.__new__(wa.WhatsAppConnector)
+    w.events_log = Bus()
+    w._delivery_failed({"question_id": "q1", "bank_id": "b1"}, "followup",
+                       OSError("endpoint down"))
+    assert log and log[0]["event"] == "MESSAGE_UNDELIVERED" and log[0]["kind"] == "followup"
+
+    # AN EMAIL PART THAT WOULD NOT DECODE MAKES THE BODY INCOMPLETE, NOT SHORTER.
+    # Swallowed, an invoice whose text part fails yields a body the scraper reads an
+    # amount out of — a wrong number with nothing to say a piece was missing.
+    esrc = inspect.getsource(email_in)
+    assert "undecoded_parts" in esrc, "an incomplete body must say so"
+    assert "undecoded.append" in esrc
+
+    # and the benign ones are now ANNOTATED, so the next reader does not re-triage them
+    from backend.pepper.ingestion import pdf_text
+    assert "changes no output" in inspect.getsource(pdf_text)
+
+
+def t_one_amortisation_engine_serves_all_three():
+    """M6 — the same reducing-balance arithmetic was written three times.
+
+    They agreed, which is what made them dangerous: three copies that agree today are
+    three copies to keep agreeing tomorrow, and the rule they share is subtle enough that
+    the lease version shipped closing at -0.02 before anyone caught it.
+
+    Consolidating them also surfaced a distinction that had been implicit in two separate
+    files — WHICH COLUMN absorbs the final rounding is a property of the instrument, not
+    of the arithmetic."""
+    from decimal import Decimal as Dec
+    from backend.pepper.ledger import amortisation as am, terms as tm
+    from backend.pepper.ledger import mortgage as mtg, leases as lz
+
+    # THE THREE PUBLIC SCHEDULES STILL PRODUCE THEIR PINNED FIGURES — the founder's own
+    # loan workbook, the corpus's real mortgage, and the lease sheet.
+    t = tm.Terms("L", principal="10000", annual_rate="0.12", months=36,
+                 rate_path=[(12, "0.14")], payment_timing="advance")
+    assert t.level_payment() == Dec("336.26")
+    sch = t.schedule()
+    assert sch[0][2] == Dec("100.00") and sch[12][2] == Dec("81.71")
+    assert sch[-1][5] == Dec("0.00")
+
+    sl, _t2 = mtg.schedule("1655268.87", "0.0571", 180, method=mtg.STRAIGHT_LINE)
+    assert sl[0][3] == Dec("9195.94") and len({r[3] for r in sl[:-1]}) == 1
+
+    adv = lz.schedule(1200, "0.06", 24, lz.ADVANCE)
+    arr = lz.schedule(1200, "0.06", 24, lz.ARREARS)
+    assert adv[0][3] == Dec("130.05") and arr[0][3] == Dec("135.38")
+    assert adv[-1][4] == Dec("0.00") and arr[-1][4] == Dec("0.00")
+    assert sum(r[3] for r in arr) == Dec("28800") - Dec("27075.44")
+
+    # WHICH COLUMN ABSORBS IS THE INSTRUMENT'S PROPERTY.
+    #
+    # A loan's final payment flexes, so capital takes the residue. A lease's rent is
+    # contractual and does not flex, so interest is the balancing figure. Flattening the
+    # two lost 2p of lease interest — small, and the kind of small that never closes.
+    rate = am.flat_rate("0.06")
+    loan = am.rows("27075.44", rate, 24, payment="1200", absorb="principal")
+    lease = am.rows("27075.44", rate, 24, payment="1200", absorb="interest")
+    assert loan[-1].closing == lease[-1].closing == Dec("0.00")
+    # the loan's LAST PAYMENT flexes to 1,199.98; the lease's stays contractual at 1,200
+    assert loan[-1].payment == D("1199.98") and lease[-1].payment == D("1200.00"),         "the two conventions must actually differ, or the parameter is decoration"
+    assert loan[-1].interest == D("5.97") and lease[-1].interest == D("5.99")
+    assert sum(r.interest for r in lease) == Dec("1724.56")
+
+    # ONE ROW SHAPE, with names — the three legacy tuples disagreed, and leases put
+    # PAYMENT where the loan schedules put INTEREST
+    r = am.rows("1000", rate, 3, payment="400")[0]
+    assert (r.period, r.opening) == (1, Dec("1000.00"))
+    assert r.interest + r.principal == r.payment
+
+    # a rate PATH is the same code as a flat rate
+    stepped = am.rows("10000", lambda p: (Dec("0.12") if p < 12 else Dec("0.14")) / 12,
+                      36, payment="336.26")
+    assert stepped[0].interest == Dec("100.00") and stepped[12].interest == Dec("81.71")
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4925,6 +5031,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_the_standard_switchboard_routes_by_use,
          t_ancillary_services_derived_from_the_books,
          t_every_domain_answers_its_obligations,
+         t_a_swallowed_failure_never_reads_as_success,
+         t_one_amortisation_engine_serves_all_three,
          t_a_company_lives_a_year,
          t_disposal_engine_end_to_end,
          t_a_disposal_is_heard_in_the_bank_feed,

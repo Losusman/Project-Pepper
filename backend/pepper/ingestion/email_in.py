@@ -370,6 +370,8 @@ def from_eml(raw):
         return v.split("<")[-1].rstrip(">").strip().lower() if "<" in v else v.strip().lower()
 
     text_parts, html_parts, attachments = [], [], []
+
+    undecoded = []
     for part in (m.walk() if m.is_multipart() else [m]):
         if part.get_content_maintype() == "multipart":
             continue
@@ -387,13 +389,18 @@ def from_eml(raw):
         elif ctype == "text/plain":
             try:
                 text_parts.append(part.get_content())
-            except Exception:
-                pass
+            except Exception as exc:
+                # A PART THAT WOULD NOT DECODE MAKES THE BODY INCOMPLETE, NOT SHORTER.
+                #
+                # Swallowed, an invoice email whose text part fails silently yields a
+                # body the scraper then reads an amount out of — a wrong number with
+                # nothing anywhere to say a piece was missing.
+                undecoded.append("text/plain: %s" % type(exc).__name__)
         elif ctype == "text/html":
             try:
                 html_parts.append(part.get_content())
-            except Exception:
-                pass
+            except Exception as exc:
+                undecoded.append("text/html: %s" % type(exc).__name__)
 
     text = "\n".join(t for t in text_parts if t).strip()
     if not text and html_parts:                     # HTML-only receipts are common
@@ -403,7 +410,10 @@ def from_eml(raw):
             "to": addr(m.get("Delivered-To") or m.get("To")),
             "sender": addr(m.get("From")),
             "subject": str(m.get("Subject") or ""),
-            "text": text, "attachments": attachments}
+            "text": text, "attachments": attachments,
+            # non-empty means the body this carries is INCOMPLETE — the scraper must not
+            # read an amount out of it as though it were the whole message
+            "undecoded_parts": undecoded}
 
 
 # ---------- the pipeline entry ----------

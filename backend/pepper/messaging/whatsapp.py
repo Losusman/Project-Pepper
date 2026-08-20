@@ -221,9 +221,25 @@ class WhatsAppConnector:
                                                  % (_mask(actor), q["bank_id"][:10],
                                                     evidence.label(choice), reason)}},
                                token)
-            except Exception:
-                pass
+            except Exception as exc:
+                # The escalation itself IS recorded below; only the notification failed.
+                # Still worth saying so — an escalation nobody was told about is an
+                # escalation that waits.
+                self._delivery_failed(q, "escalation", exc)
         return {"ok": False, "action": "escalated", "error": reason}
+
+    def _delivery_failed(self, question, kind, exc):
+        """Record a message that did not reach the owner.
+
+        Silence here is the worst kind: the queue shows a question asked, the owner never
+        saw it, and the item waits on a person who does not know they were asked."""
+        try:
+            self.events_log.append({"event": "MESSAGE_UNDELIVERED", "kind": kind,
+                                    "question_id": (question or {}).get("question_id"),
+                                    "bank_id": (question or {}).get("bank_id"),
+                                    "error": "%s: %s" % (type(exc).__name__, str(exc)[:120])})
+        except Exception:
+            pass          # the audit log itself is best-effort; the return value is not
 
     def handle_reply(self, pepper, msg):
         """One inbound message (already signature-verified): {id, from, list_reply_id
@@ -276,9 +292,19 @@ class WhatsAppConnector:
                         self.transport("%s/%s/messages" % (GRAPH, self.phone_number_id),
                                        {"messaging_product": "whatsapp", "to": sender,
                                         "type": "text", "text": {"body": target}}, token)
-                    except Exception:
-                        pass
-                return {"ok": True, "action": "followup_requested"}
+                        sent = True
+                    except Exception as exc:
+                        # A SEND THAT FAILED IS NOT A QUESTION ASKED.
+                        #
+                        # This returned ok:True regardless, so a dead WhatsApp endpoint
+                        # produced an item that Pepper believed it had asked about and the
+                        # owner had never seen — parked forever, with the queue insisting
+                        # the ball was in their court. The same shape as the interpreter
+                        # bug already found here: transport failure reading as a decision.
+                        sent = False
+                        self._delivery_failed(q, "followup", exc)
+                return {"ok": bool(sent), "action": "followup_requested",
+                        "delivered": bool(sent)}
             if q["material"]:
                 q["status"] = "pending_confirm"
                 q["pending_choice"] = choice
@@ -337,9 +363,13 @@ class WhatsAppConnector:
                                                       "to confirm."
                                                       % (evidence.label(choice), why)}},
                                     token)
-                            except Exception:
-                                pass
-                        return {"ok": True, "action": "interpretation_offered",
+                                offered = True
+                            except Exception as exc:
+                                offered = False
+                                self._delivery_failed(q, "interpretation", exc)
+                        return {"ok": bool(offered),
+                                "action": "interpretation_offered",
+                                "delivered": bool(offered),
                                 "interpreted_as": choice}
             q["notes"].append(text[:200])
             self._save_q(q)

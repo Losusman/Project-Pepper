@@ -82,30 +82,21 @@ def schedule(payment, annual_rate, months, timing=ARREARS):
     already gone; in ARREARS interest accrues on the whole opening balance first. That
     single ordering is the difference between the two tables, and it is why the same
     lease shows 130.05 of first-month interest one way and 135.38 the other."""
-    p, r, n = Decimal(str(payment)), Decimal(str(annual_rate)) / 12, int(months)
+    from . import amortisation as am
+    p = Decimal(str(payment))
     bal = liability(payment, annual_rate, months, timing)
     if timing == ADVANCE:
         bal = bal + p                     # present the day-0 payment inside the table
-    rows = []
-    for period in range(1, n + 1):
-        opening = bal
-        if timing == ADVANCE:
-            after = opening - p
-            interest = _m(after * r)
-            closing = _m(after + interest)
-        else:
-            interest = _m(opening * r)
-            closing = _m(opening + interest - p)
-        if period == n:
-            # THE LAST PERIOD ABSORBS THE ROUNDING. Twenty-four roundings of a penny do
-            # not cancel, and the first version closed at -0.02: a lease liability that
-            # never clears, a close that never balances, and a credit balance sitting in
-            # the accounts forever because it was too small for anyone to chase.
-            interest = _m(interest - closing)
-            closing = ZERO
-        rows.append((period, _m(opening), p, interest, closing))
-        bal = closing
-    return rows
+    rows = am.rows(bal, am.flat_rate(annual_rate), months, payment=p,
+                   method=am.ANNUITY,
+                   timing=am.ADVANCE if timing == ADVANCE else am.ARREARS,
+                   # a lease rent is CONTRACTUAL and does not flex, so the interest is the
+                   # balancing figure — a loan's final payment flexes instead
+                   absorb="interest")
+    # The historical lease tuple puts PAYMENT where the loan schedules put interest.
+    # Reshaped here rather than changed, because callers and tests read it positionally —
+    # new code should take `am.rows` and use the named fields.
+    return [(r.period, r.opening, r.payment, r.interest, r.closing) for r in rows]
 
 
 def depreciation(rou, months, transfers_ownership=False, useful_life_months=None):

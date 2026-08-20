@@ -228,17 +228,11 @@ def straight_line_schedule(principal, annual_rate, months, rate_path=()):
     is misstated. The METHOD has to be a declared property of the arrangement, never
     inferred from the first payment."""
     from .terms import Terms
+    from . import amortisation as am
     t = Terms("mortgage", principal=principal, annual_rate=annual_rate,
               months=int(months), rate_path=rate_path, kind="mortgage")
-    n = int(months)
-    rows, bal = [], t.principal
-    capital = _m(t.principal / n)
-    for p in range(1, n + 1):
-        interest = _m(bal * t.rate_at(p - 1))
-        cap = bal if p == n else capital        # the last period clears the rounding
-        closing = _m(bal - cap)
-        rows.append((p, bal, interest, cap, _m(cap + interest), closing))
-        bal = closing
+    rows = [tuple(r) for r in am.rows(t.principal, t.rate_at, int(months),
+                                      method=am.STRAIGHT_LINE, timing=am.ARREARS)]
     return rows, t
 
 

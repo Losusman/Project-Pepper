@@ -128,19 +128,10 @@ class Terms:
         The final period absorbs rounding so the balance closes at exactly zero. A
         schedule that leaves a penny outstanding produces a liability that never settles
         and a close that never balances."""
-        rows, bal, pay = [], self.principal, self.level_payment()
-        for p in range(1, self.months + 1):
-            interest = _m(bal * self.rate_at(p - 1))
-            principal = _m(pay - interest)
-            if p == self.months:                     # last period clears the balance
-                principal = bal
-                pay_p = _m(principal + interest)
-            else:
-                pay_p = pay
-            closing = _m(bal - principal)
-            rows.append((p, bal, interest, principal, pay_p, closing))
-            bal = closing
-        return rows
+        from . import amortisation as am
+        return [tuple(r) for r in am.rows(self.principal, self.rate_at, self.months,
+                                          payment=self.level_payment(),
+                                          method=am.ANNUITY, timing=am.ARREARS)]
 
     def split(self, amount, outstanding=None):
         """Split ONE payment into (interest, principal) at the current balance.

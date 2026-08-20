@@ -48,7 +48,7 @@ sys.path.insert(0, ROOT)
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
-    pass
+    pass        # console encoding is cosmetic; the books do not depend on it
 
 from backend.pepper.orchestrator.pipeline import Pepper  # noqa: E402
 from backend.pepper.mesh import vendor_mind as vm        # noqa: E402

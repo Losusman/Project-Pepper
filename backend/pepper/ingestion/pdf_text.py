@@ -91,11 +91,11 @@ def _via_poppler(data, exe):
         try:
             os.remove(path)
         except OSError:
-            pass
+            pass    # cleanup of our own temp file; failure changes no output
         try:
             os.rmdir(tmpdir)
         except OSError:
-            pass
+            pass    # ditto — a leftover temp dir is untidy, not wrong
 
 
 def _via_pypdf(data):
