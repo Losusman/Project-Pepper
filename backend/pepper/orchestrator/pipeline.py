@@ -29,6 +29,8 @@ from ..ledger import mortgage as mtg
 from ..ledger import leases as lz
 from ..ledger import assets as fa
 from ..ledger import movements as mv
+from ..ledger import domain_impls as di
+from .. import domains as dom
 from ..ledger import close_steps as cs
 from ..ledger import subledger as sl
 from ..ledger import expense_engine as ee
@@ -182,6 +184,7 @@ class Pepper:
         # account, built before the ledger so the ledger accepts postings to them.
         self.accounts = acct.AccountRegister(os.path.join(bk, "accounts.json"))
         chart = dict(COA)
+        chart.update(dom.Registry(list(di.ALL)).chart())   # every domain's own GL lines
         chart.update(self.accounts.gl_accounts())
         chart.setdefault("Transfers in transit", "asset")   # unpaired leg parking, phase 1
         self.ledger = posting.ChainedLedger(chart, os.path.join(bk, "journal.jsonl"),
@@ -313,6 +316,12 @@ class Pepper:
         # THE FIXED ASSET REGISTER. `PPE` in the GL is a roll-up of this, asserted at
         # close and never plugged — the same discipline as the counterparty subledger.
         self.assets = fa.AssetRegister(os.path.join(bk, "asset_register.json"))
+        # THE DOMAIN REGISTRY. Chart additions, close invariants, movement-note accounts,
+        # route mappings and the liveness sweep are ASSEMBLED from here rather than
+        # hardcoded in five different places. Adding a domain wires all five at once; a
+        # domain that forgets one is reported by `missing_obligations()` instead of
+        # discovered by an audit a month later.
+        self.domains = dom.Registry(list(di.ALL))
         self.halts = self._load(self._paths["halts"], {})
         self.answers = self._load(self._paths["answers"], {})
         self.deferred = self._load(self._paths["deferred"], [])     # legacy (pre-FER) display
@@ -491,7 +500,7 @@ class Pepper:
                          % (rou, liability, rate, " (PROVISIONAL)" if provisional else ""))
         return out
 
-    def tick_schedules(self, as_of, decision_id=None):
+    def tick_schedules(self, as_of, decision_id=None, log=True):
         """Post the calendar's due legs AND teach the asset register what was charged.
 
         The two used to drift silently. `tick` posted depreciation into the GL while the
@@ -501,7 +510,14 @@ class Pepper:
 
         A control account and its subledger have to move together or the control is not
         controlling anything — the same reason the counterparty subledger is asserted
-        against Trade payables at close."""
+        against Trade payables at close.
+
+        IT WRITES ITS OWN DECISION RECORD. The first version opened a decision id, posted
+        against it, and left `close()` to write the record — safe inside close and a
+        completeness breach anywhere else. Called directly it produced journal entries
+        with no decision, which is exactly what the books-complete invariant exists to
+        catch, and exactly the call an API would make. `log=False` is for the one caller
+        that writes a richer record itself."""
         did = decision_id or uuid.uuid4().hex[:12]
         self.ledger.begin(did)
         posted = self.register.tick(self.ledger, as_of)
@@ -517,6 +533,10 @@ class Pepper:
                 self._lease_move(src[9:].rsplit(":", 1)[0], "liability", leg["amount"])
         self.assets._save()
         self._save("leases", self.leases)
+        if posted and log:
+            self._log(decision_id=did, ref=str(as_of)[:10], route="close_tick",
+                      standard="IAS 1", paragraph="IAS 1.27 (accrual basis)",
+                      detail="%d schedule legs posted" % len(posted))
         return posted, did
 
     def _lease_move(self, lease_id, field, amount):
@@ -595,6 +615,125 @@ class Pepper:
                 "loss": -result if result < 0 else ZERO,
                 "legs_cancelled": cancelled}
 
+    def backfill_assets(self, apply=False):
+        """Rebuild the fixed asset register from the journal — for books that predate it.
+
+        The register was added after the engine had been posting PP&E for months, so live
+        books carry assets the register has never heard of. The new roll-up invariant
+        found exactly that on its first run: PPE 2,099.00 in the ledger, 0.00 in the
+        register.
+
+        The journal is the authority, so the register is reconstructed FROM it: every
+        decision routed `capitalise` that debits PPE is an asset, and the depreciation
+        already charged against it is the sum of its own schedule's ticks. Nothing is
+        estimated and nothing is posted — this writes the register only, and the invariant
+        it satisfies is the same one that will catch it if the reconstruction is wrong.
+
+        `apply=False` reports what it would do. Idempotent: an asset already in the
+        register is left alone."""
+        entries = []
+        jp = os.path.join(self._paths["books"], "journal.jsonl")
+        if os.path.exists(jp):
+            with open(jp, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        entries.append(json.loads(line))
+        routes = {d.get("decision_id"): d for d in self._decisions()}
+
+        charged = {}                       # schedule key -> depreciation already posted
+        for e in entries:
+            nar = str(e.get("narrative", ""))
+            if not nar.startswith("[tick:dep:"):
+                continue
+            key = nar[10:].split("]", 1)[0]
+            for acct, amt, side in e.get("lines", []):
+                if acct == "Accumulated depreciation" and side == "cr":
+                    charged[key] = charged.get(key, ZERO) + Decimal(str(amt))
+
+        found = []
+        for e in entries:
+            d = routes.get(e.get("did")) or {}
+            if d.get("route") != "capitalise":
+                continue
+            cost = sum((Decimal(str(a)) for acct, a, side in e.get("lines", [])
+                        if acct == "PPE" and side == "dr"), ZERO)
+            if cost <= 0:
+                continue
+            key = str(d.get("ref") or e.get("did"))
+            if self.assets.get(key) is not None:
+                continue                   # already known — idempotent
+            found.append({"asset_id": key, "description": str(e.get("narrative", ""))[:60],
+                          "cost": str(money(cost)), "acquired": str(e.get("date", ""))[:10],
+                          "accumulated_depreciation": str(money(charged.get(key, ZERO)))})
+        if apply:
+            for a in found:
+                self.assets.add(fa.Asset(
+                    a["asset_id"], description=a["description"],
+                    asset_class=fa.CLASSES[1], cost=a["cost"], acquired=a["acquired"],
+                    life_months=self.cfg.ppe_life_months,
+                    accumulated_depreciation=a["accumulated_depreciation"],
+                    bank_id=a["asset_id"], basis="backfilled from the journal"), save=False)
+            if found:
+                self.assets._save()
+        return {"applied": bool(apply), "assets": found}
+
+    # ---------- what the liveness checks read (H4) ----------
+    def _decisions(self):
+        """Every decision record, as dicts. The liveness sweep asks what HAPPENED, and
+        the decision log is the only place that answers without re-deriving it."""
+        p = os.path.join(self._paths["books"], "decisions.jsonl")
+        if not os.path.exists(p):
+            return []
+        out = []
+        with open(p, encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    out.append(json.loads(line))
+        return out
+
+    def payments_seen(self, lease_id, start, end):
+        """How many payments for this lease were settled inside the period."""
+        n = 0
+        for d in self._decisions():
+            if d.get("route") != "lease_payment":
+                continue
+            if lease_id not in str(d.get("detail", "")):
+                continue
+            when = str(d.get("ts", ""))[:10]
+            if (not start or when >= start[:10]) and (not end or when <= end[:10]):
+                n += 1
+        return n
+
+    def lender_rows_seen(self, account_id, start, end):
+        n = 0
+        for d in self._decisions():
+            if d.get("route") not in ("lender_statement", "mortgage_repayment"):
+                continue
+            when = str(d.get("ts", ""))[:10]
+            if (not start or when >= start[:10]) and (not end or when <= end[:10]):
+                n += 1
+        return n
+
+    def periods_between(self, commencement, start, end):
+        """Whole months of a schedule falling inside the window — how many payments
+        SHOULD have been seen. Nothing is asserted from this; it is the expectation the
+        liveness check compares reality against."""
+        try:
+            a = date.fromisoformat(max(str(commencement)[:10], str(start)[:10]))
+            b = date.fromisoformat(str(end)[:10])
+        except ValueError:
+            return 0
+        if b <= a:
+            return 0
+        return (b.year - a.year) * 12 + (b.month - a.month)
+
+    def liveness(self, start, end):
+        """[(label, ok, detail)] — what every domain expected and did not see.
+
+        Reported, never posted. An absence is a question for a human, and inventing an
+        entry for a payment that did not happen would be the worse error by far."""
+        return self.domains.liveness(self, start, end)
+
     def t_account(self, account, since="", until=""):
         """The opening -> movements -> closing reconciliation for one account.
 
@@ -618,7 +757,8 @@ class Pepper:
                     d = json.loads(line)
                     if d.get("decision_id"):
                         routes[d["decision_id"]] = d.get("route", "")
-        t = mv.t_account(entries, routes, account, since, until)
+        t = mv.t_account(entries, routes, account, since, until,
+                         extra_routes=self.domains.routes())
         bal = self.ledger.balance(account) if account in self.ledger.coa else ZERO
         t["ties"], t["tie_detail"] = mv.reconciles(t, bal)
         # the family travels with the note so a reader gets a liability the right way up
@@ -628,7 +768,8 @@ class Pepper:
     def t_accounts(self, accounts=None, since="", until=""):
         """Every control account worth a note. Defaults to the ones the standards ask for
         by name: IAS 16.73(e), IAS 38.118(e), IAS 40.76 and IFRS 16.53."""
-        names = accounts or [a for a in mv.NOTED if a in self.ledger.coa]
+        wanted = list(mv.NOTED) + list(self.domains.noted(self))
+        names = accounts or [a for a in dict.fromkeys(wanted) if a in self.ledger.coa]
         return [self.t_account(a, since, until) for a in names]
 
     def dispose_asset(self, asset_id, proceeds, when, bank=None, reason=""):
@@ -1932,9 +2073,6 @@ class Pepper:
     def close(self, as_of=None, anchor_external=True):
         as_of = str(as_of or date.today())[:10]
         posted, did = self.tick_schedules(as_of)
-        if posted:
-            self._log(decision_id=did, ref=as_of, route="close_tick", standard="IAS 1",
-                      paragraph="IAS 1.27 (accrual)", detail="%d schedule legs posted" % len(posted))
         # THE CALENDAR'S OWN POSTINGS, before the invariants judge the books.
         #
         # These are the entries nothing in the bank feed asks for: a monetary balance is
@@ -2047,7 +2185,7 @@ class Pepper:
              ("rogue routes: " + ", ".join(rogue))[:90] if rogue else "clean"),
             ("Register deferred release == GL Deferred revenue", reg_defrev == gl_defrev,
              "%s vs %s" % (reg_defrev, gl_defrev)),
-        ]
+        ] + self.domains.invariants(self)
 
     # ---------- corrections: NEVER cancel — REVERSE (founder's rulebook) ----------
     def reverse_entry(self, ref, reason, when=None):

@@ -1,0 +1,17 @@
+[
+ {
+  "asset_id": "19e67d05f8cf",
+  "description": "Cash purchase MacBook Pro 14 M4",
+  "asset_class": "plant_and_equipment",
+  "cost": "2099.00",
+  "acquired": "2026-01-10",
+  "life_months": 36,
+  "accumulated_depreciation": "349.86",
+  "impairment": "0.00",
+  "status": "held",
+  "disposed_on": "",
+  "proceeds": "0.00",
+  "bank_id": "19e67d05f8cf",
+  "basis": "backfilled from the journal"
+ }
+]

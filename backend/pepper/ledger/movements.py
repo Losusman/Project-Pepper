@@ -121,14 +121,20 @@ NOTED = ("PPE", "Accumulated depreciation", "Investment property",
          "Loans (non-current)", "Mortgage payable", "Revenue")
 
 
-def classify(route, narrative=""):
-    """(movement, why) for one journal entry."""
+def classify(route, narrative="", extra_routes=None):
+    """(movement, why) for one journal entry.
+
+     comes from the domain registry: each domain declares the movement type
+    for the routes it emits, so a new domain classifies its own postings instead of
+    needing an edit to the table below."""
     n = str(narrative or "")
     if n.startswith("[tick:"):
         src = n[6:].split(":", 1)[0].split("]", 1)[0]
         if src in TICK_SOURCE:
             return (TICK_SOURCE[src], "schedule source %r" % src)
         return (UNCLASSIFIED, "tick from an unmapped schedule %r" % src)
+    if extra_routes and route in extra_routes:
+        return (extra_routes[route], "domain route %r" % route)
     if route in ROUTE:
         return (ROUTE[route], "route %r" % route)
     return (UNCLASSIFIED, "route %r has no movement mapping" % route)
@@ -144,7 +150,7 @@ def _signed(line, account):
     return amount if side == "dr" else -amount
 
 
-def t_account(entries, routes, account, since="", until=""):
+def t_account(entries, routes, account, since="", until="", extra_routes=None):
     """The reconciliation for ONE account.
 
     `entries` is the journal as [{date, narrative, lines, did}]; `routes` maps decision id
@@ -165,7 +171,8 @@ def t_account(entries, routes, account, since="", until=""):
             continue
         if until and d > until:
             continue
-        mv, why = classify(routes.get(e.get("did"), ""), e.get("narrative", ""))
+        mv, why = classify(routes.get(e.get("did"), ""), e.get("narrative", ""),
+                           extra_routes)
         movements[mv] = movements.get(mv, ZERO) + delta
         if mv == UNCLASSIFIED:
             detail.append({"date": d, "narrative": str(e.get("narrative", ""))[:60],

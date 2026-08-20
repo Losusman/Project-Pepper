@@ -387,6 +387,36 @@ DIALECTS = norm.load_dialects(os.path.join(ROOT, "the_mind", "bank_dialects"))
 REGISTRY = fev.load_events(os.path.join(ROOT, "the_mind", "events"))
 
 
+def new_root(config=None, principles=("ias16",)):
+    """A throwaway Pepper root carrying the REAL mind, config and keys.
+
+    Eighteen copies of this stanza were pasted through this file, each one four lines of
+    copytree and a config write. They drifted: some copied ias38, some did not, and a test
+    that needed a principle folder nobody had copied failed for a reason that had nothing
+    to do with what it was testing. One builder, one place to change."""
+    import shutil
+    os.environ.setdefault("PEPPER_HMAC_KEY", "test-fer-secret-key")
+    root = tempfile.mkdtemp()
+    tm = os.path.join(root, "the_mind")
+    os.makedirs(tm)
+    for sub in ("bank_dialects", "events"):
+        shutil.copytree(os.path.join(ROOT, "the_mind", sub), os.path.join(tm, sub))
+    for p in principles:
+        shutil.copytree(os.path.join(ROOT, "the_mind", "principles", p),
+                        os.path.join(tm, "principles", p))
+    shutil.copy(os.path.join(ROOT, "the_mind", "global_vendor_library.json"), tm)
+    _write(os.path.join(root, "pepper.config.json"),
+           json.dumps(config if config is not None else {"own_accounts": []}))
+    return root
+
+
+def feed_csv(root, name, rows):
+    """A bank statement in the engine's own dialect shape."""
+    fp = os.path.join(root, name)
+    _write(fp, "Date,Description,Reference,Debit,Credit\n" + "".join(r + "\n" for r in rows))
+    return fp
+
+
 def _write(path, text):
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
@@ -3100,6 +3130,173 @@ def t_gateway_asks_the_suspense_queue():
     assert "disposal:VAN1" in opts3, opts3
 
 
+def t_a_company_lives_a_year():
+    """ONE TEST THAT CROSSES EVERY SEAM.
+
+    Every other test in this file exercises a module. The worst bug the audit found —
+    `tick_schedules` posting journal entries with no decision record — sat precisely
+    where two modules meet, and no unit test crossed there. So this one runs a whole
+    company: bank feeds on three accounts, a lease that unwinds, a mortgage on its own
+    statement, an asset that gets sold, a period closed and verified.
+
+    It asserts the things that must be true of BOOKS, not of functions: every journal
+    entry has a decision, every register ties to its control, the balance sheet balances,
+    and the chains are intact. If a refactor breaks a seam, this is what says so."""
+    from decimal import Decimal as Dec
+    from backend.pepper.ledger.accounts import Account
+    from backend.pepper.ledger import assets as fa
+
+    root = new_root()
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    p.bind_entity(description="A joinery firm making fitted kitchens.",
+                  legal_name="Halewood Joinery", capitalisation_floor="500")
+    p.register_account(Account("chk", subtype="current", bank="Barclays",
+                               name="Barclays Halewood", mask="2111"))
+    p.register_account(Account("sav", subtype="savings", bank="Starling",
+                               name="Starling Halewood Reserve", mask="9410"))
+    p.register_account(Account("mort", subtype="mortgage", bank="Paragon",
+                               name="Paragon Halewood Mortgage"))
+
+    # a lease, declared as contracts are
+    p.recognise_lease("L-WORKSHOP", 1200, 24, timing="arrears", annual_rate="0.06",
+                      asset="Workshop unit", lessor="Kingsway Property",
+                      commencement="2026-01-01")
+    # an asset that will later be sold
+    p.assets.add(fa.Asset("VAN1", "Ford Transit", "motor_vehicles", cost="24000",
+                          acquired="2026-01-15", life_months=48))
+    p.register.add_monthly("dep:VAN1", "2026-01-15", 48, "24000",
+                           "Depreciation", "Accumulated depreciation")
+    p.ledger.begin("open-van")
+    p.ledger.post("2026-01-15", "van bought", ("PPE", Dec("24000"), "dr"),
+                  ("Barclays Halewood " + chr(183) + "2111", Dec("24000"), "cr"))
+    # even an opening balance needs its decision - the invariant caught this posting the
+    # first time this test ran, which is the invariant doing its job on its own author
+    p._log(decision_id="open-van", ref="VAN1", route="capitalise", standard="IAS 16",
+           paragraph="IAS 16.7", detail="opening asset")
+
+    bank = feed_csv(root, "bank.csv", [
+        "2026-02-05,SO KINGSWAY PROPERTY WORKSHOP,,1200.00,",
+        "2026-02-10,TRANSFER TO STARLING HALEWOOD RESERVE,,5000.00,",
+        "2026-03-05,SO KINGSWAY PROPERTY WORKSHOP,,1200.00,",
+        "2026-03-09,DD PARAGON MORTGAGE,,900.00,",
+    ])
+    sav = feed_csv(root, "sav.csv", ["2026-02-11,TRANSFER FROM BARCLAYS HALEWOOD,,,5000.00"])
+    mortgage = feed_csv(root, "mort.csv", [
+        "2026-03-08,INTEREST CHARGED @ 5.5% PA ON 180000.00,,825.00,",
+        "2026-03-08,REPAYMENT RECEIVED FROM BARCLAYS HALEWOOD,,,900.00",
+    ])
+    s = p.ingest_accounts([(bank, "chk"), (sav, "sav"), (mortgage, "mort")])
+
+    # THE SEAMS, each proven by a count rather than a balance
+    assert s.get("LEASE_PAYMENT") == 2, s          # feed -> lease liability
+    assert s.get("INTERNAL_TRANSFER") == 1, s      # both legs, one posting
+    assert s.get("MORTGAGE_INTEREST") == 1, s      # lender statement, no cash
+    assert s.get("MORTGAGE_REPAYMENT") == 1, s     # bank leg paired to the lender leg
+
+    # an asset sold, heard through the queue rather than called directly
+    sale = feed_csv(root, "sale.csv", ["2026-04-02,BCA AUTOMOTIVE REMARKETING,,,21000.00"])
+    p.ingest_accounts([(sale, "chk")])
+    bid = next(k for k, v in p.suspense.items()
+               if v.get("state") == "open" and "BCA" in v["desc"])
+    assert "disposal_hint" in p.suspense[bid], "an auction receipt must offer the register"
+    p.tick_schedules("2026-03-31")                 # depreciate before selling
+    p.resolve_suspense(bid, "disposal:VAN1")
+
+    # ---- what must be true of the BOOKS, not of any function ----
+    failed = [(n, d) for n, ok, d in p.verify() if not ok]
+    assert not failed, failed
+
+    assert p.assets.get("VAN1").status == fa.DISPOSED
+    assert p.ledger.balance("Revenue") == Dec("0.00"), "a disposal is never revenue"
+    assert not [v for v in p.suspense.values() if v.get("state") == "open"],         "everything raised was answered"
+
+    # the registers agree with their controls — the audit's H1/H2
+    assert p.ledger.balance("PPE") == p.assets.total_cost(held_only=True)
+    assert -p.ledger.balance("Lease liabilities (non-current)") ==         sum(Dec(L["liability"]) for L in p.leases.values())
+
+    # and the movement note ties to the ledger for every control that moved
+    for acct in ("PPE", "Right-of-use assets", "Lease liabilities (non-current)"):
+        t = p.t_account(acct, since="2026-01-01", until="2026-12-31")
+        assert t["ties"], (acct, t["tie_detail"])
+
+
+def t_every_domain_answers_its_obligations():
+    """THE CHECKLIST IS A TYPE NOW, not something a reviewer remembers.
+
+    Five domains were built in a month; every one shipped missing at least one of the
+    same five obligations, and two carried docstrings claiming an invariant that was
+    never wired. The audit found them one at a time by reading code. This reads the same
+    table from the code itself, in a millisecond, before anything ships."""
+    from decimal import Decimal as Dec
+    from backend.pepper import domains as dom
+    from backend.pepper.ledger import domain_impls as di
+    from backend.pepper.ledger import assets as fa
+    from backend.pepper.ledger.accounts import Account
+
+    reg = dom.Registry(list(di.ALL))
+    assert not reg.missing_obligations(),         "domains with unanswered obligations: %s" % reg.missing_obligations()
+
+    # a domain that forgets one is CAUGHT — the whole point of the contract
+    class Forgetful(dom.Domain):
+        name = "forgetful"
+        def chart(self):
+            return {"Something": "asset"}
+    assert dom.Registry([Forgetful()]).missing_obligations() ==         {"forgetful": ["invariants", "liveness", "noted", "routes"]}
+
+    # declining is explicit, and a waived obligation is not a missing one
+    class Honest(Forgetful):
+        name = "honest"
+        waives = ("invariants", "liveness", "noted", "routes")
+    assert not dom.Registry([Honest()]).missing_obligations()
+
+    root = new_root()
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    p.register_account(Account("chk", subtype="current", bank="Citi",
+                               name="Citi Checking", mask="4021"))
+    p.recognise_lease("L1", 1200, 24, timing="arrears", annual_rate="0.06",
+                      asset="Unit", lessor="Acme", commencement="2026-01-01")
+    p.assets.add(fa.Asset("VAN", "Van", "motor_vehicles", cost="24000",
+                          acquired="2026-01-15", life_months=48))
+    p.ledger.begin("a")
+    p.ledger.post("2026-01-15", "buy", ("PPE", Dec("24000"), "dr"),
+                  ("Citi Checking " + chr(183) + "4021", Dec("24000"), "cr"))
+    p._log(decision_id="a", ref="VAN", route="capitalise", standard="IAS 16",
+           paragraph="IAS 16.7", detail="opening")
+
+    checks = {n: (ok, d) for n, ok, d in p.verify()}
+
+    # H1 + H2 — roll-ups that two docstrings CLAIMED were asserted at close, and were not
+    for label in ("fixed_assets: PPE == register cost",
+                  "fixed_assets: Accumulated depreciation == register charge",
+                  "leases: Lease liabilities == subledger",
+                  "leases: ROU cost == subledger"):
+        assert label in checks, "invariant not wired: %s" % label
+        assert checks[label][0], (label, checks[label][1])
+
+    # and they FAIL when the register drifts from the control — a check that cannot fail
+    # is decoration
+    p.assets.add(fa.Asset("GHOST", "Not in the GL", "plant_and_equipment",
+                          cost="5000", acquired="2026-02-01", life_months=36))
+    drifted = {n: ok for n, ok, _d in p.verify()}
+    assert not drifted["fixed_assets: PPE == register cost"],         "a register holding an asset the ledger never saw must fail the roll-up"
+
+    # H5 — the notes cover REGISTERED controls, not just static chart names
+    assert "Citi Checking " + chr(183) + "4021" in p.domains.noted(p)
+
+    # H4 — an expected payment that never arrived is now a finding, not silence
+    live = {n: (ok, d) for n, ok, d in p.liveness("2026-01-01", "2026-06-30")}
+    lease_check = next(v for k, v in live.items() if "L1 payments" in k)
+    assert lease_check[0] is False and "expected 5" in lease_check[1], lease_check
+
+    # the chart is ASSEMBLED from the domains — a domain's GL lines arrive with it,
+    # instead of being discovered by a crash mid-run
+    assert "Right-of-use assets" in p.ledger.coa
+    assert "Other income — gain on disposal" in p.ledger.coa
+    assert reg.chart()["Mortgage payable"] == "liability"
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4685,6 +4882,8 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_mortgage_schedule_matches_the_lender,
          t_the_standard_switchboard_routes_by_use,
          t_ancillary_services_derived_from_the_books,
+         t_every_domain_answers_its_obligations,
+         t_a_company_lives_a_year,
          t_disposal_engine_end_to_end,
          t_a_disposal_is_heard_in_the_bank_feed,
          t_gateway_asks_the_suspense_queue,
