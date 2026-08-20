@@ -1,1 +1,6 @@
 {"event": "LLM_ROUTE_ACTIVE", "task": "question_word", "provider": "local", "model": "qwen2.5:3b", "mode": "local", "alg": "hmac-sha256", "prev": "0000000000000000", "hash": "8f28e79079b8c473"}
+{"event": "LLM_RESIDENCY_HELD", "task": "vendor_enrich", "data_class": "PERSONAL", "host": "127.0.0.1", "alg": "hmac-sha256", "prev": "8f28e79079b8c473", "hash": "343521171997d153"}
+{"event": "LLM_RESIDENCY_HELD", "task": "vendor_enrich", "data_class": "RESTRICTED", "host": "127.0.0.1", "alg": "hmac-sha256", "prev": "343521171997d153", "hash": "13f3d73e43d16fd0"}
+{"event": "LLM_RESIDENCY_HELD", "task": "vendor_enrich", "data_class": "RESTRICTED", "host": "127.0.0.1", "alg": "hmac-sha256", "prev": "13f3d73e43d16fd0", "hash": "613cf0405e9db057"}
+{"event": "LLM_RESIDENCY_HELD", "task": "vendor_enrich", "data_class": "PERSONAL", "host": "127.0.0.1", "alg": "hmac-sha256", "prev": "613cf0405e9db057", "hash": "37782f4573a2a76c"}
+{"event": "LLM_RESIDENCY_HELD", "task": "vendor_enrich", "data_class": "RESTRICTED", "host": "127.0.0.1", "alg": "hmac-sha256", "prev": "37782f4573a2a76c", "hash": "45d157ac1d711698"}

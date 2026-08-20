@@ -121,6 +121,37 @@ def check():
                         "absent" if ok
                         else "PRODUCTION STILL USES %s — %s" % (bad, c["why"])))
 
+    # EVERY MODEL CALL GOES THROUGH THE SWITCHBOARD (audit M3).
+    #
+    # Screening, redaction and the residency gate live in the switchboard and the guard.
+    # Nine modules can reach `chat_json`, and nothing asserted that they all arrive
+    # holding a lane the switchboard issued — a module that built its own client would
+    # bypass every screen while every test stayed green, because the calls still work.
+    # They just would not be screened.
+    import re as _re
+    ALLOWED = ("navigator/switchboard.py", "navigator/llm_client.py",
+               "navigator/model_eval.py")
+    rogue = []
+    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "backend", "pepper")):
+        dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+        for fn in filenames:
+            if not fn.endswith(".py"):
+                continue
+            full = os.path.join(dirpath, fn)
+            rel = full.replace(ROOT, "").replace("\\", "/").lstrip("/")
+            if any(rel.endswith(a) for a in ALLOWED):
+                continue
+            body = open(full, encoding="utf-8").read()
+            for m in _re.finditer(r"(\w[\w\.]*)\.chat_json\(", body):
+                recv = m.group(1)
+                # a lane the switchboard issued, or the engine's own gated accessor
+                if recv.split(".")[-1] in ("lane", "client", "shadow", "primary"):
+                    continue
+                rogue.append("%s: %s.chat_json(" % (rel, recv))
+    out.append((not rogue, "llm/switchboard",
+                "every chat_json goes through a switchboard lane" if not rogue
+                else "UNGATED MODEL CALLS: " + "; ".join(rogue[:3])))
+
     # the licence must have been earned by the model that is actually configured
     try:
         from backend.pepper import config

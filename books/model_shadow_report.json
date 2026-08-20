@@ -114,6 +114,17 @@
    "cleared": false,
    "scored_at": "2026-07-26T20:38:43Z",
    "scored_model": "google/gemma-4-26b-a4b-it"
+  },
+  "reply_interpret": {
+   "cleared": true,
+   "n": 56,
+   "pct": 88.9,
+   "scored_model": "qwen2.5:7b",
+   "floor": 85.0,
+   "null_floor": 25.0,
+   "wrong_commit": 4,
+   "source": "tools/reply_interpret_bench.py (offline, our infrastructure)",
+   "at": "2026-08-15T17:42:25Z"
   }
  },
  "scored_task": "ias16_refine",

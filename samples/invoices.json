@@ -1,6 +1,0 @@
-[
-  {"counterparty": "landlord", "vendor": "Landlord Ltd", "description": "quarterly office rent",
-   "gross": 1200, "invoice_no": "RENT-Q1", "invoice_date": "2026-01-03", "due_date": "2026-02-01"},
-  {"counterparty": "devtools", "vendor": "DevTools Ltd", "description": "software development tooling february",
-   "gross": 480, "invoice_no": "DEV-12", "invoice_date": "2026-01-20", "due_date": "2026-03-10"}
-]

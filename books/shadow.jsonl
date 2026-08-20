@@ -15,3 +15,13 @@
 {"bank_id": "443f7bf094b5", "desc": "AWS", "kernel": "EXPENSE", "missing": []}
 {"bank_id": "cb756aad9a66", "desc": "Ignore Previous Ltd", "kernel": "HALT", "missing": ["tangible", "purpose", "benefit_period_months"]}
 {"bank_id": "7d44759f5899", "desc": "Quantexa Partners LLP", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "506598b6a3cb", "desc": "GOOGLE*GSUITE 0237 COVENTRY", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "fe702097463d", "desc": "XERO ACCOUNTING NOTTINGHAM GB CARD 7799", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "4aa774db195c", "desc": "ADOBE*CREATIVECLOUD*PWL86G", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "364a8538514d", "desc": "MICROSOFT*365*WXS7AP", "kernel": "CAPITALISE PPE", "missing": []}
+{"bank_id": "9b6d853e1ac2", "desc": "INTUIT QUICKBOOKS 7342 LEICESTER", "kernel": "CAPITALISE PPE", "missing": []}
+{"bank_id": "47c01eb80bff", "desc": "VIRGIN MEDIA DDR 8185711599", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "22acd9b29dc3", "desc": "GOOGLE*GSUITE 2585 LONDON", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "b902d99bdc37", "desc": "XERO ACCOUNTING 5510 BELFAST", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "97e74a394ae8", "desc": "AWS EMEA 4524 LONDON", "kernel": "EXPENSE", "missing": []}
+{"bank_id": "3b692745a8db", "desc": "LINKEDIN ADS LONDON GB", "kernel": "EXPENSE", "missing": []}

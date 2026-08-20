@@ -1471,7 +1471,24 @@ class Pepper:
                 continue
             desc = str(t.description or "").lower()
             for lease_id, L in self.leases.items():
-                if t.magnitude != money(Decimal(L["payment"])):
+                if L.get("status") != "active":
+                    continue
+                expected = money(Decimal(L["payment"]))
+                # A RENT REVIEW MUST NOT SILENTLY UNMATCH THE LEASE.
+                #
+                # This was exact equality. The first review — 1,200.00 to 1,260.00 — made
+                # every future payment miss, and a missed payment does not stop: it falls
+                # through to the merchant path and books as rent expense ON TOP of the
+                # depreciation and interest still posting on the calendar. The exact
+                # double-charge this matcher exists to prevent, restored by 60.
+                #
+                # So the amount is a tolerance and the LESSOR NAME is what identifies the
+                # lease. A named row at an unexpected amount is still this lease's payment;
+                # it is posted at the amount that actually left the bank, and flagged,
+                # because a changed rent is a remeasurement somebody has to make.
+                gap = abs(t.magnitude - expected)
+                near = gap <= max(expected * Decimal("0.25"), money(Decimal("50")))
+                if not near:
                     continue
                 day = str(t.date)[:10]
                 if L["timing"] == "advance" and day <= L["commencement"]:
@@ -1482,6 +1499,13 @@ class Pepper:
                                "matches the %s payment on %s but names no lessor — not "
                                "settled" % (L["payment"], lease_id), t.magnitude)
                     continue
+                if gap > ZERO:
+                    self._flag(t.bank_id, lease_id, "lease_payment_amount_changed",
+                               "%s names %s but paid %s against an expected %s — settled "
+                               "at the amount that left the bank; the schedule needs "
+                               "remeasuring (IFRS 16.42)"
+                               % (t.description[:40], lease_id, t.magnitude, expected),
+                               t.magnitude)
                 did = uuid.uuid4().hex[:12]
                 self.ledger.begin(did)
                 self.ledger.post(t.date, "LEASE PAYMENT " + (L.get("asset") or lease_id)[:30],

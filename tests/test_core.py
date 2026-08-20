@@ -3297,6 +3297,48 @@ def t_every_domain_answers_its_obligations():
     assert reg.chart()["Mortgage payable"] == "liability"
 
 
+def t_a_rent_review_does_not_unmatch_the_lease():
+    """The matcher was exact equality, so the first rent review broke it silently.
+
+    1,200.00 -> 1,260.00 and every future payment misses. A missed payment does not stop:
+    it falls through to the merchant path and books as rent expense ON TOP of the
+    depreciation and interest still posting on the calendar — the exact double-charge the
+    matcher exists to prevent, restored by 60."""
+    from decimal import Decimal as Dec
+    from backend.pepper.ledger.accounts import Account
+
+    root = new_root()
+    from backend.pepper.orchestrator.pipeline import Pepper
+    p = Pepper(root, use_llm=False)
+    p.register_account(Account("chk", subtype="current", bank="Barclays",
+                               name="Barclays Co", mask="2111"))
+    p.recognise_lease("L1", 1200, 24, timing="arrears", annual_rate="0.06",
+                      asset="Office", lessor="Landmark Estates",
+                      commencement="2026-01-01")
+
+    fp = feed_csv(root, "b.csv", [
+        "2026-02-05,SO LANDMARK ESTATES OFFICE RENT,,1200.00,",
+        "2026-03-05,SO LANDMARK ESTATES OFFICE RENT,,1260.00,",   # the review
+    ])
+    s = p.ingest_accounts([(fp, "chk")])
+
+    assert s.get("LEASE_PAYMENT") == 2,         "the reviewed rent must still settle the lease: %s" % s
+    # settled at what actually left the bank, not at the stale expectation
+    assert p.ledger.balance(p.accounts.get("chk").gl) == Dec("-2460.00")
+    assert p.ledger.balance("Rent") == Dec("0.00") if "Rent" in p.ledger.coa else True
+
+    # AND THE CHANGE IS A FLAG, because a changed rent is a remeasurement somebody owes
+    queue = [json.loads(l) for l in open(p._paths["review"], encoding="utf-8") if l.strip()]
+    changed = [f for f in queue if f.get("kind") == "lease_payment_amount_changed"]
+    assert changed and "1260.00" in changed[0]["detail"], queue[-2:]
+    assert "16.42" in changed[0]["detail"], "it should name what is owed"
+
+    # a wild amount is still NOT this lease, even from the right lessor
+    fp2 = feed_csv(root, "c.csv", ["2026-04-05,SO LANDMARK ESTATES DEPOSIT,,9000.00,"])
+    s2 = p.ingest_accounts([(fp2, "chk")])
+    assert not s2.get("LEASE_PAYMENT"), "9,000 against a 1,200 lease is not a payment"
+
+
 def t_two_businesses_never_transfer_to_each_other():
     """An equal-and-opposite pair across TWO entities is not an internal transfer.
 
@@ -4892,6 +4934,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_lease_recognition_through_the_engine,
          t_a_lease_unwinds_to_zero_over_its_life,
          t_lease_termination_derecognises_both_sides,
+         t_a_rent_review_does_not_unmatch_the_lease,
          t_llm_provider_abstraction, t_model_eval_corpus, t_llm_switchboard,
          t_model_shadow_report, t_benchmark_measures_production,
          t_a_vendor_carries_no_accounting_function,
