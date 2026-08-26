@@ -51,6 +51,21 @@ EQUIV = {
     "REVENUE_PAYOUT": {"IFRS15_REVENUE"},
     "CUSTOMER_RECEIPT": {"IFRS15_REVENUE"},
     "RENTAL_INCOME": {"IAS40_RENTAL_INCOME"},
+
+    # Added 2026-08-20 for the banking/mortgage/disposal work. Each of these is a
+    # DEFINITIONAL match, not a judgement — the engine's event and the label's class name
+    # the same economic fact. Anything requiring an argument is deliberately left out, so
+    # it reports as unmapped instead of quietly flattering the score.
+    "MORTGAGE_INTEREST": {"IFRS9_BORROWING_INTEREST"},
+    "MORTGAGE_REPAYMENT": {"IFRS9_BORROWING_REPAYMENT", "IFRS9_BORROWING_PRINCIPAL"},
+    "LOAN_REPAYMENT": {"IFRS9_BORROWING_REPAYMENT", "IFRS9_BORROWING_PRINCIPAL"},
+    "INTEREST_EARNED": {"INTEREST_INCOME"},
+    "INTEREST_CHARGED": {"IFRS9_INTEREST_EXPENSE"},
+    "OVERDRAFT_INTEREST": {"IFRS9_INTEREST_EXPENSE"},
+    "LEASE_PAYMENT": {"IFRS16_LEASE"},
+    "DISPOSAL": {"GAIN_ON_DISPOSAL", "IFRS9_DISPOSAL"},
+    "INVESTMENT": {"IFRS9_INVESTMENT"},
+    "CASH_DEPOSIT": {"INTERNAL_TRANSFER"},
 }
 PARKED = ("UNKNOWN", None, "")
 
@@ -68,13 +83,27 @@ def main():
         return 2
     run = json.load(open(os.path.join(run_dir, "run.json"), encoding="utf-8"))
     decisions = json.load(open(os.path.join(run_dir, "decisions.json"), encoding="utf-8"))
-    part = os.path.join(ROOT, "Testing Data", run["part"])
+    # THE ANSWER KEY IS ITS OWN WORKBOOK NOW, and that separation is the point: the
+    # engine reads `Companies dataset.xlsx` (seven columns, a bank statement) and the
+    # truth lives here, joined on txn_uid. Nothing in this file is ever handed to the
+    # engine — it is opened after the run, to mark it.
+    import openpyxl
+    key_path = os.path.join(ROOT, "Testing Data", "Dataset answer key.xlsx")
+    wk = openpyxl.load_workbook(key_path, data_only=True, read_only=True)
     labels = {}
-    with open(os.path.join(part, "labels.jsonl"), encoding="utf-8") as fh:
-        for line in fh:
-            if line.strip():
-                d = json.loads(line)
-                labels[d["txn_uid"]] = d
+    for sheet in wk.sheetnames:
+        if sheet in ("Summary", "Accounts", "Label counts", "Accounting treatment"):
+            continue
+        rows = wk[sheet].iter_rows(values_only=True)
+        hdr = {str(h): i for i, h in enumerate(next(rows)) if h}
+        if "txn_uid" not in hdr:
+            continue
+        for r in rows:
+            if not r or not r[hdr["txn_uid"]]:
+                continue
+            labels[r[hdr["txn_uid"]]] = {k: r[i] for k, i in hdr.items() if i < len(r)}
+    print("answer key: %d labelled rows across %d sheets"
+          % (len(labels), len(wk.sheetnames) - 4))
 
     tot = collections.Counter()
     by_class = collections.defaultdict(collections.Counter)

@@ -52,13 +52,23 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 DATA = os.path.join(ROOT, "Testing Data")
-WORKBOOK = os.path.join(DATA, "Companies Updated.xlsx")
+# THE CORPUS IS TWO FILES NOW, AND THAT IS THE RIGHT SHAPE.
+#
+# `Companies dataset.xlsx` is what a bank would hand over: seven columns, no counterparty,
+# no VAT split, no category. `Dataset answer key.xlsx` holds the truth, joined on txn_uid.
+# The engine is only ever given the first.
+#
+# Two things DO come from the key workbook, and both are onboarding facts rather than
+# answers: the ACCOUNTS an entity owns (a business knows its own bank accounts) and its
+# CAPITALISATION THRESHOLD (a policy it sets). Neither tells the engine what any
+# transaction means.
+WORKBOOK = os.path.join(DATA, "Companies dataset.xlsx")
+ANSWER_KEY = os.path.join(DATA, "Dataset answer key.xlsx")
 
 # THE ONLY COLUMNS A REAL BANK STATEMENT CARRIES. Everything else in the sheet is an
 # answer; see the note in main(). Whitelist, so a new column is excluded by default.
-FEED_COLUMNS = ("txn_uid", "company_id", "company_name", "account_id",
-                "date_transacted", "date_posted", "amount", "currency",
-                "description", "rail", "balance_after")
+FEED_COLUMNS = ("txn_uid", "account_id", "date_transacted", "date_posted",
+                "amount", "currency", "description")
 
 # Columns that must NEVER reach the engine, asserted after the csv is written.
 WITHHELD = ("counterparty", "vat_treatment", "vat_amount", "net_amount",
@@ -290,23 +300,36 @@ def main():
     print("loading %s ..." % os.path.basename(WORKBOOK))
     import openpyxl
     wb = openpyxl.load_workbook(WORKBOOK, data_only=True)
+    wk = openpyxl.load_workbook(ANSWER_KEY, data_only=True)
 
+    # accounts + capex threshold: onboarding facts, from the key workbook (see above)
     accounts = {}
-    for r in list(wb["Accounts"].iter_rows(values_only=True))[1:]:
+    for r in list(wk["Accounts"].iter_rows(values_only=True))[1:]:
         if not r or not r[0]:
             continue
-        accounts[r[0]] = {"account_id": r[0], "entity_id": r[1],
-                          "subtype": r[5], "name": r[4], "bank": r[3],
+        accounts[r[0]] = {"account_id": r[0], "entity_id": r[1], "subtype": r[5],
+                          "name": r[4], "bank": r[3],
                           "iso_currency_code": r[6] or "GBP", "mask": ""}
+    capex = {}
+    for r in list(wk["Summary"].iter_rows(values_only=True))[1:]:
+        if r and r[0]:
+            capex[str(r[0]).strip()] = r[8] if len(r) > 8 else None
 
-    summary = {}
+    # the entity in its OWN words — several rows per company, in order
+    context = collections.defaultdict(list)
+    if "Business context" in wb.sheetnames:
+        for r in list(wb["Business context"].iter_rows(values_only=True))[1:]:
+            if r and r[0] and r[1]:
+                context[str(r[0]).strip()].append(str(r[1]).strip())
+
+    entities, feed = {}, []
+    sectors = {}
     for r in list(wb["Summary"].iter_rows(values_only=True))[1:]:
         if r and r[0]:
-            summary[str(r[0]).strip()] = {"sector": r[1], "capex": r[8]}
+            sectors[str(r[0]).strip()] = r[1]
 
-    entities, feed, n_labels = {}, [], 0
     for sheet in wb.sheetnames:
-        if sheet in ("Summary", "Accounts"):
+        if sheet in ("Summary", "Accounts", "Business context"):
             continue
         rows = list(wb[sheet].iter_rows(values_only=True))
         if len(rows) < 2:
@@ -320,20 +343,25 @@ def main():
                 continue
             row = {c: r[hdr[c]] for c in FEED_COLUMNS if c in hdr}
             row["amount"] = float(row.get("amount") or 0)
+            acc = accounts.get(row["account_id"])
+            if acc is None:
+                continue
+            cid = acc["entity_id"]
+            row["company_id"] = cid
             feed.append(row)
-            cid = r[hdr["company_id"]]
             if cid not in entities:
-                nm = str(r[hdr["company_name"]])
-                meta = summary.get(nm, {})
-                entities[cid] = {"entity_id": cid, "name": nm,
-                                 "sector": meta.get("sector", ""),
-                                 "capex_threshold": meta.get("capex"),
-                                 "intro": "%s - a %s business." % (nm, meta.get("sector", "")),
+                full = next((k for k in sectors if sheet.split()[0] in k), sheet)
+                entities[cid] = {"entity_id": cid, "name": full,
+                                 "sector": sectors.get(full, ""),
+                                 "capex_threshold": capex.get(full),
+                                 "intro": " ".join(context.get(full, []))[:1500],
                                  "vat_registered": None}
-    print("  %d feed rows | %d companies | %d accounts | %d columns kept of %d"
-          % (len(feed), len(entities), len(accounts), len(FEED_COLUMNS), 22))
+    n_labels = sum(wk[s2].max_row - 1 for s2 in wk.sheetnames
+                   if s2 not in ("Summary", "Accounts", "Label counts",
+                                 "Accounting treatment"))
+    print("  %d feed rows | %d companies | %d accounts | %d columns (a bank statement)"
+          % (len(feed), len(entities), len(accounts), len(FEED_COLUMNS)))
 
-    # group the feed by entity, via the account map
     by_entity = collections.defaultdict(list)
     orphans = 0
     for r in feed:
