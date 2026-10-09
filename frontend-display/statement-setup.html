@@ -136,9 +136,9 @@ a.brandmark:hover{color:var(--blue)}
          the company is chosen in the app's own switcher, so here it is only named. -->
     <span class="coname" id="coName"></span>
     <div class="tools">
-      <button class="tool" data-act="suggest">✦ Mapping suggestions</button>
+      <button class="tool" data-act="suggest">✦ Suggest where accounts go</button>
       <button class="tool" data-act="acceptall">Accept all suggestions</button>
-      <button class="tool" id="libToggle"><span class="sw"><i></i></span> Show library accounts</button>
+      <button class="tool" id="libToggle"><span class="sw"><i></i></span> Show unused accounts</button>
       <button class="tool" data-act="import">⤓ Import</button>
       <button class="tool" data-act="export">⤒ Export</button>
       <button class="tool" data-act="template">▤ Sample template — build my own</button>
@@ -153,11 +153,11 @@ a.brandmark:hover{color:var(--blue)}
   </div>
 
   <div class="legend">
-    <span class="li"><span id="lgd"></span> <b>Financial statement caption</b></span>
+    <span class="li"><span id="lgd"></span> <b>Statement line</b></span>
     <span class="li"><span id="lga"></span> <b>Account</b></span>
     <span class="li"><span class="sig">Σ</span> <b>Total</b></span>
     <span class="spacer"></span>
-    <span>Click any name to rename it — every caption and account is editable</span>
+    <span>Click any name to rename it</span>
   </div>
 </div>
 <div class="pop" id="pop" hidden></div>
@@ -321,7 +321,7 @@ function updateUnmapped(){
   const used = mappedCodes();
   const left = poolFor().filter(function(g){ return used.indexOf(g.c)===-1; });
   if(left.length===0){ el.className='chip ok'; el.textContent='All ledger accounts mapped ✓'; }
-  else { el.className='chip'; el.textContent = left.length+' ledger account'+(left.length>1?'s':'')+' not yet mapped'; }
+  else { el.className='chip'; el.textContent = left.length+' account'+(left.length>1?'s':'')+' not placed yet'; }
 }
 
 /* ── render ────────────────────────────────────────── */
@@ -505,8 +505,8 @@ function unmappedAccounts(){
 }
 function suggest(){
   const n = unmappedAccounts().length;
-  toast(n ? n+' unmapped account'+(n>1?'s':'')+' — Pepper can propose a ledger for each'
-          : 'Nothing to suggest — every account is mapped');
+  toast(n ? n+' account'+(n>1?'s':'')+' not placed yet — Pepper can suggest a line for each'
+          : 'Nothing to suggest — every account is placed');
 }
 function autoMap(){
   let done = 0;
@@ -519,8 +519,8 @@ function autoMap(){
     if(hit){ node.gl = hit.c; done++; }
   });
   render();
-  toast(done ? done+' account'+(done>1?'s':'')+' mapped from suggestions'
-             : 'No confident match — Pepper will not guess');
+  toast(done ? done+' account'+(done>1?'s':'')+' placed from suggestions'
+             : 'No sure match — Pepper will not guess');
 }
 
 /* ── events ────────────────────────────────────────── */
@@ -539,7 +539,7 @@ document.addEventListener('click', function(e){
   if(t.closest('#libToggle')){
     state.lib = !state.lib;
     document.getElementById('libToggle').classList.toggle('on', state.lib);
-    render(); toast(state.lib ? 'Library accounts shown' : 'Library accounts hidden'); return;
+    render(); toast(state.lib ? 'Unused accounts shown' : 'Unused accounts hidden'); return;
   }
   const tool = t.closest('[data-act]');
   if(tool){
@@ -573,7 +573,7 @@ document.addEventListener('click', function(e){
     if(n){
       n.gl = code || null;
       closePop(); render();
-      toast(code ? 'Mapped to '+code+' · '+glOf(code).n : 'Ledger account unmapped');
+      toast(code ? 'Placed: '+glOf(code).n : 'Account taken off this line');
     }
     return;
   }
@@ -737,8 +737,8 @@ async function loadAccounts(){
   render();
   toast(accounts.length
     ? placed + ' of ' + accounts.length + ' account(s) in use placed' +
-      (orphans.length ? ' · ' + orphans.length + ' unmapped' : '')
-    : 'No accounts in use yet — captions only until the run posts');
+      (orphans.length ? ' · ' + orphans.length + ' not placed yet' : '')
+    : 'No accounts in use yet — the lines fill in as Pepper records');
   return true;
 }
 

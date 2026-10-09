@@ -502,7 +502,7 @@ table.reg2 tbody tr.on{background:var(--sage)}
 .who2 .av2{width:34px;height:34px;border-radius:99px;background:var(--blue);color:var(--white);
   display:grid;place-items:center;font-size:12.5px;font-weight:600;flex-shrink:0}
 .who2 .wn{font-size:13.5px;font-weight:600;line-height:1.3}
-.who2 .wr{font-size:11.5px;color:var(--ink-faint)}
+.who2 .wr{display:block;font-size:11.5px;color:var(--ink-faint)}
 /* ask bar */
 .askbar{margin-top:20px;background:var(--white);border:1px solid var(--line);border-radius:13px;
   padding:14px 16px}
@@ -727,7 +727,7 @@ const SCREENS = [
   {id:'inbox', label:'Inbox', icon:'mTodos', title:'Inbox',
    lede:'Where Pepper asks you the things it will not guess.'},
   {id:'transactions', label:'Transactions', icon:'mPay', title:'Transactions',
-   lede:'Every posting Pepper made, and what it was recorded as.'},
+   lede:'Every entry Pepper recorded, and what it was recorded as.'},
   /* ONE COUNTERPARTY SCREEN. "Relationships" and "Master data" were two lists of
      the same names with a search box each; an owner could not tell which to open.
      The route keeps its old id so every link into it still works. */
@@ -748,7 +748,7 @@ const SCREENS = [
    lede:'Raise, repeat and track the invoices you send.'},
   {id:'gl', label:'General ledger', icon:'mLedger', group:'Accounting',
    title:'General ledger',
-   lede:'Every account Pepper has posted to.'},
+   lede:'Every account in your records.'},
   {id:'migration', label:'Data migration', icon:'iMig', group:'Accounting',
    title:'Data migration',
    lede:'Bringing an existing set of records into Pepper.'},
@@ -800,8 +800,11 @@ function renderNav(){
     lastGroup = grp;
     let badge = '';
     if(s.id === 'inbox'){
-      if(blocked) badge += '<span class="count blocked">' + blocked + '</span>';
-      badge += '<span class="count' + (open ? ' live' : '') + '">' + open + '</span>';
+      // ONE number. The halted items are already among the open ones, so two badges
+      // printed "14 14". Red when any of them needs paperwork, amber otherwise.
+      badge += '<span class="count' + (blocked ? ' blocked' : (open ? ' live' : '')) + '"' +
+        (blocked ? ' title="' + open + ' waiting on you, ' + blocked + ' of them need paperwork"' : '') +
+        '>' + open + '</span>';
     }
     return header + '<button class="navitem' + (on ? ' on' : '') + '" data-go="' + s.id + '"' +
       (on ? ' aria-current="page"' : '') + '>' + navIcon(s.icon) +
@@ -885,9 +888,24 @@ function periodWords(ym){
   const m = MONTH_SHORT[Number(p[1]) - 1];
   return m ? m + ' ' + p[0] : '';
 }
-function plainDesc(raw){
+function plainDesc(raw, cp){
   let t = String(raw == null ? '' : raw).trim();
   if(!t) return '';
+
+  /* The engine prefixes its own narratives with what it DID: "SUSPENSE ACME" (parked
+     to ask you), "RECLASS ACME" (moved once you answered), "Cost review aws" and
+     "Cash purchase gsuite" (recorded from the bank reference). The owner wants who it
+     was, so the prefix goes and the counterparty is used where the row has one. */
+  const parked = t.match(/^(?:SUSPENSE|RECLASS)[ ]+(.+)$/);
+  if(parked) t = parked[1];
+  const worked = t.match(/^(?:Cost review|Cash purchase)[ ]+(.+)$/i);
+  if(worked){
+    const who = String(cp || '').trim();
+    t = who ? (who === who.toLowerCase()
+                 ? who.split(' ').map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ')
+                 : who)
+            : worked[1];
+  }
 
   /* revenue recognised for a period against a contract */
   const tick = t.match(/^[[]tick:rev:[^:]+:([^:]+):PERIOD:([0-9]{4}-[0-9]{2})/i);
@@ -1037,8 +1055,8 @@ function inboxHTML(){
   const cxRows   = ((state.conns || {}).connections || []);
   const tabs = [
     {id:'open',        label:'Pending items', n:openQs().length},
-    {id:'mapping',     label:'Mapping',       n:crGroups.length},
-    {id:'connections', label:'Connections',   n:cxRows.length},
+    {id:'mapping',     label:'Categories',    n:crGroups.length},
+    {id:'connections', label:'Agreements',    n:cxRows.length},
     {id:'answered',    label:'Answered',      n:answeredQs().length}
   ];
   let list = '';
@@ -1049,7 +1067,7 @@ function inboxHTML(){
         'unresolved sits in Pending items, because a caption cannot settle it.</p></div>';
   } else if(state.tab === 'connections'){
     list = cxRows.length ? connectionsPanel(true)
-      : '<div class="card blank"><h2>No contracts waiting.</h2>' +
+      : '<div class="card blank"><h2>No agreements waiting.</h2>' +
         '<p>Leases and other agreements Pepper cannot read without their term appear here, with the fields it needs.</p></div>';
   } else if(state.tab === 'open'){
     const qs = openQs();
@@ -2023,7 +2041,7 @@ function yearEndHTML(){
 
   const cards =
     kpiCard('Cash', fmtMoney(cash.total),
-      Object.keys(cash.accounts || {}).length + ' account(s) · IAS 7.45',
+      Object.keys(cash.accounts || {}).length + ' account(s)',
       catBars(cash.accounts, 3)) +
     kpiCard('Cash flow', fmtMoney(cf.net),
       'gross out ' + fmtMoney(cf.gross_burn, 0) + ' · net burn ' + fmtMoney(cf.net_burn, 0),
@@ -2221,7 +2239,7 @@ function readinessCard(){
          : openQs().length ? c.material + ' are large enough to hold up the monthly close'
                            : 'nothing waiting on you',
      vl: state.queueLoaded ? String(openQs().length) : '—'},
-    {ok: !c.halts, stop: !!c.halts, lb:'Halted',
+    {ok: !c.halts, stop: !!c.halts, lb:'Waiting on paperwork',
      sb: c.halts ? 'these need a receipt or invoice before they can go through' : 'nothing is stuck',
      vl: String(c.halts)},
     {ok: !c.review, stop: false, lb:'Flagged for review',
@@ -2283,7 +2301,7 @@ function todosCard(){
     const n = g.items.length;
     return '<button class="tdrow" data-go="inbox" title="Open this in the Inbox">' +
       '<span class="tdn">' + esc(g.key) +
-        '<span>' + n + (n === 1 ? ' line' : ' lines') +
+        '<span>' + n + (n === 1 ? ' payment' : ' payments') +
         (g.last ? ' &middot; ' + esc(g.last) : '') + '</span></span>' +
       '<span class="tda">' + bracketed(g.net) + '</span>' +
       '<span class="tdc">&rsaquo;</span></button>';
@@ -2319,10 +2337,11 @@ function railNextClose(){
     '<div class="rrow"><span class="rn">' +
       (blocking ? 'Items blocking it' : 'Nothing blocking it') +
     '</span><span class="rv">' + blocking + '</span></div>' +
-    (halted ? '<div class="rrow"><span class="rn">of those, halted</span>' +
+    (halted ? '<div class="rrow"><span class="rn">of those, waiting on paperwork</span>' +
       '<span class="rv">' + halted + '</span></div>' : '') +
-    '<div class="rrow"><span class="rn">Basis</span><span class="rv">' +
-      esc(d.basis || '—') + '</span></div></div>';
+    '<div class="rrow"><span class="rn">Records kept on</span><span class="rv">' +
+      esc(({accrual:'Accruals', cash:'Cash', modified_cash:'Modified cash'})[d.basis] || d.basis || '—') +
+      '</span></div></div>';
 }
 function railBalance(){
   const cash = (state.dash || {}).cash || {};
@@ -2336,7 +2355,7 @@ function railBalance(){
     '<h3 style="margin:0">Account balance</h3></div>' +
     '<div class="rbig" style="margin-top:9px">' + fmtMoney(cash.total) + '</div>' +
     '<p class="csub" style="margin:2px 0 0">' + names.length +
-      (names.length === 1 ? ' account' : ' accounts') + ' &middot; IAS 7.45</p>' +
+      (names.length === 1 ? ' account' : ' accounts') + '</p>' +
     names.map(function(n){
       return '<div class="rrow"><span class="rn">' + esc(n) +
         '</span><span class="rv">' + fmtMoney(accts[n]) + '</span></div>';
@@ -2345,7 +2364,7 @@ function railBalance(){
 function railAccountant(){
   const me = actingUser(), pp = state.people || {};
   const name = me ? me.name : (pp.configured ? 'Nobody selected' : 'Not set up yet');
-  const role = me ? me.role : (pp.configured ? 'pick who you are' : 'no people configured');
+  const role = me ? me.role : (pp.configured ? 'pick who you are' : 'add the people who work here');
   const init = me ? String(me.name).split(/\s+/).map(function(w){ return w.charAt(0); })
                       .join('').slice(0, 2).toUpperCase()
                   : '?';
@@ -3779,7 +3798,7 @@ function controlsStrip(){
       fmtMoney(c.unresolved, 0) + ' of ' + fmtMoney(c.assets, 0) + ' assets', shareTone) +
     controlTile('Pending items', String(openQs().length),
       c.material + ' large enough to hold up the close', openQs().length ? 'warn' : 'ok') +
-    controlTile('Halted', String(c.halts),
+    controlTile('Waiting on paperwork', String(c.halts),
       c.halts ? 'these need a receipt or invoice before they can go through' : 'nothing is stuck',
       c.halts ? 'bad' : 'ok') +
     controlTile('Flagged for review', String(c.review),
@@ -3894,12 +3913,21 @@ const TX_PAGE = 25;
 const STATUS_TABS = [
   {id:'all',           label:'All activity'},
   {id:'needs_review',  label:'Needs your review'},
-  {id:'needs_mapping', label:'Needs a caption'},
+  {id:'needs_mapping', label:'Needs a category'},
   {id:'recorded',      label:'Recorded'}
 ];
 const PILL = {recorded:'rec', needs_review:'rev', needs_mapping:'map'};
 const PILLTEXT = {recorded:'Recorded', needs_review:'Needs review',
-                  needs_mapping:'Needs a caption'};
+                  needs_mapping:'Needs a category'};
+
+/* The register's category is an account name or the engine's own note on what it
+   did. Two of those are engine-speak and are said in words here. */
+function plainCategory(c){
+  const settled = String(c || '').match(/^Settled as ([A-Z][A-Z0-9_]+)$/);
+  if(settled) return 'Recorded as: ' + labelFor(settled[1]).toLowerCase();
+  if(c === 'Expenses awaiting allocation') return 'Waiting for a category';
+  return c;
+}
 
 function txDate(d){
   const dt = new Date(String(d || '') + 'T00:00:00');
@@ -3980,7 +4008,7 @@ function txSections(rows, rowHTML){
 function transactionsHTML(){
   const head =
     '<div class="phead"><div class="grow"><h1>Transactions</h1>' +
-    '<p class="lede">Every posting Pepper made, and what it was recorded as. Open one for the evidence behind it.</p></div>' +
+    '<p class="lede">Every entry Pepper recorded, and what it was recorded as. Open one to see why.</p></div>' +
     '</div>';
 
   if(!state.live){
@@ -4014,7 +4042,7 @@ function transactionsHTML(){
 
   const rowHTML = function(t){
     const cat = t.category
-      ? '<span class="txcat">' + esc(t.category) + '</span>'
+      ? '<span class="txcat">' + esc(plainCategory(t.category)) + '</span>'
       : '<span class="txcat none">' + (t.status === 'needs_review'
           ? 'Awaiting your review' : 'Not yet allocated') + '</span>';
     /* A row with no cash leg is a memo — an accrual, a release, a reclassification.
@@ -4028,7 +4056,7 @@ function transactionsHTML(){
       ? '<span class="clip">' + ICON.paper + String(t.attachments) + '</span>' : '';
     return '<tr data-tx="' + esc(t.id) + '">' +
       '<td class="txdate">' + esc(txDate(t.date)) + '</td>' +
-      '<td><span class="txdesc">' + esc(plainDesc(t.description) || '(no narrative)') +
+      '<td><span class="txdesc">' + esc(plainDesc(t.description, t.counterparty) || '(no description on the bank line)') +
         ' <span class="chev">›</span></span>' + clip + '</td>' +
       '<td>' + cat + '</td>' +
       '<td><span class="pill ' + (PILL[t.status] || 'rec') + '">' +
@@ -4052,9 +4080,10 @@ function transactionsHTML(){
       '<th>Date</th><th>Description</th><th>Category</th><th>Status</th>' +
       '<th>Amount</th></tr></thead><tbody>' + body + '</tbody></table>' +
       foot + '</div>' +
-    '<div class="caveat" style="margin-top:10px">Read straight from the chained journal. ' +
-    'A row with no bank leg is the ledger moving without the bank — an accrual, a release ' +
-    'or a reclassification — and is shown at its gross value rather than as a payment.</div>';
+    '<div class="caveat" style="margin-top:10px">Rows under <b>No bank movement</b> are changes ' +
+    'Pepper made in your records without money moving - spreading a cost over the months it ' +
+    'covers, or moving an amount once you answered a question. They show the amount moved, ' +
+    'not a payment.</div>';
 }
 
 
@@ -4135,7 +4164,7 @@ function drawerTransaction(d){
        real and shown as-is; a route is said in words. */
     '<div class="eyebrow">' + esc(t.counterparty || (t.route ? labelFor(t.route) : '') ||
       'Transaction') + (t.date ? ' · ' + esc(monthOf(t.date)) : '') + '</div>' +
-    '<h2>' + esc(plainDesc(t.description) || '(no narrative)') + '</h2>' +
+    '<h2>' + esc(plainDesc(t.description, t.counterparty) || '(no description on the bank line)') + '</h2>' +
     /* A settled row needs no subtitle: the register it was opened from already
        shows its status, and "Recorded in the books" only said it twice. The other
        states earn a line because they ask for something. */
@@ -4656,7 +4685,7 @@ function glLines(account){
 
 function glHTML(){
   const head = '<div class="phead"><div class="grow"><h1>General ledger</h1>' +
-    '<p class="lede">Every account Pepper has posted to, and what made each balance what it is.</p></div></div>';
+    '<p class="lede">Every account in your records, and what made each balance what it is.</p></div></div>';
   if(!state.live)
     return head + '<div class="card blank"><div class="icon">' + ICON.ledger + '</div>' +
       '<h2>Not enough data available.</h2><p>' + NO_DATA_NOTE + '</p></div>';
@@ -4723,8 +4752,8 @@ const MIGRATION_STEPS = [
      'is measured from it, so it comes first.',
    ready:false},
   {n:'Chart of accounts',
-   d:'Your existing account names, mapped to the captions your statements present.',
-   ready:true, go:'setup', cta:'Open statement setup'},
+   d:'Your existing account names, placed where they belong on your statements.',
+   ready:true, go:'setup', cta:'Open statement layout'},
   {n:'Bank history',
    d:'Past statements, so Pepper can learn who you deal with before it starts asking you about them.',
    ready:false},
