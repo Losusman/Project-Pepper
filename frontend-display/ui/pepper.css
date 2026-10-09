@@ -75,8 +75,4 @@ h1{font-family:var(--display);font-size:29px;font-weight:600;margin:0 0 4px;
   color:var(--ink-soft);text-decoration:none;margin-bottom:10px}
 .backlink:hover{color:var(--blue)}
 
-/* ── icons: one stroke family, drawn on a 24 grid ── */
-.ico{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;
-  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
