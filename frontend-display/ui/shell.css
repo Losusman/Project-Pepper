@@ -1,0 +1,557 @@
+/* Pepper — web app shell. Tokens, type, buttons and tabs come from
+   /ui/pepper.css; this block is only the shell's own layout. */
+:root{--nav-w:236px}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.shell{position:fixed;inset:0;display:flex;background:var(--canvas);overflow:hidden}
+
+/* ── sidebar ───────────────────────────────────────── */
+.nav{width:var(--nav-w);flex:0 0 var(--nav-w);background:var(--white);
+  border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30}
+.brandrow{display:flex;align-items:center;gap:9px;padding:16px 16px 12px}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:"Newsreader",Georgia,serif;font-size:16px;font-weight:600}
+.brand{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600;color:var(--navy)}
+.brand span{color:var(--blue)}
+.workspace{margin:0 12px 14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;
+  display:flex;align-items:center;gap:9px;width:calc(100% - 24px);text-align:left}
+.workspace:hover{background:var(--sage);border-color:#CBD7E6}
+.wsq{width:22px;height:22px;border-radius:6px;background:var(--sage);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.wsname{font-size:13px;font-weight:600;line-height:1.2;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wssub{font-size:10.5px;color:var(--ink-faint);font-weight:400}
+.cv{font-size:9px;color:var(--ink-ghost);flex-shrink:0}
+.navsec{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-ghost);
+  font-weight:700;padding:6px 18px 5px}
+.navitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;white-space:nowrap;
+  padding:8px 18px;color:var(--ink-soft);font-size:13.5px;border-left:2px solid transparent}
+.navitem:hover{background:var(--sage);color:var(--ink)}
+.navitem.on{background:var(--sage);color:var(--ink);font-weight:600;border-left-color:var(--blue)}
+.nic{width:18px;height:18px;flex-shrink:0;display:grid;place-items:center;
+  color:var(--ink-faint)}
+.navitem svg{width:18px;height:18px;display:block}
+
+.navitem.on .nic{color:var(--blue)}
+.navitem .grow{flex:1}
+.count{font-family:var(--mono);font-size:10.5px;font-weight:600;border-radius:99px;
+  padding:1px 7px;background:var(--sage);color:var(--ink-faint)}
+.count.live{background:var(--amber-bg);color:var(--amber)}
+.count.blocked{background:var(--red-bg);color:var(--red)}
+.navfoot{margin-top:auto;border-top:1px solid var(--line-soft);padding:10px 12px}
+.user{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:7px 8px;border-radius:8px}
+.user:hover{background:var(--sage)}
+.avatar{width:27px;height:27px;border-radius:50%;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.uname{font-size:12.5px;font-weight:600;line-height:1.2;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.umail{font-size:10.5px;color:var(--ink-faint);font-weight:400}
+
+/* ── main ──────────────────────────────────────────── */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:center;gap:12px;padding:0 22px;height:56px;
+  background:var(--white);border-bottom:1px solid var(--line);flex-shrink:0}
+.burger{display:none;padding:6px;border-radius:7px;color:var(--ink-soft)}
+.burger:hover{background:var(--sage)}
+.crumb{font-size:13.5px;font-weight:600;color:var(--ink)}
+.crumb i{color:var(--ink-ghost);font-style:normal;font-weight:400;margin:0 7px}
+.crumb .dim{color:var(--ink-faint);font-weight:400}
+.grow{flex:1}
+/* both-edges reserves the scrollbar's width on the left too, so the content sits
+   centred between equal gutters instead of 22px left against 37px right */
+.scroll{flex:1;overflow-y:auto;padding:26px 22px 60px;scrollbar-gutter:stable both-edges}
+/* The cap had no auto margin, so every pixel of slack piled up on the right -
+   a 24px gutter on the left and ~240px of dead space on the right. Centred, and
+   the cap raised so a wide screen actually gets more cards per row instead of
+   more emptiness. Prose keeps its own 70ch measure (.lede), so widening the page
+   does not stretch sentences. */
+.page{max-width:1560px;margin:0 auto;width:100%}
+.phead{margin-bottom:20px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.phead .grow{min-width:220px}
+.lede{color:var(--ink-faint);font-size:14px;margin:0;max-width:124ch}
+
+/* ── plain placeholder ─────────────────────────────── */
+.blank{padding:52px 28px;text-align:center}
+.blank .icon{width:44px;height:44px;border-radius:11px;background:var(--sage);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.blank .icon svg{width:22px;height:22px}
+.blank h2{font-size:16px;font-weight:600;margin:0 0 5px}
+.blank p{color:var(--ink-faint);font-size:13.5px;margin:0 auto;max-width:80ch}
+.blank .note{margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-ghost)}
+.blank .acts{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ── inbox ─────────────────────────────────────────── */
+/* align-items:start let every card size to its own content, so a card carrying
+   "One answer settles all 3 / Show the 3" stood taller than its neighbours and
+   the row looked ragged. Stretch makes the row uniform; .q becomes a column so
+   the answer box sits on the baseline of every card whatever is above it. */
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:11px;
+  align-items:stretch}
+.q{background:var(--white);border:1px solid var(--line);border-radius:12px;
+  padding:12px 13px;transition:opacity .2s,transform .2s;min-width:0;
+  display:flex;flex-direction:column}
+/* the card is a column: head at the top, actions pinned to the bottom, so the
+   Submit row lines up straight across the grid */
+.qhead{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.qmoney{display:flex;align-items:baseline;gap:9px;margin-top:2px}
+.qmoney .qamt{margin-left:0}
+.qmoney .qid{margin-left:auto}
+.qamt.none,.qdate .none{font-family:inherit;font-size:11.5px;font-weight:400;
+  color:var(--ink-ghost);font-style:normal}
+.qfoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.qfoot .answerbox{width:100%}
+.qacts{display:flex;align-items:center;gap:8px}
+.qacts .chip.quiet{margin-left:auto}
+.q.gone{opacity:0;transform:translateX(20px)}
+.qtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+/* The .q .qamt/.qdate/.qid order: rules lived here to re-sequence the old
+   single-row .qtop header. The header is a column now and the DOM is already in
+   reading order, so those rules only fought it - the amount was being lifted
+   above the date. */
+.qdate{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint)}
+.qdesc{font-size:13.5px;font-weight:700}
+.qamt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13.5px;
+  font-weight:600;margin-left:auto;color:var(--ink)}
+.qid{font-family:var(--mono);font-size:10.5px;color:var(--ink-ghost);
+  background:var(--canvas);border-radius:99px;padding:1px 7px}
+.ask{font-size:14.5px;margin:0 0 8px;max-width:68ch}
+.missing{font-size:12px;color:var(--ink-faint);margin:0 0 12px}
+.missing b{color:var(--ink-soft);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.q .chip{padding:4px 9px;font-size:12px}
+.q .freetext{flex-wrap:wrap}
+.q .freetext input{flex:1 1 100%}
+.chip{border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:12.5px;
+  font-weight:600;background:var(--white);color:var(--ink-soft)}
+.chip:hover{background:var(--sage);color:var(--ink);border-color:#CBD7E6}
+.chip.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.pri:hover{background:var(--blue-dk)}
+.chip.quiet{color:var(--ink-faint)}
+/* the engine's answers as one-tap chips; "Not sure yet" is a quiet link under them */
+.chips.answers .chip{text-align:left;line-height:1.3}
+.q .linkbtn{align-self:flex-start;color:var(--ink-faint);font-size:12px}
+.q .linkbtn:hover{color:var(--ink)}
+.answered{font-size:12.5px;font-weight:600;color:var(--ink);margin-right:auto}
+.freetext{display:flex;gap:7px;margin-top:9px}
+.freetext input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;
+  padding:6px 11px;font:inherit;font-size:13px;outline:none;background:var(--white);color:var(--ink)}
+.freetext input:focus{border-color:var(--blue)}
+.src{font-family:var(--mono);font-size:11.5px;color:var(--ink-ghost);margin-top:14px}
+.banner{background:var(--amber-bg);color:var(--amber);border-radius:10px;max-width:780px;
+  padding:11px 14px;font-size:13px;margin-bottom:16px}
+.banner code{font-family:var(--mono);font-size:12px;background:rgba(154,107,21,.14);
+  padding:1px 6px;border-radius:4px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ── dashboard ─────────────────────────────────────── */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,264px));gap:14px;
+  margin-bottom:18px;justify-content:start}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,264px))}}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,264px))}}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:12px;
+  padding:15px 17px 12px;display:flex;flex-direction:column;min-height:150px}
+.kpi .k{font-size:12.5px;font-weight:600;color:var(--ink-faint);display:flex;
+  align-items:center;gap:7px;margin-bottom:6px}
+.kpi .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:25px;
+  font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.kpi .v.neg{color:var(--red)}
+.kpi .sub{font-size:12px;color:var(--ink-faint);margin-top:3px}
+.kpi .plot{margin-top:auto;padding-top:12px}
+.kpi svg{display:block;width:100%;overflow:visible}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:99px;padding:1px 7px;
+  background:var(--sage);color:var(--blue)}
+.tag.warn{background:var(--amber-bg);color:var(--amber)}
+.tag.good{background:var(--green-bg);color:var(--green)}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.barrow{font-size:12.5px}
+.barrow .lbl{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.barrow .lbl b{font-weight:600}
+.barrow .lbl span{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.barrow .track{height:8px;border-radius:4px;background:var(--line-soft);overflow:hidden}
+/* square where it leaves zero, rounded only at the data end - the bar reads as
+   grown FROM the axis rather than floating beside it */
+.barrow .fill{height:100%;border-radius:0 4px 4px 0;background:var(--blue);min-width:2px}
+.dtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel h3{margin:0 0 12px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:700}
+table.fs{width:100%;border-collapse:collapse;font-size:13.5px}
+table.fs th{text-align:right;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:700;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.fs th:first-child{text-align:left}
+table.fs td{padding:8px 10px;border-bottom:1px solid var(--line-soft);
+  font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table.fs td:first-child{font-family:"Public Sans",sans-serif;text-align:left}
+table.fs tr.tot td{font-weight:700;border-top:1.5px solid var(--navy);border-bottom:none}
+table.fs tr.tot td:first-child{color:var(--navy)}
+.spot{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.spot:last-child{border-bottom:none}
+.spot .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:6px;flex-shrink:0}
+.spot .who{font-size:13px;font-weight:600}
+.spot .why{font-size:12px;color:var(--ink-faint)}
+.spot .amt{margin-left:auto;font-family:var(--mono);font-variant-numeric:tabular-nums;
+  font-size:13px;font-weight:600;white-space:nowrap}
+.caveat{font-size:11.5px;color:var(--ink-ghost);margin-top:10px;font-style:italic}
+
+.stbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:0}
+.stbar .dtabs{border-bottom:none;margin-bottom:0}
+.seg{display:flex;background:var(--canvas);border:1px solid var(--line);border-radius:8px;padding:2px}
+.seg button{padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--ink-faint);border-radius:6px}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 2px rgba(27,42,65,.12)}
+.seg button:hover{color:var(--ink)}
+.stfilters{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 0}
+.ctl{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;
+  font-weight:600;background:var(--white);color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.ctl:hover{background:var(--sage)}
+.ctl .cv{color:var(--ink-ghost);font-size:9px}
+.daterange{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ctl.flat{border:none;border-radius:0;color:var(--ink-faint)}
+.ctl.flat.solid{color:var(--ink);border-left:1px solid var(--line)}
+.ctl.spot{border-color:#C7B9F2;color:#5B4B8A;background:#F6F3FE}
+.ctl.spot.on{border-color:#8B6FE0;box-shadow:0 0 0 2px #EDE6FD}
+.pop input[type=date]{width:auto;flex:1;min-width:0}
+.framed{width:100%;height:calc(100vh - 130px);border:1px solid var(--line);
+  border-radius:12px;background:var(--white)}
+.stpanel{border-radius:0 0 12px 12px;border-top:none;max-height:460px;overflow-y:auto}
+.stpanel table.fs th{position:sticky;top:0;background:var(--white);z-index:1}
+tr.zero{opacity:.5}
+
+.pop{position:fixed;background:var(--white);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 12px 34px rgba(27,42,65,.18);z-index:80;min-width:250px;padding:5px}
+.pop[hidden]{display:none}
+.pop button{display:block;width:100%;text-align:left;padding:8px 11px;border-radius:7px;
+  font-size:13px;color:var(--ink-soft)}
+.pop button:hover{background:var(--sage);color:var(--ink)}
+.pop button.on{background:var(--sage);color:var(--ink);font-weight:600}
+.pop .sec{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-ghost);
+  font-weight:700;padding:8px 11px 4px}
+.pop input[type=date]{border:1px solid var(--line);border-radius:7px;padding:6px 8px;
+  font:inherit;font-size:12.5px;outline:none;background:var(--white);color:var(--ink);min-width:0;flex:1}
+.pop input[type=date]:focus{border-color:var(--blue)}
+.pop .hint2{font-size:11.5px;color:var(--ink-ghost);padding:2px 11px 8px}
+
+.coylist{max-height:264px;overflow-y:auto}
+.coy{display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  padding:7px 9px;border-radius:8px}
+.coy:hover{background:var(--sage)}
+.coy.on{background:var(--sage)}
+.coyname{font-size:13px;font-weight:600;line-height:1.25;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coyroot{display:block;font-family:var(--mono);font-size:10px;font-weight:400;
+  color:var(--ink-ghost);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coy .tick{color:var(--blue);font-weight:700;flex-shrink:0}
+
+.answerbox{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.answerbox input{flex:1 1 100%;min-width:0;border:1px solid var(--line);border-radius:8px;
+  padding:7px 11px;font:inherit;font-size:13px;outline:none;background:var(--white);color:var(--ink)}
+.answerbox input:focus{border-color:var(--blue)}
+.answerbox .chip.pri{flex:0 0 auto}
+
+.flag{font-size:10px;font-weight:700;letter-spacing:.03em;border-radius:99px;
+  padding:1px 7px;background:var(--amber-bg);color:var(--amber);white-space:nowrap}
+.warnline{background:var(--amber-bg);color:var(--amber);border-radius:9px;
+  padding:10px 13px;font-size:12.5px;margin-top:12px}
+
+.applies{font-size:12px;color:var(--ink-faint);margin:8px 0 0}
+.rowlist{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px;
+  max-height:190px;overflow-y:auto}
+.rowline{display:flex;gap:8px;font-size:11.5px;color:var(--ink-soft);padding:3px 0;
+  border-bottom:1px solid var(--line-soft)}
+.rowline span:nth-child(1){font-family:var(--mono);color:var(--ink-faint);flex:0 0 74px}
+.rowline span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowline .num{font-family:var(--mono);flex:0 0 auto}
+
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:900px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ctile{border-radius:12px;padding:13px 15px;border:1px solid var(--line);background:var(--white)}
+.ctile .cl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;opacity:.75}
+.ctile .cv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:24px;
+  font-weight:600;line-height:1.15;margin-top:3px}
+.ctile .cs{font-size:11.5px;margin-top:2px;opacity:.8}
+.ctile.bad{background:var(--red-bg);border-color:#E9C3BC;color:var(--red)}
+.ctile.warn{background:var(--amber-bg);border-color:#E7D3A8;color:var(--amber)}
+.ctile.ok{background:var(--green-bg);border-color:#BFDDCB;color:var(--green)}
+
+/* ── dialog ────────────────────────────────────────── */
+.mask{position:fixed;inset:0;background:rgba(27,42,65,.42);z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:24px}
+.mask[hidden]{display:none}
+.dlg{background:var(--white);border-radius:13px;width:min(680px,100%);max-height:86vh;
+  display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(27,42,65,.3);overflow:hidden}
+.dhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:16px 20px 12px;border-bottom:1px solid var(--line-soft)}
+.dhd h2{margin:0;font-family:"Newsreader",Georgia,serif;font-size:20px;font-weight:600}
+.dbd{padding:16px 20px;overflow-y:auto}
+.dbd p{margin:0 0 12px;font-size:13.5px;color:var(--ink-soft)}
+.dft{display:flex;gap:9px;justify-content:flex-end;padding:12px 20px;
+  border-top:1px solid var(--line-soft);background:var(--canvas)}
+.dlg textarea{width:100%;height:210px;font-family:var(--mono);font-size:11.5px;line-height:1.7;
+  border:1px solid var(--line);border-radius:9px;padding:11px;resize:vertical;outline:none;
+  background:var(--canvas);color:var(--ink)}
+.dlg textarea:focus{border-color:var(--blue)}
+.dlg code{font-family:var(--mono);font-size:12px;background:var(--sage);padding:1px 5px;border-radius:4px}
+.x2{font-size:22px;line-height:1;color:var(--ink-faint);padding:2px 7px;border-radius:6px}
+.x2:hover{background:var(--sage);color:var(--ink)}
+.warn{background:var(--amber-bg);color:var(--amber);border-radius:9px;padding:11px 13px;font-size:12.5px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--navy);
+  color:#fff;font-family:var(--mono);font-size:12.5px;padding:10px 17px;border-radius:9px;
+  z-index:120;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+
+/* ── responsive ────────────────────────────────────── */
+.scrim{position:fixed;inset:0;background:rgba(27,42,65,.35);z-index:25;display:none}
+@media(max-width:860px){
+  .nav{position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);
+    transition:transform .2s ease;box-shadow:0 0 40px rgba(27,42,65,.18)}
+  body.navopen .nav{transform:none}
+  body.navopen .scrim{display:block}
+  .burger{display:flex}
+  .scroll{padding:20px 16px 50px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── transaction register ─────────────────────── */
+.regbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{position:relative;margin-left:auto;min-width:230px}
+.search input{width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 12px 7px 32px;
+  font:inherit;font-size:13px;outline:none;background:var(--white);color:var(--ink)}
+.search input:focus{border-color:var(--blue)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;color:var(--ink-ghost);pointer-events:none}
+.reg{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.reghd{display:flex;align-items:center;gap:12px;padding:15px 18px 13px;border-bottom:1px solid var(--line-soft)}
+.reghd h3{margin:0;font-family:"Newsreader",Georgia,serif;font-size:18px;font-weight:600;
+  letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+table.reg2{width:100%;border-collapse:collapse;font-size:13.5px}
+table.reg2 th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:700;padding:9px 18px;border-bottom:1px solid var(--line)}
+table.reg2 th:last-child,table.reg2 td:last-child{text-align:right}
+table.reg2 td{padding:13px 18px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+table.reg2 tr:last-child td{border-bottom:none}
+table.reg2 tbody tr{cursor:pointer}
+table.reg2 tbody tr:hover{background:var(--sage)}
+table.reg2 tbody tr.on{background:var(--sage)}
+.txdate{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+.txdesc{color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.txdesc .chev{color:var(--ink-ghost);font-size:11px}
+.txcat{color:var(--ink-soft)}
+.txcat.none{color:var(--ink-faint);font-style:italic}
+.txamt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.txamt.out{color:var(--ink)} .txamt.in{color:var(--green)} .txamt.memo{color:var(--ink-faint)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+  border-radius:8px;padding:4px 10px;white-space:nowrap}
+.pill:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.pill.rec{background:var(--green-bg);color:var(--green)}
+.pill.rev{background:var(--amber-bg);color:var(--amber)}
+.pill.map{background:var(--sage);color:var(--blue)}
+.pill.flat:before{display:none}
+.clip{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11px;
+  color:var(--ink-faint);margin-left:8px}
+.regft{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line-soft);
+  background:var(--canvas);font-size:12.5px;color:var(--ink-faint)}
+
+/* ── right-side detail drawer ───────────────── */
+.drwmask{position:fixed;inset:0;background:rgba(27,42,65,.34);z-index:90}
+.drwmask[hidden]{display:none}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--white);
+  z-index:91;display:flex;flex-direction:column;box-shadow:-14px 0 44px rgba(27,42,65,.22);
+  animation:slidein .18s ease}
+.drw[hidden]{display:none}
+@keyframes slidein{from{transform:translateX(28px);opacity:.4}to{transform:none;opacity:1}}
+.drwhd{padding:18px 22px 14px;border-bottom:1px solid var(--line-soft);position:relative;flex-shrink:0}
+.drwhd .x2{position:absolute;top:14px;right:16px}
+.eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;
+  color:var(--ink-faint);margin-bottom:7px;padding-right:34px}
+.drwhd h2{margin:0;font-family:"Newsreader",Georgia,serif;font-size:26px;font-weight:600;
+  letter-spacing:-.015em;padding-right:34px;line-height:1.2}
+.drwhd .sub2{color:var(--ink-faint);font-size:13.5px;margin-top:3px}
+.drwbd{padding:18px 22px 22px;overflow-y:auto;flex:1}
+.drwft{padding:14px 22px 18px;border-top:1px solid var(--line-soft);flex-shrink:0;background:var(--white)}
+.drwamt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.drwamt .big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:27px;
+  font-weight:600;letter-spacing:-.015em}
+.drwamt .big.in{color:var(--green)}
+.drwmeta{font-size:12.5px;color:var(--ink-faint);margin-top:4px}
+.evbox{background:var(--canvas);border:1px solid var(--line);border-radius:11px;
+  padding:14px 16px;margin:16px 0}
+.evbox h4{margin:0 0 8px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+.evbox h4 svg{width:15px;height:15px;color:var(--ink-faint)}
+.evbox p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.5}
+.evbox .fine{margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--ink-ghost)}
+.fld{margin-top:16px}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.fld select,.fld input[type=text]{width:100%;border:1px solid var(--line);border-radius:9px;
+  padding:9px 11px;font:inherit;font-size:14px;background:var(--white);color:var(--ink);outline:none}
+.fld select:focus,.fld input[type=text]:focus{border-color:var(--blue)}
+.fldrow{display:flex;gap:10px;flex-wrap:wrap}
+.fldrow .fld{flex:1 1 150px;margin-top:12px}
+.assure{display:flex;gap:9px;align-items:flex-start;margin:11px 0 0;font-size:13px;
+  color:var(--green);line-height:1.45}
+.assure svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
+.assure.warn2{color:var(--amber)}
+.assure.quiet{color:var(--ink-faint)}
+.att{border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-top:18px}
+.att.drop{border-style:dashed;border-color:var(--blue);background:var(--sage)}
+.att h4{margin:0 0 4px;font-size:13px;font-weight:600}
+.att .hint{font-size:12px;color:var(--ink-faint);margin:0 0 10px}
+.attrow{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:13px}
+/* EVERY INLINE ICON NEEDS A SIZE. The set in ICON carries a viewBox and no width, which
+   is right - the caller decides how big it is. The nav, the search box and the evidence
+   heading each said so; the attachment row and the paperclip badge did not, so a 16px
+   document icon rendered at 300px and swallowed the panel. Sized here once, for every
+   place an ICON string is dropped into this file's own markup. */
+.attrow>svg{width:16px;height:16px;flex-shrink:0;color:var(--ink-faint)}
+.clip>svg{width:12px;height:12px;flex-shrink:0}
+.evbox h4>svg{width:15px;height:15px;flex-shrink:0}
+.attrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attrow .sz{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.attrow a{color:var(--blue);text-decoration:none;font-weight:600}
+.attrow .rm{color:var(--ink-ghost);padding:2px 6px;border-radius:6px}
+.attrow .rm:hover{background:var(--red-bg);color:var(--red)}
+.tbtn.wide{width:100%;justify-content:center;padding:11px 14px;font-size:14px}
+.legs{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:12px}
+.legs h4{margin:0 0 8px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:700}
+.leg{display:flex;gap:10px;font-size:12.5px;padding:4px 0}
+.leg .ac{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg .vv{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.leg .sd{font-family:var(--mono);font-size:10.5px;color:var(--ink-ghost);width:18px}
+.cite{font-family:var(--mono);font-size:11px;color:var(--ink-ghost);margin-top:10px;line-height:1.55}
+@media(max-width:620px){.drw{width:100vw}}
+
+/* ══ dashboard, laid out to the Mika reference ════════════════════════════
+   The template's slots, filled with what the engine actually knows. Where
+   Mika shows a figure Pepper has no source for (its "estimated payment"),
+   the slot carries the thing Pepper does know rather than an invented
+   number - see dashboardHTML. Pepper's own blue/navy theme throughout. */
+.mtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 22px}
+.mtab{appearance:none;background:none;border:0;cursor:pointer;font:inherit;font-size:13.5px;
+  font-weight:600;color:var(--ink-faint);padding:8px 14px;
+  border-bottom:2px solid transparent;margin-bottom:-1px}
+.mtab:hover{color:var(--ink)}
+.mtab.on{color:var(--ink);border-bottom-color:var(--blue);font-weight:600}
+.greet{display:flex;align-items:center;gap:14px;margin:0 0 12px;flex-wrap:wrap}
+.greet h1{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:600}
+.greet .grow{flex:1}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1020px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mcard{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:18px 20px}
+.mcard+.mcard{margin-top:16px}
+.mcard>h3{margin:0 0 3px;font-size:14.5px;font-weight:600}
+.mcard>.csub{margin:0 0 15px;font-size:12px;color:var(--ink-faint)}
+.mcard .mic{display:flex;align-items:center;gap:9px}
+.mcard .mic>svg{width:16px;height:16px;flex-shrink:0;color:var(--ink-faint)}
+/* progress */
+.pgbig{font-family:var(--mono);font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.pgtop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:11px}
+.pgbar{height:7px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.pgbar>i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .4s}
+/* One blue, the same the buttons use. Amber and red made an ordinary 9%
+   unexplained read like an incident. */
+.prow{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line-soft);
+  font-size:13px}
+.prow:first-of-type{margin-top:16px}
+/* One accent. Green-then-amber-then-red turned a list of ordinary steps into a
+   traffic light - on Data migration the step numbers came out brown. Blue for
+   anything settled or actionable, grey for anything still outstanding; red is
+   kept for a genuine blocker only. */
+.prow .pmk{width:17px;height:17px;border-radius:99px;flex-shrink:0;display:grid;place-items:center;
+  font-size:10px;font-weight:700;color:var(--white);background:var(--blue)}
+.prow.open .pmk{background:var(--ink-ghost)}
+.prow.stop .pmk{background:var(--red)}
+.prow .plb{flex:1;min-width:0}
+.prow .plb b{font-weight:500;display:block}
+.prow .plb span{font-size:11.5px;color:var(--ink-faint)}
+.prow .pvl{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+/* todo groups */
+.tdgrp{margin-top:16px}
+.tdgrp>h4{margin:0 0 2px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:700}
+.tdrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;appearance:none;
+  background:none;border:0;border-top:1px solid var(--line-soft);cursor:pointer;font:inherit;
+  padding:12px 2px;border-radius:0}
+.tdrow:hover{background:var(--sage)}
+.tdrow .tdn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.tdrow .tdn span{display:block;font-size:11.5px;color:var(--ink-faint)}
+.tdrow .tda{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+.tdrow .tdc{color:var(--ink-ghost);font-size:15px;line-height:1}
+.tdrow .pill{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--red-bg);
+  color:var(--red);font-weight:700;letter-spacing:.03em}
+/* right rail */
+.rail .mcard{padding:16px 17px}
+.rail .rbig{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.01em}
+.rail .rdate{font-size:17px;font-weight:600}
+.rail .rrow{display:flex;gap:10px;font-size:12.5px;padding:7px 0;border-top:1px solid var(--line-soft)}
+.rail .rrow:first-of-type{margin-top:11px}
+.rail .rrow .rn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--ink-soft)}
+.rail .rrow .rv{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.who2{display:flex;align-items:center;gap:11px;margin-top:4px}
+.who2 .av2{width:34px;height:34px;border-radius:99px;background:var(--blue);color:var(--white);
+  display:grid;place-items:center;font-size:12.5px;font-weight:600;flex-shrink:0}
+.who2 .wn{font-size:13.5px;font-weight:600;line-height:1.3}
+.who2 .wr{display:block;font-size:11.5px;color:var(--ink-faint)}
+/* ask bar */
+.askbar{margin-top:20px;background:var(--white);border:1px solid var(--line);border-radius:13px;
+  padding:14px 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.chip{appearance:none;cursor:pointer;font:inherit;font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line);background:var(--canvas);color:var(--ink-soft)}
+.chip:hover{border-color:var(--blue);color:var(--blue);background:var(--white)}
+.askrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;background:var(--canvas)}
+.askrow>svg{width:17px;height:17px;flex-shrink:0;color:var(--ink-faint)}
+.askrow input{flex:1;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);outline:none}
+.askrow input::placeholder{color:var(--ink-ghost)}
+.askrow .go{appearance:none;cursor:pointer;border:0;border-radius:8px;background:var(--blue);
+  color:var(--white);font:inherit;font-size:12.5px;font-weight:600;padding:7px 14px}
+.askrow .go:hover{background:var(--blue-dk)}
+/* the allocation picker, dressed like the rest of the app instead of a raw
+   native <select> sitting on the page background */
+.qintro{font-size:13px;color:var(--ink-faint);margin:0 0 14px;max-width:124ch}
+.sel{width:100%;appearance:none;font:inherit;font-size:13px;color:var(--ink);
+  background:var(--white);border:1px solid var(--line);border-radius:8px;
+  padding:7px 10px;cursor:pointer}
+.sel:focus{outline:none;border-color:var(--blue)}
+
+/* a period the books cannot fill */
+.pop button.nodata{color:var(--ink-ghost);cursor:not-allowed}
+.pop button.nodata:hover{background:none}
+/* collapsible register sections */
+.txsec td{padding:0 !important;background:var(--canvas);border-top:1px solid var(--line)}
+.secbtn{appearance:none;background:none;border:0;font:inherit;cursor:pointer;width:100%;
+  display:flex;align-items:center;gap:10px;padding:9px 14px;text-align:left}
+.secbtn:hover{background:var(--sage)}
+.chevi{display:inline-flex;color:var(--ink-faint);transition:transform .15s}
+.chevi svg{width:16px;height:16px;display:block}
+.chevi.open{transform:rotate(180deg)}
+.secnm{font-size:12.5px;font-weight:600}
+.seccount{font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  background:var(--white);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.sectot{margin-left:auto;font-family:var(--mono);font-variant-numeric:tabular-nums;
+  font-size:12.5px;font-weight:600;color:var(--ink)}
+/* The chart is drawn at its true pixel size and simply does not stretch - that
+   is what kept the old one's corner radius honest. It scrolls on a narrow
+   screen rather than distorting. */
+.chartwrap{margin:2px 0 4px}
+.mbar{display:block;width:100%;height:auto}
+.mbar .bval{font-family:var(--mono);font-size:11px;font-weight:600;fill:var(--ink);
+  text-anchor:middle}
+.mbar .bmon{font-size:11px;fill:var(--ink-faint);text-anchor:middle}
+/* a posting line is a link into its account */
+.leggo{appearance:none;background:none;border:0;font:inherit;cursor:pointer;width:100%;
+  text-align:left;border-radius:7px;padding:4px 6px;margin:0 -6px}
+.leggo:hover{background:var(--sage)}
+.leggo .ac{color:var(--blue)}
+.leggo .tdc{color:var(--ink-ghost);font-size:14px;line-height:1}
+.lnk{appearance:none;background:none;border:0;font:inherit;cursor:pointer;color:var(--blue);
+  font-weight:600;text-align:left;padding:0}
+.lnk:hover{text-decoration:underline}
+.reg2 td.num,.reg2 th.num{text-align:right}
+.reg2 td.mono{font-family:var(--mono);font-size:12px}
+
+

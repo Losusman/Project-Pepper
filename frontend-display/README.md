@@ -61,6 +61,30 @@ to run yourself; the banner says so plainly rather than looking like it saved.
 **127.0.0.1 only.** No auth, same posture as the Connect surface. TLS and auth
 belong at a reverse proxy before this is reachable from anywhere else.
 
+## Where things live
+
+```
+index.html            the shell's markup only
+ui/pepper.css         tokens, type, buttons, tabs, cards, notices - EVERY page links it
+ui/shell.css          the shell's own layout
+ui/core.js            state, icons (one family, one helper), nav, labels, render()
+ui/events.js          dialogs, toasts, the app-wide click and key handlers
+ui/live.js            the read API, polling, answers, boot()
+ui/dashboard.js       the dashboard
+ui/queues.js          the Inbox's Agreements and Categories queues
+ui/statements.js      statements, period toolbar, company switcher, Excel export
+ui/inbox.js           the Inbox's counterparty cards
+ui/register.js        Transactions and the drawer
+ui/records.js         Relationships, general ledger, data migration; starts boot()
+*.html                the framed pages (Invoices, Statement layout, Ask Pepper,
+                      People & roles, Online payments), each linking ui/pepper.css
+```
+
+The scripts are plain files that load in order and share one scope - no build
+step. A page never carries its own copy of a token: `py tests/test_ui.py` fails if
+one does, if a linked file is missing, if a script stops parsing, or if the
+retired forest palette comes back.
+
 ## Still to wire
 
 * **Three-month P&L comparison.** The columns are built; the figures need a
