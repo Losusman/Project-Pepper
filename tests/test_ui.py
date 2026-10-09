@@ -69,6 +69,22 @@ def t_the_retired_forest_palette_is_gone():
             assert colour.upper() not in text, "%s still uses %s" % (f, colour)
 
 
+def t_every_page_carries_the_same_octopus():
+    """The logo went blue and white on 2026-10-09. Every page carries the same
+    16/32/48 favicon frames, and the old white-on-black octopus is nowhere."""
+    sets = {}
+    for page in PAGES:
+        links = re.findall(r'<link rel="icon"[^>]*href="(data:image/png;base64,[^"]+)"', _read(page))
+        assert len(links) == 3, "%s should carry the 16/32/48 favicon, has %d" % (page, len(links))
+        sets[page] = links
+    first = sets[PAGES[0]]
+    for page, links in sets.items():
+        assert links == first, "%s carries a different favicon from index.html" % page
+    old = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAATD0lEQVR42u1bebAV1Zn"   # the black logo
+    for page in PAGES:
+        assert old not in _read(page), "%s still carries the old black octopus" % page
+
+
 def t_every_icon_the_shell_asks_for_is_drawn():
     _names, js = _shell_js()
     a = js.index("const ICON = {")

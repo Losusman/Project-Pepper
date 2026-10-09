@@ -8,9 +8,8 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .nav{width:var(--nav-w);flex:0 0 var(--nav-w);background:var(--white);
   border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30}
 .brandrow{display:flex;align-items:center;gap:9px;padding:16px 16px 12px}
-.mark{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  font-family:"Newsreader",Georgia,serif;font-size:16px;font-weight:600}
+/* the octopus, not a letter: the logo itself, drawn on transparent */
+.mark{width:30px;height:30px;display:block;flex-shrink:0;object-fit:contain}
 .brand{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600;color:var(--navy)}
 .brand span{color:var(--blue)}
 .workspace{margin:0 12px 14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;
