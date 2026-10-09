@@ -4,27 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Invoices — Pepper</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/ui/pepper.css">
 <style>
-/* BLACK AND WHITE ONLY (founder, 2026-09-29) - the invoice and the screen around it. */
-:root{
-  --blue:#3860BE; --blue-dk:#2D4E9E;
-  --ink:#1B2A41; --ink-soft:#4A5769; --ink-faint:#8A94A3; --ink-ghost:#A9B2BF;
-  --line:#E2E7EE; --line-soft:#EFF2F6; --paper:#FFFFFF; --canvas:#F5F7FA;
-  --hover:#EEF3FB; --focus:#EFEFEF;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--canvas);color:var(--ink);
-  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
-button,input,select{font:inherit;color:inherit}
+/* BLACK AND WHITE ONLY (founder, 2026-09-29) - the invoice paper itself. The screen
+   around it takes the shared look from /ui/pepper.css. */
+:root{--focus:#EFEFEF}
 
 /* ── the app frame (screen only) ─────────────────────────────── */
 .app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
 .side{background:var(--paper);border-right:1px solid var(--line);padding:18px 14px;
   display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600}
-.brand a{color:inherit;text-decoration:none}
-.framed .brand{display:none}
 .side h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);
   margin:10px 4px 0;font-weight:600}
 .list{display:flex;flex-direction:column;gap:4px}
@@ -48,12 +38,6 @@ button,input,select{font:inherit;color:inherit}
 .main{padding:18px 28px 60px;min-width:0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .bar .spacer{flex:1}
-.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 14px;
-  cursor:pointer;font-weight:500}
-.btn:hover{border-color:var(--ink-faint)}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.primary:hover{background:var(--blue-dk);border-color:var(--blue-dk)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
 .opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--paper);
   border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:13px}
 .opts label{display:flex;gap:6px;align-items:center;color:var(--ink-soft)}
@@ -62,10 +46,6 @@ button,input,select{font:inherit;color:inherit}
 .opts input[type=text]{width:88px;font-variant-numeric:tabular-nums}
 .opts .sep{width:1px;height:20px;background:var(--line)}
 .opts.off{opacity:.55;pointer-events:none}
-.notice{border:1px solid var(--ink);border-radius:8px;padding:9px 12px;margin-bottom:12px;
-  font-size:13px;display:none;background:var(--paper)}
-.notice.show{display:block}
-.notice.err{border-width:2px;font-weight:600}
 
 /* ── the invoice: the Cloudflare layout, in black and white ─── */
 .paper{background:#fff;max-width:820px;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.08),
@@ -73,7 +53,7 @@ button,input,select{font:inherit;color:inherit}
   display:flex;flex-direction:column;min-height:1060px}
 .sheet{padding:40px 48px 28px;flex:1;display:flex;flex-direction:column}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
-.title{font-size:30px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
+.title{font-family:var(--sans);font-size:30px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;font-size:13px}
 .meta dt{font-weight:600}
 .meta dd{margin:0}
@@ -95,7 +75,7 @@ button,input,select{font:inherit;color:inherit}
 .due{font-size:19px;font-weight:700;margin:34px 0 6px}
 .paylink{font-size:13px;font-weight:600}
 .paylink a{color:#111}
-.paylink a.paynow{display:inline-block;background:#1F3A2E;color:#fff;text-decoration:none;
+.paylink a.paynow{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;
   padding:7px 16px;border-radius:5px;font-weight:700;letter-spacing:.04em;margin-bottom:4px}
 
 table.lines{width:100%;border-collapse:collapse;margin-top:28px;font-size:13px}

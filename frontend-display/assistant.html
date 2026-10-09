@@ -4,24 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ask Pepper — Pepper</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/ui/pepper.css">
 <style>
-/* Same black-and-white screen language as the invoice maker and People & roles. */
-:root{
-  --blue:#3860BE; --blue-dk:#2D4E9E;
-  --ink:#1B2A41; --ink-soft:#4A5769; --ink-faint:#8A94A3; --ink-ghost:#A9B2BF;
-  --line:#E2E7EE; --line-soft:#EFF2F6; --paper:#FFFFFF; --canvas:#F5F7FA; --hover:#EEF3FB;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--canvas);color:var(--ink);
-  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
-button,input,textarea,select{font:inherit;color:inherit}
+/* Shared look from /ui/pepper.css; only this page's own layout is here. */
+.lede{margin-bottom:14px}
 .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
 .side{background:var(--paper);border-right:1px solid var(--line);padding:18px 14px;display:flex;
   flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600}
-.brand a{color:inherit;text-decoration:none}
-.framed .brand{display:none}
 .side h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:8px 4px 0;font-weight:600}
 .task{border:1px solid transparent;border-radius:8px;padding:8px 10px;cursor:pointer;background:none;text-align:left;width:100%}
 .task:hover{background:var(--hover)}
@@ -32,14 +22,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .chip.solid{background:var(--blue);color:#fff}
 .chip.soft{border-color:var(--ink-ghost);color:var(--ink-soft)}
 .main{padding:20px 28px 60px;min-width:0;max-width:1100px}
-h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
-.lede{color:var(--ink-soft);margin:0 0 14px;font-size:13.5px}
 .ask{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:flex-end}
 .ask textarea{flex:1;border:0;resize:vertical;min-height:52px;outline:none;padding:4px 6px}
-.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:500;white-space:nowrap}
-.btn:hover{border-color:var(--ink-faint)}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn:disabled{opacity:.4;cursor:not-allowed}
 .examples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
 .ex{border:1px dashed var(--ink-ghost);background:none;border-radius:99px;padding:3px 11px;font-size:12.5px;cursor:pointer;color:var(--ink-soft)}
 .ex:hover{border-color:var(--ink);color:var(--ink)}
@@ -48,7 +32,7 @@ h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
 .headline{font-size:19px;font-weight:700;margin:6px 0 10px;letter-spacing:-.01em}
 .finding{display:grid;grid-template-columns:20px 1fr;gap:6px;padding:6px 0;border-top:1px solid var(--line-soft)}
 .finding .mark{font-weight:700}
-.finding.bad{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F7FA 6px,#F5F7FA 12px)}
+.finding.bad{background:repeating-linear-gradient(135deg,var(--white),var(--white) 6px,var(--canvas) 6px,var(--canvas) 12px)}
 .finding .why{font-size:12px;color:var(--ink-soft)}
 .missing{border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:14px;background:var(--paper)}
 .missing b{display:block}
@@ -72,8 +56,6 @@ svg.chart{width:100%;height:170px;margin:4px 0 8px}
 .entry{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12.5px}
 .entry .l{display:flex;justify-content:space-between;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .muted{color:var(--ink-faint)}
-.notice{border:1px solid var(--ink);border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:13px;display:none;background:var(--paper)}
-.notice.show{display:block}
 .empty{color:var(--ink-faint);padding:6px 4px;font-size:13px}
 .facts td{white-space:normal;vertical-align:top}
 .facts .quote{font-size:12px;color:var(--ink-soft);font-style:italic}
