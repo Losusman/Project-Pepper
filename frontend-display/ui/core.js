@@ -490,7 +490,7 @@ function render(){
     document.title = s.title + ' · Pepper';
     return;
   }
-  document.getElementById('page').innerHTML = (s.id === 'inbox') ? inboxHTML() :
+  patchPage((s.id === 'inbox') ? inboxHTML() :
     (s.id === 'dashboard') ? dashboardHTML() :
     (s.id === 'transactions') ? transactionsHTML() :
     (s.id === 'master') ? masterHTML() :
@@ -500,7 +500,79 @@ function render(){
     '<div class="phead"><div class="grow"><h1>' + s.title + '</h1><p class="lede">' + s.lede + '</p></div></div>' +
     '<div class="card blank"><div class="icon">' + ICON[s.icon] + '</div>' +
       '<h2>' + s.blank + '</h2><p>' + s.blankBody + '</p>' +
-      '<div class="note">' + s.id + ' · placeholder</div></div>';
+      '<div class="note">' + s.id + ' · placeholder</div></div>');
   document.title = s.title + ' · Pepper';
   restoreFocus(focus);
+}
+
+/* ── redraw by patching, not by replacing ─────────────────────────────────
+   The page redraws on every poll. Assigning innerHTML threw the whole screen
+   away each time and built it again: the caret, a half-scrolled panel, an open
+   <details> and the hover state all went with it, and captureFocus/restoreFocus
+   exist only to put the caret back. This walks the new HTML against the page and
+   changes only what differs, so an element that did not change is the SAME
+   element after the poll. Elements with an id are matched by it wherever they
+   moved (the Inbox cards are q-<id> / g-<id>), so a card leaving the queue does
+   not rebuild every card after it.
+
+   Every handler in the app is delegated from document, so a surviving element
+   needs no re-wiring. The field you are typing in is left alone; every other
+   field takes the value the new HTML gives it, exactly as a rebuild did. */
+function patchPage(html){
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  patchChildren(document.getElementById('page'), tpl.content);
+}
+function sameNode(a, b){
+  if(a.nodeType !== b.nodeType) return false;
+  if(a.nodeType !== 1) return true;
+  return a.tagName === b.tagName && (a.id || '') === (b.getAttribute('id') || '');
+}
+function patchChildren(from, to){
+  let cur = from.firstChild, next = to.firstChild;
+  while(next){
+    const after = next.nextSibling;
+    if(!cur){ from.appendChild(next); next = after; continue; }
+    const id = next.nodeType === 1 ? next.getAttribute('id') : '';
+    if(id && !(cur.nodeType === 1 && cur.id === id)){
+      const moved = [].filter.call(from.children, function(c){ return c.id === id; })[0];
+      if(moved){ from.insertBefore(moved, cur); cur = moved; }
+    }
+    if(sameNode(cur, next)){ patchNode(cur, next); cur = cur.nextSibling; }
+    else from.insertBefore(next, cur);
+    next = after;
+  }
+  while(cur){ const gone = cur; cur = cur.nextSibling; from.removeChild(gone); }
+}
+function patchNode(a, b){
+  if(a.nodeType !== 1){
+    if(a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue;
+    return;
+  }
+  const wasOpen = a.tagName === 'DETAILS' && a.open;   // the reader opened it; keep it open
+  [].slice.call(a.attributes).forEach(function(at){
+    if(!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+  });
+  [].slice.call(b.attributes).forEach(function(at){
+    if(a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+  });
+  if(wasOpen) a.open = true;
+  const tag = a.tagName, typing = a === document.activeElement;
+  if(tag === 'IFRAME') return;
+  if(tag === 'INPUT'){
+    if(!typing){
+      if(a.type === 'checkbox' || a.type === 'radio') a.checked = b.hasAttribute('checked');
+      else if(a.value !== (b.getAttribute('value') || '')) a.value = b.getAttribute('value') || '';
+    }
+    return;
+  }
+  if(tag === 'TEXTAREA'){
+    if(!typing && a.value !== b.value) a.value = b.value;
+    return;
+  }
+  patchChildren(a, b);
+  if(tag === 'SELECT' && !typing){
+    const pick = b.querySelector('option[selected]');
+    a.value = pick ? pick.value : (a.options[0] ? a.options[0].value : '');
+  }
 }
