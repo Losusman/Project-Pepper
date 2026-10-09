@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoices — Pepper</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* BLACK AND WHITE ONLY (founder, 2026-09-29) - the invoice and the screen around it. */
+:root{
+  --blue:#3860BE; --blue-dk:#2D4E9E;
+  --ink:#1B2A41; --ink-soft:#4A5769; --ink-faint:#8A94A3; --ink-ghost:#A9B2BF;
+  --line:#E2E7EE; --line-soft:#EFF2F6; --paper:#FFFFFF; --canvas:#F5F7FA;
+  --hover:#EEF3FB; --focus:#EFEFEF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--canvas);color:var(--ink);
+  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+
+/* ── the app frame (screen only) ─────────────────────────────── */
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:18px 14px;
+  display:flex;flex-direction:column;gap:10px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600}
+.brand a{color:inherit;text-decoration:none}
+.framed .brand{display:none}
+.side h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);
+  margin:10px 4px 0;font-weight:600}
+.list{display:flex;flex-direction:column;gap:4px}
+.item{border:1px solid transparent;border-radius:8px;padding:8px 10px;cursor:pointer;
+  display:grid;grid-template-columns:1fr auto;gap:2px 8px;background:none;text-align:left;width:100%}
+.item:hover{background:var(--hover)}
+.item.on{border-color:var(--blue);background:var(--hover)}
+.item .who{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .amt{font-variant-numeric:tabular-nums}
+.item .sub{grid-column:1/-1;font-size:12px;color:var(--ink-faint);display:flex;gap:6px;align-items:center}
+.chip{font-size:10.5px;font-weight:600;border-radius:99px;padding:0 7px;border:1px solid var(--ink)}
+.chip.paid{background:var(--ink);color:var(--paper)}
+.chip.draft{border-color:var(--ink-ghost);color:var(--ink-soft)}
+.rec{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.rec b{display:block;font-size:13px}
+.rec .row{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink-soft)}
+.rec button{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:12px;padding:0}
+.rec.off{opacity:.55}
+.empty{color:var(--ink-faint);font-size:13px;padding:4px}
+
+.main{padding:18px 28px 60px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 14px;
+  cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--ink-faint)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-dk);border-color:var(--blue-dk)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:13px}
+.opts label{display:flex;gap:6px;align-items:center;color:var(--ink-soft)}
+.opts select,.opts input[type=date],.opts input[type=text]{border:1px solid var(--line);border-radius:6px;
+  padding:4px 6px;background:var(--paper)}
+.opts input[type=text]{width:88px;font-variant-numeric:tabular-nums}
+.opts .sep{width:1px;height:20px;background:var(--line)}
+.opts.off{opacity:.55;pointer-events:none}
+.notice{border:1px solid var(--ink);border-radius:8px;padding:9px 12px;margin-bottom:12px;
+  font-size:13px;display:none;background:var(--paper)}
+.notice.show{display:block}
+.notice.err{border-width:2px;font-weight:600}
+
+/* ── the invoice: the Cloudflare layout, in black and white ─── */
+.paper{background:#fff;max-width:820px;margin:0 auto;box-shadow:0 1px 3px rgba(0,0,0,.08),
+  0 8px 28px rgba(0,0,0,.06);border-radius:4px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;min-height:1060px}
+.sheet{padding:40px 48px 28px;flex:1;display:flex;flex-direction:column}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.title{font-size:30px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;font-size:13px}
+.meta dt{font-weight:600}
+.meta dd{margin:0}
+.meta input[type=date]{border:0;padding:0;background:none;font:inherit;color:inherit}
+.number-note{color:var(--ink-faint);font-size:11px;margin-left:6px}
+
+.logo{width:176px;height:88px;border:1.5px dashed var(--ink-ghost);border-radius:10px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;
+  color:var(--ink-soft);font-size:12px;text-align:center;background:#FAFAFA;flex:none;overflow:hidden}
+.logo small{color:var(--ink-faint);font-size:10.5px}
+.logo.has{border:0;background:none;justify-content:flex-end;align-items:flex-end}
+.logo img{max-width:176px;max-height:88px;object-fit:contain}
+
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px;font-size:13px}
+.parties .label{font-weight:600;margin-bottom:4px}
+.handle{display:inline-block;background:var(--line-soft);border-radius:6px;padding:0 7px;margin-left:6px;
+  font-weight:400}
+
+.due{font-size:19px;font-weight:700;margin:34px 0 6px}
+.paylink{font-size:13px;font-weight:600}
+.paylink a{color:#111}
+.paylink a.paynow{display:inline-block;background:#1F3A2E;color:#fff;text-decoration:none;
+  padding:7px 16px;border-radius:5px;font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+
+table.lines{width:100%;border-collapse:collapse;margin-top:28px;font-size:13px}
+.lines th{font-weight:400;font-size:11.5px;text-align:left;padding:6px 0;border-bottom:2px solid #111}
+.lines th.num,.lines td.num{text-align:right}
+.lines td{padding:10px 0 6px;vertical-align:top}
+.lines td.num{white-space:nowrap;padding-left:14px}
+.lines .period{color:var(--ink-soft)}
+.lines .ctl{width:26px;text-align:right}
+.lines .x{border:0;background:none;color:var(--ink-ghost);cursor:pointer;font-size:16px;line-height:1}
+.lines .x:hover{color:#111}
+.add{align-self:flex-start;margin-top:8px;border:0;background:none;color:#111;cursor:pointer;
+  font-weight:600;padding:0;text-decoration:underline}
+
+.totals{margin-left:auto;width:50%;margin-top:18px;font-size:13px}
+.totals div{display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line)}
+.totals .strong{font-weight:700}
+.fxnote{text-align:right;font-size:11.5px;color:var(--ink-faint);margin-top:4px}
+
+.notes{margin-top:28px;font-size:13px}
+.foot{margin-top:auto;padding-top:28px}
+.foot hr{border:0;border-top:1px solid var(--line);margin:0 0 10px}
+.foot .page{text-align:right;font-size:12px}
+
+/* in-place editing, Zoho style */
+[contenteditable]{outline:none;border-radius:3px;min-width:12px;display:inline-block}
+[contenteditable]:hover{background:var(--hover)}
+[contenteditable]:focus{background:var(--focus);box-shadow:0 0 0 1px var(--ink-ghost)}
+[contenteditable]:empty:before{content:attr(data-ph);color:var(--ink-ghost)}
+.block [contenteditable]{display:block;white-space:pre-wrap}
+.block .label [contenteditable]{display:inline-block;white-space:normal}
+.num [contenteditable]{text-align:right}
+.lock [contenteditable]{pointer-events:none}
+.lock .edit-only{display:none}
+.badge{position:absolute;top:24px;right:-46px;transform:rotate(35deg);background:#111;
+  color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;padding:3px 52px;display:none}
+.lock .badge{display:block}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto}
+  .main{padding:14px 16px 40px}
+  .sheet{padding:26px 20px}
+  .parties{grid-template-columns:1fr}
+  .totals{width:100%}
+}
+
+/* ── print = the PDF ─────────────────────────────────────────── */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff}
+  .side,.bar,.opts,.notice,.edit-only,.badge,.fxnote{display:none!important}
+  .app{display:block}
+  .main{padding:0}
+  .paper{box-shadow:none;border-radius:0;max-width:none;min-height:297mm}
+  [contenteditable]:empty:before{content:""}
+  [contenteditable]{background:none!important;box-shadow:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><a href="/" id="home">Pepper</a> · Invoices</div>
+    <button class="btn primary" id="new">+ New invoice</button>
+    <h2>Drafts</h2><div class="list" id="drafts"></div>
+    <h2>Issued</h2><div class="list" id="issued"></div>
+    <h2>Recurring</h2><div class="list" id="recurring"></div>
+  </aside>
+
+  <main class="main">
+    <div class="bar">
+      <button class="btn" id="save">Save draft</button>
+      <button class="btn primary" id="issue">Issue invoice</button>
+      <button class="btn" id="pdf">Open PDF</button>
+      <button class="btn" id="del">Delete draft</button>
+      <span class="spacer"></span>
+      <span id="basis" style="font-size:12px;color:var(--ink-faint)"></span>
+    </div>
+
+    <div class="opts" id="opts">
+      <label>Currency <select id="currency"></select></label>
+      <label id="ratebox" style="display:none">Rate: 1 <span id="rateccy"></span> =
+        <input type="text" id="fx_rate" placeholder="0.0000" inputmode="decimal"> <span id="bookccy"></span></label>
+      <span class="sep"></span>
+      <label>Repeat <select id="every">
+        <option value="">Does not repeat</option><option value="weekly">Every week</option>
+        <option value="monthly">Every month</option><option value="quarterly">Every quarter</option>
+        <option value="yearly">Every year</option></select></label>
+      <label id="untilbox" style="display:none">until <input type="date" id="until"> <small style="color:var(--ink-faint)">(optional)</small></label>
+      <label id="autobox" style="display:none"><input type="checkbox" id="auto"> issue automatically</label>
+    </div>
+    <div class="notice" id="notice"></div>
+
+    <div class="paper" id="paper">
+      <div class="badge" id="badge">ISSUED</div>
+      <div class="sheet">
+        <div class="head">
+          <div>
+            <h1 class="title">Invoice</h1>
+            <dl class="meta">
+              <dt>Invoice number</dt><dd><span id="number"></span><span class="number-note edit-only" id="numnote"></span></dd>
+              <dt>Date of issue</dt><dd><input type="date" id="issue_date"></dd>
+              <dt>Date due</dt><dd><input type="date" id="due_date"></dd>
+            </dl>
+          </div>
+          <label class="logo" id="logobox">
+            <span class="edit-only" id="logoph">⤒ Upload logo<br><small>up to 1 MB · PNG or JPG</small></span>
+            <input type="file" id="logofile" accept="image/png,image/jpeg,image/svg+xml" hidden>
+          </label>
+        </div>
+
+        <div class="parties">
+          <div class="block">
+            <div class="label"><span contenteditable data-k="seller.name" data-ph="Your company"></span><span class="handle" contenteditable data-k="seller.handle" data-ph="@handle"></span></div>
+            <span contenteditable data-k="seller.address" data-ph="Street&#10;City, Postcode&#10;Country"></span>
+            <span contenteditable data-k="seller.email" data-ph="billing@yourcompany.com"></span>
+            <span contenteditable data-k="seller.tax_id" data-ph="VAT / company number" style="margin-top:6px"></span>
+          </div>
+          <div class="block">
+            <div class="label">Bill to</div>
+            <span contenteditable data-k="bill_to.name" data-ph="Client name"></span>
+            <span contenteditable data-k="bill_to.address" data-ph="Street&#10;City, Postcode&#10;Country"></span>
+            <span contenteditable data-k="bill_to.email" data-ph="client@email.com"></span>
+            <select id="custpick" class="edit-only" style="margin-top:8px;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:#fff;color:var(--ink-soft)">
+              <option value="">Fill from a saved customer…</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="due" id="dueline"></div>
+        <div class="paylink"><span id="paylinkview"></span>
+          <label class="edit-only" style="font-weight:400;font-size:12px;color:var(--ink-faint)">
+            <input type="checkbox" id="accept_online"> Accept online payment
+            <span id="onlinehint"></span></label></div>
+
+        <table class="lines">
+          <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th>
+            <th class="num">Tax %</th><th class="num">Amount</th><th class="ctl edit-only"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <button class="add edit-only" id="addrow">+ Add line</button>
+
+        <div class="totals">
+          <div><span>Subtotal</span><span id="t_sub"></span></div>
+          <div id="t_taxrow"><span>Tax</span><span id="t_tax"></span></div>
+          <div><span>Total</span><span id="t_total"></span></div>
+          <div id="t_paidrow"><span>Paid</span><span id="t_paid"></span></div>
+          <div class="strong"><span>Amount due</span><span id="t_due"></span></div>
+        </div>
+        <div class="fxnote" id="fxnote"></div>
+
+        <div class="notes block"><span contenteditable data-k="notes" data-ph="Notes, payment terms or a thank-you (optional)"></span></div>
+
+        <div class="foot"><hr><div class="page">Page 1 of 1</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var qs = new URLSearchParams(location.search);
+  var ENTITY = qs.get("entity") || "";
+  var state = null, cur = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var CURRENCIES = ["GBP","USD","EUR","CHF","CAD","AUD","JPY","SEK","NOK","DKK","PLN","AED","INR","PKR"];
+  var EVERY = {weekly:"week", monthly:"month", quarterly:"quarter", yearly:"year"};
+  if(window.self !== window.top) document.body.classList.add("framed");
+
+  function api(path, body){
+    var url = path + (ENTITY && !body ? (path.indexOf("?") < 0 ? "?" : "&") + "entity=" + encodeURIComponent(ENTITY) : "");
+    var h = {"Content-Type":"application/json"};
+    try { var me = localStorage.getItem("pepper.user:" + ENTITY); if(me) h["X-Pepper-User"] = me; } catch(e){}
+    var opt = body ? {method:"POST", headers:h,
+                      body: JSON.stringify(Object.assign({entity: ENTITY}, body))} : {headers:h};
+    return fetch(url, opt).then(function(r){
+      return r.json().then(function(j){ if(!r.ok){ var e = new Error(j.detail || j.error || r.status); e.body = j; throw e; } return j; });
+    });
+  }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function today(){ return new Date().toISOString().slice(0,10); }
+  function plus(d, n){ var x = new Date(d + "T00:00:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0,10); }
+  function num(v){ var n = parseFloat(String(v || "").replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+  function money(v, ccy){
+    try { return new Intl.NumberFormat("en-GB", {style:"currency", currency: ccy || "GBP", currencyDisplay:"narrowSymbol"}).format(v); }
+    catch(e){ return (ccy || "") + " " + Number(v).toFixed(2); }
+  }
+  function longDate(d){
+    if(!d) return "";
+    return new Date(d + "T00:00:00").toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"});
+  }
+  function notice(kind, text){
+    var n = $("notice"); n.className = "notice show " + kind; n.textContent = text;
+    if(kind === "ok") setTimeout(function(){ n.className = "notice"; }, 4500);
+  }
+
+  function blank(){
+    var d = today();
+    return {id:"", status:"draft", number:"", seller: Object.assign({}, state.seller || {}),
+            bill_to:{}, issue_date:d, due_date:plus(d, 14), currency: state.currency, fx_rate:"",
+            lines:[{description:"", period:"", qty:"1", unit_price:"", tax_rate:"0"}],
+            notes:"", pay_link:"", logo:"", repeat:null, accept_online_payment:false};
+  }
+
+  function get(obj, path){ return path.split(".").reduce(function(o,k){ return o ? o[k] : ""; }, obj) || ""; }
+  function set(obj, path, v){ var ks = path.split("."), o = obj;
+    for(var i=0;i<ks.length-1;i++){ o[ks[i]] = o[ks[i]] || {}; o = o[ks[i]]; } o[ks[ks.length-1]] = v; }
+  function textOf(el){ return el.innerText.replace(/ /g," ").replace(/\n{3,}/g,"\n\n").trim(); }
+
+  function collect(){
+    document.querySelectorAll("[data-k]").forEach(function(el){ set(cur, el.dataset.k, textOf(el)); });
+    cur.issue_date = $("issue_date").value; cur.due_date = $("due_date").value;
+    cur.currency = $("currency").value;
+    cur.fx_rate = cur.currency === state.currency ? "" : $("fx_rate").value.trim();
+    cur.repeat = $("every").value ? {every: $("every").value, until: $("until").value,
+                                     auto_issue: $("auto").checked} : null;
+    cur.accept_online_payment = $("accept_online").checked;
+    cur.lines = Array.prototype.map.call(document.querySelectorAll("#rows tr"), function(tr){
+      var g = function(k){ var e = tr.querySelector("[data-l='" + k + "']"); return e ? textOf(e) : ""; };
+      return {description:g("description"), period:g("period"), qty:g("qty"),
+              unit_price:g("unit_price"), tax_rate:g("tax_rate") || "0"};
+    });
+    return cur;
+  }
+
+  function row(ln){
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td><span contenteditable data-l="description" data-ph="Item or service"></span><br>' +
+      '<span class="period" contenteditable data-l="period" data-ph="Period or detail (optional)"></span></td>' +
+      '<td class="num"><span contenteditable data-l="qty" data-ph="1"></span></td>' +
+      '<td class="num"><span contenteditable data-l="unit_price" data-ph="0.00"></span></td>' +
+      '<td class="num"><span contenteditable data-l="tax_rate" data-ph="0"></span></td>' +
+      '<td class="num" data-amount></td>' +
+      '<td class="ctl edit-only"><button class="x" title="Remove line">×</button></td>';
+    ["description","period","qty","unit_price","tax_rate"].forEach(function(k){
+      tr.querySelector("[data-l='" + k + "']").textContent = ln[k] || ""; });
+    tr.querySelector(".x").onclick = function(){ tr.remove(); recalc(); };
+    return tr;
+  }
+
+  function drawOptions(){
+    var sel = $("currency"), list = CURRENCIES.slice();
+    if(list.indexOf(state.currency) < 0) list.unshift(state.currency);
+    if(cur.currency && list.indexOf(cur.currency) < 0) list.push(cur.currency);
+    sel.innerHTML = list.map(function(c){ return '<option' + (c === (cur.currency || state.currency) ? " selected" : "") + ">" + c + "</option>"; }).join("");
+    $("fx_rate").value = cur.fx_rate || "";
+    var r = cur.repeat || {};
+    $("every").value = r.every || ""; $("until").value = r.until || ""; $("auto").checked = !!r.auto_issue;
+    optionVisibility();
+    $("opts").classList.toggle("off", cur.status !== "draft");
+  }
+  function optionVisibility(){
+    var foreign = $("currency").value !== state.currency;
+    $("ratebox").style.display = foreign ? "" : "none";
+    $("rateccy").textContent = $("currency").value; $("bookccy").textContent = state.currency;
+    var rep = !!$("every").value;
+    $("untilbox").style.display = rep ? "" : "none";
+    $("autobox").style.display = rep ? "" : "none";
+  }
+
+  function draw(){
+    var p = $("paper"), issued = cur.status !== "draft";
+    p.classList.toggle("lock", issued);
+    $("badge").textContent = ({issued:"ISSUED", "part-paid":"PART-PAID", paid:"PAID"})[cur.status] || "";
+    document.querySelectorAll("[contenteditable]").forEach(function(el){ el.contentEditable = issued ? "false" : "true"; });
+    document.querySelectorAll("[data-k]").forEach(function(el){ el.textContent = get(cur, el.dataset.k); });
+    $("number").textContent = issued ? cur.number : state.next_number;
+    $("numnote").textContent = issued ? "" : "(fixed when issued)";
+    $("issue_date").value = cur.issue_date; $("due_date").value = cur.due_date;
+    $("issue_date").disabled = $("due_date").disabled = issued;
+    $("accept_online").checked = !!cur.accept_online_payment;
+    $("accept_online").disabled = issued;
+    $("onlinehint").textContent = (state.stripe && state.stripe.stripe_payments_enabled)
+      ? "" : " — connect Stripe in Settings › Payments first";
+    var rows = $("rows"); rows.innerHTML = "";
+    (cur.lines && cur.lines.length ? cur.lines : [{qty:"1", tax_rate:"0"}]).forEach(function(ln){ rows.appendChild(row(ln)); });
+    if(issued) rows.querySelectorAll("[contenteditable]").forEach(function(el){ el.contentEditable = "false"; });
+    drawLogo(); drawOptions();
+    $("save").disabled = $("del").disabled = issued;
+    $("issue").disabled = issued || !state.writes_enabled;
+    $("issue").title = state.writes_enabled ? "" : "Start the app with --writes to issue invoices";
+    $("basis").textContent = state.revenue_basis === "on_settlement"
+      ? "Revenue is recorded when the customer pays" : "Revenue is recorded when the invoice is issued";
+    recalc(); list();
+  }
+  function drawLogo(){
+    var box = $("logobox");
+    box.querySelectorAll("img").forEach(function(i){ i.remove(); });
+    if(cur.logo){ var img = document.createElement("img"); img.src = cur.logo; box.appendChild(img);
+      box.classList.add("has"); $("logoph").style.display = "none"; }
+    else { box.classList.remove("has"); $("logoph").style.display = ""; }
+  }
+
+  function recalc(){
+    var sub = 0, tax = 0, ccy = $("currency").value || cur.currency || state.currency;
+    document.querySelectorAll("#rows tr").forEach(function(tr){
+      var q = num(tr.querySelector("[data-l='qty']").textContent || "1");
+      var u = num(tr.querySelector("[data-l='unit_price']").textContent);
+      var r = num(tr.querySelector("[data-l='tax_rate']").textContent);
+      var amt = Math.round(q * u * 100) / 100;
+      sub += amt; tax += Math.round(amt * r) / 100;
+      tr.querySelector("[data-amount]").textContent = money(amt, ccy);
+    });
+    var total = Math.round((sub + tax) * 100) / 100;
+    var paid = cur.status !== "draft" ? num(cur.paid) : 0;
+    var due = Math.max(Math.round((total - paid) * 100) / 100, 0);
+    $("t_sub").textContent = money(sub, ccy);
+    $("t_tax").textContent = money(tax, ccy); $("t_taxrow").style.display = tax ? "" : "none";
+    $("t_total").textContent = money(total, ccy);
+    $("t_paid").textContent = "−" + money(paid, ccy); $("t_paidrow").style.display = paid ? "" : "none";
+    $("t_due").textContent = money(due, ccy) + " " + ccy;
+    /* An empty draft has nothing due, which is NOT the same as having been paid -
+       the old test was `due ? ... : "Paid in full"`, so a brand new £0 invoice
+       thanked the customer for settling it. Payment is only claimed when there was
+       something to settle and it was settled. */
+    $("dueline").textContent =
+      due ? money(due, ccy) + " " + ccy + " due " + longDate($("due_date").value)
+      : (cur.status !== "draft" && total > 0 && paid >= total) ? "Paid in full — thank you"
+      : total > 0 ? "Issue this invoice to collect " + money(total, ccy) + " " + ccy
+      : "Add a line to this invoice";
+    var rate = num($("fx_rate").value);
+    $("fxnote").textContent = (ccy !== state.currency && rate)
+      ? "Recorded as: " + money(total * rate, state.currency) + " at 1 " + ccy + " = " + rate + " " + state.currency : "";
+    // PAY NOW: Pepper's signed link, which opens a fresh Stripe Checkout when clicked
+    var link = (cur && cur.accept_online_payment && cur.pay_now_url) || (cur && cur.pay_link) || "";
+    $("paylinkview").innerHTML = (link.trim() && due)
+      ? '<a class="paynow" href="' + esc(link.trim()) + '" target="_blank" rel="noopener">PAY NOW</a>' : "";
+  }
+
+  function list(){
+    var d = $("drafts"), i = $("issued"); d.innerHTML = ""; i.innerHTML = "";
+    (state.invoices || []).forEach(function(inv){
+      var b = document.createElement("button"); b.className = "item" + (cur && inv.id === cur.id ? " on" : "");
+      var who = (inv.bill_to && inv.bill_to.name) || "Untitled";
+      var st = inv.status || "draft";
+      b.innerHTML = '<span class="who">' + esc(who) + '</span><span class="amt">' +
+        esc(money(num(inv.totals && inv.totals.total), inv.currency)) + '</span>' +
+        '<span class="sub"><span class="chip ' + (st === "paid" ? "paid" : st === "draft" ? "draft" : "") + '">' +
+        esc(st.replace("-", " ")) + '</span>' + esc(inv.number || "") + " · " + esc(longDate(inv.issue_date)) +
+        (inv.recurring_id ? " · ↻" : "") + '</span>';
+      b.onclick = function(){ cur = JSON.parse(JSON.stringify(inv)); draw(); };
+      (st === "draft" ? d : i).appendChild(b);
+    });
+    if(!d.children.length) d.innerHTML = '<div class="empty">No drafts</div>';
+    if(!i.children.length) i.innerHTML = '<div class="empty">Nothing issued yet</div>';
+    var r = $("recurring"); r.innerHTML = "";
+    (state.recurring || []).forEach(function(p){
+      var el = document.createElement("div"); el.className = "rec" + (p.active ? "" : " off");
+      el.innerHTML = '<b>' + esc(p.customer || "Untitled") + '</b>' +
+        '<div class="row"><span>' + esc(money(num(p.total), (p.template || {}).currency)) + ' every ' + esc(EVERY[p.every] || p.every) +
+        (p.auto_issue ? ", issued automatically" : ", as drafts") + '</span></div>' +
+        '<div class="row"><span>' + (p.active ? "Next " + esc(longDate(p.next_date)) : "Stopped") +
+        (p.until ? " · until " + esc(longDate(p.until)) : "") + '</span>' +
+        (p.active ? '<button data-stop="' + esc(p.id) + '">Stop</button>' : "") + '</div>';
+      r.appendChild(el);
+    });
+    r.querySelectorAll("[data-stop]").forEach(function(b){ b.onclick = function(){
+      if(!confirm("Stop this recurring invoice? Invoices already raised are not affected.")) return;
+      api("/api/invoice-recurring-stop", {id: b.dataset.stop}).then(function(j){ state = Object.assign(state, j.state); list(); notice("ok", "Recurring invoice stopped."); })
+        .catch(function(e){ notice("err", e.message); }); }; });
+    if(!r.children.length) r.innerHTML = '<div class="empty">None — set “Repeat” on an invoice</div>';
+    var pick = $("custpick"); pick.innerHTML = '<option value="">Fill from a saved customer…</option>';
+    (state.customers || []).forEach(function(c, n){
+      var o = document.createElement("option"); o.value = n; o.textContent = c.name; pick.appendChild(o); });
+  }
+
+  function save(){
+    return api("/api/invoice-save", {invoice: collect()}).then(function(j){
+      state = Object.assign(state, j.state); cur = j.invoice; draw(); return j; });
+  }
+  $("save").onclick = function(){ save().then(function(){ notice("ok", "Draft saved."); })
+    .catch(function(e){ notice("err", "Not saved: " + e.message); }); };
+  $("issue").onclick = function(){
+    var who = (textOf(document.querySelector("[data-k='bill_to.name']")) || "the customer");
+    var rep = $("every").value ? "\n\nIt will repeat every " + EVERY[$("every").value] + "." : "";
+    if(!confirm("Issue this invoice to " + who + "?\n\nIt gets the next invoice number and can no longer be edited." + rep)) return;
+    save().then(function(){ return api("/api/invoice-issue", {id: cur.id}); })
+      .then(function(j){ state = Object.assign(state, j.state); cur = j.invoice; draw();
+        var n = (j.invoice.applied_receipts || []).length;
+        notice("ok", "Issued as " + j.invoice.number + "." +
+               (n ? " A payment already received from this customer was applied to it." : "")); })
+      .catch(function(e){ notice("err", "Not issued: " + e.message); });
+  };
+  $("del").onclick = function(){
+    if(!cur.id){ cur = blank(); draw(); return; }
+    if(!confirm("Delete this draft?")) return;
+    api("/api/invoice-delete", {id: cur.id}).then(function(j){ state = Object.assign(state, j.state); cur = blank(); draw(); notice("ok", "Draft deleted."); })
+      .catch(function(e){ notice("err", e.message); });
+  };
+  // THE PDF COMES FROM PEPPER, not the print dialog - so "Pay online" is a real link
+  // in the file whichever printer is chosen. A draft is saved first so the file matches
+  // the screen.
+  // NOT A DOWNLOAD. A download manager hooked into the browser (IDM) grabs anything that
+  // looks like a PDF file - a link, a fetch, even a blob saved from memory. So the file
+  // comes wrapped in JSON (just data) and is OPENED in the browser's own PDF viewer in a
+  // new tab; save or print it from the viewer's toolbar.
+  function openPdf(win){
+    var q = "/api/invoice-pdf?as=json&id=" + encodeURIComponent(cur.id) +
+            (ENTITY ? "&entity=" + encodeURIComponent(ENTITY) : "");
+    var hh = {};
+    try { var me2 = localStorage.getItem("pepper.user:" + ENTITY); if(me2) hh["X-Pepper-User"] = me2; } catch(e){}
+    return fetch(q, {cache: "no-store", headers: hh}).then(function(r){
+      return r.json().then(function(j){
+        if(!r.ok) throw new Error(j.detail || j.error || ("HTTP " + r.status));
+        return j;
+      });
+    }).then(function(j){
+      var bin = atob(j.pdf), bytes = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new File([bytes], j.name, {type: "application/pdf"}));
+      win.location.href = url;
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 10 * 60000);
+    });
+  }
+  $("pdf").onclick = function(){
+    // the tab is opened NOW, inside the click, or a pop-up blocker stops it
+    var win = window.open("", "_blank");
+    if(!win){ notice("err", "The browser blocked the new tab - allow pop-ups for this page."); return; }
+    win.document.write("<title>Invoice PDF</title><p style='font:14px system-ui;padding:24px'>Making the PDF…</p>");
+    var go = cur.status === "draft" ? save().then(function(){ return openPdf(win); }) : openPdf(win);
+    go.catch(function(e){ win.close(); notice("err", "PDF not made: " + e.message); });
+  };
+  $("new").onclick = function(){ cur = blank(); draw(); };
+  $("addrow").onclick = function(){ $("rows").appendChild(row({qty:"1", tax_rate:"0"})); recalc(); };
+  $("paper").addEventListener("input", recalc);
+  $("issue_date").onchange = $("due_date").onchange = recalc;
+  $("currency").onchange = function(){ optionVisibility(); recalc(); };
+  $("fx_rate").oninput = recalc;
+  $("every").onchange = optionVisibility;
+  $("custpick").onchange = function(e){
+    var c = (state.customers || [])[e.target.value]; if(!c) return;
+    ["name","address","email"].forEach(function(k){ var el = document.querySelector("[data-k='bill_to." + k + "']"); if(el) el.textContent = c[k] || ""; });
+    e.target.value = "";
+  };
+  $("logofile").onchange = function(e){
+    var f = e.target.files[0]; if(!f) return;
+    if(f.size > 1024 * 1024){ notice("err", "That logo is over 1 MB."); return; }
+    var r = new FileReader(); r.onload = function(){ cur.logo = r.result; drawLogo(); }; r.readAsDataURL(f);
+  };
+  $("home").href = "/" + (ENTITY ? "?entity=" + encodeURIComponent(ENTITY) : "");
+
+  api("/api/invoices").then(function(j){
+    state = j; cur = blank(); draw();
+    var raised = (j.raised || []).length;
+    if(raised) notice("ok", raised + " recurring invoice" + (raised > 1 ? "s were" : " was") + " raised since you last looked.");
+    else if(!j.writes_enabled) notice("info", "Read-only mode: drafts can be saved and downloaded; issuing needs the app started with --writes.");
+  }).catch(function(e){ notice("err", "Could not load invoices: " + e.message); });
+})();
+</script>
+</body>
+</html>

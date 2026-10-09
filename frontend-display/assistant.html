@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Pepper — Pepper</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Same black-and-white screen language as the invoice maker and People & roles. */
+:root{
+  --blue:#3860BE; --blue-dk:#2D4E9E;
+  --ink:#1B2A41; --ink-soft:#4A5769; --ink-faint:#8A94A3; --ink-ghost:#A9B2BF;
+  --line:#E2E7EE; --line-soft:#EFF2F6; --paper:#FFFFFF; --canvas:#F5F7FA; --hover:#EEF3FB;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--canvas);color:var(--ink);
+  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:18px 14px;display:flex;
+  flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600}
+.brand a{color:inherit;text-decoration:none}
+.framed .brand{display:none}
+.side h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin:8px 4px 0;font-weight:600}
+.task{border:1px solid transparent;border-radius:8px;padding:8px 10px;cursor:pointer;background:none;text-align:left;width:100%}
+.task:hover{background:var(--hover)}
+.task.on{border-color:var(--ink);background:var(--hover)}
+.task .q{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.task .sub{font-size:11.5px;color:var(--ink-faint);display:flex;gap:6px;align-items:center;margin-top:2px}
+.chip{font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 8px;border:1px solid var(--ink);white-space:nowrap}
+.chip.solid{background:var(--blue);color:#fff}
+.chip.soft{border-color:var(--ink-ghost);color:var(--ink-soft)}
+.main{padding:20px 28px 60px;min-width:0;max-width:1100px}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
+.lede{color:var(--ink-soft);margin:0 0 14px;font-size:13.5px}
+.ask{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:flex-end}
+.ask textarea{flex:1;border:0;resize:vertical;min-height:52px;outline:none;padding:4px 6px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--ink-faint)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.ex{border:1px dashed var(--ink-ghost);background:none;border-radius:99px;padding:3px 11px;font-size:12.5px;cursor:pointer;color:var(--ink-soft)}
+.ex:hover{border-color:var(--ink);color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-soft)}
+.headline{font-size:19px;font-weight:700;margin:6px 0 10px;letter-spacing:-.01em}
+.finding{display:grid;grid-template-columns:20px 1fr;gap:6px;padding:6px 0;border-top:1px solid var(--line-soft)}
+.finding .mark{font-weight:700}
+.finding.bad{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#F5F7FA 6px,#F5F7FA 12px)}
+.finding .why{font-size:12px;color:var(--ink-soft)}
+.missing{border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:14px;background:var(--paper)}
+.missing b{display:block}
+.missing div{padding:6px 0;border-top:1px solid var(--line-soft)}
+.missing div:first-of-type{border-top:0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-weight:600;font-size:11px;text-align:left;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;
+  padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.fig{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+td.fig:hover{background:var(--hover)}
+.tbl{overflow:auto;max-height:420px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.qhead b{font-size:14px}
+.note{font-size:12px;color:var(--ink-faint);margin-top:6px}
+svg.chart{width:100%;height:170px;margin:4px 0 8px}
+.drw{position:fixed;top:0;right:0;width:min(560px,100%);height:100vh;background:var(--paper);border-left:1px solid var(--line);
+  box-shadow:-8px 0 30px rgba(0,0,0,.08);padding:18px;overflow:auto;display:none;z-index:9}
+.drw.on{display:block}
+.entry{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12.5px}
+.entry .l{display:flex;justify-content:space-between;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-faint)}
+.notice{border:1px solid var(--ink);border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:13px;display:none;background:var(--paper)}
+.notice.show{display:block}
+.empty{color:var(--ink-faint);padding:6px 4px;font-size:13px}
+.facts td{white-space:normal;vertical-align:top}
+.facts .quote{font-size:12px;color:var(--ink-soft);font-style:italic}
+.pg{border:0;background:none;text-decoration:underline;cursor:pointer;padding:0;font-size:12px}
+.qrow{padding:10px 0;border-top:1px solid var(--line-soft)}
+.qrow:first-of-type{border-top:0}
+.qrow .why{font-size:11.5px;color:var(--ink-faint)}
+.qrow input,.qrow select{border:1px solid var(--line);border-radius:6px;padding:5px 8px;margin-top:6px;min-width:220px}
+.preview{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:var(--paper)}
+.pagebox{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:var(--line-soft);
+  padding:10px;border-radius:8px}
+@media (max-width:860px){ .app{grid-template-columns:1fr} .side{position:static;height:auto} .main{padding:14px 16px 40px} }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><a href="/">Pepper</a> · Ask Pepper</div>
+    <button class="btn primary" id="new">+ New question</button>
+    <button class="btn" id="upload">Upload document</button>
+    <input type="file" id="files" accept="application/pdf,.pdf" multiple hidden>
+    <h2>Your questions</h2>
+    <div id="tasks"></div>
+  </aside>
+  <main class="main">
+    <h1>Ask Pepper</h1>
+    <p class="lede">Ask about your numbers, or upload contracts and leases. A question only reads your records - every
+      figure opens onto the records behind it. A document is read, checked and previewed, and Pepper posts it only
+      when someone who may approve says so.</p>
+    <div class="notice" id="notice"></div>
+    <div id="asker">
+      <div class="ask"><textarea id="q" placeholder="e.g. Show revenue, cost of sales and gross margin by month and explain the changes"></textarea>
+        <button class="btn primary" id="go">Ask</button></div>
+      <div class="examples">
+        <button class="ex">Revenue, cost of sales and gross margin by month - explain the margin changes</button>
+        <button class="ex">Who are our biggest customers by revenue, by month?</button>
+        <button class="ex">Which providers drive our cost of sales?</button>
+        <button class="ex">Show customer credit consumption by month</button>
+      </div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<aside class="drw" id="drw"></aside>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var ENTITY = qs.get("entity") || "";
+  var $ = function(id){ return document.getElementById(id); };
+  var TASKS = [], CUR = null, DATA = null, POLL = null;
+  if(window.self !== window.top) document.body.classList.add("framed");
+  var LABEL = {received:"received", processing:"working", awaiting_information:"needs information",
+               awaiting_approval:"needs approval", completed:"done", failed:"failed"};
+  var TITLE = {coverage:"What the data covers", revenue_by_month:"Revenue", cost_of_sales_by_month:"Cost of sales",
+               expenses_by_month:"Expenses", usage_by_month:"Usage (credit consumed)", margin_by_month:"Gross margin",
+               balances:"Balances"};
+
+  function who(){ try { return localStorage.getItem("pepper.user:" + ENTITY) || ""; } catch(e){ return ""; } }
+  function api(path, body){
+    var url = path + (ENTITY && !body ? (path.indexOf("?") < 0 ? "?" : "&") + "entity=" + encodeURIComponent(ENTITY) : "");
+    var h = {"Content-Type":"application/json"}; if(who()) h["X-Pepper-User"] = who();
+    var opt = body ? {method:"POST", headers:h, body: JSON.stringify(Object.assign({entity: ENTITY}, body))} : {headers:h};
+    return fetch(url, opt).then(function(r){
+      return r.json().then(function(j){ if(!r.ok){ var e = new Error(j.detail || j.error || r.status); e.status = r.status; throw e; } return j; });
+    });
+  }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function notice(t){ var n = $("notice"); n.className = "notice show"; n.textContent = t; }
+  function money(v){ var n = Number(v); return isFinite(n) ? n.toLocaleString("en-GB", {minimumFractionDigits:2, maximumFractionDigits:2}) : esc(v); }
+  function chip(s){ return '<span class="chip' + (s === "completed" ? "" : s === "failed" || s === "awaiting_information" ? " solid" : " soft") + '">' + esc(LABEL[s] || s) + '</span>'; }
+
+  function loadTasks(){
+    return api("/api/assistant-tasks").then(function(j){ TASKS = j.tasks || []; drawTasks(); })
+      .catch(function(e){ notice(e.status === 401 ? "Pick who you are (bottom-left of the app) first." : e.message); });
+  }
+  function drawTasks(){
+    $("tasks").innerHTML = TASKS.length ? TASKS.map(function(t){
+      return '<button class="task' + (CUR === t.id ? " on" : "") + '" data-t="' + esc(t.id) + '"><div class="q">' + esc(t.request) +
+        '</div><div class="sub">' + chip(t.status) + ' ' + esc(new Date(t.created).toLocaleString("en-GB", {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"})) + '</div></button>';
+    }).join("") : '<div class="empty">Nothing asked yet.</div>';
+  }
+  function open(id){
+    CUR = id; drawTasks(); clearTimeout(POLL);
+    return api("/api/assistant-task?id=" + encodeURIComponent(id)).then(function(j){
+      DATA = j; drawTask();
+      if(["received","processing"].indexOf(j.task.status) >= 0) POLL = setTimeout(function(){ open(id); }, 1500);
+      else loadTasks();
+    }).catch(function(e){ notice(e.message); });
+  }
+
+  // ---------------------------------------------------------------- documents
+  var FIELD = {customer:"Customer", contract_ref:"Reference", contract_date:"Contract date", currency:"Currency",
+    total_value:"Total price (ex VAT)", billing:"How the customer pays", signed_by_customer:"Signed by customer",
+    signed_by_us:"Signed by us", lessor:"Lessor", asset:"Asset", start_date:"Starts", term_months:"Term (months)",
+    payment:"Payment", frequency:"Frequency", timing:"Paid in", deposit:"Deposit", interest_rate:"Interest rate %",
+    description:"What", delivery:"Delivered", end_date:"Ends", price:"Price"};
+  function factRows(facts){
+    return Object.keys(facts || {}).filter(function(k){ return FIELD[k]; }).map(function(k){
+      var f = facts[k];
+      return '<tr><td><b>' + esc(FIELD[k]) + '</b></td><td>' + esc(f.value) + '</td><td>' +
+        (f.source === "answered" ? '<span class="chip soft">answered</span>' :
+         '<button class="pg" data-page="' + f.page + '">page ' + f.page + '</button><div class="quote">“' + esc(f.quote) + '”</div>') +
+        '</td></tr>';
+    }).join("");
+  }
+  function drawDoc(t){
+    var h = '<div class="card"><div class="status">' + chip(t.status) + '<span><b>' + esc(t.doc.name) + '</b> · uploaded by ' +
+      esc(t.actor_name || "") + (t.pages ? ' · ' + t.pages + ' page(s)' : "") + '</span></div>';
+    if(t.status === "received" || t.status === "processing"){
+      $("view").innerHTML = h + '<p class="muted">' + esc((t.history || []).slice(-1)[0].note || "working") + '…</p></div>'; return;
+    }
+    if(t.status === "failed"){
+      $("view").innerHTML = h + '<p><b>It did not finish.</b> ' + esc(t.error || "") + '</p><button class="btn" id="retry">Read it again</button></div>'; return;
+    }
+    var kind = {customer_contract:"Customer contract", lease:"Lease", other:"Not a contract or lease"}[t.doc_kind] || t.doc_kind;
+    h += '<p style="margin:8px 0 4px"><b>' + esc(kind) + '</b>' +
+      ' · every fact shows the page and the words it came from</p>';
+    h += '<table class="facts"><tbody>' + factRows(t.facts) + '</tbody></table>';
+    (t.obligations || []).forEach(function(o, i){
+      h += '<p style="margin:12px 0 2px"><b>Part ' + (i + 1) + ' delivered</b></p><table class="facts"><tbody>' + factRows(o) + '</tbody></table>';
+    });
+    ((t.extraction || {}).notes || []).forEach(function(n){ h += '<div class="note">Reader’s note: ' + esc(n) + '</div>'; });
+    h += '</div>';
+    if(t.status === "awaiting_information"){
+      h += '<div class="missing"><b>Pepper needs these before it can decide</b>' + (t.questions || []).map(function(q){
+        var input = q.kind === "bool" ? '<select data-q="' + esc(q.id) + '"><option value="">choose…</option><option value="true">Yes</option><option value="false">No</option></select>'
+          : q.kind === "enum" ? '<select data-q="' + esc(q.id) + '"><option value="">choose…</option>' + q.options.map(function(o){ return '<option>' + esc(o) + '</option>'; }).join("") + '</select>'
+          : '<input data-q="' + esc(q.id) + '" placeholder="' + (q.kind === "date" ? "YYYY-MM-DD" : q.kind === "money" ? "0.00" : "") + '">';
+        return '<div class="qrow">' + esc(q.ask) + (q.why ? '<div class="why">' + esc(q.why) + '</div>' : "") + input + '</div>';
+      }).join("") + '<button class="btn primary" id="sendanswers" style="margin-top:10px">Send answers</button></div>';
+    }
+    if(t.preview){
+      var pv = t.preview;
+      h += '<div class="preview"><b>What Pepper will do</b><p style="margin:6px 0">' + esc(pv.says) + '</p>';
+      if(pv.schedule && pv.schedule.length) h += '<div class="note">Releases: ' + pv.schedule.slice(0, 6).map(function(x){ return esc(x[0]) + ' ' + money(x[1]); }).join(" · ") + (pv.schedule_count > 6 ? " · … " + pv.schedule_count + " in all" : "") + '</div>';
+      if(pv.clears && pv.clears.length) h += '<div class="note">Clears: ' + pv.clears.map(function(c){ return esc(c.date) + ' ' + money(c.amount); }).join(" · ") + '</div>';
+      if(pv.citations) h += '<div class="note">' + esc(pv.citations.join(", ")) + '</div>';
+      if(t.status === "awaiting_approval") h += '<div class="status" style="margin-top:10px"><button class="btn primary" id="approve">Approve - let Pepper post it</button>' +
+        '<span>Nothing has posted yet. Approving needs “Approve submissions”.</span></div>';
+      h += '</div>';
+    }
+    if(t.result){
+      var r = t.result;
+      h += '<div class="card"><b>' + (r.posted ? "Posted" : r.pending ? "Pending in Pepper" : "Recorded") + '</b>' +
+        (r.detail ? '<p class="muted">' + esc(r.detail) + '</p>' : "") +
+        (r.pending ? '<p>Pepper halted it: ' + esc(r.pending.ask) + '</p>' : "") +
+        (r.cleared ? '<p class="muted">' + r.cleared.length + ' parked payment(s) moved to Lease and rental costs.</p>' : "") +
+        (r.says ? '<p class="muted">' + esc(r.says) + '</p>' : "") +
+        (r.decision ? '<div class="note">decision ' + esc(r.decision) + ' · approved by ' + esc(t.approved_by || "") + '</div>' : "") + '</div>';
+    }
+    $("view").innerHTML = h;
+  }
+  function showPage(n){
+    var d = $("drw"); d.className = "drw on"; d.innerHTML = '<p class="muted">Opening page ' + n + '…</p>';
+    api("/api/assistant-page?id=" + encodeURIComponent(CUR) + "&page=" + n).then(function(j){
+      d.innerHTML = '<div class="qhead"><b>Page ' + j.page + ' of ' + j.of + '</b><button class="btn" id="drwx">Close</button></div><div class="pagebox">' + esc(j.text) + '</div>';
+    }).catch(function(e){ d.innerHTML = '<p>' + esc(e.message) + '</p><button class="btn" id="drwx">Close</button>'; });
+  }
+  function upload(files){
+    [].slice.call(files || []).forEach(function(f){
+      var rd = new FileReader();
+      rd.onload = function(){
+        var b64 = String(rd.result).split(",")[1] || "";
+        api("/api/assistant-upload", {filename: f.name, data: b64}).then(function(j){
+          if(j.reused) notice(f.name + " was already uploaded - opening it.");
+          return loadTasks().then(function(){ open(j.task.id); });
+        }).catch(function(e){ notice(f.name + ": " + e.message); });
+      };
+      rd.readAsDataURL(f);
+    });
+  }
+
+  function drawTask(){
+    var t = DATA.task, s = t.story || {}, h = "";
+    if(t.kind === "document") return drawDoc(t);
+    h += '<div class="card"><div class="status">' + chip(t.status) + '<span>' + esc(t.request) + '</span></div>';
+    if(t.status === "received" || t.status === "processing"){
+      h += '<p class="muted">' + esc((t.history || []).slice(-1)[0].note || "working") + '…</p></div>';
+      $("view").innerHTML = h; return;
+    }
+    if(t.status === "failed"){
+      h += '<p><b>It did not finish.</b> ' + esc(t.error || "") + '</p><button class="btn" id="retry">Try again</button></div>';
+      $("view").innerHTML = h; return;
+    }
+    if(t.question){
+      h += '<p><b>Pepper needs to know:</b> ' + esc(t.question) + '</p><div class="ask"><textarea id="ans"></textarea>' +
+           '<button class="btn primary" id="answer">Answer</button></div></div>';
+      $("view").innerHTML = h; return;
+    }
+    h += '<div class="headline">' + esc(s.headline || "") + (s.headline_unverified && s.headline_unverified.length ? ' <span class="chip solid" title="figures not in the results: ' + esc(s.headline_unverified.join(", ")) + '">unverified</span>' : "") + '</div>';
+    (s.findings || []).forEach(function(f){
+      h += '<div class="finding' + (f.verified ? "" : " bad") + '"><span class="mark" title="' + (f.verified ? "every figure is in the results" : "") + '">' +
+           (f.verified ? "✓" : "!") + '</span><div>' + esc(f.text) +
+           (f.verified ? "" : '<div class="why">Unverified: ' + esc(f.unverified_figures.join(", ")) + ' is not a figure Pepper produced - do not rely on it.</div>') + '</div></div>';
+    });
+    (s.caveats || []).forEach(function(c){ h += '<div class="note">' + esc(c) + '</div>'; });
+    /* "Books state 845dd512a530726f · qwen/qwen3.6-35b-a3b, google/gemma-4-31b-it"
+       is the engine identifying itself to its own operators: a content hash of
+       the books and the model ids that ran. An owner reading an answer about
+       their costs has no use for either. Both stay in the task record for
+       anyone debugging a run; neither belongs on the answer. */
+    h += '<div class="status" style="margin-top:10px"><button class="btn" id="xlsx">Download Excel</button>' +
+         '<button class="btn" id="retry">Run again</button></div></div>';
+    if((t.missing || []).length){
+      h += '<div class="missing"><b>Pepper does not have everything this question needs</b>' + t.missing.map(function(m){
+        return '<div><b>' + esc(m.what) + '</b>' + esc(m.why) + (m.ask ? '<br><span class="muted">To answer it: ' + esc(m.ask) + '</span>' : "") + '</div>'; }).join("") + '</div>';
+    }
+    (DATA.tables || []).forEach(function(tb, qi){
+      if(tb.query === "coverage") return;
+      h += '<div class="card"><div class="qhead"><b>' + esc(TITLE[tb.query] || tb.query) + '</b><span class="muted">' +
+           esc(Object.keys(tb.args || {}).map(function(k){ return k + " " + tb.args[k]; }).join(" · ")) + '</span></div>';
+      h += chart(tb) + table(tb, qi);
+      if(tb.note) h += '<div class="note">' + esc(tb.note) + '</div>';
+      h += '</div>';
+    });
+    var cov = (DATA.tables || []).filter(function(x){ return x.query === "coverage"; })[0];
+    if(cov) h += '<div class="card"><div class="qhead"><b>' + TITLE.coverage + '</b></div>' + table(cov, DATA.tables.indexOf(cov)) + '</div>';
+    $("view").innerHTML = h;
+  }
+
+  var MONEYISH = /^(amount|change|revenue|cost_of_sales|gross_margin|revenue_change|cost_of_sales_change)$/;
+  function table(tb, qi){
+    var rows = tb.rows || [];
+    if(!rows.length) return '<div class="empty">No figures.</div>';
+    var cols = []; rows.forEach(function(r){ Object.keys(r).forEach(function(k){ if(k !== "records" && cols.indexOf(k) < 0) cols.push(k); }); });
+    var h = '<div class="tbl"><table><thead><tr>' + cols.map(function(c){
+      return '<th class="' + (c === "month" || /customer|provider|series|account|source|kind/.test(c) ? "" : "num") + '">' + esc(c.replace(/_/g, " ")) + '</th>'; }).join("") + '</tr></thead><tbody>';
+    rows.forEach(function(r, ri){
+      h += '<tr>' + cols.map(function(c){
+        var v = r[c];
+        if(v == null) return '<td class="num muted">—</td>';
+        if(MONEYISH.test(c)) return '<td class="num' + (c === "amount" && r.records ? ' fig" data-q="' + qi + '" data-r="' + ri + '" title="' + r.records + ' record(s) - click to see them' : '') + '">' + money(v) + '</td>';
+        if(/_pct$/.test(c)) return '<td class="num">' + esc(v) + '%</td>';
+        if(typeof v === "number") return '<td class="num">' + esc(v) + '</td>';
+        return '<td>' + esc(v) + '</td>';
+      }).join("") + '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  function chart(tb){
+    var rows = (tb.rows || []).filter(function(r){ return r.month; });
+    var single = rows.length > 1 && rows.every(function(r){ return !r.customer && !r.provider && !r.account; });
+    if(!single) return "";
+    var keys = tb.query === "margin_by_month" ? ["revenue", "cost_of_sales", "gross_margin"] : ["amount"];
+    var vals = []; rows.forEach(function(r){ keys.forEach(function(k){ vals.push(Number(r[k]) || 0); }); });
+    var max = Math.max.apply(null, vals.map(Math.abs).concat([1]));
+    var W = 1000, H = 160, pad = 18, gw = (W - 2 * pad) / rows.length, bw = gw * 0.8 / keys.length;
+    var fills = ["#1B2A41", "#9A9A9A", "#D0D0D0"], mid = H / 2 + 6, anyNeg = vals.some(function(v){ return v < 0; });
+    var base = anyNeg ? mid : H - 16, scale = (anyNeg ? mid - 8 : H - 26) / max;
+    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">';
+    rows.forEach(function(r, i){
+      keys.forEach(function(k, j){
+        var v = Number(r[k]) || 0, h = Math.abs(v) * scale, x = pad + i * gw + gw * 0.1 + j * bw;
+        s += '<rect x="' + x.toFixed(1) + '" y="' + (v >= 0 ? base - h : base).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + fills[j] + '"><title>' + esc(r.month + " " + k.replace(/_/g, " ") + ": " + money(v)) + '</title></rect>';
+      });
+      if(rows.length <= 18 || i % 3 === 0) s += '<text x="' + (pad + i * gw + gw / 2).toFixed(1) + '" y="' + (H - 2) + '" font-size="11" text-anchor="middle" fill="#8A94A3">' + esc(r.month) + '</text>';
+    });
+    s += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + base + '" y2="' + base + '" stroke="#E2E7EE"/></svg>';
+    if(keys.length > 1) s += '<div class="note">' + keys.map(function(k, j){ return '<span style="display:inline-block;width:10px;height:10px;background:' + fills[j] + ';margin:0 4px 0 10px"></span>' + esc(k.replace(/_/g, " ")); }).join("") + '</div>';
+    return s;
+  }
+
+  function trace(qi, ri){
+    var d = $("drw"); d.className = "drw on"; d.innerHTML = '<p class="muted">Opening the records…</p>';
+    api("/api/assistant-trace?id=" + encodeURIComponent(CUR) + "&q=" + qi + "&row=" + ri).then(function(j){
+      var f = j.figure, h = '<div class="qhead"><b>' + esc(f.month || "") + ' · ' + esc(f.customer || f.provider || f.account || f.series || "") +
+        ' · ' + money(f.amount) + '</b><button class="btn" id="drwx">Close</button></div><p class="muted">' + j.records +
+        ' record(s) behind this figure' + (j.shown < j.records ? ", first " + j.shown + " shown" : "") + '. Each is a journal entry Pepper posted, with the decision that made it.</p>';
+      j.entries.forEach(function(e){
+        h += '<div class="entry"><b>' + esc(e.date) + '</b> ' + esc(e.narrative) + '<div class="muted">' + esc([e.route, e.standard, e.paragraph].filter(Boolean).join(" · ")) +
+          (e.detail ? '<br>' + esc(e.detail) : "") + '</div>' + e.lines.map(function(l){
+            return '<div class="l"><span>' + esc(l[0]) + '</span><span>' + (l[2] === "dr" ? "Dr " : "Cr ") + money(l[1]) + '</span></div>'; }).join("") +
+          '<div class="muted" style="font-size:11px">entry ' + esc(e.entry) + ' · decision ' + esc(e.decision) + ' · by ' + esc(e.actor || "") + '</div></div>';
+      });
+      d.innerHTML = h;
+    }).catch(function(e){ d.innerHTML = '<p>' + esc(e.message) + '</p><button class="btn" id="drwx">Close</button>'; });
+  }
+
+  function ask(text){
+    text = (text || "").trim(); if(!text) return;
+    $("go").disabled = true;
+    api("/api/assistant-ask", {request: text}).then(function(j){
+      $("go").disabled = false; $("q").value = "";
+      return loadTasks().then(function(){ open(j.task.id); });
+    }).catch(function(e){ $("go").disabled = false; notice(e.message); });
+  }
+  function downloadXlsx(){
+    api("/api/assistant-excel?id=" + encodeURIComponent(CUR)).then(function(j){
+      var bin = atob(j.xlsx), bytes = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([bytes], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+      var a = document.createElement("a"); a.href = url; a.download = j.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    }).catch(function(e){ notice(e.message); });
+  }
+
+  /* A question handed over from the dashboard ask bar. The bar cannot answer
+     anything itself - it stashes the question and routes here. Read it once and
+     clear it, or it would come back every time this screen is opened. */
+  (function(){
+    var q = null;
+    try { q = sessionStorage.getItem("pepper.ask"); sessionStorage.removeItem("pepper.ask"); }
+    catch(err){ return; }
+    if(!q) return;
+    var box = $("q");
+    if(!box) return;
+    box.value = q;
+    /* and RUN it. Pressing Ask on the dashboard is the ask - carrying the words
+       across and then waiting for a second click made the first one a no-op. */
+    ask(q);
+  })();
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t.id === "go") return ask($("q").value);
+    if(t.id === "upload") return $("files").click();
+    if(t.dataset && t.dataset.page) return showPage(t.dataset.page);
+    if(t.id === "sendanswers"){
+      var ans = {}, missing = 0;
+      document.querySelectorAll("[data-q]").forEach(function(el){ if(el.value) ans[el.dataset.q] = el.value; else missing++; });
+      if(missing) return notice("Answer every question first (" + missing + " left).");
+      return api("/api/assistant-answer", {id: CUR, answers: ans}).then(function(){ open(CUR); }).catch(function(e){ notice(e.message); });
+    }
+    if(t.id === "approve"){
+      if(!confirm("Approve - Pepper will record this?")) return;
+      t.disabled = true;
+      return api("/api/assistant-approve", {id: CUR}).then(function(){ open(CUR); })
+        .catch(function(e){ t.disabled = false; notice(e.message); });
+    }
+    if(t.classList.contains("ex")){ $("q").value = t.textContent; return $("q").focus(); }
+    if(t.closest(".task")) return open(t.closest(".task").dataset.t);
+    if(t.id === "new"){ CUR = null; DATA = null; $("view").innerHTML = ""; drawTasks(); return $("q").focus(); }
+    if(t.classList.contains("fig")) return trace(t.dataset.q, t.dataset.r);
+    if(t.id === "drwx"){ $("drw").className = "drw"; return; }
+    if(t.id === "xlsx") return downloadXlsx();
+    if(t.id === "retry") return api("/api/assistant-retry", {id: CUR}).then(function(){ open(CUR); }).catch(function(e){ notice(e.message); });
+    if(t.id === "answer") return api("/api/assistant-answer", {id: CUR, answer: $("ans").value}).then(function(){ open(CUR); }).catch(function(e){ notice(e.message); });
+  });
+  $("files").addEventListener("change", function(e){ upload(e.target.files); e.target.value = ""; });
+  $("q").addEventListener("keydown", function(e){ if(e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask($("q").value); });
+  loadTasks();
+})();
+</script>
+</body>
+</html>

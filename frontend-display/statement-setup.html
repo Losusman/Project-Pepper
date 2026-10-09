@@ -1,0 +1,1312 @@
+<meta charset="utf-8">
+<title>Financial Statement Setup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+/* Pepper Frontview — Financial statement setup. The product's light shell,
+   painted explicitly: this is a UI prototype, single-theme by intent. */
+:root{
+  --white:#FFFFFF; --sage:#EEF3FB; --canvas:#F5F7FA;
+  --forest:#1B2A41; --pepper:#3860BE; --lime:#C5DE27;
+  --ink:#1B2A41; --ink-soft:#4A5769; --ink-faint:#8A94A3; --ink-ghost:#A9B2BF;
+  --line:#E2E7EE; --line-soft:#EFF2F6; --inkgreen:#3860BE;
+  --posted:#2E7D4F; --posted-bg:#E8F2EC;
+  --parked:#9A6B15; --parked-bg:#F7EEDA;
+  --halted:#A93B2E; --halted-bg:#F7E5E1;
+  --mono:"Spline Sans Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);
+  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--pepper);outline-offset:1px;border-radius:4px}
+.shell{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--canvas);overflow:hidden}
+
+/* ── tabs ─────────────────────────────────────────── */
+.tabbar{display:flex;align-items:stretch;gap:2px;background:var(--white);
+  border-bottom:1px solid var(--line);padding:0 18px;flex-shrink:0;position:relative}
+.tab{padding:13px 16px 11px;font-size:14px;font-weight:600;color:var(--ink-faint);
+  border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--pepper)}
+.tab .cv{font-size:9px;color:var(--ink-ghost)}
+.brandmark{margin-left:auto;align-self:center;font-family:"Newsreader",Georgia,serif;
+  font-size:17px;font-weight:600;color:var(--forest)}
+.brandmark span{color:var(--pepper)}
+.menu{position:absolute;top:46px;left:18px;background:var(--white);border:1px solid var(--line);
+  border-radius:9px;box-shadow:0 8px 24px rgba(28,56,40,.13);padding:5px;z-index:40;min-width:186px}
+.menu[hidden]{display:none}
+.menu button{display:block;width:100%;text-align:left;padding:8px 12px;border-radius:6px;font-size:13.5px;color:var(--ink-soft)}
+.menu button:hover{background:var(--sage);color:var(--ink)}
+.menu button.on{color:var(--inkgreen);font-weight:600;background:var(--sage)}
+
+/* ── toolbar ──────────────────────────────────────── */
+.toolbar{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);
+  border-bottom:1px solid var(--line);flex-shrink:0;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:7px;padding:5px 12px;font-size:12.5px;
+  font-weight:600;background:var(--white);color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--sage);color:var(--ink)}
+.btn.pri{background:var(--pepper);border-color:var(--pepper);color:#fff}
+.btn.pri:hover{background:#2D4E9E}
+.tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-left:4px}
+.tool{padding:5px 10px;border-radius:7px;font-size:12.5px;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:6px}
+.tool:hover{background:var(--sage);color:var(--ink)}
+.sw{width:30px;height:17px;border-radius:99px;background:var(--line);position:relative;transition:background .16s;flex-shrink:0}
+.sw i{position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;
+  background:var(--white);transition:transform .16s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tool.on .sw{background:var(--pepper)} .tool.on .sw i{transform:translateX(13px)}
+.tool.on{color:var(--ink);font-weight:600}
+.spacer{flex:1}
+.chip{font-size:11.5px;font-weight:600;border-radius:99px;padding:3px 10px;
+  background:var(--parked-bg);color:var(--parked);white-space:nowrap}
+.chip.ok{background:var(--posted-bg);color:var(--posted)}
+.chip[hidden]{display:none}
+
+/* ── panels ───────────────────────────────────────── */
+.body{flex:1;overflow:auto;padding:14px 16px}
+.panels{display:grid;gap:14px;align-items:start;width:100%}
+.panels.two{grid-template-columns:1fr 1fr}
+.panels.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.panels.two{grid-template-columns:1fr}}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.phead{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid var(--line-soft);background:var(--white)}
+.add{width:28px;height:28px;border-radius:7px;background:var(--pepper);color:#fff;
+  font-size:17px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.add:hover{background:#2D4E9E}
+.ptitle{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink-faint)}
+.tree{padding:6px 0 10px;max-height:calc(100vh - 300px);min-height:180px;overflow-y:auto}
+.tree::-webkit-scrollbar{width:10px}
+.tree::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:3px solid var(--white)}
+
+.node{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 0;position:relative;min-height:31px}
+.node:hover{background:var(--sage)}
+.node.sel{background:var(--sage)}
+.chev{width:16px;flex-shrink:0;font-size:11px;color:var(--ink-faint);transition:transform .15s;
+  display:flex;align-items:center;justify-content:center;align-self:stretch}
+.chev.closed{transform:rotate(-90deg)}
+.chev.none{visibility:hidden}
+.ic{width:15px;height:15px;flex-shrink:0;color:var(--ink-faint)}
+.node.d0 .ic,.node.d1 .ic{color:var(--inkgreen)}
+.name{font-size:13.5px;outline:none;border-radius:4px;padding:1px 4px;margin-left:-4px;min-width:24px}
+.name:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.name:focus{background:#fff;box-shadow:inset 0 0 0 1.5px var(--pepper)}
+.node.d0 .name{font-weight:700;font-size:14px}
+.node.d1 .name{font-weight:600}
+.node.acct .name{font-style:italic;color:var(--ink-soft)}
+.node.total .name{font-weight:700;color:var(--forest)}
+.node.lib{opacity:.55}
+.gl{font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--sage);
+  color:var(--inkgreen);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.gl.none{background:var(--parked-bg);color:var(--parked)}
+.grow{flex:1;min-width:8px}
+.act{opacity:0;color:var(--ink-ghost);padding:2px 4px;border-radius:5px;display:flex;align-items:center}
+.node:hover .act,.act:focus{opacity:1}
+.act:hover{background:var(--white);color:var(--inkgreen);box-shadow:inset 0 0 0 1px var(--line)}
+.act.mapped{opacity:1;color:var(--pepper)}
+.sig{font-family:var(--mono);font-size:13px;color:var(--forest);font-weight:600;width:15px;text-align:center;flex-shrink:0}
+
+/* ── legend ───────────────────────────────────────── */
+.legend{display:flex;align-items:center;gap:20px;padding:9px 18px;background:var(--white);
+  border-top:1px solid var(--line);font-size:12px;color:var(--ink-faint);flex-shrink:0;flex-wrap:wrap}
+.legend b{font-weight:600;color:var(--ink-soft)}
+.legend .li{display:flex;align-items:center;gap:6px}
+.hint{font-size:12.5px;color:var(--ink-ghost);margin:0 0 12px;max-width:80ch}
+
+/* ── popovers ─────────────────────────────────────── */
+.pop{position:fixed;background:var(--white);border:1px solid var(--line);border-radius:9px;
+  box-shadow:0 10px 30px rgba(28,56,40,.16);z-index:60;min-width:230px;padding:5px}
+.pop[hidden]{display:none}
+.pop button{display:block;width:100%;text-align:left;padding:7px 11px;border-radius:6px;font-size:13px;color:var(--ink-soft)}
+.pop button:hover{background:var(--sage);color:var(--ink)}
+.pop button.danger:hover{background:var(--halted-bg);color:var(--halted)}
+.pop .sec{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-ghost);
+  font-weight:700;padding:8px 11px 4px}
+.pop .list{max-height:250px;overflow-y:auto}
+.pop input{width:calc(100% - 10px);margin:5px;padding:6px 9px;border:1px solid var(--line);
+  border-radius:6px;font:inherit;font-size:13px;outline:none}
+.pop input:focus{border-color:var(--pepper)}
+.pop .glrow{display:flex;align-items:center;gap:8px}
+.pop .glrow .c{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.pop button.taken{opacity:.4;cursor:not-allowed}
+.pop button.taken:hover{background:none;color:var(--ink-soft)}
+.toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);background:var(--forest);
+  color:#fff;font-family:var(--mono);font-size:12.5px;padding:9px 16px;border-radius:9px;
+  z-index:90;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="shell">
+  <div class="tabbar">
+    <button class="tab on" id="fsTab">Financial Statements <span class="cv">▾</span></button>
+    <button class="tab" data-flat="Process Mapping">Process Mapping</button>
+    <button class="tab" data-flat="Balances">Balances</button>
+    <div class="brandmark">Pepper<span>.</span></div>
+    <div class="menu" id="fsMenu" hidden></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn pri" data-flat="Entity switcher">Northwind Ltd ▾</button>
+    <div class="tools">
+      <button class="tool" data-act="suggest">✦ Mapping suggestions</button>
+      <button class="tool" data-act="acceptall">Accept all suggestions</button>
+      <button class="tool" id="libToggle"><span class="sw"><i></i></span> Show library accounts</button>
+      <button class="tool" data-act="import">⤓ Import</button>
+      <button class="tool" data-act="export">⤒ Export</button>
+      <button class="tool" data-act="template">▤ Sample template — build my own</button>
+      <button class="tool" data-act="history" title="Change history">↺</button>
+    </div>
+    <span class="spacer"></span>
+    <span class="chip" id="unmapped"></span>
+  </div>
+
+  <div class="body">
+    <div class="panels two" id="panels"></div>
+  </div>
+
+  <div class="legend">
+    <span class="li"><span id="lgd"></span> <b>Financial statement caption</b></span>
+    <span class="li"><span id="lga"></span> <b>Account</b></span>
+    <span class="li"><span class="sig">Σ</span> <b>Total</b></span>
+    <span class="spacer"></span>
+    <span>Click any name to rename it — every caption and account is editable</span>
+  </div>
+</div>
+<div class="pop" id="pop" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ── icons ─────────────────────────────────────────── */
+const IC = {
+  doc:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5l3.2 3.2v9.2H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 1.8V5h3.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  box:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.6" y="5.2" width="10.8" height="8.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2.6 7.8h10.8M8 5.2V2.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>',
+  link:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4a2.9 2.9 0 0 1 0-4.1l1.5-1.5a2.9 2.9 0 1 1 4.1 4.1l-.9.9" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M9.4 6.6a2.9 2.9 0 0 1 0 4.1l-1.5 1.5a2.9 2.9 0 1 1-4.1-4.1l.9-.9" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>'
+};
+document.getElementById('lgd').innerHTML = IC.doc;
+document.getElementById('lga').innerHTML = IC.box;
+
+/* ── the ledger accounts available to map ──────────── */
+/* The ledger accounts a RUN actually created. Empty until one has. Nothing here
+   is invented: before a run there is no chart of accounts, and offering one would
+   be guessing at a client nobody has seen. */
+let GL = [];
+
+/* ── the tree ──────────────────────────────────────── */
+let uid = 0;
+const N = (type, name, children, gl, lib) => ({
+  id:'n'+(++uid), type, name, gl:gl||null, lib:!!lib,
+  open:true, children:children||(type==='caption'?[]:null)
+});
+
+const MODEL = {
+  bs: {
+    left: [ N('caption','Assets',[
+      N('caption','Property, plant and equipment',[
+        N('caption','Property, plant and equipment, gross'),
+        N('caption','PPE under construction'),
+        N('caption','PPE accumulated depreciation')
+      ]),
+      N('caption','Right-of-use assets',[
+        N('caption','Right-of-use assets, gross'),
+        N('caption','ROU accumulated depreciation')
+      ]),
+      N('caption','Intangible assets',[
+        N('caption','Intangible assets, gross'),
+        N('caption','Accumulated amortisation')
+      ]),
+      N('caption','Inventories',[
+        N('caption','Raw materials'),
+        N('caption','Work in progress'),
+        N('caption','Finished goods')
+      ]),
+      N('caption','Trade and other receivables',[
+        N('caption','Trade receivables'),
+        N('caption','Loss allowance')
+      ]),
+      N('caption','Prepayments'),
+      N('caption','Cash and cash equivalents'),
+      N('total','Total assets')
+    ])],
+    right: [
+      N('caption','Equity',[
+        N('caption','Share capital'),
+        N('caption','Equity reserves'),
+        N('caption','Retained earnings'),
+        N('total','Total equity')
+      ]),
+      N('caption','Liabilities',[
+        N('caption','Employee benefits liabilities'),
+        N('caption','Lease liabilities',[
+          N('caption','Lease liabilities — current'),
+          N('caption','Lease liabilities — non-current')
+        ]),
+        N('caption','Trade and other payables'),
+        N('caption','Provisions'),
+        N('total','Total liabilities')
+      ])
+    ]
+  },
+  is: {
+    single: [ N('caption','Income statement',[
+      N('caption','Revenue'),
+      N('caption','Cost of sales'),
+      N('total','Gross profit'),
+      N('caption','Research and development'),
+      N('caption','Selling and distribution expenses'),
+      N('caption','Administrative expenses'),
+      N('total','Operating profit'),
+      N('caption','Finance costs'),
+      N('total','Profit before tax')
+    ])]
+  },
+  disc: {
+    single: [ N('caption','Notes to the financial statements',[
+      N('caption','Basis of preparation'),
+      N('caption','Significant accounting policies'),
+      N('caption','Judgements and estimates')
+    ])]
+  }
+};
+
+
+
+/* library accounts — shown only when the toggle is on */
+let LIBRARY = {bs: [], is: [], disc: []};
+function rebuildLibrary(){
+  // the chart's unused accounts, shown greyed when the toggle is on
+  const mk = function(kind){
+    return (state.library || []).filter(function(a){ return (a.statement || 'bs') === kind; })
+      .map(function(a){ return N('account', a.account, null, null, true); });
+  };
+  const bs = mk('bs'), is = mk('is');
+  LIBRARY = {
+    bs: bs.length ? [N('caption', 'Not yet used by this entity', bs, null, true)] : [],
+    is: is.length ? [N('caption', 'Not yet used by this entity', is, null, true)] : [],
+    disc: []
+  };
+}
+
+
+const state = { stmt:'bs', lib:false, menuOpen:false, sel:null };
+const STMTS = { bs:'Balance Sheet', is:'Income Statement', disc:'Disclosures' };
+
+/* ── helpers ───────────────────────────────────────── */
+function roots(){
+  const m = MODEL[state.stmt];
+  return state.stmt==='bs' ? {left:m.left, right:m.right} : {single:m.single};
+}
+function walk(nodes, fn, depth, parent){
+  depth = depth||0;
+  (nodes||[]).forEach(function(n){
+    fn(n, depth, parent||null, nodes);
+    if(n.children) walk(n.children, fn, depth+1, n);
+  });
+}
+function allNodes(){
+  const out = [];
+  const r = roots();
+  Object.keys(r).forEach(function(k){ walk(r[k], function(n){ out.push(n); }); });
+  if(state.lib) walk(LIBRARY[state.stmt]||[], function(n){ out.push(n); });
+  return out;
+}
+function findParent(id){
+  let res = null;
+  const r = roots();
+  Object.keys(r).forEach(function(k){
+    walk(r[k], function(n,d,p,siblings){ if(n.id===id) res = {parent:p, siblings:siblings}; });
+  });
+  return res;
+}
+function byId(id){ return allNodes().filter(function(n){ return n.id===id; })[0]; }
+function glOf(code){ return GL.filter(function(g){ return g.c===code; })[0]; }
+function mappedCodes(){
+  return allNodes().filter(function(n){ return n.gl; }).map(function(n){ return n.gl; });
+}
+function poolFor(){
+  const s = state.stmt==='is' ? 'is' : 'bs';
+  return GL.filter(function(g){ return g.s===s; });
+}
+function updateUnmapped(){
+  const el = document.getElementById('unmapped');
+  if(state.stmt==='disc'){ el.hidden = true; return; }
+  el.hidden = false;
+  const used = mappedCodes();
+  const left = poolFor().filter(function(g){ return used.indexOf(g.c)===-1; });
+  if(left.length===0){ el.className='chip ok'; el.textContent='All ledger accounts mapped ✓'; }
+  else { el.className='chip'; el.textContent = left.length+' ledger account'+(left.length>1?'s':'')+' not yet mapped'; }
+}
+
+/* ── render ────────────────────────────────────────── */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function nodeHTML(n, depth){
+  const kids = n.children && n.children.length;
+  const isAcct = n.type==='account', isTot = n.type==='total';
+  const pad = 10 + depth*19;
+  const chev = (isAcct||isTot||!kids)
+    ? '<span class="chev none">▾</span>'
+    : '<button class="chev'+(n.open?'':' closed')+'" data-tog="'+n.id+'" aria-label="Expand or collapse">▾</button>';
+  const icon = isTot ? '<span class="sig">Σ</span>' : (isAcct ? IC.box : IC.doc);
+  let glchip = '';
+  if(isAcct){
+    const g = n.gl ? glOf(n.gl) : null;
+    glchip = g ? '<span class="gl" title="'+g.n+'">'+g.c+'</span>'
+               : '<span class="gl none">unmapped</span>';
+  }
+  const linkBtn = isAcct
+    ? '<button class="act'+(n.gl?' mapped':'')+'" data-map="'+n.id+'" title="Map a ledger account">'+IC.link+'</button>' : '';
+  const dots = '<button class="act" data-menu="'+n.id+'" aria-label="Row actions">•••</button>';
+  return '<div class="node d'+depth+(isAcct?' acct':'')+(isTot?' total':'')+(n.lib?' lib':'')+
+    (state.sel===n.id?' sel':'')+'" style="padding-left:'+pad+'px" data-id="'+n.id+'">'+
+    chev+icon+
+    '<span class="name" contenteditable="true" spellcheck="false" data-edit="'+n.id+'">'+esc(n.name)+'</span>'+
+    glchip+'<span class="grow"></span>'+linkBtn+dots+'</div>' +
+    (kids && n.open ? n.children.map(function(c){ return nodeHTML(c, depth+1); }).join('') : '');
+}
+
+function panelHTML(title, list, key){
+  const lib = (state.lib && key!=='right') ? (LIBRARY[state.stmt]||[]) : [];
+  const all = list.concat(lib);
+  return '<div class="panel"><div class="phead">'+
+    '<button class="add" data-add="'+key+'" title="Add a financial statement caption">+</button>'+
+    '<span class="ptitle">'+title+'</span></div>'+
+    '<div class="tree">'+all.map(function(n){ return nodeHTML(n,0); }).join('')+'</div></div>';
+}
+
+function render(){
+  const p = document.getElementById('panels');
+  const r = roots();
+  if(state.stmt==='bs'){
+    p.className = 'panels two';
+    p.innerHTML = panelHTML('Assets', r.left, 'left') +
+                  panelHTML('Equity and liabilities', r.right, 'right');
+  } else if(state.stmt==='is'){
+    p.className = 'panels one';
+    p.innerHTML = panelHTML('Income statement', r.single, 'single');
+  } else {
+    p.className = 'panels one';
+    p.innerHTML = panelHTML('Disclosure notes', r.single, 'single');
+  }
+  updateUnmapped();
+  renderMenu();
+}
+
+function renderMenu(){
+  const m = document.getElementById('fsMenu');
+  m.innerHTML = Object.keys(STMTS).map(function(k){
+    return '<button data-stmt="'+k+'" class="'+(state.stmt===k?'on':'')+'">'+STMTS[k]+'</button>';
+  }).join('');
+  m.hidden = !state.menuOpen;
+}
+
+/* ── toast ─────────────────────────────────────────── */
+let tt;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+
+/* ── popover ───────────────────────────────────────── */
+const pop = document.getElementById('pop');
+function closePop(){ pop.hidden = true; pop.innerHTML=''; }
+function openPop(anchor, html){
+  pop.innerHTML = html; pop.hidden = false;
+  const r = anchor.getBoundingClientRect();
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let x = Math.min(r.left, window.innerWidth - w - 12);
+  let y = r.bottom + 6;
+  if(y + h > window.innerHeight - 12) y = Math.max(12, r.top - h - 6);
+  pop.style.left = Math.max(12,x)+'px'; pop.style.top = y+'px';
+}
+function rowMenu(node, anchor){
+  const isCap = node.type==='caption';
+  let h = '<div class="sec">'+(isCap?'Financial statement caption':node.type==='total'?'Total':'Account')+'</div>';
+  if(isCap){
+    h += '<button data-do="addacct" data-id="'+node.id+'">Add account</button>';
+    h += '<button data-do="addcap" data-id="'+node.id+'">Add sub-caption</button>';
+    h += '<button data-do="addtot" data-id="'+node.id+'">Add total row</button>';
+  }
+  if(node.type==='account') h += '<button data-do="map" data-id="'+node.id+'">Map ledger account…</button>';
+  h += '<button data-do="rename" data-id="'+node.id+'">Rename</button>';
+  h += '<button data-do="dup" data-id="'+node.id+'">Duplicate</button>';
+  h += '<button class="danger" data-do="del" data-id="'+node.id+'">Delete</button>';
+  openPop(anchor, h);
+}
+function mapMenu(node, anchor){
+  if(!anchor) return;
+  const used = mappedCodes();
+  let h = '<div class="sec">Map a ledger account</div><input id="glq" placeholder="Search code or name…" autocomplete="off">';
+  h += '<div class="list" id="glList">' + poolFor().map(function(g){
+    const taken = used.indexOf(g.c)>-1 && g.c !== node.gl;
+    return '<button class="'+(taken?'taken':'')+'" data-gl="'+g.c+'" data-id="'+node.id+'"'+(taken?' disabled':'')+
+      '><span class="glrow"><span class="c">'+g.c+'</span><span>'+g.n+'</span></span></button>';
+  }).join('') + '</div>';
+  if(node.gl) h += '<button class="danger" data-gl="" data-id="'+node.id+'">Unmap</button>';
+  openPop(anchor, h);
+  const q = document.getElementById('glq');
+  if(q){
+    q.focus();
+    q.addEventListener('input', function(){
+      const v = q.value.toLowerCase();
+      const rows = document.querySelectorAll('#glList button');
+      for(let i=0;i<rows.length;i++)
+        rows[i].style.display = rows[i].textContent.toLowerCase().indexOf(v)>-1 ? '' : 'none';
+    });
+  }
+}
+
+/* ── structural ops ────────────────────────────────── */
+function focusName(id){
+  requestAnimationFrame(function(){
+    const el = document.querySelector('[data-edit="'+id+'"]');
+    if(!el) return;
+    el.focus();
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    el.scrollIntoView({block:'nearest'});
+  });
+}
+function addChild(parentId, type){
+  const p = byId(parentId);
+  if(!p) return;
+  const names = {caption:'New caption', account:'New account', total:'Total'};
+  const n = N(type, names[type]);
+  p.children = p.children || [];
+  if(type==='total'){ p.children.push(n); }
+  else {
+    let at = -1;
+    for(let i=0;i<p.children.length;i++) if(p.children[i].type==='total'){ at = i; break; }
+    if(at===-1) p.children.push(n); else p.children.splice(at, 0, n);
+  }
+  p.open = true;
+  state.sel = n.id; render(); focusName(n.id);
+}
+function addRoot(key){
+  const list = state.stmt==='bs' ? (key==='left'?MODEL.bs.left:MODEL.bs.right) : MODEL[state.stmt].single;
+  if(list.length===1 && list[0].type==='caption'){ addChild(list[0].id,'caption'); return; }
+  const n = N('caption','New caption');
+  list.push(n); state.sel = n.id; render(); focusName(n.id);
+}
+function removeNode(id){
+  const f = findParent(id);
+  if(!f) return;
+  let i = -1;
+  for(let k=0;k<f.siblings.length;k++) if(f.siblings[k].id===id){ i = k; break; }
+  if(i>-1) f.siblings.splice(i,1);
+  render();
+}
+function duplicate(id){
+  const f = findParent(id); if(!f) return;
+  const src = byId(id);
+  function clone(o){
+    const c = Object.assign({}, o, {id:'n'+(++uid)});
+    if(o.children) c.children = o.children.map(clone);
+    return c;
+  }
+  const c = clone(src); c.name = src.name + ' (copy)'; c.gl = null;
+  let i = 0;
+  for(let k=0;k<f.siblings.length;k++) if(f.siblings[k].id===id){ i = k; break; }
+  f.siblings.splice(i+1, 0, c);
+  state.sel = c.id; render(); focusName(c.id);
+}
+
+/* ── suggestions ───────────────────────────────────── */
+function unmappedAccounts(){
+  return allNodes().filter(function(n){ return n.type==='account' && !n.gl; });
+}
+function suggest(){
+  const n = unmappedAccounts().length;
+  toast(n ? n+' unmapped account'+(n>1?'s':'')+' — Pepper can propose a ledger for each'
+          : 'Nothing to suggest — every account is mapped');
+}
+function autoMap(){
+  let done = 0;
+  unmappedAccounts().forEach(function(node){
+    const used = mappedCodes();
+    const words = node.name.toLowerCase().split(/[^a-z]+/).filter(function(w){ return w.length>3; });
+    const hit = poolFor().filter(function(g){
+      return used.indexOf(g.c)===-1 && words.some(function(w){ return g.n.toLowerCase().indexOf(w)>-1; });
+    })[0];
+    if(hit){ node.gl = hit.c; done++; }
+  });
+  render();
+  toast(done ? done+' account'+(done>1?'s':'')+' mapped from suggestions'
+             : 'No confident match — Pepper will not guess');
+}
+
+/* ── events ────────────────────────────────────────── */
+document.addEventListener('click', function(e){
+  const t = e.target;
+
+  if(t.closest('#fsTab')){ state.menuOpen = !state.menuOpen; renderMenu(); closePop(); return; }
+  const stmt = t.closest('[data-stmt]');
+  if(stmt){
+    state.stmt = stmt.dataset.stmt; state.menuOpen = false; state.sel = null;
+    render(); closePop(); toast(STMTS[state.stmt]+' loaded'); return;
+  }
+  const flat = t.closest('[data-flat]');
+  if(flat){ state.menuOpen=false; renderMenu(); toast(flat.dataset.flat+' — outside this demo'); return; }
+
+  if(t.closest('#libToggle')){
+    state.lib = !state.lib;
+    document.getElementById('libToggle').classList.toggle('on', state.lib);
+    render(); toast(state.lib ? 'Library accounts shown' : 'Library accounts hidden'); return;
+  }
+  const tool = t.closest('[data-act]');
+  if(tool){
+    const a = tool.dataset.act;
+    if(a==='acceptall'){ autoMap(); return; }
+    if(a==='suggest'){ suggest(); return; }
+    const msgs = {import:'Import a mapping file (.xlsx / .json)', export:'Mapping exported',
+      template:'Sample IFRS template loaded — edit anything',
+      history:'Change history — every edit to the mapping is recorded'};
+    toast(msgs[a]); return;
+  }
+
+  const tog = t.closest('[data-tog]');
+  if(tog){ const n = byId(tog.dataset.tog); if(n){ n.open = !n.open; render(); } return; }
+
+  const add = t.closest('[data-add]');
+  if(add){ addRoot(add.dataset.add); return; }
+
+  const map = t.closest('[data-map]');
+  if(map){ const n = byId(map.dataset.map); state.sel = n.id; render();
+    mapMenu(n, document.querySelector('[data-map="'+n.id+'"]')); return; }
+
+  const menu = t.closest('[data-menu]');
+  if(menu){ const n = byId(menu.dataset.menu); state.sel = n.id; render();
+    rowMenu(n, document.querySelector('[data-menu="'+n.id+'"]')); return; }
+
+  const glpick = t.closest('[data-gl]');
+  if(glpick){
+    const n = byId(glpick.dataset.id);
+    const code = glpick.dataset.gl;
+    if(n){
+      n.gl = code || null;
+      closePop(); render();
+      toast(code ? 'Mapped to '+code+' · '+glOf(code).n : 'Ledger account unmapped');
+    }
+    return;
+  }
+
+  const doBtn = t.closest('[data-do]');
+  if(doBtn){
+    const id = doBtn.dataset.id, act = doBtn.dataset.do;
+    const node = byId(id);
+    closePop();
+    if(act==='addacct') addChild(id,'account');
+    else if(act==='addcap') addChild(id,'caption');
+    else if(act==='addtot') addChild(id,'total');
+    else if(act==='rename') focusName(id);
+    else if(act==='dup') duplicate(id);
+    else if(act==='del'){ removeNode(id); toast('"'+node.name+'" removed'); }
+    else if(act==='map'){ mapMenu(node, document.querySelector('[data-map="'+id+'"]')); }
+    return;
+  }
+
+  if(!t.closest('#pop')) closePop();
+  if(!t.closest('#fsTab') && !t.closest('#fsMenu') && state.menuOpen){ state.menuOpen = false; renderMenu(); }
+});
+
+/* editing: update the model on input, never re-render mid-type */
+document.addEventListener('input', function(e){
+  const el = e.target.closest && e.target.closest('[data-edit]');
+  if(!el) return;
+  const n = byId(el.dataset.edit);
+  if(n) n.name = el.textContent.trim() || 'Untitled';
+});
+document.addEventListener('keydown', function(e){
+  const el = e.target.closest && e.target.closest('[data-edit]');
+  if(el && e.key==='Enter'){ e.preventDefault(); el.blur(); toast('Renamed to "'+el.textContent.trim()+'"'); }
+  if(e.key==='Escape'){ closePop(); if(state.menuOpen){ state.menuOpen = false; renderMenu(); } }
+});
+
+render();
+
+/* Ledger accounts map to the LEAF caption, not the group. The captions are the
+   standard's presentation lines and stand on their own; what the engine has not
+   yet earned is which ledger account belongs under each. */
+const CAPTION_MATCH = [
+  ['PPE accumulated depreciation',  ['accumulated depreciation']],
+  ['PPE under construction',        ['under construction','cwip','capital work']],
+  ['Property, plant and equipment, gross', ['ppe','property, plant','plant and machin','fixtures','motor vehicle']],
+  ['ROU accumulated depreciation',  ['rou','right-of-use accum','right of use accum']],
+  ['Right-of-use assets, gross',    ['right-of-use','right of use']],
+  ['Accumulated amortisation',      ['accumulated amortisation','accumulated amortization']],
+  ['Intangible assets, gross',      ['intangible','goodwill','software']],
+  ['Raw materials',                 ['raw material']],
+  ['Work in progress',              ['work in progress','wip']],
+  ['Finished goods',                ['finished goods','stock','inventor']],
+  ['Loss allowance',                ['loss allowance','doubtful','ecl']],
+  ['Trade receivables',             ['receivable','debtor','contract asset']],
+  ['Prepayments',                   ['prepay']],
+  ['Cash and cash equivalents',     ['bank','cash','petty','transit']],
+  ['Share capital',                 ['share capital','owner','funding','capital']],
+  ['Equity reserves',               ['reserve']],
+  ['Retained earnings',             ['retained']],
+  ['Employee benefits liabilities', ['wages','salaries payable','employee','paye','pension']],
+  ['Lease liabilities — current',   ['lease liabilit']],
+  ['Trade and other payables',      ['payable','creditor','accrued','accrual']],
+  ['Provisions',                    ['provision','suspense','deferred revenue']],
+  ['Revenue',                       ['revenue','sales','discounts allowed']],
+  ['Cost of sales',                 ['cost of sales','cogs']],
+  ['Research and development',      ['research','development']],
+  ['Selling and distribution expenses', ['selling','marketing','distribution']],
+  ['Finance costs',                 ['interest','finance cost','bank charges']],
+  ['Administrative expenses',       ['administr','staff','depreciation','amortisation',
+                                     'rent','insurance','office','audit','legal']]
+];
+
+
+function captionFor(account){
+  const a = String(account || '').toLowerCase();
+  for(let i = 0; i < CAPTION_MATCH.length; i++){
+    const hit = CAPTION_MATCH[i][1].some(function(t){ return a.indexOf(t) > -1; });
+    if(hit) return CAPTION_MATCH[i][0];
+  }
+  return null;
+}
+
+function findCaption(name){
+  let found = null;
+  const r = MODEL;
+  ['bs', 'is', 'disc'].forEach(function(k){
+    const lists = k === 'bs' ? [MODEL.bs.left, MODEL.bs.right] : [MODEL[k].single];
+    lists.forEach(function(list){
+      walk(list, function(n){
+        if(!found && n.type === 'caption' &&
+           n.name.toLowerCase() === String(name).toLowerCase()) found = n;
+      });
+    });
+  });
+  return found;
+}
+
+async function loadAccounts(){
+  let data;
+  var ENT = new URLSearchParams(location.search).get('entity') || '', H = {};
+  try { var me = localStorage.getItem('pepper.user:' + ENT); if(me) H['X-Pepper-User'] = me; } catch(e){}
+  try { data = await (await fetch('/api/accounts' + (ENT ? '?entity=' + encodeURIComponent(ENT) : ''), {headers: H})).json(); }
+  catch(e){ return false; }                 // opened without the API — captions only
+  const all = (data && data.accounts) || [];
+  // Only accounts this entity has actually posted to. The rest of the chart is a
+  // template of what COULD exist — it lives behind "Show library accounts".
+  const accounts = all.filter(function(a){ return a.used; });
+  state.library = all.filter(function(a){ return !a.used; });
+  GL = accounts.map(function(a){
+    return {c: a.account, n: a.account, s: a.statement || 'bs', bal: a.balance};
+  });
+  // clear any previously placed accounts, then place what the run actually created
+  ['bs', 'is', 'disc'].forEach(function(k){
+    const lists = k === 'bs' ? [MODEL.bs.left, MODEL.bs.right] : [MODEL[k].single];
+    lists.forEach(function(list){
+      walk(list, function(n){
+        if(n.children) n.children = n.children.filter(function(c){ return c.type !== 'account'; });
+      });
+    });
+  });
+  let placed = 0, orphans = [];
+  accounts.forEach(function(a){
+    const cap = captionFor(a.account);
+    const node = cap ? findCaption(cap) : null;
+    if(!node){ orphans.push(a.account); return; }
+    node.children = node.children || [];
+    const leaf = N('account', a.account, null, a.account);
+    const at = node.children.findIndex(function(c){ return c.type === 'total'; });
+    if(at === -1) node.children.push(leaf); else node.children.splice(at, 0, leaf);
+    placed++;
+  });
+  state.accountsLoaded = true;
+  state.orphans = orphans;
+  rebuildLibrary();
+  render();
+  toast(accounts.length
+    ? placed + ' of ' + accounts.length + ' account(s) in use placed' +
+      (orphans.length ? ' · ' + orphans.length + ' unmapped' : '')
+    : 'No accounts in use yet — captions only until the run posts');
+  return true;
+}
+
+loadAccounts();
+
+</script>
+
+<style>
+/* ── import / export dialog ────────────────────────── */
+.mask{position:fixed;inset:0;background:rgba(27,42,65,.42);z-index:100;display:flex;
+  align-items:center;justify-content:center;padding:24px}
+.mask[hidden]{display:none}
+.dlg{background:var(--white);border-radius:12px;width:min(680px,100%);max-height:86vh;
+  display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(27,42,65,.3);overflow:hidden}
+.dlg h2{margin:0;font-family:"Newsreader",Georgia,serif;font-size:21px;font-weight:600}
+.dhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:16px 20px 12px;border-bottom:1px solid var(--line-soft)}
+.dbd{padding:16px 20px;overflow-y:auto}
+.dft{display:flex;gap:9px;justify-content:flex-end;padding:12px 20px;
+  border-top:1px solid var(--line-soft);background:var(--canvas)}
+.dlg p{margin:0 0 12px;font-size:13.5px;color:var(--ink-soft)}
+.dlg code{font-family:var(--mono);font-size:12px;background:var(--sage);padding:1px 5px;border-radius:4px}
+.dlg textarea{width:100%;height:190px;font-family:var(--mono);font-size:11.5px;line-height:1.6;
+  border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;outline:none;
+  background:var(--canvas);color:var(--ink)}
+.dlg textarea:focus{border-color:var(--pepper)}
+.drop{border:1.5px dashed var(--line);border-radius:9px;padding:18px;text-align:center;
+  margin-bottom:14px;background:var(--canvas)}
+.drop.over{border-color:var(--pepper);background:var(--sage)}
+.x2{font-size:22px;line-height:1;color:var(--ink-faint);padding:2px 7px;border-radius:6px}
+.x2:hover{background:var(--sage);color:var(--ink)}
+.warn{background:var(--parked-bg);color:var(--parked);border-radius:8px;padding:10px 12px;
+  font-size:12.5px;margin-bottom:12px}
+.ok2{background:var(--posted-bg);color:var(--posted);border-radius:8px;padding:10px 12px;
+  font-size:12.5px;margin-bottom:12px}
+</style>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   Structure ⇄ Excel. Export writes a real .xlsx (a ZIP of
+   OOXML parts, built here with no library); import reads
+   one back, inflating with DecompressionStream when Excel
+   has re-saved it compressed. CSV works either way.
+   ══════════════════════════════════════════════════════ */
+const EMBEDDED = (function(){ try { return window.self !== window.top; } catch(e){ return true; } })();
+const HEADERS = ['Statement','Side','Level','Type','Name','GL code','GL name (ignored on import)'];
+
+/* ── zip (store, uncompressed) ─────────────────────── */
+const CRCT = (function(){
+  const t = new Uint32Array(256);
+  for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320 ^ (c>>>1) : c>>>1; t[n]=c>>>0; }
+  return t;
+})();
+function crc32(u8){
+  let c = 0xFFFFFFFF;
+  for(let i=0;i<u8.length;i++) c = CRCT[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+const enc = s => new TextEncoder().encode(s);
+
+function zipStore(entries){
+  const local = [], central = [];
+  let offset = 0;
+  entries.forEach(function(e){
+    const nb = enc(e.name), crc = crc32(e.bytes), size = e.bytes.length;
+    const lh = new Uint8Array(30 + nb.length), dv = new DataView(lh.buffer);
+    dv.setUint32(0,0x04034b50,true); dv.setUint16(4,20,true); dv.setUint16(6,0,true);
+    dv.setUint16(8,0,true); dv.setUint16(10,0,true); dv.setUint16(12,0x21,true);
+    dv.setUint32(14,crc,true); dv.setUint32(18,size,true); dv.setUint32(22,size,true);
+    dv.setUint16(26,nb.length,true); dv.setUint16(28,0,true);
+    lh.set(nb,30);
+    local.push(lh, e.bytes);
+    const cd = new Uint8Array(46 + nb.length), cv = new DataView(cd.buffer);
+    cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true);
+    cv.setUint16(8,0,true); cv.setUint16(10,0,true); cv.setUint16(12,0,true); cv.setUint16(14,0x21,true);
+    cv.setUint32(16,crc,true); cv.setUint32(20,size,true); cv.setUint32(24,size,true);
+    cv.setUint16(28,nb.length,true); cv.setUint32(42,offset,true);
+    cd.set(nb,46);
+    central.push(cd);
+    offset += lh.length + size;
+  });
+  const cdSize = central.reduce(function(a,b){ return a+b.length; },0);
+  const end = new Uint8Array(22), ev = new DataView(end.buffer);
+  ev.setUint32(0,0x06054b50,true); ev.setUint16(8,entries.length,true);
+  ev.setUint16(10,entries.length,true); ev.setUint32(12,cdSize,true); ev.setUint32(16,offset,true);
+  const all = local.concat(central,[end]);
+  const out = new Uint8Array(all.reduce(function(a,b){ return a+b.length; },0));
+  let p = 0; all.forEach(function(c){ out.set(c,p); p += c.length; });
+  return out;
+}
+</script>
+<script>
+function titleCase(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function plainGL(code){
+  const g = GL.filter(function(x){ return x.c===code; })[0];
+  return g ? g.n.replace(/&amp;/g,'&') : '';
+}
+function flattenAll(){
+  const rows = [];
+  function push(stmt, side, nodes, level){
+    (nodes||[]).forEach(function(n){
+      rows.push([stmt, side, String(level), titleCase(n.type), n.name, n.gl||'', n.gl?plainGL(n.gl):'']);
+      if(n.children && n.children.length) push(stmt, side, n.children, level+1);
+    });
+  }
+  push('Balance Sheet','Assets', MODEL.bs.left, 1);
+  push('Balance Sheet','Equity and liabilities', MODEL.bs.right, 1);
+  push('Income Statement','', MODEL.is.single, 1);
+  push('Disclosures','', MODEL.disc.single, 1);
+  return rows;
+}
+function rebuildFrom(rows){
+  const buckets = {bsL:[], bsR:[], is:[], disc:[]};
+  const stacks  = {bsL:[], bsR:[], is:[], disc:[]};
+  let used = 0, skipped = 0; const badGL = [], dupGL = [], seenGL = {};
+  rows.forEach(function(r){
+    const stmt = String(r[0]||'').toLowerCase(), side = String(r[1]||'').toLowerCase();
+    const level = Math.max(1, parseInt(r[2],10) || 1);
+    const type  = String(r[3]||'caption').toLowerCase();
+    const name  = String(r[4]||'').trim();
+    const code  = String(r[5]||'').trim();
+    if(!name || name.toLowerCase()==='name') return;
+    let key = null;
+    if(stmt.indexOf('balance')>-1) key = (side.indexOf('equity')>-1||side.indexOf('liab')>-1) ? 'bsR' : 'bsL';
+    else if(stmt.indexOf('income')>-1) key = 'is';
+    else if(stmt.indexOf('disclos')>-1 || stmt.indexOf('note')>-1) key = 'disc';
+    if(!key){ skipped++; return; }
+    const t = type.indexOf('account')>-1 ? 'account' : type.indexOf('total')>-1 ? 'total' : 'caption';
+    let gl = null;
+    if(code){
+      if(!GL.some(function(g){ return g.c===code; })) badGL.push(code+' ('+name+')');
+      else if(seenGL[code]) dupGL.push(code+' ('+name+')');
+      else { gl = code; seenGL[code] = name; }
+
+    }
+    const node = N(t, name, null, gl);
+    if(level<=1){ buckets[key].push(node); }
+    else {
+      let parent = null;
+      for(let L=level-1; L>=1; L--){ if(stacks[key][L]){ parent = stacks[key][L]; break; } }
+      if(parent && parent.children) parent.children.push(node); else buckets[key].push(node);
+    }
+    stacks[key][level] = node;
+    for(let L=level+1; L<12; L++) stacks[key][L] = null;
+    used++;
+  });
+  if(buckets.bsL.length)  MODEL.bs.left   = buckets.bsL;
+  if(buckets.bsR.length)  MODEL.bs.right  = buckets.bsR;
+  if(buckets.is.length)   MODEL.is.single = buckets.is;
+  if(buckets.disc.length) MODEL.disc.single = buckets.disc;
+  return {used:used, badGL:badGL, dupGL:dupGL, skipped:skipped};
+}
+</script>
+<script>
+function toCSV(rows){
+  return [HEADERS].concat(rows).map(function(r){
+    return r.map(function(c){
+      c = String(c==null?'':c);
+      return /[",\n]/.test(c) ? '"'+c.replace(/"/g,'""')+'"' : c;
+    }).join(',');
+  }).join('\r\n');
+}
+function parseCSV(text){
+  const rows = []; let row = [], cell = '', q = false;
+  text = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  for(let i=0;i<text.length;i++){
+    const ch = text[i];
+    if(q){
+      if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else q=false; }
+      else cell += ch;
+    }
+    else if(ch==='"') q = true;
+    else if(ch===','){ row.push(cell); cell=''; }
+    else if(ch==='\n'){ row.push(cell); rows.push(row); row=[]; cell=''; }
+    else cell += ch;
+  }
+  if(cell.length || row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(c){ return String(c).trim(); }); });
+}
+function xesc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+const COLS = ['A','B','C','D','E','F','G'];
+/* One worksheet. `numCol` is the column index holding Level, written as a
+   real number so a person can retype it in Excel without it becoming text. */
+function sheetXML(headers, rows, numCol){
+  const all = [headers].concat(rows);
+  const widths = headers.map(function(h){
+    const t = h.toLowerCase();
+    if(t.indexOf('name')>-1 && t.indexOf('gl')>-1) return 34;
+    if(t.indexOf('name')>-1) return 42;
+    if(t.indexOf('side')>-1) return 24;
+    if(t.indexOf('level')>-1) return 7;
+    if(t.indexOf('type')>-1) return 11;
+    if(t.indexOf('gl')>-1) return 10;
+    return 18;
+  });
+  const cols = widths.map(function(w,i){
+    return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';
+  }).join('');
+  const body = all.map(function(r, ri){
+    const cells = r.map(function(v, ci){
+      const ref = COLS[ci] + (ri+1);
+      if(ci===numCol && ri>0 && /^[0-9]+$/.test(String(v)))
+        return '<c r="'+ref+'"><v>'+v+'</v></c>';
+      return '<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(v)+'</t></is></c>';
+    }).join('');
+    return '<row r="'+(ri+1)+'">'+cells+'</row>';
+  }).join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" '+
+    'activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+
+    '<cols>'+cols+'</cols><sheetData>'+body+'</sheetData></worksheet>';
+}
+const XP = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const NS_R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+/* Rows for one statement. The Balance Sheet carries a Side column
+   (Assets | Equity and liabilities); the other two do not. */
+const BS_HEADERS   = ['Side','Level','Type','Name','GL code','GL name (ignored on import)'];
+const FLAT_HEADERS = ['Level','Type','Name','GL code','GL name (ignored on import)'];
+function rowsFor(kind){
+  const out = [];
+  function push(side, nodes, level){
+    (nodes||[]).forEach(function(n){
+      const tail = [String(level), titleCase(n.type), n.name, n.gl||'', n.gl?plainGL(n.gl):''];
+      out.push(side === null ? tail : [side].concat(tail));
+      if(n.children && n.children.length) push(side, n.children, level+1);
+    });
+  }
+  if(kind==='bs'){ push('Assets', MODEL.bs.left, 1); push('Equity and liabilities', MODEL.bs.right, 1); }
+  else if(kind==='is') push(null, MODEL.is.single, 1);
+  else if(kind==='disc') push(null, MODEL.disc.single, 1);
+  return out;
+}
+const SHEET_SPECS = [
+  {kind:'bs',   name:'Balance Sheet',    headers:BS_HEADERS,   numCol:1},
+  {kind:'is',   name:'Income Statement', headers:FLAT_HEADERS, numCol:0},
+  {kind:'disc', name:'Disclosures',      headers:FLAT_HEADERS, numCol:0}
+];
+function buildXLSX(){
+  const sheets = SHEET_SPECS.map(function(s){
+    return {name:s.name, xml: sheetXML(s.headers, rowsFor(s.kind), s.numCol)};
+  });
+  const overrides = sheets.map(function(s,i){
+    return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" '+
+      'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+  }).join('');
+  const sheetTags = sheets.map(function(s,i){
+    return '<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';
+  }).join('');
+  const sheetRels = sheets.map(function(s,i){
+    return '<Relationship Id="rId'+(i+1)+'" Type="'+NS_R+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';
+  }).join('');
+  const parts = [
+    {name:'[Content_Types].xml', text: XP+
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+      '<Default Extension="xml" ContentType="application/xml"/>'+
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+      overrides+
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+      '</Types>'},
+    {name:'_rels/.rels', text: XP+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="'+NS_R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml', text: XP+
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+NS_R+'">'+
+      '<sheets>'+sheetTags+'</sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels', text: XP+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      sheetRels+
+      '<Relationship Id="rId'+(sheets.length+1)+'" Type="'+NS_R+'/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml', text: XP+
+      '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+      '<fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts>'+
+      '<fills count="2"><fill><patternFill patternType="none"/></fill>'+
+      '<fill><patternFill patternType="gray125"/></fill></fills>'+
+      '<borders count="1"><border/></borders>'+
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+      '<cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>'+
+      '</styleSheet>'}
+  ].concat(sheets.map(function(s,i){
+    return {name:'xl/worksheets/sheet'+(i+1)+'.xml', text:s.xml};
+  }));
+  return zipStore(parts.map(function(p){ return {name:p.name, bytes:enc(p.text)}; }));
+}
+function colIndex(ref){
+  let n = 0;
+  for(let i=0;i<ref.length;i++) n = n*26 + (ref.charCodeAt(i)-64);
+  return n-1;
+}
+function unesc(s){
+  return String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+    .replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+}
+async function unzip(u8){
+  let i = u8.length - 22;
+  while(i>=0 && !(u8[i]===0x50&&u8[i+1]===0x4b&&u8[i+2]===0x05&&u8[i+3]===0x06)) i--;
+  if(i<0) throw new Error('That file is not a .xlsx workbook.');
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const count = dv.getUint16(i+10, true);
+  let p = dv.getUint32(i+16, true);
+  const raw = {};
+  for(let k=0;k<count;k++){
+    const nlen = dv.getUint16(p+28,true), elen = dv.getUint16(p+30,true), clen = dv.getUint16(p+32,true);
+    const method = dv.getUint16(p+10,true), csize = dv.getUint32(p+20,true);
+    const lho = dv.getUint32(p+42,true);
+    const name = new TextDecoder().decode(u8.subarray(p+46, p+46+nlen));
+    const lnl = dv.getUint16(lho+26,true), lel = dv.getUint16(lho+28,true);
+    const start = lho + 30 + lnl + lel;
+    raw[name] = {method:method, data:u8.subarray(start, start+csize)};
+    p += 46 + nlen + elen + clen;
+  }
+  const out = {};
+  for(const name in raw){
+    const e = raw[name];
+    if(e.method===0) out[name] = new TextDecoder().decode(e.data);
+    else if(e.method===8){
+      if(typeof DecompressionStream === 'undefined')
+        throw new Error('This browser cannot read compressed .xlsx — save the sheet as CSV instead.');
+      const s = new Blob([e.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      out[name] = await new Response(s).text();
+    }
+  }
+  return out;
+}
+</script>
+<script>
+function parseSheet(sheetXml, sharedXml){
+  const shared = [];
+  if(sharedXml){
+    const si = /<si>([\s\S]*?)<\/si>/g; let m;
+    while((m = si.exec(sharedXml))){
+      const ts = m[1].match(/<t[^>]*>([\s\S]*?)<\/t>/g) || [];
+      shared.push(unesc(ts.map(function(s){ return s.replace(/<[^>]+>/g,''); }).join('')));
+    }
+  }
+  const rows = [];
+  const rowRe = /<row[^>]*>([\s\S]*?)<\/row>/g; let rm;
+  while((rm = rowRe.exec(sheetXml))){
+    const cells = [];
+    const cRe = /<c([^>]*?)\/>|<c([^>]*?)>([\s\S]*?)<\/c>/g; let cm;
+    while((cm = cRe.exec(rm[1]))){
+      const attrs = cm[1] || cm[2] || '', body = cm[3] || '';
+      const refM = attrs.match(/r="([A-Z]+)[0-9]+"/);
+      const idx = refM ? colIndex(refM[1]) : cells.length;
+      const tM = attrs.match(/t="([^"]+)"/), t = tM ? tM[1] : '';
+      let val = '';
+      if(t === 'inlineStr'){ const x = body.match(/<t[^>]*>([\s\S]*?)<\/t>/); val = x ? x[1] : ''; }
+      else if(t === 's'){ const x = body.match(/<v>([\s\S]*?)<\/v>/); val = x ? (shared[+x[1]] || '') : ''; }
+      else { const x = body.match(/<v>([\s\S]*?)<\/v>/); val = x ? x[1] : ''; }
+      cells[idx] = unesc(val);
+    }
+    for(let i=0;i<cells.length;i++) if(cells[i] === undefined) cells[i] = '';
+    rows.push(cells);
+  }
+  return rows.filter(function(r){ return r.some(function(c){ return String(c).trim(); }); });
+}
+/* Which statement does a sheet tab belong to? Matched on the tab name, so
+   renaming "Income Statement" to "P&L" still lands in the right place. */
+function sheetKindFromName(name){
+  const n = String(name||'').toLowerCase();
+  if(n.indexOf('balance')>-1 || n.indexOf('position')>-1 || n.indexOf('sofp')>-1) return 'Balance Sheet';
+  if(n.indexOf('income')>-1 || n.indexOf('profit')>-1 || n.indexOf('p&l')>-1 ||
+     n.indexOf('pnl')>-1 || n.indexOf('p & l')>-1) return 'Income Statement';
+  if(n.indexOf('disclos')>-1 || n.indexOf('note')>-1) return 'Disclosures';
+  return null;
+}
+/* Bring any sheet shape back to the flat 7-column form rebuildFrom expects. */
+function normalizeSheet(stmt, rows){
+  if(rows.length < 2) return [];
+  const hdr = rows[0].map(function(c){ return String(c||'').toLowerCase().trim(); });
+  if(hdr[0] && hdr[0].indexOf('statement')>-1) return rows.slice(1);      // flat export / CSV
+  if(!stmt) return [];                                                     // unknown tab, no Statement column
+  const hasSide = hdr[0] && hdr[0].indexOf('side')>-1;
+  return rows.slice(1).map(function(r){
+    return hasSide ? [stmt, r[0]||'', r[1], r[2], r[3], r[4], r[5]]
+                   : [stmt, '',       r[0], r[1], r[2], r[3], r[4]];
+  });
+}
+function readWorkbook(zip){
+  const wb = zip['xl/workbook.xml'] || '', rels = zip['xl/_rels/workbook.xml.rels'] || '';
+  const relMap = {};
+  const rr = /<Relationship([^>]*?)\/>/g; let m;
+  while((m = rr.exec(rels))){
+    const id  = (m[1].match(/Id="([^"]+)"/) || [])[1];
+    const tgt = (m[1].match(/Target="([^"]+)"/) || [])[1];
+    if(id && tgt) relMap[id] = tgt.charAt(0)==='/' ? tgt.slice(1) : 'xl/'+tgt.replace(/^\.\//,'');
+  }
+  const out = [];
+  const sr = /<sheet([^>]*?)\/>/g;
+  while((m = sr.exec(wb))){
+    const name = (m[1].match(/name="([^"]*)"/) || [])[1] || '';
+    const rid  = (m[1].match(/r:id="([^"]+)"/) || [])[1];
+    const path = relMap[rid];
+    if(path && zip[path] !== undefined) out.push({name:unesc(name), path:path});
+  }
+  return out;
+}
+async function rowsFromFile(file){
+  const name = (file.name||'').toLowerCase();
+  if(name.slice(-4) === '.csv' || file.type === 'text/csv')
+    return parseCSV(await file.text());
+  const zip = await unzip(new Uint8Array(await file.arrayBuffer()));
+  const shared = zip['xl/sharedStrings.xml'];
+  let sheets = readWorkbook(zip);
+  if(!sheets.length){
+    for(const k in zip) if(/^xl\/worksheets\/.*\.xml$/.test(k)) sheets.push({name:k, path:k});
+  }
+  if(!sheets.length) throw new Error('No worksheet found inside that workbook.');
+  let flat = [], seen = [];
+  sheets.forEach(function(s){
+    const rows = parseSheet(zip[s.path], shared);
+    const norm = normalizeSheet(sheetKindFromName(s.name), rows);
+    if(norm.length){ flat = flat.concat(norm); seen.push(s.name); }
+  });
+  if(!flat.length)
+    throw new Error('No sheet matched a statement. Name the tabs Balance Sheet, ' +
+      'Income Statement and Disclosures, or keep the Statement column.');
+  LAST_SHEETS = seen;  // named in the import toast
+  return flat;
+}
+let LAST_SHEETS = [];
+function download(bytes, filename, mime){
+  const blob = new Blob([bytes], {type:mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+</script>
+<script>
+document.body.insertAdjacentHTML('beforeend',
+  '<div class="mask" id="mask" hidden><div class="dlg" role="dialog" aria-modal="true">'+
+  '<div class="dhd"><h2 id="dlgTitle"></h2><button class="x2" id="dlgX" aria-label="Close">&times;</button></div>'+
+  '<div class="dbd" id="dlgBody"></div>'+
+  '<div class="dft" id="dlgFoot"></div></div></div>'+
+  '<input type="file" id="fileIn" accept=".xlsx,.csv" hidden>');
+
+const mask = document.getElementById('mask');
+function closeDlg(){ mask.hidden = true; }
+function openDlg(title, body, foot){
+  document.getElementById('dlgTitle').textContent = title;
+  document.getElementById('dlgBody').innerHTML = body;
+  document.getElementById('dlgFoot').innerHTML = foot;
+  mask.hidden = false;
+}
+
+async function doExport(){
+  const rows = flattenAll();
+  const csv  = toCSV(rows);
+
+  // Published artifact: the viewer mediates saves. .xlsx is not on its
+  // allowlist, so offer CSV — Excel opens it natively and Import reads it back.
+  let dl = null;
+  try { if(window.claude && claude.use) dl = await claude.use('downloads'); } catch(e){ dl = null; }
+  if(dl){
+    try {
+      await dl.save({filename:'financial-statement-structure.csv', data:csv});
+      toast('Saved '+rows.length+' rows — opens straight in Excel');
+      return;
+    } catch(err){
+      const code = err && err.code;
+      if(code === 'declined'){ toast('Export cancelled'); return; }
+      if(code === 'rate_limited'){ toast('A save prompt is already open — try again in a moment'); return; }
+    }
+  } else if(!EMBEDDED){
+    // Local file: write a real .xlsx workbook.
+    try {
+      download(buildXLSX(), 'financial-statement-structure.xlsx',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      toast('Exported '+rows.length+' rows across 3 sheets to financial-statement-structure.xlsx');
+      return;
+    } catch(err){ /* fall through */ }
+  }
+
+  openDlg('Export structure',
+    '<div class="warn">This view cannot save files directly. Copy the rows below and paste them '+
+    'into a blank Excel sheet — or open this page as a local file, where <b>Export</b> writes a '+
+    'real <code>.xlsx</code> workbook.</div>'+
+    '<p>'+rows.length+' rows · edit in Excel, then use <b>Import</b> to bring the structure back.</p>'+
+    '<textarea id="csvOut" readonly>'+csv.replace(/</g,'&lt;')+'</textarea>',
+    '<button class="btn" id="copyCsv">Copy rows</button>'+
+    '<button class="btn pri" data-close="1">Done</button>');
+  const ta = document.getElementById('csvOut');
+  ta.focus(); ta.select();
+}
+function doImport(){
+  openDlg('Import structure',
+    '<div class="drop" id="drop"><b>Choose a file</b> or drag one here'+
+    '<div style="font-size:12px;color:var(--ink-faint);margin-top:5px">.xlsx or .csv exported from this screen</div>'+
+    '<div style="margin-top:11px"><button class="btn pri" id="pick">Choose file…</button></div></div>'+
+    '<p>Or paste rows copied from Excel below. Columns: '+
+    '<code>Statement · Side · Level · Type · Name · GL code</code>. '+
+    'Level sets the nesting; Type is Caption, Account or Total.</p>'+
+    '<textarea id="csvIn" placeholder="Paste rows here (comma or tab separated)…"></textarea>',
+    '<button class="btn" data-close="1">Cancel</button>'+
+    '<button class="btn pri" id="doPaste">Import pasted rows</button>');
+}
+
+function applyRows(rows, source){
+  if(source.indexOf('.xlsx')===-1) LAST_SHEETS = [];
+  if(rows.length && String(rows[0][4]||'').toLowerCase()==='name') rows = rows.slice(1);
+  if(rows.length && String(rows[0][0]||'').toLowerCase()==='statement') rows = rows.slice(1);
+  const res = rebuildFrom(rows);
+  if(!res.used){
+    openDlg('Import failed',
+      '<div class="warn">No usable rows found. Every row needs a <b>Statement</b> '+
+      '(Balance Sheet / Income Statement / Disclosures), a <b>Level</b> number and a <b>Name</b>.</div>',
+      '<button class="btn pri" data-close="1">Close</button>');
+    return;
+  }
+  state.sel = null; render(); closeDlg();
+  let msg = res.used+' rows imported from '+source+(LAST_SHEETS.length>1?' ('+LAST_SHEETS.join(', ')+')':'');
+  if(res.badGL.length) msg += ' · '+res.badGL.length+' unknown GL code'+(res.badGL.length>1?'s':'')+' left unmapped';
+  if(res.dupGL.length) msg += ' · '+res.dupGL.length+' duplicate mapping'+(res.dupGL.length>1?'s':'')+' refused';
+  toast(msg);
+  if(res.badGL.length || res.dupGL.length){
+    openDlg('Imported with warnings',
+      (res.dupGL.length ? '<div class="warn"><b>A ledger account can only feed one line.</b> These were left unmapped so no balance is counted twice:<br>'+res.dupGL.join('<br>')+'</div>' : '')+
+      (res.badGL.length ? '<div class="warn"><b>Unknown GL codes</b> — not in this ledger, so those rows imported unmapped:<br>'+res.badGL.join('<br>')+'</div>' : '')+
+      '<p>'+res.used+' rows imported. Everything else came through cleanly.</p>',
+      '<button class="btn pri" data-close="1">Got it</button>');
+  }
+}
+
+document.addEventListener('click', function(e){
+  const tool = e.target.closest('[data-act]');
+  if(tool && tool.dataset.act==='export'){ e.stopPropagation(); doExport(); return; }
+  if(tool && tool.dataset.act==='import'){ e.stopPropagation(); doImport(); return; }
+}, true);
+
+document.addEventListener('click', function(e){
+  if(e.target.closest('#dlgX') || e.target.closest('[data-close]') || e.target === mask){ closeDlg(); return; }
+  if(e.target.closest('#pick')){ document.getElementById('fileIn').click(); return; }
+  if(e.target.closest('#copyCsv')){
+    const ta = document.getElementById('csvOut');
+    ta.select();
+    try { document.execCommand('copy'); toast('Rows copied — paste into Excel'); }
+    catch(err){ toast('Press Ctrl+C to copy the selected rows'); }
+    return;
+  }
+  if(e.target.closest('#doPaste')){
+    const txt = document.getElementById('csvIn').value.trim();
+    if(!txt){ toast('Nothing pasted yet'); return; }
+    const rows = txt.indexOf('\t')>-1
+      ? txt.split(/\n/).map(function(l){ return l.split('\t'); })
+      : parseCSV(txt);
+    applyRows(rows, 'pasted rows');
+    return;
+  }
+});
+
+document.getElementById('fileIn').addEventListener('change', async function(e){
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!f) return;
+  try { applyRows(await rowsFromFile(f), f.name); }
+  catch(err){
+    openDlg('Import failed','<div class="warn">'+(err.message||'Could not read that file.')+'</div>',
+      '<button class="btn pri" data-close="1">Close</button>');
+  }
+});
+
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !mask.hidden) closeDlg(); });
+['dragover','drop'].forEach(function(ev){
+  document.addEventListener(ev, async function(e){
+    const d = document.getElementById('drop');
+    if(!d) return;
+    e.preventDefault();
+    if(ev==='dragover'){ d.classList.add('over'); return; }
+    d.classList.remove('over');
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(!f) return;
+    try { applyRows(await rowsFromFile(f), f.name); }
+    catch(err){
+      openDlg('Import failed','<div class="warn">'+(err.message||'Could not read that file.')+'</div>',
+        '<button class="btn pri" data-close="1">Close</button>');
+    }
+  });
+});
+</script>

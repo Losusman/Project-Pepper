@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>People & roles — Pepper</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Same black-and-white screen language as the invoice maker. */
+:root{
+  --blue:#3860BE; --blue-dk:#2D4E9E;
+  --ink:#1B2A41; --ink-soft:#4A5769; --ink-faint:#8A94A3; --ink-ghost:#A9B2BF;
+  --line:#E2E7EE; --line-soft:#EFF2F6; --paper:#FFFFFF; --canvas:#F5F7FA;
+  --hover:#EEF3FB;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--canvas);color:var(--ink);
+  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 28px 60px}
+.brand{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600;margin-bottom:6px}
+.brand a{color:inherit;text-decoration:none}
+.framed .brand{display:none}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
+.lede{color:var(--ink-soft);margin:0 0 16px;font-size:13.5px}
+.me{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--paper);
+  border-radius:99px;padding:3px 12px 3px 4px;font-size:12.5px;margin-bottom:14px}
+.av{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;
+  place-items:center;font-size:11px;font-weight:700}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{border:0;background:none;padding:9px 14px;cursor:pointer;color:var(--ink-soft);font-weight:600;
+  border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  /* overflow:auto gave the log its own vertical scrollbar, so the page scrolled
+     AND the card scrolled inside it - two bars for one list. The card grows to
+     its content and the page handles the length; only width still scrolls,
+     because the log is genuinely wide. */
+  overflow-x:auto;overflow-y:visible}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-weight:600;font-size:11.5px;text-align:left;color:var(--ink-faint);text-transform:uppercase;
+  letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.off td{color:var(--ink-faint)}
+input[type=text],input[type=email],input[type=tel],select{border:1px solid var(--line);border-radius:6px;
+  padding:5px 8px;background:var(--paper);min-width:0}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 13px;
+  cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--ink-faint)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.link{border:0;background:none;text-decoration:underline;cursor:pointer;padding:0;font-size:12.5px}
+.chip{font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 8px;border:1px solid var(--ink);
+  white-space:nowrap}
+.chip.solid{background:var(--blue);color:#fff}
+.chip.soft{border-color:var(--ink-ghost);color:var(--ink-soft)}
+.notice{border:1px solid var(--ink);border-radius:8px;padding:10px 13px;margin-bottom:14px;
+  font-size:13px;background:var(--paper);display:none}
+.notice.show{display:block}
+.notice.err{border-width:2px;font-weight:600}
+.banner{border:1px dashed var(--ink-soft);border-radius:10px;padding:12px 14px;margin-bottom:14px;
+  background:var(--paper);font-size:13.5px}
+.add{display:grid;grid-template-columns:1.3fr 1fr 1.3fr 1fr auto;gap:8px;padding:12px;
+  border-top:1px solid var(--line);background:#FBFBFB}
+.matrix th.role{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--ink);text-align:center;
+  min-width:118px;vertical-align:bottom}
+.matrix td.c{text-align:center}
+.matrix td.act{min-width:260px}
+.matrix td.act b{display:block;font-size:13px}
+.matrix td.act span{color:var(--ink-faint);font-size:12px}
+.matrix input[type=checkbox]{width:16px;height:16px;accent-color:#3860BE;cursor:pointer}
+.matrix input[disabled]{cursor:not-allowed}
+.matrix tfoot td{text-align:center;background:#FBFBFB}
+.rolename{border:0;border-bottom:1px dashed var(--ink-ghost);text-align:center;font-weight:600;
+  width:110px;background:none;padding:2px}
+.locked{font-size:10.5px;color:var(--ink-faint);font-weight:400;display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.filters .grow{flex:1}
+.chain{font-size:12.5px;font-weight:600;border-radius:8px;padding:5px 10px;border:1px solid var(--ink)}
+.chain.bad{background:var(--ink);color:#fff}
+.log td{font-size:12.5px}
+.log .when{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.log details summary{cursor:pointer;color:var(--ink-soft);font-size:12px}
+.log pre{font-size:11px;background:var(--line-soft);padding:8px;border-radius:6px;white-space:pre-wrap;
+  margin:6px 0 0;max-width:520px}
+.empty{color:var(--ink-faint);padding:18px;text-align:center}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media (max-width:760px){
+  .wrap{padding:14px 16px 40px}
+  .add{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="/">Pepper</a> · People & roles</div>
+  <h1>People & roles</h1>
+  <p class="lede">Who can do what on this company, and the record of what each person did.</p>
+  <div class="me" id="me"></div>
+  <div class="notice" id="notice"></div>
+  <div id="who"></div>
+  <div class="tabs">
+    <button class="tab on" data-tab="people">People</button>
+    <button class="tab" data-tab="roles">Roles</button>
+    <button class="tab" data-tab="activity">Activity log</button>
+  </div>
+  <div id="view"></div>
+</div>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var ENTITY = qs.get("entity") || "";
+  var KEY = "pepper.user:" + ENTITY;
+  var $ = function(id){ return document.getElementById(id); };
+  var S = null, TAB = "people", LOG = null, draftRoles = {};
+  if(window.self !== window.top) document.body.classList.add("framed");
+
+  function whoami(){ try { return localStorage.getItem(KEY) || ""; } catch(e){ return ""; } }
+  function setMe(id){
+    try { if(id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch(e){}
+    // the dashboard around this frame shows who is acting too; tell it
+    try { window.parent.postMessage({pepperUser: id, entity: ENTITY}, location.origin); } catch(e){}
+  }
+  function api(path, body){
+    var url = path + (ENTITY && !body ? (path.indexOf("?") < 0 ? "?" : "&") + "entity=" + encodeURIComponent(ENTITY) : "");
+    var h = {"Content-Type": "application/json"}, me = whoami();
+    if(me) h["X-Pepper-User"] = me;
+    var opt = body ? {method:"POST", headers:h, body: JSON.stringify(Object.assign({entity: ENTITY}, body))}
+                   : {headers:h};
+    return fetch(url, opt).then(function(r){
+      return r.json().then(function(j){
+        if(!r.ok){ var e = new Error(j.detail || j.error || r.status); e.status = r.status; e.body = j; throw e; }
+        return j;
+      });
+    });
+  }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function notice(kind, text){
+    var n = $("notice"); n.className = "notice show " + kind; n.textContent = text;
+    if(kind === "ok") setTimeout(function(){ n.className = "notice"; }, 4000);
+  }
+  function initials(n){ return String(n || "?").split(/\s+/).map(function(w){ return w.charAt(0); }).join("").slice(0,2).toUpperCase(); }
+  function can(a){ return S && S.me.actions.indexOf(a) >= 0; }
+  function roleName(id){ var r = (S.roles || []).filter(function(x){ return x.id === id; })[0]; return r ? r.name : id; }
+  function label(a){ var x = (S.actions || []).filter(function(y){ return y.id === a; })[0]; return x ? x.label : a; }
+
+  // ---------------------------------------------------------------- load
+  function load(){
+    return api("/api/people").then(function(j){
+      S = j; $("who").innerHTML = ""; draw();
+    }).catch(function(e){
+      if(e.status === 401) return askWho(e.body.people || []);
+      notice("err", e.message);
+    });
+  }
+  function askWho(people){
+    $("me").innerHTML = "";
+    $("view").innerHTML = "";
+    $("who").innerHTML = '<div class="banner"><b>Who is acting?</b> This company has people set up - pick yourself.' +
+      ' Everything you do from here is recorded against you.<div class="pick">' +
+      people.map(function(p){ return '<button class="btn" data-pick="' + esc(p.id) + '">' + esc(p.name) + '</button>'; }).join("") +
+      '</div></div>';
+  }
+
+  // ---------------------------------------------------------------- draw
+  function draw(){
+    var me = S.me;
+    $("me").innerHTML = '<span class="av">' + esc(initials(me.name)) + '</span> Acting as <b>' + esc(me.name) +
+      '</b> · ' + esc(me.role) + (S.configured ? ' <button class="link" data-switch>switch</button>' : "");
+    document.querySelectorAll(".tab").forEach(function(t){
+      t.classList.toggle("on", t.dataset.tab === TAB);
+      if(t.dataset.tab === "activity") t.style.display = can("view_activity") ? "" : "none";
+    });
+    if(TAB === "roles") return drawRoles();
+    if(TAB === "activity") return drawActivity();
+    drawPeople();
+  }
+
+  function roleOptions(sel, disabled){
+    return '<select ' + (disabled ? "disabled " : "") + 'data-f="role">' + S.roles.map(function(r){
+      return '<option value="' + esc(r.id) + '"' + (r.id === sel ? " selected" : "") + '>' + esc(r.name) + '</option>';
+    }).join("") + '</select>';
+  }
+
+  function drawPeople(){
+    var manage = can("manage_users"), h = "";
+    if(!S.configured){
+      h += '<div class="banner"><b>Nobody is set up yet.</b> Right now whoever opens Pepper acts as the founder, ' +
+           'with every right - and is still logged as "Founder". Add yourself as the first <b>Owner</b>; ' +
+           'from then on everyone acts as a named person and does only what their role allows.</div>';
+    }
+    h += '<div class="card"><table><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>WhatsApp number</th>' +
+         '<th>Status</th><th></th></tr></thead><tbody>';
+    if(!S.users.length) h += '<tr><td colspan="6" class="empty">No people yet.</td></tr>';
+    S.users.forEach(function(u){
+      var off = !u.active;
+      h += '<tr class="' + (off ? "off" : "") + '" data-uid="' + esc(u.id) + '">' +
+        '<td><b>' + esc(u.name) + '</b>' + (u.id === S.me.id ? ' <span class="chip soft">you</span>' : "") + '</td>' +
+        '<td>' + roleOptions(u.role, !manage || off) + '</td>' +
+        '<td>' + esc(u.email || "—") + '</td><td>' + esc(u.phone || "—") + '</td>' +
+        '<td>' + (off ? '<span class="chip soft">deactivated</span>' : '<span class="chip">active</span>') + '</td>' +
+        '<td>' + (manage ? '<button class="link" data-toggle>' + (off ? "Reactivate" : "Deactivate") + '</button>' : "") + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    if(manage){
+      h += '<div class="add"><input type="text" id="n_name" placeholder="Full name">' +
+        roleOptions(S.configured ? "staff" : "owner", !S.configured).replace('data-f="role"', 'id="n_role"') +
+        '<input type="email" id="n_email" placeholder="Email (optional)">' +
+        '<input type="tel" id="n_phone" placeholder="WhatsApp number (optional)">' +
+        '<button class="btn primary" id="n_add">' + (S.configured ? "Add person" : "Add me as Owner") + '</button></div>';
+    }
+    h += '</div><p class="lede" style="margin-top:12px">People are never deleted - a deactivated person keeps their ' +
+         'history in the log, and can do nothing. The WhatsApp number is how a reply on WhatsApp is matched to a person.</p>';
+    $("view").innerHTML = h;
+  }
+
+  function drawRoles(){
+    var manage = can("manage_users");
+    var roles = S.roles.map(function(r){ return draftRoles[r.id] || r; });
+    if(draftRoles._new) roles.push(draftRoles._new);
+    var h = '<div class="card"><table class="matrix"><thead><tr><th>What a person may do</th>';
+    roles.forEach(function(r){
+      var rid = r.id || "_new";
+      h += '<th class="role">' + (manage && !r.locked ?
+        '<input class="rolename" data-rname="' + esc(rid) + '" value="' + esc(r.name) + '">' : esc(r.name)) +
+        (r.locked ? '<span class="locked">always everything</span>' : (r.preset ? '<span class="locked">ready-made</span>' : '<span class="locked">custom</span>')) + '</th>';
+    });
+    h += '</tr></thead><tbody>';
+    S.actions.forEach(function(a){
+      h += '<tr><td class="act"><b>' + esc(a.label.split(" - ")[0]) + '</b>' +
+           (a.label.indexOf(" - ") > 0 ? '<span>' + esc(a.label.split(" - ").slice(1).join(" - ")) + '</span>' : "") + '</td>';
+      roles.forEach(function(r){
+        var rid = r.id || "_new", on = r.actions.indexOf(a.id) >= 0;
+        var dis = !manage || r.locked || !can(a.id);
+        h += '<td class="c"><input type="checkbox" data-role="' + esc(rid) + '" data-act="' + esc(a.id) + '"' +
+             (on ? " checked" : "") + (dis ? " disabled" : "") + ' title="' + esc(dis && manage && !r.locked ? "you cannot give out what you do not hold" : "") + '"></td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody>';
+    if(manage){
+      h += '<tfoot><tr><td style="text-align:left"><button class="btn" id="newrole"' + (draftRoles._new ? " disabled" : "") + '>+ New role</button></td>';
+      roles.forEach(function(r){
+        var rid = r.id || "_new", dirty = !!draftRoles[rid];
+        h += '<td>' + (r.locked ? "" :
+          (dirty ? '<button class="btn primary" data-saverole="' + esc(rid) + '">Save</button> ' : "") +
+          (dirty ? '<button class="link" data-undorole="' + esc(rid) + '">undo</button>' :
+            (!r.preset && r.id ? '<button class="link" data-delrole="' + esc(rid) + '">Delete</button>' : ""))) + '</td>';
+      });
+      h += '</tr></tfoot>';
+    }
+    h += '</table></div><p class="lede" style="margin-top:12px">Two rules are fixed: nobody can give out an action they do ' +
+         'not hold themselves, and the Owner role always has everything - so a company can never lock itself out. ' +
+         '<b>Teach the AI</b> is what turns an answer into a rule for the future; without it, an answer settles one item only.</p>';
+    $("view").innerHTML = h;
+  }
+
+  function drawActivity(){
+    if(!LOG){ $("view").innerHTML = '<div class="empty">Loading the log…</div>'; return loadLog(); }
+    var who = $("f_who") ? $("f_who").value : "", act = $("f_act") ? $("f_act").value : "",
+        out = $("f_out") ? $("f_out").value : "";
+    var people = {}; LOG.rows.forEach(function(r){ people[r.actor] = r.name; });
+    var rows = LOG.rows.filter(function(r){
+      return (!who || r.actor === who) && (!act || r.action === act) && (!out || r.outcome === out);
+    });
+    var c = LOG.chain;
+    var h = '<div class="filters"><span class="chain' + (c.ok ? "" : " bad") + '">' +
+      (c.ok ? "Chain verified · " + c.entries + " entries · nothing edited or removed"
+            : "CHAIN BROKEN at entry " + c.first_bad + " - this log has been altered") + '</span><span class="grow"></span>' +
+      '<select id="f_who"><option value="">Everyone</option>' + Object.keys(people).map(function(k){
+        return '<option value="' + esc(k) + '"' + (k === who ? " selected" : "") + '>' + esc(people[k]) + '</option>'; }).join("") + '</select>' +
+      '<select id="f_act"><option value="">Every action</option>' + S.actions.map(function(a){
+        return '<option value="' + esc(a.id) + '"' + (a.id === act ? " selected" : "") + '>' + esc(a.label.split(" - ")[0]) + '</option>'; }).join("") + '</select>' +
+      '<select id="f_out"><option value="">Any outcome</option>' + ["done","refused","failed"].map(function(o){
+        return '<option' + (o === out ? " selected" : "") + '>' + o + '</option>'; }).join("") + '</select>' +
+      '</div>';
+    h += '<div class="card"><table class="log"><thead><tr><th>When</th><th>Who</th><th>Role then</th><th>Did</th>' +
+         '<th>Outcome</th><th>On</th><th>Detail</th><th>Via</th></tr></thead><tbody>';
+    if(!rows.length) h += '<tr><td colspan="8" class="empty">Nothing recorded yet.</td></tr>';
+    rows.forEach(function(r){
+      var chip = r.outcome === "done" ? "chip" : (r.outcome === "refused" ? "chip solid" : "chip soft");
+      var diff = (r.before || r.after) ? '<details><summary>before / after</summary><pre>' +
+        esc(JSON.stringify({before: r.before || null, after: r.after || null}, null, 1)) + '</pre></details>' : "";
+      h += '<tr><td class="when">' + esc(new Date(r.ts).toLocaleString("en-GB", {day:"2-digit", month:"short", year:"numeric",
+             hour:"2-digit", minute:"2-digit", second:"2-digit"})) + '</td>' +
+        '<td><b>' + esc(r.name) + '</b></td><td>' + esc(r.role) + '</td><td>' + esc(label(r.action).split(" - ")[0]) + '</td>' +
+        '<td><span class="' + chip + '">' + esc(r.outcome) + '</span></td><td>' + esc(r.target || "") + '</td>' +
+        '<td>' + esc(r.detail || "") + diff + '</td><td>' + esc(r.channel || "") + '</td></tr>';
+    });
+    h += '</tbody></table></div><p class="lede" style="margin-top:12px">Every attempt a person makes is here - including ' +
+         'the ones that were refused - with the role they held at that moment. Each entry is sealed to the one before it, ' +
+         'so an entry cannot be changed or removed without the check above saying so.</p>';
+    $("view").innerHTML = h;
+  }
+  function loadLog(){
+    return api("/api/activity?limit=2000").then(function(j){ LOG = j; drawActivity(); })
+      .catch(function(e){ $("view").innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
+  }
+
+  // ---------------------------------------------------------------- actions
+  function saveUser(body){
+    return api("/api/people-user", body).then(function(j){
+      var first = !S.configured && j.state.configured;
+      S = j.state;
+      if(first){ setMe(j.result.id); notice("ok", "You are set up as the Owner. You now act as " + j.result.name + "."); return load(); }
+      setMe(whoami());                  // tells the dashboard's picker the list changed
+      notice("ok", "Saved."); LOG = null; draw();
+    }).catch(function(e){ notice("err", e.message); draw(); });
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t.dataset.tab){ TAB = t.dataset.tab; if(TAB === "activity") LOG = null; return draw(); }
+    if(t.dataset.pick !== undefined){ setMe(t.dataset.pick); return load(); }
+    if(t.hasAttribute("data-switch")){ setMe(""); return load(); }
+    if(t.id === "n_add"){
+      return saveUser({name: $("n_name").value, role: $("n_role").value,
+                       email: $("n_email").value, phone: $("n_phone").value});
+    }
+    if(t.hasAttribute("data-toggle")){
+      var tr = t.closest("tr"), u = S.users.filter(function(x){ return x.id === tr.dataset.uid; })[0];
+      if(u.active && !confirm("Deactivate " + u.name + "? They will not be able to do anything; their history stays.")) return;
+      return saveUser({id: u.id, active: !u.active});
+    }
+    if(t.id === "newrole"){
+      draftRoles._new = {id: "", name: "New role", actions: ["view"], preset: false};
+      return drawRoles();
+    }
+    if(t.dataset.saverole){
+      var r = draftRoles[t.dataset.saverole];
+      return api("/api/people-role", {id: r.id, name: r.name, actions: r.actions}).then(function(j){
+        delete draftRoles[t.dataset.saverole]; S = j.state; notice("ok", "Role saved."); draw();
+      }).catch(function(e){ notice("err", e.message); });
+    }
+    if(t.dataset.undorole){ delete draftRoles[t.dataset.undorole]; return drawRoles(); }
+    if(t.dataset.delrole){
+      if(!confirm("Delete this role?")) return;
+      return api("/api/people-role-delete", {id: t.dataset.delrole}).then(function(j){
+        S = j.state; notice("ok", "Role deleted."); draw();
+      }).catch(function(e){ notice("err", e.message); });
+    }
+  });
+  function roleDraft(rid){
+    if(!draftRoles[rid]){
+      var r = S.roles.filter(function(x){ return x.id === rid; })[0];
+      draftRoles[rid] = JSON.parse(JSON.stringify(r));
+    }
+    return draftRoles[rid];
+  }
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if(t.dataset.f === "role" && t.closest("tr[data-uid]")){
+      return saveUser({id: t.closest("tr").dataset.uid, role: t.value});
+    }
+    if(t.dataset.act){
+      var d = roleDraft(t.dataset.role);
+      d.actions = d.actions.filter(function(a){ return a !== t.dataset.act; });
+      if(t.checked) d.actions.push(t.dataset.act);
+      return drawRoles();
+    }
+    if(t.id === "f_who" || t.id === "f_act" || t.id === "f_out") return drawActivity();
+  });
+  document.addEventListener("input", function(e){
+    if(e.target.dataset.rname){ roleDraft(e.target.dataset.rname).name = e.target.value; }
+  });
+  document.addEventListener("focusout", function(e){
+    if(e.target.dataset.rname && draftRoles[e.target.dataset.rname]) drawRoles();
+  });
+  window.addEventListener("message", function(e){
+    if(e.origin === location.origin && e.data && e.data.pepperUserChanged){ LOG = null; load(); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>
