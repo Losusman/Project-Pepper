@@ -1192,7 +1192,7 @@ document.addEventListener('click', function(e){
     const pp = state.people || {};
     openPop(document.getElementById('whoBtn'),
       '<div style="padding:6px;min-width:230px"><div style="font-size:11px;color:var(--ink-faint);padding:4px 8px">' +
-      (pp.configured ? 'ACT AS' : 'NO PEOPLE SET UP - YOU ARE THE FOUNDER') + '</div>' +
+      (pp.configured ? 'Act as' : 'Nobody is set up yet, so you are acting as the owner.') + '</div>' +
       (pp.people || []).map(function(p){
         return '<button class="tbtn" style="display:block;width:100%;text-align:left" data-iam="' + esc(p.id) + '">' +
           (p.id === whoami() ? '✓ ' : '') + esc(p.name) + ' <span style="color:var(--ink-faint)">· ' + esc(p.role) + '</span></button>';

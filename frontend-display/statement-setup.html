@@ -19,6 +19,10 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .brandmark{margin-left:auto;align-self:center;font-family:"Newsreader",Georgia,serif;
   font-size:17px;font-weight:600;color:var(--navy)}
 .brandmark span{color:var(--blue)}
+a.brandmark{text-decoration:none}
+a.brandmark:hover{color:var(--blue)}
+.framed .brandmark{display:none}            /* inside the app the shell already says Pepper */
+.coname{font-size:13.5px;font-weight:700;color:var(--ink);padding:4px 2px}
 .menu{position:absolute;top:46px;left:18px;background:var(--white);border:1px solid var(--line);
   border-radius:9px;box-shadow:0 8px 24px rgba(27,42,65,.13);padding:5px;z-index:40;min-width:186px}
 .menu[hidden]{display:none}
@@ -121,14 +125,16 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 <div class="shell">
   <div class="tabbar">
     <button class="tab on" id="fsTab">Financial Statements <span class="cv">▾</span></button>
-    <button class="tab" data-flat="Process Mapping">Process Mapping</button>
-    <button class="tab" data-flat="Balances">Balances</button>
-    <div class="brandmark">Pepper<span>.</span></div>
+    <!-- Process Mapping and Balances were prototype tabs that only said "outside this
+         demo"; a tab that goes nowhere reads as broken. Back when they exist. -->
+    <a class="brandmark" href="/" title="Back to Pepper">Pepper<span>.</span></a>
     <div class="menu" id="fsMenu" hidden></div>
   </div>
 
   <div class="toolbar">
-    <button class="btn pri" data-flat="Entity switcher">Northwind Ltd ▾</button>
+    <!-- The company this layout belongs to. It was a hard-coded "Northwind Ltd" button;
+         the company is chosen in the app's own switcher, so here it is only named. -->
+    <span class="coname" id="coName"></span>
     <div class="tools">
       <button class="tool" data-act="suggest">✦ Mapping suggestions</button>
       <button class="tool" data-act="acceptall">Accept all suggestions</button>
@@ -664,6 +670,32 @@ function findCaption(name){
   });
   return found;
 }
+
+/* WHICH COMPANY THIS IS - named the way the app's own switcher names it: the
+   entities list when there is one, else the folder the records live in. */
+if(window.self !== window.top) document.documentElement.classList.add('framed');
+(async function nameCompany(){
+  const ENT = new URLSearchParams(location.search).get('entity') || '';
+  let name = '';
+  try {
+    const r = await (await fetch('/api/entities')).json();
+    const id = ENT || r.default || '';
+    const e = (r.entities || []).filter(function(x){ return x.entity_id === id; })[0];
+    if(e && e.name) name = e.name;
+  } catch(e){}
+  if(!name){
+    try {
+      const h = await (await fetch('/api/health')).json();
+      // no backslash literal: a Windows root splits the same either way
+      const parts = String(h.books || h.root || '').split(String.fromCharCode(92)).join('/')
+        .split('/').filter(Boolean);
+      const i = parts.lastIndexOf('books');
+      name = i > 0 ? parts[i - 1] : (parts[parts.length - 1] || '');
+    } catch(e){}
+  }
+  const el = document.getElementById('coName');
+  if(el) el.textContent = name;
+})();
 
 async function loadAccounts(){
   let data;
