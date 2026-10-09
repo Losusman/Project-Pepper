@@ -728,15 +728,18 @@ const SCREENS = [
    lede:'Where Pepper asks you the things it will not guess.'},
   {id:'transactions', label:'Transactions', icon:'mPay', title:'Transactions',
    lede:'Every posting Pepper made, and what it was recorded as.'},
-  {id:'relationships', label:'Relationships', icon:'iRel', title:'Relationships',
-   lede:'Who this company deals with, built from its own records.'},
-  {id:'master', label:'Master data', icon:'iMaster', title:'Master data',
-   lede:'Every counterparty, and which side of the ledger they sit on.'},
-  /* Reached by clicking a name in Master data, never from the nav — a ledger is a
+  /* ONE COUNTERPARTY SCREEN. "Relationships" and "Master data" were two lists of
+     the same names with a search box each; an owner could not tell which to open.
+     The route keeps its old id so every link into it still works. */
+  {id:'master', label:'Relationships', icon:'iRel', title:'Relationships',
+   lede:'Who this company deals with: customers, suppliers, and names not yet confirmed.'},
+  /* Reached by clicking a name in Relationships, never from the nav — a ledger is a
      drill-down into one counterparty, not a place you go without one in mind. */
   {id:'ledger', label:'Ledger', icon:'mBank', title:'Ledger', hidden:true,
    lede:'One counterparty, as a running account.'},
-  {id:'downloads', label:'Downloads', icon:'iDown', title:'Downloads',
+  /* Hidden until there is something to download: a placeholder in the nav reads as
+     a broken screen. The Export on the dashboard is where downloads live today. */
+  {id:'downloads', label:'Downloads', icon:'iDown', title:'Downloads', hidden:true,
    lede:'Statements, packs and extracts you can take away.',
    blank:'Nothing to download yet.',
    blankBody:'Exports will be listed here once there is a period to draw them from.'},
@@ -749,17 +752,17 @@ const SCREENS = [
   {id:'migration', label:'Data migration', icon:'iMig', group:'Accounting',
    title:'Data migration',
    lede:'Bringing an existing set of records into Pepper.'},
-  {id:'setup', label:'Financial statement setup', icon:'iSetup', group:'Accounting',
-   title:'Financial statement setup', frame:'/statement-setup',
-   lede:'Map your ledger accounts into the captions each statement presents.'},
+  {id:'setup', label:'Statement layout', icon:'iSetup', group:'Accounting',
+   title:'Statement layout', frame:'/statement-setup',
+   lede:'Choose where each account appears on your profit and loss and balance sheet.'},
   {id:'ask', label:'Ask Pepper', icon:'iAsk', group:'Reports',
    title:'Ask Pepper', frame:'/assistant',
    lede:'Questions about your numbers, answered from your own records - read only.'},
   {id:'people', label:'People & roles', icon:'mPartner', group:'Settings',
    title:'People & roles', frame:'/people',
    lede:'Who can do what, and the record of what each person did.'},
-  {id:'payments', label:'Bank Account', icon:'mPay', group:'Settings',
-   title:'Bank Account', frame:'/payments',
+  {id:'payments', label:'Online payments', icon:'mPay', group:'Settings',
+   title:'Online payments', frame:'/payments',
    lede:'Let customers pay your invoices online through your own Stripe account.'}
 ];
 
@@ -1095,7 +1098,6 @@ function render(){
   document.getElementById('page').innerHTML = (s.id === 'inbox') ? inboxHTML() :
     (s.id === 'dashboard') ? dashboardHTML() :
     (s.id === 'transactions') ? transactionsHTML() :
-    (s.id === 'relationships') ? relationshipsHTML() :
     (s.id === 'master') ? masterHTML() :
     (s.id === 'ledger') ? ledgerHTML() :
     (s.id === 'gl') ? glHTML() :
@@ -1179,7 +1181,6 @@ document.addEventListener('click', function(e){
     // whole run; polling it every five seconds would rebuild it 720 times an hour to
     // show a page nobody is looking at.
     if(state.route === 'transactions') loadTransactions();
-    if(state.route === 'relationships') loadRelationships();
     if(state.route === 'master') loadMaster();
     if(state.route === 'gl' && !state.gl) loadGL();
     return;
@@ -2997,7 +2998,7 @@ function clearCompanyData(){
   state.dashError = null; state.controls = null; state.booksRange = null;
   state.questions = []; state.halts = []; state.answers = {}; state.drafts = {};
   state.source = null; state.lastSig = null; state.expanded = {};
-  state.tx = null; state.rels = null; state.txError = null; state.relError = null;
+  state.tx = null; state.txError = null;
   state.master = null; state.masterError = null;
   state.ledger = null; state.ledgerError = null; state.ledgerKey = '';
   closeDrawer();
@@ -3887,7 +3888,6 @@ document.addEventListener('input', function(e){
 
 state.tx = null; state.txError = null;
 state.txStatus = 'all'; state.txQuery = ''; state.txPage = 0;
-state.rels = null; state.relError = null; state.relQuery = '';
 state.drawer = null;        // {kind, id, data, busy, error}
 const TX_PAGE = 25;
 
@@ -4055,74 +4055,6 @@ function transactionsHTML(){
     '<div class="caveat" style="margin-top:10px">Read straight from the chained journal. ' +
     'A row with no bank leg is the ledger moving without the bank — an accrual, a release ' +
     'or a reclassification — and is shown at its gross value rather than as a payment.</div>';
-}
-
-
-/* ── relationships ─────────────────────────────────────────────────────────── */
-async function loadRelationships(){
-  if(!state.live) return;
-  const forEntity = state.entityId;
-  try {
-    const r = await API.get('/api/relationships?q=' +
-      encodeURIComponent(state.relQuery) + ent());
-    if(forEntity !== state.entityId) return;
-    state.rels = r; state.relError = null;
-  } catch(e){
-    if(forEntity !== state.entityId) return;
-    state.rels = null; state.relError = e.message || 'unreachable';
-  }
-  if(state.route === 'relationships') render();
-}
-
-function relationshipsHTML(){
-  const head = '<div class="phead"><div class="grow"><h1>Relationships</h1>' +
-    '<p class="lede">Who this company deals with, built from its own records.</p></div>' +
-    '</div>';
-
-  if(!state.live){
-    return head + '<div class="card blank"><div class="icon">' + ICON.people + '</div>' +
-      '<h2>Not enough data available.</h2>' +
-      '<p>' + NO_DATA_NOTE + '</p></div>';
-  }
-  if(state.relError){
-    return head + '<div class="card blank"><h2>Could not load the data.</h2>' +
-      '<p>' + esc(state.relError) + '</p><div class="acts">' +
-      '<button class="tbtn pri" data-act="relsync">Try again</button></div></div>';
-  }
-  if(!state.rels) return head + '<div class="card blank"><h2>Loading…</h2></div>';
-
-  const rows = state.rels.relationships || [];
-  const bar = '<div class="regbar"><div class="search">' + ICON.glass +
-    '<input type="text" id="relq" placeholder="Find a counterparty…" autocomplete="off" ' +
-    'value="' + esc(state.relQuery) + '"></div></div>';
-
-  const body = rows.length ? rows.map(function(r){
-    const open_ = (r.parked || 0) + (r.open_reviews || 0) + (r.open_items || 0);
-    const known = (r.mesh && r.mesh.business_type && r.mesh.business_type !== 'unknown')
-      ? '<span class="txcat">' + esc(r.mesh.business_type) + '</span>'
-      : '<span class="txcat none">not yet identified</span>';
-    return '<tr data-rel="' + esc(r.key) + '">' +
-      '<td><span class="txdesc">' + esc(r.display) + ' <span class="chev">›</span></span>' +
-        (r.attachments ? '<span class="clip">' + ICON.paper + r.attachments + '</span>' : '') +
-        '</td>' +
-      '<td>' + known + '</td>' +
-      '<td class="txdate">' + esc(String(r.count)) + ' item(s)' +
-        (r.first ? ' · ' + esc(String(r.first).slice(0, 7)) + '→' +
-                   esc(String(r.last).slice(0, 7)) : '') + '</td>' +
-      '<td>' + (open_
-        ? '<span class="pill rev">' + open_ + ' open</span>'
-        : '<span class="pill rec">Settled</span>') + '</td>' +
-      '<td><span class="txamt">' + fmtMoney(r.total) + '</span></td></tr>';
-  }).join('')
-  : '<tr><td colspan="5" style="padding:34px;text-align:center;color:var(--ink-faint)">' +
-    'No counterparty matches that.</td></tr>';
-
-  return head + bar +
-    '<div class="reg"><table class="reg2"><thead><tr><th>Counterparty</th>' +
-    '<th>What they do</th><th>Activity</th><th>Status</th><th>Total</th></tr></thead>' +
-    '<tbody>' + body + '</tbody></table>' +
-    '<div class="regft"><span>' + rows.length + ' counterparties on record</span></div>' +
-    '</div>';
 }
 
 
@@ -4595,7 +4527,6 @@ document.addEventListener('click', function(e){
   if(act2){
     const a = act2.dataset.act;
     if(a === 'txsync'){ loadTransactions(); return; }
-    if(a === 'relsync'){ loadRelationships(); return; }
     if(a === 'txnext'){ state.txPage++; loadTransactions(); return; }
     if(a === 'txprev'){ state.txPage = Math.max(0, state.txPage - 1); loadTransactions(); return; }
     if(a === 'attachpick'){ document.getElementById('attachIn').click(); return; }
@@ -4610,10 +4541,6 @@ document.addEventListener('input', function(e){
     state.txQuery = box.value; state.txPage = 0;
     clearTimeout(txTimer);
     txTimer = setTimeout(function(){ loadTransactions(); }, 280);
-  } else if(box.id === 'relq'){
-    state.relQuery = box.value;
-    clearTimeout(txTimer);
-    txTimer = setTimeout(function(){ loadRelationships(); }, 280);
   }
 });
 
@@ -4831,8 +4758,8 @@ function migrationHTML(){
 }
 
 function masterHTML(){
-  const head = '<div class="phead"><div class="grow"><h1>Master data</h1>' +
-    '<p class="lede">Every counterparty on record, and which side they sit on. Open one for its ledger.</p></div>' +
+  const head = '<div class="phead"><div class="grow"><h1>Relationships</h1>' +
+    '<p class="lede">Who this company deals with. Open a name for its running account, or Details for what is known about them.</p></div>' +
     '</div>';
 
   if(!state.live){
@@ -4881,9 +4808,10 @@ function masterHTML(){
       '<td>' + (money(r.open)
         ? '<span class="txamt out">' + fmtMoney(r.open) + '</span>'
         : '<span class="txcat none">—</span>') + '</td>' +
-      '<td><span class="txamt">' + fmtMoney(r.total) + '</span></td></tr>';
+      '<td><span class="txamt">' + fmtMoney(r.total) + '</span></td>' +
+      '<td><button class="link" data-rel="' + esc(r.key) + '">Details</button></td></tr>';
   }).join('')
-  : '<tr><td colspan="6" style="padding:34px;text-align:center;color:var(--ink-faint)">' +
+  : '<tr><td colspan="7" style="padding:34px;text-align:center;color:var(--ink-faint)">' +
     'Nothing matches that.</td></tr>';
 
   const from = d.offset + (rows.length ? 1 : 0), to = d.offset + rows.length;
@@ -4896,7 +4824,7 @@ function masterHTML(){
   return head + tabs + bar +
     '<div class="reg"><table class="reg2"><thead><tr><th>Counterparty</th>' +
     '<th>Relationship</th><th>What they do</th><th>Activity</th>' +
-    '<th>Open items</th><th>Total</th></tr></thead>' +
+    '<th>Open items</th><th>Total</th><th></th></tr></thead>' +
     '<tbody>' + body + '</tbody></table>' + foot + '</div>' +
     '<div class="caveat" style="margin-top:10px">A contract names a customer; a purchase ' +
     'names a supplier. <b>Unconfirmed</b> means neither has happened yet — the name only ' +
@@ -4946,7 +4874,7 @@ function openLedger(key){
 }
 
 function ledgerHTML(){
-  const back = '<button class="tbtn" data-act="backmaster">‹ Master data</button>';
+  const back = '<button class="tbtn" data-act="backmaster">‹ Relationships</button>';
   if(state.ledgerError){
     return '<div class="phead"><div class="grow"><h1>Ledger</h1></div>' + back + '</div>' +
       '<div class="card blank"><h2>Could not load that account.</h2><p>' +
@@ -5050,6 +4978,7 @@ function ledgerHTML(){
 
 /* ── clicks for these two screens ──────────────────────────────────────────── */
 document.addEventListener('click', function(e){
+  if(e.target.closest('[data-rel]')) return;          // Details: the drawer, not the ledger
   const mk = e.target.closest('[data-mkey]');
   if(mk){ openLedger(mk.dataset.mkey); return; }
 
@@ -5088,7 +5017,6 @@ document.addEventListener('click', function(e){
   const coy2 = e.target.closest('[data-entity]');
   if(coy2){
     if(state.route === 'transactions') loadTransactions();
-    else if(state.route === 'relationships') loadRelationships();
     else if(state.route === 'master') loadMaster();
     else if(state.route === 'ledger'){
       // the counterparty key belonged to the company just left
