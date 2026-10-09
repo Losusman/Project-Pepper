@@ -2389,6 +2389,59 @@ function askBar(){
    line declaring it runs - so the first paint threw "Cannot access EMPTY_DASH
    before initialization" and took the whole script down with it. Function
    declarations hoist, so the order stops mattering. */
+/* ── first run ────────────────────────────────────────────────────────────
+   A new company used to land on a dashboard of zeros with one sentence -
+   "connect a bank account or migrate your existing records" - and neither was a
+   button. This card is the order things are done in, each step a way in. It
+   shows until the company has anything recorded, then the dashboard is the
+   dashboard. Steps the app cannot do yet say so, the way Data migration does. */
+function nothingRecorded(){
+  const d = state.dash;
+  if(!d) return false;
+  const accts = (d.cash && d.cash.accounts) || {};
+  const anyCash = Object.keys(accts).some(function(k){ return money(accts[k]) !== 0; });
+  return !anyCash && money((d.revenue || {}).total) === 0 &&
+         money((d.opex || {}).total) === 0 && !openQs().length;
+}
+function firstRunCard(noBooks){
+  const pp = state.people || {};
+  const steps = [
+    {n:'Say who works on this company',
+     d:'Add yourself and anyone who helps, so every answer is recorded against a name.',
+     done: !!pp.configured, go:'people', cta:'Set up people'},
+    {n:'Connect your bank account',
+     d:'Pepper keeps your records from the bank statement, every day, without you typing them in.',
+     ready:false},
+    {n:'Bring in your existing records',
+     d:'Opening balances and history from your old system, so the first month starts in the right place.',
+     go:'migration', cta:'Open data migration'},
+    {n:'Check how your statements are laid out',
+     d:'Where each account appears on your profit and loss and balance sheet.',
+     go:'setup', cta:'Open statement layout'},
+    {n:'Take card payments on your invoices',
+     d:'Optional. Customers pay online and Pepper matches the money to the invoice.',
+     go:'payments', cta:'Set up online payments'}
+  ];
+  const rows = steps.map(function(s, i){
+    const action = s.done
+      ? '<span class="pvl" style="font-family:inherit;font-size:12px;font-weight:600;color:var(--blue)">Done</span>'
+      : (s.ready === false || noBooks)
+        ? '<span class="pvl" style="font-weight:500;color:var(--ink-faint);font-family:inherit;font-size:12px">' +
+            (s.ready === false ? 'Not yet available' : '') + '</span>'
+        : '<button class="tbtn" data-go="' + esc(s.go) + '">' + esc(s.cta) + '</button>';
+    return '<div class="prow' + (s.done ? '' : ' open') + '">' +
+      '<span class="pmk">' + (s.done ? '✓' : (i + 1)) + '</span>' +
+      '<span class="plb"><b>' + esc(s.n) + '</b><span>' + esc(s.d) + '</span></span>' +
+      action + '</div>';
+  }).join('');
+  return '<div class="mcard" style="max-width:860px;margin-bottom:18px">' +
+    '<h3>Getting started</h3>' +
+    '<p class="csub">' + (noBooks
+      ? 'What happens first, once this company is connected.'
+      : 'Five steps, in the order they are needed. This goes away once the first records arrive.') +
+    '</p>' + rows + '</div>';
+}
+
 function emptyDash(){
   return {
     period:{start:'', end:''}, basis:'accrual',
@@ -2445,9 +2498,11 @@ function dashboardBody(noBooks){
   /* The dashboard polls on its own, so Refresh was a button for something that
      already happens, and the Live pill said the page was connected on a page
      that cannot draw a figure unless it is. */
+  const fresh = noBooks || nothingRecorded();
   const head = '<div class="greet"><h1>' + esc(greetLine()) + '</h1></div>' +
     (noBooks ? '<p class="lede" style="margin:-6px 0 16px">' +
-       esc(NO_DATA_NOTE) + '</p>' : '');
+       esc(NO_DATA_NOTE) + '</p>' : '') +
+    (fresh && state.mtab !== 'yearend' ? firstRunCard(noBooks) : '');
 
   if(state.mtab === 'yearend') return head + tabBar + yearEndHTML();
 
