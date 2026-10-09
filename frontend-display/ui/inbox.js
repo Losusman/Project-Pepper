@@ -154,8 +154,8 @@ function controlsFailing(){
   return c.questions > 0 || c.halts > 0 || c.share > 0.005;
 }
 
-function controlTile(label, value, sub, tone){
-  return '<div class="ctile ' + tone + '"><div class="cl">' + esc(label) + '</div>' +
+function controlTile(label, value, sub){
+  return '<div class="ctile"><div class="cl">' + esc(label) + '</div>' +
     '<div class="cv">' + value + '</div>' +
     '<div class="cs">' + sub + '</div></div>';
 }
@@ -164,18 +164,15 @@ function controlsStrip(){
   const c = state.controls;
   if(!c) return '';
   const pct = (c.share * 100);
-  const shareTone = c.share > 0.10 ? 'bad' : c.share > 0.005 ? 'warn' : 'ok';
   return '<div class="controls">' +
     controlTile('Unexplained', pct.toFixed(1) + '%',
-      fmtMoney(c.unresolved, 0) + ' of ' + fmtMoney(c.assets, 0) + ' assets', shareTone) +
+      fmtMoney(c.unresolved, 0) + ' of ' + fmtMoney(c.assets, 0) + ' assets') +
     controlTile('Pending items', String(openQs().length),
-      c.material + ' large enough to hold up the close', openQs().length ? 'warn' : 'ok') +
+      c.material + ' large enough to hold up the close') +
     controlTile('Waiting on paperwork', String(c.halts),
-      c.halts ? 'these need a receipt or invoice before they can go through' : 'nothing is stuck',
-      c.halts ? 'bad' : 'ok') +
+      c.halts ? 'these need a receipt or invoice before they can go through' : 'nothing is stuck') +
     controlTile('Flagged for review', String(c.review),
-      c.review ? 'nothing is held up — just worth a look' : 'nothing flagged',
-      c.review ? 'warn' : 'ok') +
+      c.review ? 'nothing is held up — just worth a look' : 'nothing flagged') +
     '</div>' +
     '';   /* The "read them as provisional" banner said again, in a colour, what
              the Unexplained tile directly above it already states as a figure. */

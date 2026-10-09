@@ -349,14 +349,13 @@ function ledgerHTML(){
 
   const tiles = '<div class="controls" style="grid-template-columns:repeat(4,minmax(0,1fr))">' +
     controlTile('Opening', fmtStmt(L.opening), 'brought forward at ' +
-      esc(clampRange(rangeFor()).start), 'ok') +
+      esc(clampRange(rangeFor()).start)) +
     controlTile(isCust ? 'Billed' : 'Supplied', fmtMoney(isCust ? L.totals.debit : L.totals.credit),
-      'in this period', 'ok') +
+      'in this period') +
     controlTile(isCust ? 'Received' : 'Paid', fmtMoney(isCust ? L.totals.credit : L.totals.debit),
-      'in this period', 'ok') +
+      'in this period') +
     controlTile('Closing', fmtStmt(L.closing),
-      money(L.closing) ? (isCust ? 'they owe us' : 'we owe them') : 'account square',
-      money(L.closing) ? 'warn' : 'ok') +
+      money(L.closing) ? (isCust ? 'they owe us' : 'we owe them') : 'account square') +
     '</div>';
 
   const rows = (L.lines || []).length ? L.lines.map(function(l){

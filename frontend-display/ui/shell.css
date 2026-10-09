@@ -267,13 +267,12 @@ tr.zero{opacity:.5}
 .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 @media(max-width:900px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ctile{border-radius:12px;padding:13px 15px;border:1px solid var(--line);background:var(--white)}
-.ctile .cl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;opacity:.75}
+.ctile .cl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--ink-faint)}
 .ctile .cv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:24px;
   font-weight:600;line-height:1.15;margin-top:3px}
-.ctile .cs{font-size:11.5px;margin-top:2px;opacity:.8}
-.ctile.bad{background:var(--red-bg);border-color:#E9C3BC;color:var(--red)}
-.ctile.warn{background:var(--amber-bg);border-color:#E7D3A8;color:var(--amber)}
-.ctile.ok{background:var(--green-bg);border-color:#BFDDCB;color:var(--green)}
+.ctile .cs{font-size:11.5px;margin-top:2px;color:var(--ink-faint)}
+/* Plain white, every one. They were tinted green / amber / red by state, which
+   turned four numbers into a traffic light; the number and its line say it. */
 
 /* ── dialog ────────────────────────────────────────── */
 .mask{position:fixed;inset:0;background:rgba(27,42,65,.42);z-index:100;
