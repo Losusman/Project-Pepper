@@ -1,0 +1,600 @@
+{"example_id": "si_00001", "input": {"date_transacted": "2025-09-12", "amount": 2214.73, "currency": "GBP", "description": "EURO CAR PARTS 3840 MANCHESTER"}}
+{"example_id": "si_00002", "input": {"date_transacted": "2025-01-07", "amount": 320.53, "currency": "GBP", "description": "CURRYS BUSINESS 7897 OXFORD"}}
+{"example_id": "si_00003", "input": {"date_transacted": "2026-01-07", "amount": 339.42, "currency": "GBP", "description": "CURRYS BUSINESS 1144 COVENTRY"}}
+{"example_id": "si_00004", "input": {"date_transacted": "2026-05-04", "amount": 94.36, "currency": "GBP", "description": "SCREWFIX DIRECT 8397 CAMBRIDGE"}}
+{"example_id": "si_00005", "input": {"date_transacted": "2025-11-18", "amount": 14.73, "currency": "GBP", "description": "AMAZON BUSINESS 3ETU3F"}}
+{"example_id": "si_00006", "input": {"date_transacted": "2025-10-14", "amount": 137.51, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD UP5CQ2"}}
+{"example_id": "si_00007", "input": {"date_transacted": "2025-05-06", "amount": 243.44, "currency": "GBP", "description": "CURRYS BUSINESS 7339 CARDIFF"}}
+{"example_id": "si_00008", "input": {"date_transacted": "2025-11-26", "amount": 4354.72, "currency": "GBP", "description": "EURO CAR PARTS 4863 SHEFFIELD"}}
+{"example_id": "si_00009", "input": {"date_transacted": "2024-10-11", "amount": 24.38, "currency": "GBP", "description": "VIKING DIRECT LONDON"}}
+{"example_id": "si_00010", "input": {"date_transacted": "2025-01-31", "amount": 15.25, "currency": "GBP", "description": "AMAZON BUSINESS 0WWUQ1"}}
+{"example_id": "si_00011", "input": {"date_transacted": "2026-06-05", "amount": 203.03, "currency": "GBP", "description": "APPLE STORE GLASGOW"}}
+{"example_id": "si_00012", "input": {"date_transacted": "2026-05-27", "amount": 19.29, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00013", "input": {"date_transacted": "2025-11-07", "amount": 93.99, "currency": "GBP", "description": "VIKING DIRECT EDINBURGH"}}
+{"example_id": "si_00014", "input": {"date_transacted": "2025-04-20", "amount": 83.66, "currency": "GBP", "description": "APPLE STORE NEWCASTLE"}}
+{"example_id": "si_00015", "input": {"date_transacted": "2025-12-18", "amount": 156.46, "currency": "GBP", "description": "APPLE STORE BRIGHTON"}}
+{"example_id": "si_00016", "input": {"date_transacted": "2026-02-21", "amount": 17.93, "currency": "GBP", "description": "CURRYS BUSINESS 1326 EDIN"}}
+{"example_id": "si_00017", "input": {"date_transacted": "2025-05-20", "amount": 19.48, "currency": "GBP", "description": "APPLE STORE NEWCASTLE"}}
+{"example_id": "si_00018", "input": {"date_transacted": "2026-07-03", "amount": 293.62, "currency": "GBP", "description": "CISCO SYSTEMS UK 2N55RW"}}
+{"example_id": "si_00019", "input": {"date_transacted": "2025-08-07", "amount": 196.29, "currency": "GBP", "description": "HALFORDS AUTOCENTRE BRIGHTON"}}
+{"example_id": "si_00020", "input": {"date_transacted": "2025-01-31", "amount": 177.26, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00021", "input": {"date_transacted": "2024-09-09", "amount": 134.66, "currency": "GBP", "description": "APPLE STORE READING"}}
+{"example_id": "si_00022", "input": {"date_transacted": "2025-11-06", "amount": 56.58, "currency": "GBP", "description": "APPLE STORE BIRMINGHAM"}}
+{"example_id": "si_00023", "input": {"date_transacted": "2026-02-05", "amount": 94.54, "currency": "GBP", "description": "LYRECO UK LTD T0M1BY"}}
+{"example_id": "si_00024", "input": {"date_transacted": "2026-03-28", "amount": 13.1, "currency": "GBP", "description": "CURRYS BUSINESS 2157 M"}}
+{"example_id": "si_00025", "input": {"date_transacted": "2025-09-05", "amount": 203.39, "currency": "GBP", "description": "IKEA BUSINESS BRISTOL"}}
+{"example_id": "si_00026", "input": {"date_transacted": "2024-10-06", "amount": 35.95, "currency": "GBP", "description": "SCREWFIX DIRECT 6763 CARD"}}
+{"example_id": "si_00027", "input": {"date_transacted": "2024-12-22", "amount": 199.28, "currency": "GBP", "description": "IKEA BUSINESS MANCHESTER"}}
+{"example_id": "si_00028", "input": {"date_transacted": "2026-01-31", "amount": 133.18, "currency": "GBP", "description": "SCREWFIX DIRECT 4964 BRIGHTON"}}
+{"example_id": "si_00029", "input": {"date_transacted": "2026-05-09", "amount": 300.04, "currency": "GBP", "description": "AMAZON BUSINESS XUQEF2"}}
+{"example_id": "si_00030", "input": {"date_transacted": "2026-04-19", "amount": 655.63, "currency": "GBP", "description": "HERMAN MILLER UK 6AHLPQ"}}
+{"example_id": "si_00031", "input": {"date_transacted": "2026-03-20", "amount": 313.88, "currency": "GBP", "description": "AMAZON BUSINESS YU1TTC"}}
+{"example_id": "si_00032", "input": {"date_transacted": "2025-04-28", "amount": 46.71, "currency": "GBP", "description": "DELL UK LTD MYLNVU"}}
+{"example_id": "si_00033", "input": {"date_transacted": "2026-06-21", "amount": 673.59, "currency": "GBP", "description": "HERMAN MILLER UK P91Z5Q"}}
+{"example_id": "si_00034", "input": {"date_transacted": "2025-05-21", "amount": 165.76, "currency": "GBP", "description": "SCREWFIX DIRECT 8548 BIRMINGHAM"}}
+{"example_id": "si_00035", "input": {"date_transacted": "2025-06-01", "amount": 266.18, "currency": "GBP", "description": "KWIK FIT 8575 MILTON KEYNES"}}
+{"example_id": "si_00036", "input": {"date_transacted": "2025-03-01", "amount": 215.61, "currency": "GBP", "description": "MICROSOFT*J6FF26"}}
+{"example_id": "si_00037", "input": {"date_transacted": "2024-09-11", "amount": 87.44, "currency": "GBP", "description": "SCREWFIX DIRECT 7562 LEEDS"}}
+{"example_id": "si_00038", "input": {"date_transacted": "2026-04-11", "amount": 18.84, "currency": "GBP", "description": "APPLE STORE COVENTRY"}}
+{"example_id": "si_00039", "input": {"date_transacted": "2026-01-17", "amount": 159.91, "currency": "GBP", "description": "SCREWFIX DIRECT 4685 LONDON"}}
+{"example_id": "si_00040", "input": {"date_transacted": "2025-01-16", "amount": 130.59, "currency": "GBP", "description": "SCREWFIX DIRECT 5643 READING"}}
+{"example_id": "si_00041", "input": {"date_transacted": "2026-01-26", "amount": 28.59, "currency": "GBP", "description": "WICKES BUILDING SUP LEICESTER"}}
+{"example_id": "si_00042", "input": {"date_transacted": "2026-06-03", "amount": 23.58, "currency": "GBP", "description": "TOOLSTATION 9963 BRISTOL"}}
+{"example_id": "si_00043", "input": {"date_transacted": "2026-06-17", "amount": 19.89, "currency": "GBP", "description": "APPLE STORE CAMBRIDGE"}}
+{"example_id": "si_00044", "input": {"date_transacted": "2026-04-19", "amount": 278.76, "currency": "GBP", "description": "KWIK FIT 2360 SOUTHAMPTON"}}
+{"example_id": "si_00045", "input": {"date_transacted": "2026-04-26", "amount": 2973.38, "currency": "GBP", "description": "WICKES BUILDING SUP EDINBURGH"}}
+{"example_id": "si_00046", "input": {"date_transacted": "2024-08-25", "amount": 345.3, "currency": "GBP", "description": "CURRYS BUSINESS 2779 YORK"}}
+{"example_id": "si_00047", "input": {"date_transacted": "2026-05-30", "amount": 93.98, "currency": "GBP", "description": "VIKING DIRECT GLASGOW"}}
+{"example_id": "si_00048", "input": {"date_transacted": "2025-09-23", "amount": 271.9, "currency": "GBP", "description": "KWIK FIT 3510 SHEFFIELD"}}
+{"example_id": "si_00049", "input": {"date_transacted": "2024-12-27", "amount": 3675.83, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD ABYRKC"}}
+{"example_id": "si_00050", "input": {"date_transacted": "2025-01-13", "amount": 219.65, "currency": "GBP", "description": "MICROSOFT*TAM5C5"}}
+{"example_id": "si_00051", "input": {"date_transacted": "2025-05-11", "amount": 2199.51, "currency": "GBP", "description": "EURO CAR PARTS 2399 BRIGHTON"}}
+{"example_id": "si_00052", "input": {"date_transacted": "2026-04-30", "amount": 5833.06, "currency": "GBP", "description": "OTIS LTD EP6NBB"}}
+{"example_id": "si_00053", "input": {"date_transacted": "2024-11-18", "amount": 197.05, "currency": "GBP", "description": "APPLE STORE COVENTRY"}}
+{"example_id": "si_00054", "input": {"date_transacted": "2025-05-14", "amount": 222.45, "currency": "GBP", "description": "MICROSOFT*0T91XU"}}
+{"example_id": "si_00055", "input": {"date_transacted": "2026-03-26", "amount": 327.39, "currency": "GBP", "description": "CURRYS BUSINESS 1526 COVENTRY"}}
+{"example_id": "si_00056", "input": {"date_transacted": "2025-12-18", "amount": 510.68, "currency": "GBP", "description": "TRAVIS PERKINS 3144 SHEFFIELD"}}
+{"example_id": "si_00057", "input": {"date_transacted": "2026-07-21", "amount": 259.33, "currency": "GBP", "description": "CURRYS BUSINESS 6262 LEEDS"}}
+{"example_id": "si_00058", "input": {"date_transacted": "2026-07-02", "amount": 56.2, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00059", "input": {"date_transacted": "2025-11-27", "amount": 205.35, "currency": "GBP", "description": "IKEA BUSINESS MILTON KEYNES"}}
+{"example_id": "si_00060", "input": {"date_transacted": "2026-04-27", "amount": 2902.9, "currency": "GBP", "description": "WICKES BUILDING SUP NEWCASTLE"}}
+{"example_id": "si_00061", "input": {"date_transacted": "2025-02-19", "amount": 18.71, "currency": "GBP", "description": "APPLE STORE BRISTOL"}}
+{"example_id": "si_00062", "input": {"date_transacted": "2025-08-30", "amount": 250.45, "currency": "GBP", "description": "IKEA BUSINESS CAMBRIDGE"}}
+{"example_id": "si_00063", "input": {"date_transacted": "2025-02-09", "amount": 88.05, "currency": "GBP", "description": "VIKING DIRECT LEICESTER"}}
+{"example_id": "si_00064", "input": {"date_transacted": "2026-03-03", "amount": 53.34, "currency": "GBP", "description": "APPLE STORE BRISTOL"}}
+{"example_id": "si_00065", "input": {"date_transacted": "2026-05-23", "amount": 202.75, "currency": "GBP", "description": "APPLE STORE EDINBURGH"}}
+{"example_id": "si_00066", "input": {"date_transacted": "2025-05-07", "amount": 34.8, "currency": "GBP", "description": "SCREWFIX DIRECT 5230 BIRMINGHAM"}}
+{"example_id": "si_00067", "input": {"date_transacted": "2025-07-23", "amount": 119.63, "currency": "GBP", "description": "DELL UK LTD 7B08CP"}}
+{"example_id": "si_00068", "input": {"date_transacted": "2026-07-08", "amount": 27.95, "currency": "GBP", "description": "WICKES BUILDING SUP SOUTHAMPTON"}}
+{"example_id": "si_00069", "input": {"date_transacted": "2026-06-27", "amount": 193.64, "currency": "GBP", "description": "APPLE STORE CARDIFF"}}
+{"example_id": "si_00070", "input": {"date_transacted": "2024-09-10", "amount": 18.87, "currency": "GBP", "description": "APPLE STORE LIVERPOOL"}}
+{"example_id": "si_00071", "input": {"date_transacted": "2025-08-11", "amount": 315.22, "currency": "GBP", "description": "AMAZON BUSINESS 85KSL5"}}
+{"example_id": "si_00072", "input": {"date_transacted": "2024-12-23", "amount": 44.32, "currency": "GBP", "description": "DELL UK LTD 788R6G"}}
+{"example_id": "si_00073", "input": {"date_transacted": "2025-09-29", "amount": 88.06, "currency": "GBP", "description": "VIKING DIRECT CAMBRIDGE"}}
+{"example_id": "si_00074", "input": {"date_transacted": "2026-04-26", "amount": 93.5, "currency": "GBP", "description": "VIKING DIRECT LIVERPOOL"}}
+{"example_id": "si_00075", "input": {"date_transacted": "2024-09-01", "amount": 490.04, "currency": "GBP", "description": "TRAVIS PERKINS 5487 OXFORD"}}
+{"example_id": "si_00076", "input": {"date_transacted": "2025-05-21", "amount": 28.32, "currency": "GBP", "description": "WICKES BUILDING SUP LEEDS"}}
+{"example_id": "si_00077", "input": {"date_transacted": "2025-08-21", "amount": 498.84, "currency": "GBP", "description": "TRAVIS PERKINS 2743 OXFORD"}}
+{"example_id": "si_00078", "input": {"date_transacted": "2026-06-05", "amount": 19.57, "currency": "GBP", "description": "APPLE STORE OXFORD"}}
+{"example_id": "si_00079", "input": {"date_transacted": "2025-09-20", "amount": 206.8, "currency": "GBP", "description": "IKEA BUSINESS GLASGOW"}}
+{"example_id": "si_00080", "input": {"date_transacted": "2025-08-11", "amount": 2153.64, "currency": "GBP", "description": "EURO CAR PARTS 8806 NOTTINGHAM"}}
+{"example_id": "si_00081", "input": {"date_transacted": "2024-11-09", "amount": 214.45, "currency": "GBP", "description": "MICROSOFT*921V2V"}}
+{"example_id": "si_00082", "input": {"date_transacted": "2026-05-08", "amount": 88.8, "currency": "GBP", "description": "SCREWFIX DIRECT 9180 READING"}}
+{"example_id": "si_00083", "input": {"date_transacted": "2025-03-04", "amount": 22.34, "currency": "GBP", "description": "TOOLSTATION 8881 OXFORD"}}
+{"example_id": "si_00084", "input": {"date_transacted": "2024-11-15", "amount": 124.1, "currency": "GBP", "description": "DELL UK LTD 67KVC9"}}
+{"example_id": "si_00085", "input": {"date_transacted": "2025-07-26", "amount": 256.24, "currency": "GBP", "description": "CURRYS BUSINESS 2650 BELFAST"}}
+{"example_id": "si_00086", "input": {"date_transacted": "2026-02-24", "amount": 134.16, "currency": "GBP", "description": "SCREWFIX DIRECT 9737 GLASGOW"}}
+{"example_id": "si_00087", "input": {"date_transacted": "2025-02-22", "amount": 250.29, "currency": "GBP", "description": "CURRYS BUSINESS 6755 BRISTOL"}}
+{"example_id": "si_00088", "input": {"date_transacted": "2025-07-27", "amount": 147.36, "currency": "GBP", "description": "VIKING DIRECT MANCHESTER"}}
+{"example_id": "si_00089", "input": {"date_transacted": "2025-05-07", "amount": 88.87, "currency": "GBP", "description": "SCREWFIX DIRECT 9286 YORK"}}
+{"example_id": "si_00090", "input": {"date_transacted": "2025-11-17", "amount": 87.94, "currency": "GBP", "description": "TOOLSTATION 7826 EDINBURGH"}}
+{"example_id": "si_00091", "input": {"date_transacted": "2025-03-30", "amount": 426.41, "currency": "GBP", "description": "KWIK FIT 4500 LONDON"}}
+{"example_id": "si_00092", "input": {"date_transacted": "2024-12-02", "amount": 5862.19, "currency": "GBP", "description": "OTIS LTD ZNBD9P"}}
+{"example_id": "si_00093", "input": {"date_transacted": "2024-12-14", "amount": 196.23, "currency": "GBP", "description": "HALFORDS AUTOCENTRE EDINBURGH"}}
+{"example_id": "si_00094", "input": {"date_transacted": "2026-07-15", "amount": 19.55, "currency": "GBP", "description": "APPLE STORE CAMBRIDGE"}}
+{"example_id": "si_00095", "input": {"date_transacted": "2025-01-21", "amount": 93.37, "currency": "GBP", "description": "SCREWFIX DIRECT 7864 LIVERPOOL"}}
+{"example_id": "si_00096", "input": {"date_transacted": "2024-11-15", "amount": 301.62, "currency": "GBP", "description": "AMAZON BUSINESS 5L9YWH"}}
+{"example_id": "si_00097", "input": {"date_transacted": "2026-07-18", "amount": 46.25, "currency": "GBP", "description": "DELL UK LTD ZKVZM1"}}
+{"example_id": "si_00098", "input": {"date_transacted": "2025-08-24", "amount": 189.31, "currency": "GBP", "description": "HALFORDS AUTOCENTRE BRISTOL"}}
+{"example_id": "si_00099", "input": {"date_transacted": "2025-08-17", "amount": 249.5, "currency": "GBP", "description": "IKEA BUSINESS NEWCASTL"}}
+{"example_id": "si_00100", "input": {"date_transacted": "2024-08-25", "amount": 27.65, "currency": "GBP", "description": "WICKES BUILDING SUP CA"}}
+{"example_id": "si_00101", "input": {"date_transacted": "2025-11-22", "amount": 168.11, "currency": "GBP", "description": "SCREWFIX DIRECT 3729 BRISTOL"}}
+{"example_id": "si_00102", "input": {"date_transacted": "2025-03-23", "amount": 207.27, "currency": "GBP", "description": "IKEA BUSINESS OXFORD"}}
+{"example_id": "si_00103", "input": {"date_transacted": "2024-09-10", "amount": 231.19, "currency": "GBP", "description": "CURRYS BUSINESS 2768 LEICESTER"}}
+{"example_id": "si_00104", "input": {"date_transacted": "2026-01-09", "amount": 88.94, "currency": "GBP", "description": "VIKING DIRECT READING"}}
+{"example_id": "si_00105", "input": {"date_transacted": "2024-12-22", "amount": 13.26, "currency": "GBP", "description": "FARNELL ELEMENT14 ZCMAB7"}}
+{"example_id": "si_00106", "input": {"date_transacted": "2025-02-15", "amount": 139.88, "currency": "GBP", "description": "BRITISH GAS BUSINESS D"}}
+{"example_id": "si_00107", "input": {"date_transacted": "2025-02-01", "amount": 14.7, "currency": "GBP", "description": "B & Q 4044 READING"}}
+{"example_id": "si_00108", "input": {"date_transacted": "2025-04-18", "amount": 198.36, "currency": "GBP", "description": "IKEA BUSINESS SHEFFIELD"}}
+{"example_id": "si_00109", "input": {"date_transacted": "2025-03-29", "amount": 18.68, "currency": "GBP", "description": "APPLE STORE OXFORD"}}
+{"example_id": "si_00110", "input": {"date_transacted": "2025-09-01", "amount": 256.61, "currency": "GBP", "description": "CURRYS BUSINESS 9487 EDINBURGH"}}
+{"example_id": "si_00111", "input": {"date_transacted": "2025-06-29", "amount": 27.39, "currency": "GBP", "description": "SCREWFIX DIRECT 9385 COVENTRY"}}
+{"example_id": "si_00112", "input": {"date_transacted": "2026-07-31", "amount": 187.95, "currency": "GBP", "description": "DELL UK LTD 77DPNF"}}
+{"example_id": "si_00113", "input": {"date_transacted": "2025-02-28", "amount": 323.35, "currency": "GBP", "description": "CURRYS BUSINESS 6350 NEWCASTLE"}}
+{"example_id": "si_00114", "input": {"date_transacted": "2025-02-12", "amount": 136.55, "currency": "GBP", "description": "AMAZON BUSINESS S819M2"}}
+{"example_id": "si_00115", "input": {"date_transacted": "2024-11-10", "amount": 12.9, "currency": "GBP", "description": "FARNELL ELEMENT14 WUTZWS"}}
+{"example_id": "si_00116", "input": {"date_transacted": "2025-10-17", "amount": 176.48, "currency": "GBP", "description": "DELL UK LTD L4T16C"}}
+{"example_id": "si_00117", "input": {"date_transacted": "2026-05-31", "amount": 445.23, "currency": "GBP", "description": "KWIK FIT 8958 BIRMINGHAM"}}
+{"example_id": "si_00118", "input": {"date_transacted": "2024-09-25", "amount": 14.51, "currency": "GBP", "description": "AMAZON BUSINESS SZ2XFE"}}
+{"example_id": "si_00119", "input": {"date_transacted": "2025-03-22", "amount": 101.39, "currency": "GBP", "description": "LYRECO UK LTD DCT5FX"}}
+{"example_id": "si_00120", "input": {"date_transacted": "2025-02-13", "amount": 11.77, "currency": "GBP", "description": "TOOLSTATION 3372 SHEFF"}}
+{"example_id": "si_00121", "input": {"date_transacted": "2026-05-03", "amount": 243.97, "currency": "GBP", "description": "CURRYS BUSINESS 5687 CARDIFF"}}
+{"example_id": "si_00122", "input": {"date_transacted": "2026-02-12", "amount": 52.5, "currency": "GBP", "description": "APPLE STORE COVENTRY"}}
+{"example_id": "si_00123", "input": {"date_transacted": "2025-09-09", "amount": 23.81, "currency": "GBP", "description": "TOOLSTATION 5407 CAMBRIDGE"}}
+{"example_id": "si_00124", "input": {"date_transacted": "2025-08-15", "amount": 257.44, "currency": "GBP", "description": "CURRYS BUSINESS 4013 YORK"}}
+{"example_id": "si_00125", "input": {"date_transacted": "2025-08-05", "amount": 129.4, "currency": "GBP", "description": "APPLE STORE EDINBURGH"}}
+{"example_id": "si_00126", "input": {"date_transacted": "2025-10-31", "amount": 273.74, "currency": "GBP", "description": "KWIK FIT 2252 SHEFFIELD"}}
+{"example_id": "si_00127", "input": {"date_transacted": "2024-12-06", "amount": 13.09, "currency": "GBP", "description": "FARNELL ELEMENT14 MLD3KT"}}
+{"example_id": "si_00128", "input": {"date_transacted": "2026-02-18", "amount": 159.46, "currency": "GBP", "description": "SCREWFIX DIRECT 1486 SOUTHAMPTON"}}
+{"example_id": "si_00129", "input": {"date_transacted": "2025-04-14", "amount": 2287.38, "currency": "GBP", "description": "EURO CAR PARTS 7408 SHEFFIELD"}}
+{"example_id": "si_00130", "input": {"date_transacted": "2025-11-23", "amount": 90.84, "currency": "GBP", "description": "VIKING DIRECT YORK"}}
+{"example_id": "si_00131", "input": {"date_transacted": "2025-01-15", "amount": 139.37, "currency": "GBP", "description": "AMAZON BUSINESS 29BA4V"}}
+{"example_id": "si_00132", "input": {"date_transacted": "2025-08-26", "amount": 19.45, "currency": "GBP", "description": "APPLE STORE GLASGOW"}}
+{"example_id": "si_00133", "input": {"date_transacted": "2026-04-17", "amount": 140.4, "currency": "GBP", "description": "AMAZON BUSINESS XM9DAR"}}
+{"example_id": "si_00134", "input": {"date_transacted": "2025-02-21", "amount": 195.3, "currency": "GBP", "description": "APPLE STORE MILTON KEYNES"}}
+{"example_id": "si_00135", "input": {"date_transacted": "2026-01-23", "amount": 143, "currency": "GBP", "description": "AMAZON BUSINESS 5HM65C"}}
+{"example_id": "si_00136", "input": {"date_transacted": "2026-07-28", "amount": 635.27, "currency": "GBP", "description": "SCREWFIX DIRECT 4531 LONDON"}}
+{"example_id": "si_00137", "input": {"date_transacted": "2026-06-09", "amount": 291.93, "currency": "GBP", "description": "CURRYS BUSINESS 6995 SOUTHAMPTON"}}
+{"example_id": "si_00138", "input": {"date_transacted": "2025-12-31", "amount": 9.12, "currency": "GBP", "description": "AMAZON BUSINESS NVKKFF"}}
+{"example_id": "si_00139", "input": {"date_transacted": "2025-06-24", "amount": 93.66, "currency": "GBP", "description": "SCREWFIX DIRECT 9827 MANCHESTER"}}
+{"example_id": "si_00140", "input": {"date_transacted": "2026-01-20", "amount": 132.73, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD EZE53W"}}
+{"example_id": "si_00141", "input": {"date_transacted": "2025-06-28", "amount": 652.72, "currency": "GBP", "description": "SCREWFIX DIRECT 4957 MILTON KEYNES"}}
+{"example_id": "si_00142", "input": {"date_transacted": "2025-01-16", "amount": 261.96, "currency": "GBP", "description": "CURRYS BUSINESS 8364 EDINBURGH"}}
+{"example_id": "si_00143", "input": {"date_transacted": "2025-05-09", "amount": 209, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00144", "input": {"date_transacted": "2024-10-03", "amount": 93.33, "currency": "GBP", "description": "VIKING DIRECT LIVERPOOL"}}
+{"example_id": "si_00145", "input": {"date_transacted": "2024-08-10", "amount": 4133.97, "currency": "GBP", "description": "EURO CAR PARTS 1732 LEEDS"}}
+{"example_id": "si_00146", "input": {"date_transacted": "2025-04-21", "amount": 202.56, "currency": "GBP", "description": "APPLE STORE NEWCASTLE"}}
+{"example_id": "si_00147", "input": {"date_transacted": "2026-05-16", "amount": 315.44, "currency": "GBP", "description": "AMAZON BUSINESS 1DA14W"}}
+{"example_id": "si_00148", "input": {"date_transacted": "2025-03-05", "amount": 2201.95, "currency": "GBP", "description": "EURO CAR PARTS 7009 OXFORD"}}
+{"example_id": "si_00149", "input": {"date_transacted": "2024-11-10", "amount": 300.39, "currency": "GBP", "description": "AMAZON BUSINESS G1AVZT"}}
+{"example_id": "si_00150", "input": {"date_transacted": "2025-03-22", "amount": 115.68, "currency": "GBP", "description": "DELL UK LTD NX0JQL"}}
+{"example_id": "si_00151", "input": {"date_transacted": "2024-10-10", "amount": 86.73, "currency": "GBP", "description": "VIKING DIRECT MILTON KEYNES"}}
+{"example_id": "si_00152", "input": {"date_transacted": "2025-01-06", "amount": 186.58, "currency": "GBP", "description": "CURRYS BUSINESS 9184 OXFORD"}}
+{"example_id": "si_00153", "input": {"date_transacted": "2026-05-01", "amount": 19.81, "currency": "GBP", "description": "APPLE STORE MILTON KEYNES"}}
+{"example_id": "si_00154", "input": {"date_transacted": "2024-09-08", "amount": 56.16, "currency": "GBP", "description": "APPLE STORE OXFORD"}}
+{"example_id": "si_00155", "input": {"date_transacted": "2025-10-15", "amount": 34.19, "currency": "GBP", "description": "SCREWFIX DIRECT 6220 YORK"}}
+{"example_id": "si_00156", "input": {"date_transacted": "2025-10-28", "amount": 238.92, "currency": "GBP", "description": "IKEA BUSINESS LIVERPOOL"}}
+{"example_id": "si_00157", "input": {"date_transacted": "2024-09-09", "amount": 24.96, "currency": "GBP", "description": "VIKING DIRECT BRISTOL"}}
+{"example_id": "si_00158", "input": {"date_transacted": "2024-08-14", "amount": 12.2, "currency": "GBP", "description": "TOOLSTATION 6873 NEWCASTLE"}}
+{"example_id": "si_00159", "input": {"date_transacted": "2026-05-03", "amount": 390.1, "currency": "GBP", "description": "APPLE STORE LIVERPOOL"}}
+{"example_id": "si_00160", "input": {"date_transacted": "2026-04-29", "amount": 116.76, "currency": "GBP", "description": "DELL UK LTD B8NSDB"}}
+{"example_id": "si_00161", "input": {"date_transacted": "2024-11-09", "amount": 173.11, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00162", "input": {"date_transacted": "2025-07-16", "amount": 130.16, "currency": "GBP", "description": "APPLE STORE READING"}}
+{"example_id": "si_00163", "input": {"date_transacted": "2025-04-26", "amount": 432.13, "currency": "GBP", "description": "KWIK FIT 2145 BRIGHTON"}}
+{"example_id": "si_00164", "input": {"date_transacted": "2026-03-19", "amount": 12.14, "currency": "GBP", "description": "TOOLSTATION 6115 LONDON"}}
+{"example_id": "si_00165", "input": {"date_transacted": "2025-10-14", "amount": 98.53, "currency": "GBP", "description": "CHUBB FIRE & SECURITY 5S1VYW"}}
+{"example_id": "si_00166", "input": {"date_transacted": "2026-07-19", "amount": 19.7, "currency": "GBP", "description": "APPLE STORE BELFAST"}}
+{"example_id": "si_00167", "input": {"date_transacted": "2025-11-30", "amount": 134.95, "currency": "GBP", "description": "APPLE STORE BELFAST"}}
+{"example_id": "si_00168", "input": {"date_transacted": "2025-05-12", "amount": 90.55, "currency": "GBP", "description": "VIKING DIRECT LONDON"}}
+{"example_id": "si_00169", "input": {"date_transacted": "2025-01-27", "amount": 136.32, "currency": "GBP", "description": "APPLE STORE CAMBRIDGE"}}
+{"example_id": "si_00170", "input": {"date_transacted": "2026-06-19", "amount": 134.19, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00171", "input": {"date_transacted": "2024-09-07", "amount": 29.29, "currency": "GBP", "description": "DELL UK LTD 60JA41"}}
+{"example_id": "si_00172", "input": {"date_transacted": "2024-10-10", "amount": 330.21, "currency": "GBP", "description": "CURRYS BUSINESS 6332 MILTON KEYNES"}}
+{"example_id": "si_00173", "input": {"date_transacted": "2025-07-21", "amount": 93.42, "currency": "GBP", "description": "CHUBB FIRE & SECURITY R1ABW9"}}
+{"example_id": "si_00174", "input": {"date_transacted": "2026-06-14", "amount": 164.72, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00175", "input": {"date_transacted": "2026-04-30", "amount": 144.75, "currency": "GBP", "description": "APPLE STORE LEEDS"}}
+{"example_id": "si_00176", "input": {"date_transacted": "2026-05-03", "amount": 43.92, "currency": "GBP", "description": "DELL UK LTD KUDNAA"}}
+{"example_id": "si_00177", "input": {"date_transacted": "2025-12-21", "amount": 14.5, "currency": "GBP", "description": "AMAZON BUSINESS 8KF9YV"}}
+{"example_id": "si_00178", "input": {"date_transacted": "2026-01-31", "amount": 9.95, "currency": "GBP", "description": "RS COMPONENTS LXBL2C"}}
+{"example_id": "si_00179", "input": {"date_transacted": "2025-03-11", "amount": 13.14, "currency": "GBP", "description": "CURRYS BUSINESS 3570 CAMBRIDGE"}}
+{"example_id": "si_00180", "input": {"date_transacted": "2025-09-03", "amount": 93.9, "currency": "GBP", "description": "LYRECO UK LTD RYJ44J"}}
+{"example_id": "si_00181", "input": {"date_transacted": "2025-06-26", "amount": 641.4, "currency": "GBP", "description": "HERMAN MILLER UK H0HNDH"}}
+{"example_id": "si_00182", "input": {"date_transacted": "2025-01-29", "amount": 31.48, "currency": "GBP", "description": "DELL UK LTD FYL39D"}}
+{"example_id": "si_00183", "input": {"date_transacted": "2024-09-07", "amount": 87.44, "currency": "GBP", "description": "SCREWFIX DIRECT 7973 SHEFFIELD"}}
+{"example_id": "si_00184", "input": {"date_transacted": "2026-03-25", "amount": 242.27, "currency": "GBP", "description": "IKEA BUSINESS COVENTRY"}}
+{"example_id": "si_00185", "input": {"date_transacted": "2025-12-19", "amount": 159.25, "currency": "GBP", "description": "SCREWFIX DIRECT 9270 B"}}
+{"example_id": "si_00186", "input": {"date_transacted": "2026-04-05", "amount": 212.63, "currency": "GBP", "description": "MICROSOFT*KFP66H"}}
+{"example_id": "si_00187", "input": {"date_transacted": "2026-03-16", "amount": 974.65, "currency": "GBP", "description": "DELL UK LTD W6WH2G"}}
+{"example_id": "si_00188", "input": {"date_transacted": "2025-03-11", "amount": 390.31, "currency": "GBP", "description": "APPLE STORE COVENTRY"}}
+{"example_id": "si_00189", "input": {"date_transacted": "2025-09-15", "amount": 8.97, "currency": "GBP", "description": "AMAZON BUSINESS F155KT"}}
+{"example_id": "si_00190", "input": {"date_transacted": "2026-02-03", "amount": 9.29, "currency": "GBP", "description": "AMAZON BUSINESS SCYH37"}}
+{"example_id": "si_00191", "input": {"date_transacted": "2026-02-16", "amount": 193.11, "currency": "GBP", "description": "IKEA BUSINESS BRIGHTON"}}
+{"example_id": "si_00192", "input": {"date_transacted": "2024-10-29", "amount": 451.35, "currency": "GBP", "description": "KWIK FIT 7217 READING"}}
+{"example_id": "si_00193", "input": {"date_transacted": "2025-07-14", "amount": 5931.75, "currency": "GBP", "description": "OTIS LTD AU7294"}}
+{"example_id": "si_00194", "input": {"date_transacted": "2024-10-11", "amount": 11.84, "currency": "GBP", "description": "TOOLSTATION 1628 LEEDS"}}
+{"example_id": "si_00195", "input": {"date_transacted": "2025-04-29", "amount": 200.76, "currency": "GBP", "description": "CURRYS BUSINESS 9873 LEEDS"}}
+{"example_id": "si_00196", "input": {"date_transacted": "2024-10-16", "amount": 9.46, "currency": "GBP", "description": "RS COMPONENTS ETA26B"}}
+{"example_id": "si_00197", "input": {"date_transacted": "2024-11-11", "amount": 519.82, "currency": "GBP", "description": "TRAVIS PERKINS 9545 OXFORD"}}
+{"example_id": "si_00198", "input": {"date_transacted": "2025-04-24", "amount": 293.56, "currency": "GBP", "description": "AMAZON BUSINESS 8LPFQ8"}}
+{"example_id": "si_00199", "input": {"date_transacted": "2024-11-07", "amount": 230.84, "currency": "GBP", "description": "MICROSOFT*H87GE7"}}
+{"example_id": "si_00200", "input": {"date_transacted": "2025-07-06", "amount": 130.08, "currency": "GBP", "description": "APPLE STORE SOUTHAMPTON"}}
+{"example_id": "si_00201", "input": {"date_transacted": "2025-01-25", "amount": 421.59, "currency": "GBP", "description": "KWIK FIT 7980 SOUTHAMPTON"}}
+{"example_id": "si_00202", "input": {"date_transacted": "2024-11-02", "amount": 19.28, "currency": "GBP", "description": "SCREWFIX DIRECT 9506 CAMBRIDGE"}}
+{"example_id": "si_00203", "input": {"date_transacted": "2026-01-14", "amount": 79.47, "currency": "GBP", "description": "APPLE STORE LEICESTER"}}
+{"example_id": "si_00204", "input": {"date_transacted": "2025-12-16", "amount": 93.12, "currency": "GBP", "description": "VIKING DIRECT CARDIFF"}}
+{"example_id": "si_00205", "input": {"date_transacted": "2026-02-20", "amount": 5692.3, "currency": "GBP", "description": "OTIS LTD 7V8MCX"}}
+{"example_id": "si_00206", "input": {"date_transacted": "2025-07-17", "amount": 12.38, "currency": "GBP", "description": "TOOLSTATION 8162 LIVERPOOL"}}
+{"example_id": "si_00207", "input": {"date_transacted": "2025-11-25", "amount": 204.57, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00208", "input": {"date_transacted": "2025-06-09", "amount": 200.64, "currency": "GBP", "description": "IKEA BUSINESS EDINBURGH"}}
+{"example_id": "si_00209", "input": {"date_transacted": "2025-04-30", "amount": 311.87, "currency": "GBP", "description": "AMAZON BUSINESS 1SCTQR"}}
+{"example_id": "si_00210", "input": {"date_transacted": "2026-06-08", "amount": 178.39, "currency": "GBP", "description": "DELL UK LTD 32S7MY"}}
+{"example_id": "si_00211", "input": {"date_transacted": "2026-06-03", "amount": 17.67, "currency": "GBP", "description": "RS COMPONENTS F94KTB"}}
+{"example_id": "si_00212", "input": {"date_transacted": "2025-01-31", "amount": 128.44, "currency": "GBP", "description": "APPLE STORE BELFAST"}}
+{"example_id": "si_00213", "input": {"date_transacted": "2025-03-12", "amount": 435.99, "currency": "GBP", "description": "KWIK FIT 2052 MANCHESTER"}}
+{"example_id": "si_00214", "input": {"date_transacted": "2026-02-01", "amount": 195.1, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00215", "input": {"date_transacted": "2026-03-12", "amount": 138.2, "currency": "GBP", "description": "AMAZON BUSINESS RUYLU0"}}
+{"example_id": "si_00216", "input": {"date_transacted": "2025-05-03", "amount": 190.53, "currency": "GBP", "description": "HALFORDS AUTOCENTRE NOTTINGHAM"}}
+{"example_id": "si_00217", "input": {"date_transacted": "2026-03-11", "amount": 127.12, "currency": "GBP", "description": "SCREWFIX DIRECT 4047 READING"}}
+{"example_id": "si_00218", "input": {"date_transacted": "2025-05-24", "amount": 52.76, "currency": "GBP", "description": "APPLE STORE BRIGHTON"}}
+{"example_id": "si_00219", "input": {"date_transacted": "2026-06-20", "amount": 200.79, "currency": "GBP", "description": "CURRYS BUSINESS 8268 YORK"}}
+{"example_id": "si_00220", "input": {"date_transacted": "2026-05-27", "amount": 87.77, "currency": "GBP", "description": "SCREWFIX DIRECT 6211 NEWCASTLE"}}
+{"example_id": "si_00221", "input": {"date_transacted": "2025-10-27", "amount": 127.7, "currency": "GBP", "description": "SCREWFIX DIRECT 9364 YORK"}}
+{"example_id": "si_00222", "input": {"date_transacted": "2025-07-02", "amount": 88.51, "currency": "GBP", "description": "SCREWFIX DIRECT 5270 MILTON KEYNES"}}
+{"example_id": "si_00223", "input": {"date_transacted": "2026-06-11", "amount": 19.57, "currency": "GBP", "description": "SCREWFIX DIRECT 8799 YORK"}}
+{"example_id": "si_00224", "input": {"date_transacted": "2024-10-03", "amount": 90.38, "currency": "GBP", "description": "VIKING DIRECT COVENTRY"}}
+{"example_id": "si_00225", "input": {"date_transacted": "2026-07-22", "amount": 18.6, "currency": "GBP", "description": "APPLE STORE OXFORD"}}
+{"example_id": "si_00226", "input": {"date_transacted": "2026-06-21", "amount": 494.56, "currency": "GBP", "description": "TRAVIS PERKINS 3794 LONDON"}}
+{"example_id": "si_00227", "input": {"date_transacted": "2025-06-30", "amount": 93.86, "currency": "GBP", "description": "VIKING DIRECT BIRMINGHAM"}}
+{"example_id": "si_00228", "input": {"date_transacted": "2025-03-20", "amount": 12.2, "currency": "GBP", "description": "TOOLSTATION 5333 BRIGH"}}
+{"example_id": "si_00229", "input": {"date_transacted": "2025-06-14", "amount": 29.28, "currency": "GBP", "description": "WICKES BUILDING SUP LEICESTER"}}
+{"example_id": "si_00230", "input": {"date_transacted": "2025-09-13", "amount": 5441.5, "currency": "GBP", "description": "OTIS LTD 3NN6K7"}}
+{"example_id": "si_00231", "input": {"date_transacted": "2026-02-10", "amount": 54.2, "currency": "GBP", "description": "APPLE STORE EDINBURGH"}}
+{"example_id": "si_00232", "input": {"date_transacted": "2025-04-13", "amount": 19.91, "currency": "GBP", "description": "APPLE STORE BIRMINGHAM"}}
+{"example_id": "si_00233", "input": {"date_transacted": "2024-09-13", "amount": 13.85, "currency": "GBP", "description": "FARNELL ELEMENT14 4262T1"}}
+{"example_id": "si_00234", "input": {"date_transacted": "2026-04-12", "amount": 503.92, "currency": "GBP", "description": "TRAVIS PERKINS 2212 LONDON"}}
+{"example_id": "si_00235", "input": {"date_transacted": "2025-10-26", "amount": 22.05, "currency": "GBP", "description": "RYMAN STATIONERY 2324 CARDIFF"}}
+{"example_id": "si_00236", "input": {"date_transacted": "2025-12-19", "amount": 413.47, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00237", "input": {"date_transacted": "2025-07-31", "amount": 188.4, "currency": "GBP", "description": "HALFORDS AUTOCENTRE BRISTOL"}}
+{"example_id": "si_00238", "input": {"date_transacted": "2025-06-29", "amount": 90.21, "currency": "GBP", "description": "SCREWFIX DIRECT 8864 MILTON KEYNES"}}
+{"example_id": "si_00239", "input": {"date_transacted": "2025-01-17", "amount": 171.86, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00240", "input": {"date_transacted": "2026-06-20", "amount": 31.44, "currency": "GBP", "description": "DELL UK LTD VBSTSC"}}
+{"example_id": "si_00241", "input": {"date_transacted": "2025-05-13", "amount": 29.06, "currency": "GBP", "description": "SCREWFIX DIRECT 3693 MILT"}}
+{"example_id": "si_00242", "input": {"date_transacted": "2025-09-12", "amount": 293.14, "currency": "GBP", "description": "AMAZON BUSINESS 2QVHXJ"}}
+{"example_id": "si_00243", "input": {"date_transacted": "2025-12-25", "amount": 421.15, "currency": "GBP", "description": "KWIK FIT 8207 MANCHESTER"}}
+{"example_id": "si_00244", "input": {"date_transacted": "2026-02-17", "amount": 9.32, "currency": "GBP", "description": "RS COMPONENTS JUKYRJ"}}
+{"example_id": "si_00245", "input": {"date_transacted": "2025-12-29", "amount": 13.52, "currency": "GBP", "description": "FARNELL ELEMENT14 767NA6"}}
+{"example_id": "si_00246", "input": {"date_transacted": "2026-01-13", "amount": 9.08, "currency": "GBP", "description": "AMAZON BUSINESS 6VQ05F"}}
+{"example_id": "si_00247", "input": {"date_transacted": "2025-06-07", "amount": 133.73, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00248", "input": {"date_transacted": "2024-09-14", "amount": 931.32, "currency": "GBP", "description": "DELL UK LTD 67TTFR"}}
+{"example_id": "si_00249", "input": {"date_transacted": "2025-06-04", "amount": 165.98, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00250", "input": {"date_transacted": "2025-10-24", "amount": 44.86, "currency": "GBP", "description": "DELL UK LTD 94YDTM"}}
+{"example_id": "si_00251", "input": {"date_transacted": "2024-10-26", "amount": 199.91, "currency": "GBP", "description": "IKEA BUSINESS CAMBRIDGE"}}
+{"example_id": "si_00252", "input": {"date_transacted": "2024-08-19", "amount": 269.99, "currency": "GBP", "description": "KWIK FIT 4557 BELFAST"}}
+{"example_id": "si_00253", "input": {"date_transacted": "2025-02-08", "amount": 162.95, "currency": "GBP", "description": "SCREWFIX DIRECT 2922 GLASGOW"}}
+{"example_id": "si_00254", "input": {"date_transacted": "2025-05-31", "amount": 21.59, "currency": "GBP", "description": "RYMAN STATIONERY 8973 CARDIFF"}}
+{"example_id": "si_00255", "input": {"date_transacted": "2026-05-02", "amount": 115.3, "currency": "GBP", "description": "DELL UK LTD PNNXRS"}}
+{"example_id": "si_00256", "input": {"date_transacted": "2026-07-21", "amount": 344.43, "currency": "GBP", "description": "CURRYS BUSINESS 1875 CAMBRIDGE"}}
+{"example_id": "si_00257", "input": {"date_transacted": "2025-10-05", "amount": 151.45, "currency": "GBP", "description": "VIKING DIRECT EDINBURGH"}}
+{"example_id": "si_00258", "input": {"date_transacted": "2024-09-20", "amount": 243.17, "currency": "GBP", "description": "IKEA BUSINESS BRISTOL"}}
+{"example_id": "si_00259", "input": {"date_transacted": "2025-01-01", "amount": 194.31, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00260", "input": {"date_transacted": "2024-11-24", "amount": 14.69, "currency": "GBP", "description": "B & Q 4545 COVENTRY"}}
+{"example_id": "si_00261", "input": {"date_transacted": "2025-04-24", "amount": 164.88, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00262", "input": {"date_transacted": "2026-07-25", "amount": 125.41, "currency": "GBP", "description": "APPLE STORE MILTON KEYNES"}}
+{"example_id": "si_00263", "input": {"date_transacted": "2025-05-13", "amount": 4331.78, "currency": "GBP", "description": "EURO CAR PARTS 2220 OXFORD"}}
+{"example_id": "si_00264", "input": {"date_transacted": "2026-01-08", "amount": 12.59, "currency": "GBP", "description": "TOOLSTATION 4302 EDINBURGH"}}
+{"example_id": "si_00265", "input": {"date_transacted": "2025-03-05", "amount": 93.72, "currency": "GBP", "description": "TOOLSTATION 1171 BRISTOL"}}
+{"example_id": "si_00266", "input": {"date_transacted": "2025-01-01", "amount": 19.09, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00267", "input": {"date_transacted": "2024-11-18", "amount": 194.51, "currency": "GBP", "description": "IKEA BUSINESS CARDIFF"}}
+{"example_id": "si_00268", "input": {"date_transacted": "2024-10-28", "amount": 256.62, "currency": "GBP", "description": "IKEA BUSINESS MILTON KEYNES"}}
+{"example_id": "si_00269", "input": {"date_transacted": "2025-08-15", "amount": 128.24, "currency": "GBP", "description": "APPLE STORE READING"}}
+{"example_id": "si_00270", "input": {"date_transacted": "2024-12-19", "amount": 24.37, "currency": "GBP", "description": "VIKING DIRECT NOTTINGHAM"}}
+{"example_id": "si_00271", "input": {"date_transacted": "2026-06-27", "amount": 9.85, "currency": "GBP", "description": "RS COMPONENTS HEYCGE"}}
+{"example_id": "si_00272", "input": {"date_transacted": "2025-06-21", "amount": 22.66, "currency": "GBP", "description": "TOOLSTATION 7992 LIVER"}}
+{"example_id": "si_00273", "input": {"date_transacted": "2025-03-17", "amount": 484.46, "currency": "GBP", "description": "TRAVIS PERKINS 5106 MANCHESTER"}}
+{"example_id": "si_00274", "input": {"date_transacted": "2025-12-29", "amount": 101.33, "currency": "GBP", "description": "CHUBB FIRE & SECURITY 7N9YSX"}}
+{"example_id": "si_00275", "input": {"date_transacted": "2025-07-17", "amount": 134.42, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD 73TX7Y"}}
+{"example_id": "si_00276", "input": {"date_transacted": "2025-01-26", "amount": 257.41, "currency": "GBP", "description": "CURRYS BUSINESS 5850 BIRMINGHAM"}}
+{"example_id": "si_00277", "input": {"date_transacted": "2026-06-06", "amount": 90.43, "currency": "GBP", "description": "VIKING DIRECT BELFAST"}}
+{"example_id": "si_00278", "input": {"date_transacted": "2026-05-13", "amount": 268.33, "currency": "GBP", "description": "KWIK FIT 7679 LEICESTER"}}
+{"example_id": "si_00279", "input": {"date_transacted": "2025-09-19", "amount": 4138.13, "currency": "GBP", "description": "EURO CAR PARTS 4969 GLASGOW"}}
+{"example_id": "si_00280", "input": {"date_transacted": "2026-01-29", "amount": 308.56, "currency": "GBP", "description": "AMAZON BUSINESS USL3Y6"}}
+{"example_id": "si_00281", "input": {"date_transacted": "2025-06-01", "amount": 25.44, "currency": "GBP", "description": "VIKING DIRECT MILTON KEYNES"}}
+{"example_id": "si_00282", "input": {"date_transacted": "2025-07-12", "amount": 201.88, "currency": "GBP", "description": "APPLE STORE LIVERPOOL"}}
+{"example_id": "si_00283", "input": {"date_transacted": "2026-07-04", "amount": 250.92, "currency": "GBP", "description": "CURRYS BUSINESS 6384 NEWCASTLE"}}
+{"example_id": "si_00284", "input": {"date_transacted": "2026-01-06", "amount": 14.96, "currency": "GBP", "description": "AMAZON BUSINESS QDA33A"}}
+{"example_id": "si_00285", "input": {"date_transacted": "2026-01-02", "amount": 133.13, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00286", "input": {"date_transacted": "2025-03-28", "amount": 18.65, "currency": "GBP", "description": "CURRYS BUSINESS 5905 SHEFFIELD"}}
+{"example_id": "si_00287", "input": {"date_transacted": "2025-06-25", "amount": 92.03, "currency": "GBP", "description": "SCREWFIX DIRECT 7548 LEICESTER"}}
+{"example_id": "si_00288", "input": {"date_transacted": "2025-06-23", "amount": 15.51, "currency": "GBP", "description": "B & Q 8174 LEICESTER"}}
+{"example_id": "si_00289", "input": {"date_transacted": "2025-05-07", "amount": 53.01, "currency": "GBP", "description": "APPLE STORE BRIGHTON"}}
+{"example_id": "si_00290", "input": {"date_transacted": "2025-01-13", "amount": 298.49, "currency": "GBP", "description": "CISCO SYSTEMS UK F6NCR4"}}
+{"example_id": "si_00291", "input": {"date_transacted": "2025-03-03", "amount": 89.88, "currency": "GBP", "description": "SCREWFIX DIRECT 2353 CAMBRIDGE"}}
+{"example_id": "si_00292", "input": {"date_transacted": "2025-04-09", "amount": 27.83, "currency": "GBP", "description": "WICKES BUILDING SUP LEEDS"}}
+{"example_id": "si_00293", "input": {"date_transacted": "2024-11-24", "amount": 213.77, "currency": "GBP", "description": "MICROSOFT*PFU38D"}}
+{"example_id": "si_00294", "input": {"date_transacted": "2025-04-06", "amount": 164.82, "currency": "GBP", "description": "SCREWFIX DIRECT 2983 LIVERPOOL"}}
+{"example_id": "si_00295", "input": {"date_transacted": "2024-08-27", "amount": 18.72, "currency": "GBP", "description": "APPLE STORE LIVERPOOL"}}
+{"example_id": "si_00296", "input": {"date_transacted": "2024-11-20", "amount": 194.21, "currency": "GBP", "description": "APPLE STORE BRIGHTON"}}
+{"example_id": "si_00297", "input": {"date_transacted": "2024-11-15", "amount": 2260.61, "currency": "GBP", "description": "EURO CAR PARTS 6817 MANCHESTER"}}
+{"example_id": "si_00298", "input": {"date_transacted": "2025-12-28", "amount": 37.06, "currency": "GBP", "description": "SCREWFIX DIRECT 7236 OXFORD"}}
+{"example_id": "si_00299", "input": {"date_transacted": "2026-01-21", "amount": 29.9, "currency": "GBP", "description": "WICKES BUILDING SUP BIRMINGHAM"}}
+{"example_id": "si_00300", "input": {"date_transacted": "2025-06-06", "amount": 93.91, "currency": "GBP", "description": "VIKING DIRECT EDINBURGH"}}
+{"example_id": "si_00301", "input": {"date_transacted": "2025-01-01", "amount": 14.32, "currency": "GBP", "description": "AMAZON BUSINESS CWD2AB"}}
+{"example_id": "si_00302", "input": {"date_transacted": "2026-03-23", "amount": 292.26, "currency": "GBP", "description": "AMAZON BUSINESS UBVAD6"}}
+{"example_id": "si_00303", "input": {"date_transacted": "2026-07-09", "amount": 22.76, "currency": "GBP", "description": "TOOLSTATION 9093 COVENTRY"}}
+{"example_id": "si_00304", "input": {"date_transacted": "2026-07-16", "amount": 197.54, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00305", "input": {"date_transacted": "2026-07-23", "amount": 258.16, "currency": "GBP", "description": "CURRYS BUSINESS 5036 SHEFFIELD"}}
+{"example_id": "si_00306", "input": {"date_transacted": "2024-11-22", "amount": 55.97, "currency": "GBP", "description": "APPLE STORE BIRMINGHAM"}}
+{"example_id": "si_00307", "input": {"date_transacted": "2024-12-10", "amount": 116.58, "currency": "GBP", "description": "DELL UK LTD DQ07ED"}}
+{"example_id": "si_00308", "input": {"date_transacted": "2025-03-12", "amount": 28.02, "currency": "GBP", "description": "WICKES BUILDING SUP CARDIFF"}}
+{"example_id": "si_00309", "input": {"date_transacted": "2026-01-06", "amount": 95.4, "currency": "GBP", "description": "CHUBB FIRE & SECURITY 6QUMZN"}}
+{"example_id": "si_00310", "input": {"date_transacted": "2026-02-18", "amount": 328.14, "currency": "GBP", "description": "CURRYS BUSINESS 3499 BIRMINGHAM"}}
+{"example_id": "si_00311", "input": {"date_transacted": "2025-04-29", "amount": 148.26, "currency": "GBP", "description": "VIKING DIRECT SOUTHAMPTON"}}
+{"example_id": "si_00312", "input": {"date_transacted": "2026-06-07", "amount": 203.64, "currency": "GBP", "description": "APPLE STORE BIRMINGHAM"}}
+{"example_id": "si_00313", "input": {"date_transacted": "2025-01-06", "amount": 394.87, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00314", "input": {"date_transacted": "2025-11-14", "amount": 635.93, "currency": "GBP", "description": "SCREWFIX DIRECT 7251 MANCHESTER"}}
+{"example_id": "si_00315", "input": {"date_transacted": "2024-12-19", "amount": 208.24, "currency": "GBP", "description": "APPLE STORE LONDON"}}
+{"example_id": "si_00316", "input": {"date_transacted": "2025-05-14", "amount": 202.75, "currency": "GBP", "description": "IKEA BUSINESS SHEFFIELD"}}
+{"example_id": "si_00317", "input": {"date_transacted": "2025-05-06", "amount": 53.35, "currency": "GBP", "description": "APPLE STORE BRISTOL"}}
+{"example_id": "si_00318", "input": {"date_transacted": "2025-03-11", "amount": 19.75, "currency": "GBP", "description": "APPLE STORE GLASGOW"}}
+{"example_id": "si_00319", "input": {"date_transacted": "2026-01-09", "amount": 25.38, "currency": "GBP", "description": "VIKING DIRECT COVENTRY"}}
+{"example_id": "si_00320", "input": {"date_transacted": "2025-04-16", "amount": 973.77, "currency": "GBP", "description": "DELL UK LTD 0SVDH3"}}
+{"example_id": "si_00321", "input": {"date_transacted": "2024-09-06", "amount": 294.03, "currency": "GBP", "description": "AMAZON BUSINESS RNF7F5"}}
+{"example_id": "si_00322", "input": {"date_transacted": "2025-08-29", "amount": 16.98, "currency": "GBP", "description": "RS COMPONENTS 7MHAHJ"}}
+{"example_id": "si_00323", "input": {"date_transacted": "2025-11-08", "amount": 485.64, "currency": "GBP", "description": "TRAVIS PERKINS 9220 BRIGHTON"}}
+{"example_id": "si_00324", "input": {"date_transacted": "2026-06-16", "amount": 4166.01, "currency": "GBP", "description": "EURO CAR PARTS 8399 GLASGOW"}}
+{"example_id": "si_00325", "input": {"date_transacted": "2025-09-25", "amount": 13.08, "currency": "GBP", "description": "FARNELL ELEMENT14 0F4S0H"}}
+{"example_id": "si_00326", "input": {"date_transacted": "2025-04-16", "amount": 22.15, "currency": "GBP", "description": "TOOLSTATION 8983 READING"}}
+{"example_id": "si_00327", "input": {"date_transacted": "2026-02-15", "amount": 26.16, "currency": "GBP", "description": "VIKING DIRECT COVENTRY"}}
+{"example_id": "si_00328", "input": {"date_transacted": "2025-12-12", "amount": 53.98, "currency": "GBP", "description": "APPLE STORE MANCHESTER"}}
+{"example_id": "si_00329", "input": {"date_transacted": "2025-07-22", "amount": 2271.99, "currency": "GBP", "description": "EURO CAR PARTS 6453 GLASGOW"}}
+{"example_id": "si_00330", "input": {"date_transacted": "2025-02-17", "amount": 3506.5, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD TCP50A"}}
+{"example_id": "si_00331", "input": {"date_transacted": "2025-04-07", "amount": 172.54, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00332", "input": {"date_transacted": "2024-08-10", "amount": 20.06, "currency": "GBP", "description": "APPLE STORE BRISTOL"}}
+{"example_id": "si_00333", "input": {"date_transacted": "2026-07-20", "amount": 2907.22, "currency": "GBP", "description": "WICKES BUILDING SUP BRIGHTON"}}
+{"example_id": "si_00334", "input": {"date_transacted": "2024-09-05", "amount": 404.9, "currency": "GBP", "description": "APPLE STORE YORK"}}
+{"example_id": "si_00335", "input": {"date_transacted": "2024-12-05", "amount": 115.63, "currency": "GBP", "description": "DELL UK LTD RNB90E"}}
+{"example_id": "si_00336", "input": {"date_transacted": "2024-12-13", "amount": 13.98, "currency": "GBP", "description": "FARNELL ELEMENT14 MSD91Y"}}
+{"example_id": "si_00337", "input": {"date_transacted": "2025-12-13", "amount": 338.18, "currency": "GBP", "description": "CURRYS BUSINESS 8302 COVENTRY"}}
+{"example_id": "si_00338", "input": {"date_transacted": "2026-07-18", "amount": 14.39, "currency": "GBP", "description": "AMAZON BUSINESS QC4NS1"}}
+{"example_id": "si_00339", "input": {"date_transacted": "2025-10-16", "amount": 129.85, "currency": "GBP", "description": "SCREWFIX DIRECT 1985 LONDON"}}
+{"example_id": "si_00340", "input": {"date_transacted": "2025-12-12", "amount": 218.56, "currency": "GBP", "description": "MICROSOFT*BQ2XHM"}}
+{"example_id": "si_00341", "input": {"date_transacted": "2026-02-26", "amount": 90.46, "currency": "GBP", "description": "SCREWFIX DIRECT 6763 BIRMINGHAM"}}
+{"example_id": "si_00342", "input": {"date_transacted": "2025-09-03", "amount": 4438.47, "currency": "GBP", "description": "EURO CAR PARTS 7170 NOTTINGHAM"}}
+{"example_id": "si_00343", "input": {"date_transacted": "2025-02-11", "amount": 668.61, "currency": "GBP", "description": "SCREWFIX DIRECT 1340 N"}}
+{"example_id": "si_00344", "input": {"date_transacted": "2024-08-14", "amount": 89.33, "currency": "GBP", "description": "VIKING DIRECT LONDON"}}
+{"example_id": "si_00345", "input": {"date_transacted": "2026-07-07", "amount": 205.25, "currency": "GBP", "description": "APPLE STORE LIVERPOOL"}}
+{"example_id": "si_00346", "input": {"date_transacted": "2024-08-19", "amount": 632.24, "currency": "GBP", "description": "SCREWFIX DIRECT 6018 LEICESTER"}}
+{"example_id": "si_00347", "input": {"date_transacted": "2025-05-30", "amount": 3547.56, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD Q7NE8L"}}
+{"example_id": "si_00348", "input": {"date_transacted": "2026-04-12", "amount": 135.18, "currency": "GBP", "description": "SCREWFIX DIRECT 1697 LEEDS"}}
+{"example_id": "si_00349", "input": {"date_transacted": "2026-05-19", "amount": 18.94, "currency": "GBP", "description": "APPLE STORE READING"}}
+{"example_id": "si_00350", "input": {"date_transacted": "2026-03-09", "amount": 19.73, "currency": "GBP", "description": "SCREWFIX DIRECT 3080 NEWCASTLE"}}
+{"example_id": "si_00351", "input": {"date_transacted": "2026-02-22", "amount": 196.01, "currency": "GBP", "description": "CURRYS BUSINESS 6166 BRISTOL"}}
+{"example_id": "si_00352", "input": {"date_transacted": "2026-02-19", "amount": 131.89, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD 9SVUN4"}}
+{"example_id": "si_00353", "input": {"date_transacted": "2024-11-05", "amount": 24.99, "currency": "GBP", "description": "VIKING DIRECT MILTON KEYNES"}}
+{"example_id": "si_00354", "input": {"date_transacted": "2026-02-23", "amount": 90.07, "currency": "GBP", "description": "VIKING DIRECT LEICESTER"}}
+{"example_id": "si_00355", "input": {"date_transacted": "2025-11-19", "amount": 522.39, "currency": "GBP", "description": "TRAVIS PERKINS 1893 BRISTOL"}}
+{"example_id": "si_00356", "input": {"date_transacted": "2025-09-24", "amount": 187.38, "currency": "GBP", "description": "CURRYS BUSINESS 6247 BELF"}}
+{"example_id": "si_00357", "input": {"date_transacted": "2026-05-29", "amount": 18.98, "currency": "GBP", "description": "APPLE STORE CAMBRIDGE"}}
+{"example_id": "si_00358", "input": {"date_transacted": "2025-05-02", "amount": 19.88, "currency": "GBP", "description": "APPLE STORE GLASGOW"}}
+{"example_id": "si_00359", "input": {"date_transacted": "2025-06-03", "amount": 80.95, "currency": "GBP", "description": "APPLE STORE SOUTHAMPTON"}}
+{"example_id": "si_00360", "input": {"date_transacted": "2025-01-01", "amount": 202.57, "currency": "GBP", "description": "IKEA BUSINESS BELFAST"}}
+{"example_id": "si_00361", "input": {"date_transacted": "2024-11-26", "amount": 278.4, "currency": "GBP", "description": "CURRYS BUSINESS 6104 BRISTOL"}}
+{"example_id": "si_00362", "input": {"date_transacted": "2024-10-27", "amount": 17.73, "currency": "GBP", "description": "RS COMPONENTS MC8ZQV"}}
+{"example_id": "si_00363", "input": {"date_transacted": "2026-04-16", "amount": 34.13, "currency": "GBP", "description": "SCREWFIX DIRECT 2243 EDINBURGH"}}
+{"example_id": "si_00364", "input": {"date_transacted": "2025-10-12", "amount": 2236.14, "currency": "GBP", "description": "EURO CAR PARTS 7361 CARDIFF"}}
+{"example_id": "si_00365", "input": {"date_transacted": "2024-11-05", "amount": 932.41, "currency": "GBP", "description": "DELL UK LTD 4W464B"}}
+{"example_id": "si_00366", "input": {"date_transacted": "2026-02-20", "amount": 275.46, "currency": "GBP", "description": "KWIK FIT 3769 CARDIFF"}}
+{"example_id": "si_00367", "input": {"date_transacted": "2025-09-14", "amount": 93.41, "currency": "GBP", "description": "SCREWFIX DIRECT 6576 EDINBURGH"}}
+{"example_id": "si_00368", "input": {"date_transacted": "2025-08-08", "amount": 128.53, "currency": "GBP", "description": "APPLE STORE NEWCASTLE"}}
+{"example_id": "si_00369", "input": {"date_transacted": "2024-11-08", "amount": 218.57, "currency": "GBP", "description": "CURRYS BUSINESS 2331 READING"}}
+{"example_id": "si_00370", "input": {"date_transacted": "2026-03-14", "amount": 5517, "currency": "GBP", "description": "OTIS LTD ME69Y6"}}
+{"example_id": "si_00371", "input": {"date_transacted": "2025-07-16", "amount": 148.78, "currency": "GBP", "description": "APPLE STORE CARDIFF"}}
+{"example_id": "si_00372", "input": {"date_transacted": "2026-07-21", "amount": 960.41, "currency": "GBP", "description": "DELL UK LTD RURKWK"}}
+{"example_id": "si_00373", "input": {"date_transacted": "2024-12-03", "amount": 393.27, "currency": "GBP", "description": "APPLE STORE BIRMINGHAM"}}
+{"example_id": "si_00374", "input": {"date_transacted": "2026-06-26", "amount": 291.97, "currency": "GBP", "description": "AMAZON BUSINESS KVTV58"}}
+{"example_id": "si_00375", "input": {"date_transacted": "2026-01-22", "amount": 977.35, "currency": "GBP", "description": "DELL UK LTD Z0CSS3"}}
+{"example_id": "si_00376", "input": {"date_transacted": "2026-05-19", "amount": 322.24, "currency": "GBP", "description": "CURRYS BUSINESS 9720 LEEDS"}}
+{"example_id": "si_00377", "input": {"date_transacted": "2026-07-10", "amount": 416.79, "currency": "GBP", "description": "APPLE STORE CAMBRIDGE"}}
+{"example_id": "si_00378", "input": {"date_transacted": "2025-02-12", "amount": 17.95, "currency": "GBP", "description": "CURRYS BUSINESS 7649 CAMBRIDGE"}}
+{"example_id": "si_00379", "input": {"date_transacted": "2025-04-02", "amount": 16.45, "currency": "GBP", "description": "RS COMPONENTS 8PRHQN"}}
+{"example_id": "si_00380", "input": {"date_transacted": "2025-04-03", "amount": 166.34, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00381", "input": {"date_transacted": "2026-05-25", "amount": 91.8, "currency": "GBP", "description": "SCREWFIX DIRECT 1437 BELFAST"}}
+{"example_id": "si_00382", "input": {"date_transacted": "2024-10-20", "amount": 18.85, "currency": "GBP", "description": "SCREWFIX DIRECT 5229 LIVERPOOL"}}
+{"example_id": "si_00383", "input": {"date_transacted": "2026-06-25", "amount": 87.81, "currency": "GBP", "description": "VIKING DIRECT LEEDS"}}
+{"example_id": "si_00384", "input": {"date_transacted": "2025-10-21", "amount": 164.29, "currency": "GBP", "description": "SCREWFIX DIRECT 9276 MILTON KEYNES"}}
+{"example_id": "si_00385", "input": {"date_transacted": "2026-03-13", "amount": 12.82, "currency": "GBP", "description": "FARNELL ELEMENT14 C3NDRH"}}
+{"example_id": "si_00386", "input": {"date_transacted": "2025-09-22", "amount": 94.32, "currency": "GBP", "description": "SCREWFIX DIRECT 7941 YORK"}}
+{"example_id": "si_00387", "input": {"date_transacted": "2024-11-05", "amount": 18.45, "currency": "GBP", "description": "APPLE STORE BRIGHTON"}}
+{"example_id": "si_00388", "input": {"date_transacted": "2024-09-29", "amount": 29.5, "currency": "GBP", "description": "SCREWFIX DIRECT 3319 OXFO"}}
+{"example_id": "si_00389", "input": {"date_transacted": "2026-06-29", "amount": 97.4, "currency": "GBP", "description": "LYRECO UK LTD CTB2HZ"}}
+{"example_id": "si_00390", "input": {"date_transacted": "2025-09-25", "amount": 18.69, "currency": "GBP", "description": "SCREWFIX DIRECT 4797 MILTON KEYNES"}}
+{"example_id": "si_00391", "input": {"date_transacted": "2025-05-05", "amount": 19.56, "currency": "GBP", "description": "APPLE STORE BRIGHTON"}}
+{"example_id": "si_00392", "input": {"date_transacted": "2025-05-01", "amount": 96.48, "currency": "GBP", "description": "CHUBB FIRE & SECURITY XTPEFG"}}
+{"example_id": "si_00393", "input": {"date_transacted": "2025-02-13", "amount": 4499.39, "currency": "GBP", "description": "EURO CAR PARTS 3121 BRIGHTON"}}
+{"example_id": "si_00394", "input": {"date_transacted": "2025-09-11", "amount": 93.93, "currency": "GBP", "description": "SCREWFIX DIRECT 1881 NOTTINGHAM"}}
+{"example_id": "si_00395", "input": {"date_transacted": "2024-12-10", "amount": 2271.75, "currency": "GBP", "description": "EURO CAR PARTS 9216 BRIGHTON"}}
+{"example_id": "si_00396", "input": {"date_transacted": "2025-11-12", "amount": 507.49, "currency": "GBP", "description": "TRAVIS PERKINS 4414 COVENTRY"}}
+{"example_id": "si_00397", "input": {"date_transacted": "2026-07-17", "amount": 15.9, "currency": "GBP", "description": "B & Q 8592 COVENTRY"}}
+{"example_id": "si_00398", "input": {"date_transacted": "2025-11-29", "amount": 301.62, "currency": "GBP", "description": "CISCO SYSTEMS UK 7HDCQZ"}}
+{"example_id": "si_00399", "input": {"date_transacted": "2026-06-18", "amount": 94.82, "currency": "GBP", "description": "SCREWFIX DIRECT 9500 BIRMINGHAM"}}
+{"example_id": "si_00400", "input": {"date_transacted": "2025-05-25", "amount": 223.98, "currency": "GBP", "description": "CURRYS BUSINESS 5523 BIRM"}}
+{"example_id": "si_00401", "input": {"date_transacted": "2026-05-27", "amount": 12.45, "currency": "GBP", "description": "TOOLSTATION 8436 NOTTINGHAM"}}
+{"example_id": "si_00402", "input": {"date_transacted": "2024-11-15", "amount": 241.1, "currency": "GBP", "description": "IKEA BUSINESS GLASGOW"}}
+{"example_id": "si_00403", "input": {"date_transacted": "2026-03-09", "amount": 521.32, "currency": "GBP", "description": "TRAVIS PERKINS 5212 GL"}}
+{"example_id": "si_00404", "input": {"date_transacted": "2025-09-15", "amount": 3518.87, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD Y9PZKU"}}
+{"example_id": "si_00405", "input": {"date_transacted": "2024-10-05", "amount": 187.08, "currency": "GBP", "description": "HALFORDS AUTOCENTRE NOTTINGHAM"}}
+{"example_id": "si_00406", "input": {"date_transacted": "2025-04-23", "amount": 4426.5, "currency": "GBP", "description": "EURO CAR PARTS 6537 YORK"}}
+{"example_id": "si_00407", "input": {"date_transacted": "2025-07-22", "amount": 209.59, "currency": "GBP", "description": "APPLE STORE LONDON"}}
+{"example_id": "si_00408", "input": {"date_transacted": "2025-01-03", "amount": 131.67, "currency": "GBP", "description": "APPLE STORE CARDIFF"}}
+{"example_id": "si_00409", "input": {"date_transacted": "2026-07-02", "amount": 3005.74, "currency": "GBP", "description": "WICKES BUILDING SUP LIVERPOOL"}}
+{"example_id": "si_00410", "input": {"date_transacted": "2026-05-07", "amount": 296.79, "currency": "GBP", "description": "AMAZON BUSINESS SM4N4X"}}
+{"example_id": "si_00411", "input": {"date_transacted": "2025-08-07", "amount": 15.01, "currency": "GBP", "description": "B & Q 1719 LEICESTER"}}
+{"example_id": "si_00412", "input": {"date_transacted": "2025-05-18", "amount": 300.97, "currency": "GBP", "description": "AMAZON BUSINESS MA339D"}}
+{"example_id": "si_00413", "input": {"date_transacted": "2026-05-18", "amount": 154.56, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00414", "input": {"date_transacted": "2025-08-11", "amount": 29.12, "currency": "GBP", "description": "DELL UK LTD 2EBECJ"}}
+{"example_id": "si_00415", "input": {"date_transacted": "2025-07-02", "amount": 93.86, "currency": "GBP", "description": "SCREWFIX DIRECT 1358 BIRMINGHAM"}}
+{"example_id": "si_00416", "input": {"date_transacted": "2025-11-07", "amount": 154.39, "currency": "GBP", "description": "VIKING DIRECT BRIGHTON"}}
+{"example_id": "si_00417", "input": {"date_transacted": "2025-08-27", "amount": 14.89, "currency": "GBP", "description": "AMAZON BUSINESS M4USZR"}}
+{"example_id": "si_00418", "input": {"date_transacted": "2025-05-12", "amount": 23.73, "currency": "GBP", "description": "TOOLSTATION 5232 OXFORD"}}
+{"example_id": "si_00419", "input": {"date_transacted": "2024-12-12", "amount": 120.5, "currency": "GBP", "description": "DELL UK LTD HCAG3X"}}
+{"example_id": "si_00420", "input": {"date_transacted": "2025-12-15", "amount": 18.08, "currency": "GBP", "description": "CURRYS BUSINESS 9668 BIRMINGHAM"}}
+{"example_id": "si_00421", "input": {"date_transacted": "2026-07-31", "amount": 175.49, "currency": "GBP", "description": "DELL UK LTD UEUMBR"}}
+{"example_id": "si_00422", "input": {"date_transacted": "2025-04-08", "amount": 31.56, "currency": "GBP", "description": "DELL UK LTD EPVTLR"}}
+{"example_id": "si_00423", "input": {"date_transacted": "2026-05-25", "amount": 94.03, "currency": "GBP", "description": "TOOLSTATION 2254 COVENTRY"}}
+{"example_id": "si_00424", "input": {"date_transacted": "2024-08-19", "amount": 198.56, "currency": "GBP", "description": "HALFORDS AUTOCENTRE LEEDS"}}
+{"example_id": "si_00425", "input": {"date_transacted": "2025-03-10", "amount": 25.84, "currency": "GBP", "description": "VIKING DIRECT MILTON KEYNES"}}
+{"example_id": "si_00426", "input": {"date_transacted": "2025-01-24", "amount": 136, "currency": "GBP", "description": "SCREWFIX DIRECT 8950 COVENTRY"}}
+{"example_id": "si_00427", "input": {"date_transacted": "2025-04-07", "amount": 666.07, "currency": "GBP", "description": "SCREWFIX DIRECT 9434 LEICESTER"}}
+{"example_id": "si_00428", "input": {"date_transacted": "2025-03-14", "amount": 502.18, "currency": "GBP", "description": "TRAVIS PERKINS 6477 LEEDS"}}
+{"example_id": "si_00429", "input": {"date_transacted": "2024-09-19", "amount": 423.22, "currency": "GBP", "description": "APPLE STORE GLASGOW"}}
+{"example_id": "si_00430", "input": {"date_transacted": "2026-04-14", "amount": 265.99, "currency": "GBP", "description": "KWIK FIT 7899 NOTTINGHAM"}}
+{"example_id": "si_00431", "input": {"date_transacted": "2024-10-31", "amount": 91.91, "currency": "GBP", "description": "SCREWFIX DIRECT 9432 BELFAST"}}
+{"example_id": "si_00432", "input": {"date_transacted": "2025-07-09", "amount": 34.95, "currency": "GBP", "description": "SCREWFIX DIRECT 6107 MILTON KEYNES"}}
+{"example_id": "si_00433", "input": {"date_transacted": "2026-02-02", "amount": 18.82, "currency": "GBP", "description": "SCREWFIX DIRECT 9588 LEEDS"}}
+{"example_id": "si_00434", "input": {"date_transacted": "2025-02-18", "amount": 162.67, "currency": "GBP", "description": "SCREWFIX DIRECT 8914 LEEDS"}}
+{"example_id": "si_00435", "input": {"date_transacted": "2025-06-07", "amount": 126.14, "currency": "GBP", "description": "SCREWFIX DIRECT 5311 BELFAST"}}
+{"example_id": "si_00436", "input": {"date_transacted": "2025-10-01", "amount": 281.57, "currency": "GBP", "description": "CISCO SYSTEMS UK KJCVQA"}}
+{"example_id": "si_00437", "input": {"date_transacted": "2026-01-14", "amount": 3552.78, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD 2SBGU7"}}
+{"example_id": "si_00438", "input": {"date_transacted": "2025-01-09", "amount": 257.63, "currency": "GBP", "description": "CURRYS BUSINESS 3442 L"}}
+{"example_id": "si_00439", "input": {"date_transacted": "2026-04-01", "amount": 1004.62, "currency": "GBP", "description": "DELL UK LTD W8CLU5"}}
+{"example_id": "si_00440", "input": {"date_transacted": "2026-04-26", "amount": 216.71, "currency": "GBP", "description": "CURRYS BUSINESS 9371 LONDON"}}
+{"example_id": "si_00441", "input": {"date_transacted": "2024-08-20", "amount": 181.36, "currency": "GBP", "description": "DELL UK LTD E1XDN3"}}
+{"example_id": "si_00442", "input": {"date_transacted": "2024-11-16", "amount": 99.21, "currency": "GBP", "description": "LYRECO UK LTD GSVJBV"}}
+{"example_id": "si_00443", "input": {"date_transacted": "2024-11-27", "amount": 52.46, "currency": "GBP", "description": "APPLE STORE NOTTINGHAM"}}
+{"example_id": "si_00444", "input": {"date_transacted": "2025-01-23", "amount": 57.02, "currency": "GBP", "description": "APPLE STORE CAMBRIDGE"}}
+{"example_id": "si_00445", "input": {"date_transacted": "2026-02-18", "amount": 137.51, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD Z0BPWH"}}
+{"example_id": "si_00446", "input": {"date_transacted": "2026-04-23", "amount": 206.51, "currency": "GBP", "description": "IKEA BUSINESS LEICESTER"}}
+{"example_id": "si_00447", "input": {"date_transacted": "2026-02-28", "amount": 174.31, "currency": "GBP", "description": "DELL UK LTD 8FVB61"}}
+{"example_id": "si_00448", "input": {"date_transacted": "2025-06-28", "amount": 310.63, "currency": "GBP", "description": "AMAZON BUSINESS W067RE"}}
+{"example_id": "si_00449", "input": {"date_transacted": "2025-06-25", "amount": 91.36, "currency": "GBP", "description": "SCREWFIX DIRECT 2763 CAMBRIDGE"}}
+{"example_id": "si_00450", "input": {"date_transacted": "2026-05-01", "amount": 340.29, "currency": "GBP", "description": "CURRYS BUSINESS 9228 EDINBURGH"}}
+{"example_id": "si_00451", "input": {"date_transacted": "2026-01-21", "amount": 22.39, "currency": "GBP", "description": "RYMAN STATIONERY 5316 EDINBURG"}}
+{"example_id": "si_00452", "input": {"date_transacted": "2025-07-05", "amount": 651.42, "currency": "GBP", "description": "HERMAN MILLER UK 1JLTNQ"}}
+{"example_id": "si_00453", "input": {"date_transacted": "2025-11-05", "amount": 90.34, "currency": "GBP", "description": "VIKING DIRECT NEWCASTLE"}}
+{"example_id": "si_00454", "input": {"date_transacted": "2026-03-07", "amount": 95.03, "currency": "GBP", "description": "TOOLSTATION 5427 GLASGOW"}}
+{"example_id": "si_00455", "input": {"date_transacted": "2025-10-08", "amount": 31.25, "currency": "GBP", "description": "DELL UK LTD UEM0UC"}}
+{"example_id": "si_00456", "input": {"date_transacted": "2024-12-19", "amount": 177.03, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00457", "input": {"date_transacted": "2024-12-07", "amount": 197.14, "currency": "GBP", "description": "CURRYS BUSINESS 4966 LEEDS"}}
+{"example_id": "si_00458", "input": {"date_transacted": "2026-04-08", "amount": 19.7, "currency": "GBP", "description": "APPLE STORE NEWCASTLE"}}
+{"example_id": "si_00459", "input": {"date_transacted": "2025-12-14", "amount": 18.87, "currency": "GBP", "description": "APPLE STORE LONDON"}}
+{"example_id": "si_00460", "input": {"date_transacted": "2025-08-20", "amount": 16.31, "currency": "GBP", "description": "RS COMPONENTS FHCKN3"}}
+{"example_id": "si_00461", "input": {"date_transacted": "2024-09-09", "amount": 87.89, "currency": "GBP", "description": "VIKING DIRECT OXFORD"}}
+{"example_id": "si_00462", "input": {"date_transacted": "2026-02-28", "amount": 217.61, "currency": "GBP", "description": "MICROSOFT*VMX60A"}}
+{"example_id": "si_00463", "input": {"date_transacted": "2024-09-02", "amount": 80.35, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00464", "input": {"date_transacted": "2025-01-16", "amount": 90.47, "currency": "GBP", "description": "VIKING DIRECT BELFAST"}}
+{"example_id": "si_00465", "input": {"date_transacted": "2025-09-23", "amount": 17.75, "currency": "GBP", "description": "RS COMPONENTS XJSE73"}}
+{"example_id": "si_00466", "input": {"date_transacted": "2025-08-23", "amount": 23.5, "currency": "GBP", "description": "TOOLSTATION 1178 NOTTINGHAM"}}
+{"example_id": "si_00467", "input": {"date_transacted": "2025-02-14", "amount": 16.97, "currency": "GBP", "description": "RS COMPONENTS 8M48DK"}}
+{"example_id": "si_00468", "input": {"date_transacted": "2025-10-26", "amount": 2183.82, "currency": "GBP", "description": "EURO CAR PARTS 2685 NEWCASTLE"}}
+{"example_id": "si_00469", "input": {"date_transacted": "2024-11-06", "amount": 300.67, "currency": "GBP", "description": "CISCO SYSTEMS UK C4R3VC"}}
+{"example_id": "si_00470", "input": {"date_transacted": "2025-03-03", "amount": 252.08, "currency": "GBP", "description": "IKEA BUSINESS SHEFFIELD"}}
+{"example_id": "si_00471", "input": {"date_transacted": "2025-04-24", "amount": 87.01, "currency": "GBP", "description": "VIKING DIRECT NEWCASTLE"}}
+{"example_id": "si_00472", "input": {"date_transacted": "2026-02-16", "amount": 493.49, "currency": "GBP", "description": "TRAVIS PERKINS 8667 COVENTRY"}}
+{"example_id": "si_00473", "input": {"date_transacted": "2024-11-13", "amount": 3040.33, "currency": "GBP", "description": "WICKES BUILDING SUP CAMBRIDGE"}}
+{"example_id": "si_00474", "input": {"date_transacted": "2024-11-04", "amount": 13.67, "currency": "GBP", "description": "FARNELL ELEMENT14 BW68MW"}}
+{"example_id": "si_00475", "input": {"date_transacted": "2024-10-01", "amount": 128.25, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD JRMPYQ"}}
+{"example_id": "si_00476", "input": {"date_transacted": "2025-03-19", "amount": 19.81, "currency": "GBP", "description": "APPLE STORE LEICESTER"}}
+{"example_id": "si_00477", "input": {"date_transacted": "2025-03-30", "amount": 29.47, "currency": "GBP", "description": "SCREWFIX DIRECT 7047 CAMBRIDGE"}}
+{"example_id": "si_00478", "input": {"date_transacted": "2026-07-30", "amount": 14.79, "currency": "GBP", "description": "B & Q 7541 NEWCASTLE"}}
+{"example_id": "si_00479", "input": {"date_transacted": "2024-10-16", "amount": 77.83, "currency": "GBP", "description": "APPLE STORE BIRMINGHAM"}}
+{"example_id": "si_00480", "input": {"date_transacted": "2026-01-21", "amount": 115.38, "currency": "GBP", "description": "DELL UK LTD 77AN6U"}}
+{"example_id": "si_00481", "input": {"date_transacted": "2025-04-27", "amount": 91.92, "currency": "GBP", "description": "SCREWFIX DIRECT 8628 OXFORD"}}
+{"example_id": "si_00482", "input": {"date_transacted": "2025-09-07", "amount": 149.66, "currency": "GBP", "description": "APPLE STORE NEWCASTLE"}}
+{"example_id": "si_00483", "input": {"date_transacted": "2025-09-19", "amount": 17.8, "currency": "GBP", "description": "RS COMPONENTS HFPYKU"}}
+{"example_id": "si_00484", "input": {"date_transacted": "2026-06-15", "amount": 120.55, "currency": "GBP", "description": "DELL UK LTD 1P1TDR"}}
+{"example_id": "si_00485", "input": {"date_transacted": "2024-09-18", "amount": 145.35, "currency": "GBP", "description": "AMAZON BUSINESS W6C1ZA"}}
+{"example_id": "si_00486", "input": {"date_transacted": "2025-09-03", "amount": 151.33, "currency": "GBP", "description": "VIKING DIRECT SOUTHAMPTON"}}
+{"example_id": "si_00487", "input": {"date_transacted": "2024-12-12", "amount": 155.01, "currency": "GBP", "description": "APPLE STORE BIRMINGHAM"}}
+{"example_id": "si_00488", "input": {"date_transacted": "2026-06-06", "amount": 9.32, "currency": "GBP", "description": "AMAZON BUSINESS QRV0E7"}}
+{"example_id": "si_00489", "input": {"date_transacted": "2026-01-20", "amount": 175.08, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00490", "input": {"date_transacted": "2025-08-31", "amount": 27.28, "currency": "GBP", "description": "SCREWFIX DIRECT 5838 OXFORD"}}
+{"example_id": "si_00491", "input": {"date_transacted": "2025-01-29", "amount": 2202.7, "currency": "GBP", "description": "EURO CAR PARTS 6638 READING"}}
+{"example_id": "si_00492", "input": {"date_transacted": "2026-03-13", "amount": 308.05, "currency": "GBP", "description": "AMAZON BUSINESS 2YC7H1"}}
+{"example_id": "si_00493", "input": {"date_transacted": "2024-11-30", "amount": 205.74, "currency": "GBP", "description": "APPLE STORE CARDIFF"}}
+{"example_id": "si_00494", "input": {"date_transacted": "2024-10-15", "amount": 19.98, "currency": "GBP", "description": "APPLE STORE BIRMINGHAM"}}
+{"example_id": "si_00495", "input": {"date_transacted": "2025-12-13", "amount": 142.86, "currency": "GBP", "description": "AMAZON BUSINESS H5QECM"}}
+{"example_id": "si_00496", "input": {"date_transacted": "2025-10-21", "amount": 187.65, "currency": "GBP", "description": "CURRYS BUSINESS 7961 SHEFFIELD"}}
+{"example_id": "si_00497", "input": {"date_transacted": "2025-04-03", "amount": 313.1, "currency": "GBP", "description": "AMAZON BUSINESS G69GS4"}}
+{"example_id": "si_00498", "input": {"date_transacted": "2026-07-20", "amount": 19.07, "currency": "GBP", "description": "APPLE STORE CAMBRIDGE"}}
+{"example_id": "si_00499", "input": {"date_transacted": "2024-09-30", "amount": 18.57, "currency": "GBP", "description": "APPLE STORE EDINBURGH"}}
+{"example_id": "si_00500", "input": {"date_transacted": "2025-05-24", "amount": 94.79, "currency": "GBP", "description": "SCREWFIX DIRECT 5155 GLASGOW"}}
+{"example_id": "si_00501", "input": {"date_transacted": "2025-10-09", "amount": 93.42, "currency": "GBP", "description": "VIKING DIRECT BRISTOL"}}
+{"example_id": "si_00502", "input": {"date_transacted": "2024-08-21", "amount": 98.33, "currency": "GBP", "description": "CHUBB FIRE & SECURITY 0JK6RG"}}
+{"example_id": "si_00503", "input": {"date_transacted": "2025-04-09", "amount": 14.61, "currency": "GBP", "description": "AMAZON BUSINESS A2CXU7"}}
+{"example_id": "si_00504", "input": {"date_transacted": "2025-04-01", "amount": 13.45, "currency": "GBP", "description": "CURRYS BUSINESS 3994 CAMB"}}
+{"example_id": "si_00505", "input": {"date_transacted": "2024-11-30", "amount": 198.52, "currency": "GBP", "description": "APPLE STORE LEEDS"}}
+{"example_id": "si_00506", "input": {"date_transacted": "2026-06-19", "amount": 88.65, "currency": "GBP", "description": "SCREWFIX DIRECT 6354 BRIGHTON"}}
+{"example_id": "si_00507", "input": {"date_transacted": "2025-06-07", "amount": 87.28, "currency": "GBP", "description": "VIKING DIRECT LEICESTER"}}
+{"example_id": "si_00508", "input": {"date_transacted": "2025-09-17", "amount": 242.51, "currency": "GBP", "description": "IKEA BUSINESS CARDIFF"}}
+{"example_id": "si_00509", "input": {"date_transacted": "2025-05-13", "amount": 87.97, "currency": "GBP", "description": "SCREWFIX DIRECT 2928 MANCHESTER"}}
+{"example_id": "si_00510", "input": {"date_transacted": "2026-05-07", "amount": 91.68, "currency": "GBP", "description": "VIKING DIRECT NEWCASTLE"}}
+{"example_id": "si_00511", "input": {"date_transacted": "2025-08-12", "amount": 676.85, "currency": "GBP", "description": "HERMAN MILLER UK BBRGRQ"}}
+{"example_id": "si_00512", "input": {"date_transacted": "2024-11-30", "amount": 257.25, "currency": "GBP", "description": "CURRYS BUSINESS 2944 EDINBURGH"}}
+{"example_id": "si_00513", "input": {"date_transacted": "2024-09-07", "amount": 12.73, "currency": "GBP", "description": "CURRYS BUSINESS 6254 COVENTRY"}}
+{"example_id": "si_00514", "input": {"date_transacted": "2025-03-19", "amount": 205.58, "currency": "GBP", "description": "APPLE STORE LONDON"}}
+{"example_id": "si_00515", "input": {"date_transacted": "2025-07-02", "amount": 94.91, "currency": "GBP", "description": "CHUBB FIRE & SECURITY V10FNR"}}
+{"example_id": "si_00516", "input": {"date_transacted": "2026-06-11", "amount": 44.13, "currency": "GBP", "description": "DELL UK LTD 0K9KM1"}}
+{"example_id": "si_00517", "input": {"date_transacted": "2026-01-01", "amount": 2991.23, "currency": "GBP", "description": "WICKES BUILDING SUP BELFAST"}}
+{"example_id": "si_00518", "input": {"date_transacted": "2026-01-19", "amount": 31.03, "currency": "GBP", "description": "DELL UK LTD 6K3C3F"}}
+{"example_id": "si_00519", "input": {"date_transacted": "2024-12-30", "amount": 251.58, "currency": "GBP", "description": "CURRYS BUSINESS 2241 SOUTHAMPTON"}}
+{"example_id": "si_00520", "input": {"date_transacted": "2026-02-22", "amount": 28.97, "currency": "GBP", "description": "WICKES BUILDING SUP MANCHESTER"}}
+{"example_id": "si_00521", "input": {"date_transacted": "2025-11-05", "amount": 18.65, "currency": "GBP", "description": "SCREWFIX DIRECT 7412 GLASGOW"}}
+{"example_id": "si_00522", "input": {"date_transacted": "2025-08-31", "amount": 93.84, "currency": "GBP", "description": "SCREWFIX DIRECT 2193 BRIGHTON"}}
+{"example_id": "si_00523", "input": {"date_transacted": "2024-11-28", "amount": 156.88, "currency": "GBP", "description": "VIKING DIRECT LIVERPOOL"}}
+{"example_id": "si_00524", "input": {"date_transacted": "2025-09-08", "amount": 175.96, "currency": "GBP", "description": "LENOVO UNITED KINGDOM"}}
+{"example_id": "si_00525", "input": {"date_transacted": "2026-03-21", "amount": 131.75, "currency": "GBP", "description": "SCREWFIX DIRECT 1050 YORK"}}
+{"example_id": "si_00526", "input": {"date_transacted": "2025-09-06", "amount": 134.85, "currency": "GBP", "description": "APPLE STORE LIVERPOOL"}}
+{"example_id": "si_00527", "input": {"date_transacted": "2025-05-31", "amount": 13.72, "currency": "GBP", "description": "CURRYS BUSINESS 1581 SOUTHAMPTON"}}
+{"example_id": "si_00528", "input": {"date_transacted": "2025-08-20", "amount": 18.11, "currency": "GBP", "description": "CURRYS BUSINESS 7844 MANCHESTER"}}
+{"example_id": "si_00529", "input": {"date_transacted": "2026-01-05", "amount": 214.03, "currency": "GBP", "description": "CURRYS BUSINESS 7058 LEICESTER"}}
+{"example_id": "si_00530", "input": {"date_transacted": "2026-05-28", "amount": 229.79, "currency": "GBP", "description": "CURRYS BUSINESS 2624 LEEDS"}}
+{"example_id": "si_00531", "input": {"date_transacted": "2024-12-06", "amount": 52.48, "currency": "GBP", "description": "APPLE STORE LEEDS"}}
+{"example_id": "si_00532", "input": {"date_transacted": "2024-12-17", "amount": 627.29, "currency": "GBP", "description": "HERMAN MILLER UK KZ2G95"}}
+{"example_id": "si_00533", "input": {"date_transacted": "2026-02-18", "amount": 4186.32, "currency": "GBP", "description": "EURO CAR PARTS 6417 GLASGOW"}}
+{"example_id": "si_00534", "input": {"date_transacted": "2026-03-29", "amount": 19.29, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00535", "input": {"date_transacted": "2026-05-23", "amount": 53.84, "currency": "GBP", "description": "APPLE STORE LEEDS"}}
+{"example_id": "si_00536", "input": {"date_transacted": "2026-03-17", "amount": 192.02, "currency": "GBP", "description": "HALFORDS AUTOCENTRE OXFORD"}}
+{"example_id": "si_00537", "input": {"date_transacted": "2024-10-17", "amount": 122.73, "currency": "GBP", "description": "DELL UK LTD THR49Z"}}
+{"example_id": "si_00538", "input": {"date_transacted": "2026-07-14", "amount": 263.8, "currency": "GBP", "description": "CURRYS BUSINESS 6711 BRIGHTON"}}
+{"example_id": "si_00539", "input": {"date_transacted": "2025-10-26", "amount": 29, "currency": "GBP", "description": "SCREWFIX DIRECT 1339 LONDON"}}
+{"example_id": "si_00540", "input": {"date_transacted": "2026-05-12", "amount": 638.56, "currency": "GBP", "description": "HERMAN MILLER UK 9UNUEX"}}
+{"example_id": "si_00541", "input": {"date_transacted": "2025-12-21", "amount": 3655.92, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD N982S3"}}
+{"example_id": "si_00542", "input": {"date_transacted": "2025-09-23", "amount": 168.94, "currency": "GBP", "description": "SCREWFIX DIRECT 1788 LEEDS"}}
+{"example_id": "si_00543", "input": {"date_transacted": "2025-01-02", "amount": 296.12, "currency": "GBP", "description": "AMAZON BUSINESS GU6NH3"}}
+{"example_id": "si_00544", "input": {"date_transacted": "2025-08-23", "amount": 2909.99, "currency": "GBP", "description": "WICKES BUILDING SUP YORK"}}
+{"example_id": "si_00545", "input": {"date_transacted": "2025-09-11", "amount": 17.52, "currency": "GBP", "description": "CURRYS BUSINESS 3815 EDINBURGH"}}
+{"example_id": "si_00546", "input": {"date_transacted": "2025-08-04", "amount": 298.51, "currency": "GBP", "description": "AMAZON BUSINESS 0R1RAG"}}
+{"example_id": "si_00547", "input": {"date_transacted": "2025-10-12", "amount": 9.24, "currency": "GBP", "description": "AMAZON BUSINESS SBUTQ5"}}
+{"example_id": "si_00548", "input": {"date_transacted": "2026-06-15", "amount": 624.03, "currency": "GBP", "description": "SCREWFIX DIRECT 6283 YORK"}}
+{"example_id": "si_00549", "input": {"date_transacted": "2025-11-05", "amount": 93.56, "currency": "GBP", "description": "SCREWFIX DIRECT 1942 BIRMINGHAM"}}
+{"example_id": "si_00550", "input": {"date_transacted": "2025-04-24", "amount": 19.12, "currency": "GBP", "description": "APPLE STORE BRISTOL"}}
+{"example_id": "si_00551", "input": {"date_transacted": "2025-10-12", "amount": 227.5, "currency": "GBP", "description": "CURRYS BUSINESS 9084 SHEFFIELD"}}
+{"example_id": "si_00552", "input": {"date_transacted": "2025-03-17", "amount": 90.4, "currency": "GBP", "description": "VIKING DIRECT OXFORD"}}
+{"example_id": "si_00553", "input": {"date_transacted": "2025-09-26", "amount": 82.44, "currency": "GBP", "description": "APPLE STORE READING"}}
+{"example_id": "si_00554", "input": {"date_transacted": "2024-10-01", "amount": 128.23, "currency": "GBP", "description": "APPLE STORE BELFAST"}}
+{"example_id": "si_00555", "input": {"date_transacted": "2025-05-07", "amount": 237.81, "currency": "GBP", "description": "IKEA BUSINESS READING"}}
+{"example_id": "si_00556", "input": {"date_transacted": "2026-04-14", "amount": 12.82, "currency": "GBP", "description": "FARNELL ELEMENT14 JXQPBN"}}
+{"example_id": "si_00557", "input": {"date_transacted": "2024-10-15", "amount": 5632.31, "currency": "GBP", "description": "OTIS LTD R2DT00"}}
+{"example_id": "si_00558", "input": {"date_transacted": "2025-12-29", "amount": 133.19, "currency": "GBP", "description": "APPLE STORE SHEFFIELD"}}
+{"example_id": "si_00559", "input": {"date_transacted": "2025-11-06", "amount": 90.84, "currency": "GBP", "description": "VIKING DIRECT GLASGOW"}}
+{"example_id": "si_00560", "input": {"date_transacted": "2025-10-15", "amount": 18.33, "currency": "GBP", "description": "CURRYS BUSINESS 4505 Y"}}
+{"example_id": "si_00561", "input": {"date_transacted": "2024-11-03", "amount": 127.83, "currency": "GBP", "description": "APPLE STORE BRISTOL"}}
+{"example_id": "si_00562", "input": {"date_transacted": "2026-07-06", "amount": 28.84, "currency": "GBP", "description": "WICKES BUILDING SUP LONDON"}}
+{"example_id": "si_00563", "input": {"date_transacted": "2025-03-23", "amount": 12.98, "currency": "GBP", "description": "CURRYS BUSINESS 3268 EDINBURGH"}}
+{"example_id": "si_00564", "input": {"date_transacted": "2025-02-17", "amount": 337.13, "currency": "GBP", "description": "CURRYS BUSINESS 7941 BRIGHTON"}}
+{"example_id": "si_00565", "input": {"date_transacted": "2026-07-13", "amount": 204.23, "currency": "GBP", "description": "APPLE STORE LIVERPOOL"}}
+{"example_id": "si_00566", "input": {"date_transacted": "2024-08-11", "amount": 25.88, "currency": "GBP", "description": "VIKING DIRECT MILTON KEYNES"}}
+{"example_id": "si_00567", "input": {"date_transacted": "2025-06-26", "amount": 513.49, "currency": "GBP", "description": "TRAVIS PERKINS 6275 NO"}}
+{"example_id": "si_00568", "input": {"date_transacted": "2025-07-08", "amount": 18.66, "currency": "GBP", "description": "APPLE STORE NEWCASTLE"}}
+{"example_id": "si_00569", "input": {"date_transacted": "2025-07-21", "amount": 44.96, "currency": "GBP", "description": "DELL UK LTD L0UWG8"}}
+{"example_id": "si_00570", "input": {"date_transacted": "2026-04-07", "amount": 15.08, "currency": "GBP", "description": "AMAZON BUSINESS 03UDDG"}}
+{"example_id": "si_00571", "input": {"date_transacted": "2025-05-29", "amount": 31.41, "currency": "GBP", "description": "DELL UK LTD WP4LED"}}
+{"example_id": "si_00572", "input": {"date_transacted": "2025-11-07", "amount": 494.3, "currency": "GBP", "description": "TRAVIS PERKINS 7959 LIVERPOOL"}}
+{"example_id": "si_00573", "input": {"date_transacted": "2025-07-31", "amount": 3649.91, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD 6L16EU"}}
+{"example_id": "si_00574", "input": {"date_transacted": "2025-06-09", "amount": 9.35, "currency": "GBP", "description": "RS COMPONENTS Z7DFSP"}}
+{"example_id": "si_00575", "input": {"date_transacted": "2025-04-18", "amount": 256.82, "currency": "GBP", "description": "IKEA BUSINESS LEEDS"}}
+{"example_id": "si_00576", "input": {"date_transacted": "2025-03-21", "amount": 87.36, "currency": "GBP", "description": "VIKING DIRECT CARDIFF"}}
+{"example_id": "si_00577", "input": {"date_transacted": "2025-04-16", "amount": 297.09, "currency": "GBP", "description": "CISCO SYSTEMS UK 6JVJUV"}}
+{"example_id": "si_00578", "input": {"date_transacted": "2025-03-09", "amount": 99.09, "currency": "GBP", "description": "CHUBB FIRE & SECURITY ULDCR4"}}
+{"example_id": "si_00579", "input": {"date_transacted": "2025-03-08", "amount": 44.71, "currency": "GBP", "description": "DELL UK LTD WUBGUC"}}
+{"example_id": "si_00580", "input": {"date_transacted": "2026-02-16", "amount": 209.05, "currency": "GBP", "description": "IKEA BUSINESS NEWCASTLE"}}
+{"example_id": "si_00581", "input": {"date_transacted": "2025-08-19", "amount": 129.34, "currency": "GBP", "description": "BRITISH GAS BUSINESS DD BTSXAX"}}
+{"example_id": "si_00582", "input": {"date_transacted": "2026-04-30", "amount": 12.75, "currency": "GBP", "description": "CURRYS BUSINESS 4878 OXFORD"}}
+{"example_id": "si_00583", "input": {"date_transacted": "2024-12-14", "amount": 130.43, "currency": "GBP", "description": "APPLE STORE CAMBRIDGE"}}
+{"example_id": "si_00584", "input": {"date_transacted": "2025-08-02", "amount": 419.52, "currency": "GBP", "description": "KWIK FIT 1407 BIRMINGHAM"}}
+{"example_id": "si_00585", "input": {"date_transacted": "2026-05-27", "amount": 18.48, "currency": "GBP", "description": "CURRYS BUSINESS 1385 YORK"}}
+{"example_id": "si_00586", "input": {"date_transacted": "2026-07-31", "amount": 96.57, "currency": "GBP", "description": "CHUBB FIRE & SECURITY 39281B"}}
+{"example_id": "si_00587", "input": {"date_transacted": "2024-09-05", "amount": 88.7, "currency": "GBP", "description": "SCREWFIX DIRECT 1357 GLASGOW"}}
+{"example_id": "si_00588", "input": {"date_transacted": "2025-07-09", "amount": 29.46, "currency": "GBP", "description": "WICKES BUILDING SUP YORK"}}
+{"example_id": "si_00589", "input": {"date_transacted": "2025-10-26", "amount": 297.67, "currency": "GBP", "description": "AMAZON BUSINESS G621ME"}}
+{"example_id": "si_00590", "input": {"date_transacted": "2025-04-24", "amount": 9.11, "currency": "GBP", "description": "AMAZON BUSINESS BQUM2M"}}
+{"example_id": "si_00591", "input": {"date_transacted": "2025-09-16", "amount": 92.17, "currency": "GBP", "description": "VIKING DIRECT EDINBURGH"}}
+{"example_id": "si_00592", "input": {"date_transacted": "2025-05-03", "amount": 82.24, "currency": "GBP", "description": "APPLE STORE READING"}}
+{"example_id": "si_00593", "input": {"date_transacted": "2026-03-12", "amount": 120.54, "currency": "GBP", "description": "DELL UK LTD MY8M44"}}
+{"example_id": "si_00594", "input": {"date_transacted": "2025-12-23", "amount": 323.61, "currency": "GBP", "description": "CURRYS BUSINESS 5088 MANCHESTER"}}
+{"example_id": "si_00595", "input": {"date_transacted": "2026-06-17", "amount": 77.86, "currency": "GBP", "description": "APPLE STORE MANCHESTER"}}
+{"example_id": "si_00596", "input": {"date_transacted": "2026-07-03", "amount": 9.19, "currency": "GBP", "description": "AMAZON BUSINESS V7VFW0"}}
+{"example_id": "si_00597", "input": {"date_transacted": "2025-12-27", "amount": 941.24, "currency": "GBP", "description": "DELL UK LTD ZUHQJ1"}}
+{"example_id": "si_00598", "input": {"date_transacted": "2024-12-11", "amount": 53.13, "currency": "GBP", "description": "APPLE STORE READING"}}
+{"example_id": "si_00599", "input": {"date_transacted": "2026-06-15", "amount": 268.73, "currency": "GBP", "description": "KWIK FIT 5871 READING"}}
+{"example_id": "si_00600", "input": {"date_transacted": "2025-12-31", "amount": 422.8, "currency": "GBP", "description": "KWIK FIT 6270 EDINBURGH"}}

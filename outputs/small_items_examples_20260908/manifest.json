@@ -1,0 +1,29 @@
+{
+  "source_directory": "C:\\Users\\losus\\OneDrive\\Documents\\plaid-synth\\excel",
+  "source_sha256": {
+    "Small Items FEED.xlsx": "0dd5a5a915bfcd4d865732afa356f03008a4e895b3440af82346e6c9847d7890",
+    "Small Items LABELS.xlsx": "3b229da24436790eb439d072848d37a5310ba67ff95402d1ff058c5c95d1118e"
+  },
+  "transactions": 600,
+  "distinct_item_examples": 79,
+  "vendors": 25,
+  "small_item_transactions": 558,
+  "above_limit_controls": 42,
+  "ambiguity_groups": 10,
+  "corpus_actions": {
+    "decide": 496,
+    "ask": 104
+  },
+  "corpus_treatments": {
+    "IAS16_PPE": 41,
+    "IAS16_CANDIDATE": 224,
+    "OPEX": 293,
+    "PREPAYMENT": 20,
+    "ASSET_NOT_EXPENSE": 17,
+    "IAS38_INTANGIBLE": 5
+  },
+  "source_files_unchanged": true,
+  "engine_modified": false,
+  "plain_examples_count": 600,
+  "format": "Bank description, amount, supplied item/category, single original result. No speculative identification."
+}
