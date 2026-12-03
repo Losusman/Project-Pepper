@@ -69,6 +69,31 @@ def t_the_retired_forest_palette_is_gone():
             assert colour.upper() not in text, "%s still uses %s" % (f, colour)
 
 
+def t_the_type_is_inter_and_space_grotesk_everywhere():
+    """Type (founder, 2026-10-15): Space Grotesk for page titles, card titles, big figures
+    and the brand; Inter for everything else - amounts too, with tabular figures. Every page loads the same font
+    link; no rule names a family past the tokens, so a retired face cannot survive in one
+    corner. The Category 2 faces (Graphik, Neue Haas, Sohne, Suisse) are trial builds -
+    personal use only, and with no pound, euro, dollar or bracket glyphs at all."""
+    links = {re.search(r'href="(https://fonts\.googleapis\.com/[^"]+)"', _read(p)).group(1)
+             for p in PAGES}
+    assert len(links) == 1, "every page loads the same fonts: %s" % links
+    link = links.pop()
+    assert "family=Inter:" in link and "family=Space+Grotesk:" in link, link
+    css = _read("ui", "pepper.css")
+    assert '--display:"Space Grotesk"' in css and '--sans:"Inter"' in css \
+        and '--mono:"Inter"' in css and "tabular-nums" in css, \
+        "the tokens carry the type, and figures are tabular"
+    retired = ["Newsreader", "Public Sans", "Public+Sans", "Spline", "Georgia", "Graphik",
+               "Plus Jakarta", "Plus+Jakarta",
+               "Neue Haas", "Sohne", "Söhne", "Suisse"]
+    files = PAGES + ["ui/" + n for n in os.listdir(os.path.join(APP, "ui"))]
+    for f in files:
+        text = _read(*f.split("/"))
+        for face in retired:
+            assert face not in text, "%s still names %s" % (f, face)
+
+
 def t_every_page_carries_the_same_octopus():
     """The logo went blue and white on 2026-10-09. Every page carries the same
     16/32/48 favicon frames, and the old white-on-black octopus is nowhere."""
@@ -95,10 +120,18 @@ def t_every_icon_the_shell_asks_for_is_drawn():
 
 
 def t_the_shell_scripts_parse_and_start_last():
+    """ui/start.js paints and starts the app, and it must load LAST: a screen file
+    loaded after it could be called before it exists, or reset state start-up had
+    already loaded. (This failed for real when close.js and settings.js were added
+    after the file that held boot().)"""
     names, js = _shell_js()
-    assert names and names[-1] == "records.js", names
-    assert _read("ui", names[-1]).rstrip().endswith("boot();"), \
+    assert names and names[-1] == "start.js", \
+        "ui/start.js must be the last script index.html loads, got: %s" % names
+    assert _read("ui", "start.js").rstrip().endswith("boot();"), \
         "boot() must start after every file has loaded"
+    for n in names[:-1]:
+        top = [l for l in _read("ui", n).splitlines() if l in ("boot();", "render();")]
+        assert not top, "%s starts or paints the app at load time (%s); only start.js may" % (n, top)
     node = shutil.which("node")
     if not node:
         return                      # parsing is checked where node exists
