@@ -1,0 +1,144 @@
+# Pepper CI - Stage B of docs/PRODUCTION-PLAN.md.
+#
+# Runs every test suite, a compile check, lint (non-blocking for now) and a secret scan on
+# every push and pull request. The suites are plain scripts, not pytest: each exits 0 when
+# every test passed and 1 otherwise, so a non-zero exit fails the step.
+#
+# Windows, because the key store uses Windows DPAPI through ctypes.
+# No API keys or secrets are given to CI. The suites use fakes for every model and
+# provider, so they need none; a suite that starts needing a live key must not be added
+# here without the founder's decision.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: tests (Python ${{ matrix.python }})
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.14 is the development machine's version; 3.12 is the oldest we intend to support.
+        python: ["3.12", "3.14"]
+    env:
+      PEPPER_CI: "1"                 # reserved for suites that must behave differently in CI
+      PYTHONIOENCODING: "utf-8"      # suite output contains non-ASCII characters
+    defaults:
+      run:
+        shell: bash                  # Git Bash on the runner; runs with -e -o pipefail
+    steps:
+      - name: Keep line endings as committed (the development checkout does the same)
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The engine core is standard library only. These packages are used by individual
+      # features (payout-statement workbooks, Excel export, invoice PDFs, PDF text fallback)
+      # and their tests; without them three tests fail and three skip themselves.
+      # Versions are the ones the suites pass with on the development machine.
+      - name: Install feature packages
+        run: python -m pip install openpyxl==3.1.5 reportlab==5.0.1 pypdf==6.14.2
+
+      - name: Compile check
+        run: python -m compileall -q backend tools tests
+
+      - name: Prepare log folder
+        run: mkdir -p ci-logs
+
+      # Each suite is its own step so a failure names the suite. `if: success() || failure()`
+      # lets every suite run even after one fails; the job still fails.
+      - name: test_core
+        run: python tests/test_core.py 2>&1 | tee ci-logs/test_core.log
+      - name: test_bank_events
+        if: success() || failure()
+        run: python tests/test_bank_events.py 2>&1 | tee ci-logs/test_bank_events.log
+      - name: test_ui
+        if: success() || failure()
+        run: python tests/test_ui.py 2>&1 | tee ci-logs/test_ui.log
+      - name: test_balance_history
+        if: success() || failure()
+        run: python tests/test_balance_history.py 2>&1 | tee ci-logs/test_balance_history.log
+      - name: test_cold_start
+        if: success() || failure()
+        run: python tests/test_cold_start.py 2>&1 | tee ci-logs/test_cold_start.log
+      - name: test_provider_budget
+        if: success() || failure()
+        run: python tests/test_provider_budget.py 2>&1 | tee ci-logs/test_provider_budget.log
+      - name: test_strict_period_gate
+        if: success() || failure()
+        run: python tests/test_strict_period_gate.py 2>&1 | tee ci-logs/test_strict_period_gate.log
+      - name: test_cost_review
+        if: success() || failure()
+        run: python tests/test_cost_review.py 2>&1 | tee ci-logs/test_cost_review.log
+      # Any other tests/test_*.py file (for example the crypto suite) is run here, so a new
+      # suite is covered without editing this file.
+      - name: other suites
+        if: success() || failure()
+        run: |
+          known=" test_core test_bank_events test_ui test_balance_history test_cold_start test_provider_budget test_strict_period_gate test_cost_review "
+          status=0
+          for f in tests/test_*.py; do
+            name=$(basename "$f" .py)
+            case "$known" in *" $name "*) continue ;; esac
+            echo "== $name"
+            python "$f" > "ci-logs/$name.log" 2>&1 || { echo "FAILED: $name"; status=1; }
+            cat "ci-logs/$name.log"
+          done
+          exit $status
+
+      - name: Keep the full test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs-python-${{ matrix.python }}
+          path: ci-logs/
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install ruff
+        run: python -m pip install ruff
+      # Non-blocking for now: --exit-zero reports every warning without failing the job.
+      # It becomes blocking (remove --exit-zero) once the existing warnings are cleared.
+      - name: ruff (report only)
+        run: ruff check backend tools tests --exit-zero
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0             # scan the whole history, not just the last commit
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+
+  # Dependency scanning: not yet. When Pepper takes its first required dependency
+  # (`cryptography`, pending the founder's approval - see pyproject.toml), add a job that
+  # runs `pip-audit` over the declared dependencies and the feature packages above.

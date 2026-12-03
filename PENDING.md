@@ -1,3 +1,6 @@
+> **Historical.** Superseded by docs/PRODUCTION-PLAN.md, kept as history. The body below
+> is unchanged from August 2026 and does not describe the current state.
+
 # Pending — updated 2026-08-17 after the part_A run
 
 ## WHERE WE STAND

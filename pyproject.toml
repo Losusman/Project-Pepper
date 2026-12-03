@@ -1,35 +1,49 @@
-# Pepper backend — project metadata and (planned) dependencies.
+# Pepper - project metadata.
 #
-# NOTE: nothing here is installed yet. This file declares intent so we can
-# review the stack before committing to it. Stack choice is an open decision
-# (see docs/decisions/0001-stack-and-scaffold.md).
+# Pepper is not packaged or installed: it runs from this folder (`py backend/pepper/main.py`,
+# or the desktop app in Demo/). This file records what the code really needs today.
+# Which parts of the code are real is in docs/MATURITY.md; what comes next is in
+# docs/PRODUCTION-PLAN.md.
 
 [project]
 name = "pepper"
 version = "0.0.0"
-description = "Real-time IFRS bookkeeping with a deterministic core and an AI navigator."
-requires-python = ">=3.11"
+description = "Real-time IFRS for SMEs bookkeeping with a deterministic core and an AI navigator."
+# Developed on Python 3.14. CI (.github/workflows/ci.yml) also runs 3.12, the oldest
+# version we intend to support.
+requires-python = ">=3.12"
 
-# Planned runtime dependencies (NOT yet installed). Kept here for discussion.
-# dependencies = [
-#   "fastapi",            # API + webhook listener
-#   "uvicorn",            # ASGI server
-#   "pydantic",           # typed models / validation (rule + transaction schemas)
-#   "sqlalchemy",         # ledger ORM
-#   "alembic",            # migrations
-#   "psycopg[binary]",    # postgres driver
-#   "redis",              # memory bus
-#   "anthropic",          # the Navigator (classification only)
-#   "cryptography",       # encryption at rest for bank tokens
-#   "httpx",              # bank aggregator client
-# ]
+# Required runtime dependencies today: none. The engine core is Python standard library.
+dependencies = []
+
+# DECIDED, PENDING FOUNDER APPROVAL - not installed, not required yet:
+#   "cryptography"   standard AES-256-GCM sealing for stored tokens and keys, replacing the
+#                    home-made HMAC keystream (Stage A of docs/PRODUCTION-PLAN.md). It would
+#                    be Pepper's first required dependency.
+#
+# NOT DECIDED - named in early design docs (docs/decisions/0001-stack-and-scaffold.md, still
+# "Proposed") but not chosen, not installed and not used by any code: FastAPI, Uvicorn,
+# Pydantic, SQLAlchemy, Alembic, a Postgres driver, Redis, httpx, the Anthropic SDK.
+# Storage is planned as stdlib sqlite3 first (Stage C); Postgres only later, if hosting
+# needs it.
 
 [project.optional-dependencies]
-# dev = ["pytest", "ruff", "mypy"]
+# Already imported by individual features (not by the engine core). Versions are the ones
+# the test suites pass with; CI installs exactly these.
+features = [
+  "openpyxl==3.1.5",    # payout-statement workbooks, Ask Pepper Excel export
+  "reportlab==5.0.1",   # invoice PDFs
+  "pypdf==6.14.2",      # fallback PDF text reader (optional by design)
+]
+desktop = [
+  "pywebview",          # the desktop app's window; without it the app opens in Edge app mode
+]
 
 [tool.ruff]
-target-version = "py311"
+target-version = "py312"
 line-length = 100
 
-[tool.pytest.ini_options]
-testpaths = ["backend/tests"]
+# Tests: the suites in tests/ are plain scripts, not pytest. Run each one directly, e.g.
+#   py tests/test_core.py
+# Each prints PASS/FAIL per test and exits 0 only if every test passed.
+# tests/test_cost_review.py uses unittest and is run the same way. CI runs them all.
