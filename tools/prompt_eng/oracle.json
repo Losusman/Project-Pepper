@@ -1,0 +1,1850 @@
+[
+ {
+  "reply": "moved it to my savings",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "thats the round up thing",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "spare change sweep",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "between my own accounts",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "moved it to the other business account",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "shifting money across so the rent clears",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "thats the wages",
+  "expected": "SALARY_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {employee}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "monthly payroll",
+  "expected": "SALARY_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {employee}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "paying the staff",
+  "expected": "SALARY_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {employee}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "paying down the bounce back loan",
+  "expected": "LOAN_REPAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {lender}",
+  "examples": [
+   [
+    "lender",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "lender",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "lender",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "lender",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "loan instalment",
+  "expected": "LOAN_REPAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {lender}",
+  "examples": [
+   [
+    "lender",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "lender",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "lender",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "lender",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "clearing the credit card",
+  "expected": "CREDIT_CARD_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {card_issuer}",
+  "examples": [
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "paid off the amex",
+  "expected": "CREDIT_CARD_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {card_issuer}",
+  "examples": [
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "thats personal",
+  "expected": "PERSONAL",
+  "direction": "outflow",
+  "n_ok": 63,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {personal}",
+  "examples": [
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "personal",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "mine not the business",
+  "expected": "PERSONAL",
+  "direction": "outflow",
+  "n_ok": 63,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {personal}",
+  "examples": [
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "personal",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "nothing to do with work",
+  "expected": "PERSONAL",
+  "direction": "outflow",
+  "n_ok": 63,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {personal}",
+  "examples": [
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "personal",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "my own card, wrong one, sorry",
+  "expected": "PERSONAL",
+  "direction": "outflow",
+  "n_ok": 63,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {personal}",
+  "examples": [
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "personal",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "personal",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "paying a supplier",
+  "expected": "SUPPLIER_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 9,
+  "rule": "counterparty in {supplier}; nature in {business}",
+  "examples": [
+   [
+    "supplier",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "that went to one of our suppliers",
+  "expected": "SUPPLIER_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 9,
+  "rule": "counterparty in {supplier}; nature in {business}",
+  "examples": [
+   [
+    "supplier",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "settling an invoice from a contractor",
+  "expected": "SUPPLIER_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 9,
+  "rule": "counterparty in {supplier}; nature in {business}",
+  "examples": [
+   [
+    "supplier",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "i put money into the business",
+  "expected": "OWNER_CONTRIBUTION",
+  "direction": "inflow",
+  "n_ok": 93,
+  "rule": "counterparty in {bank,card_issuer,customer,employee,lender,payment_platform,person,supplier,tax_authority,unknown}; whose_money in {own_funds,unknown}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "business",
+    "unknown",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "personal",
+    "yes",
+    "own_funds"
+   ]
+  ]
+ },
+ {
+  "reply": "thats me funding it from my own pocket",
+  "expected": "OWNER_CONTRIBUTION",
+  "direction": "inflow",
+  "n_ok": 93,
+  "rule": "counterparty in {bank,card_issuer,customer,employee,lender,payment_platform,person,supplier,tax_authority,unknown}; whose_money in {own_funds,unknown}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "business",
+    "unknown",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "personal",
+    "yes",
+    "own_funds"
+   ]
+  ]
+ },
+ {
+  "reply": "stripe paying out our takings",
+  "expected": "REVENUE_PAYOUT",
+  "direction": "inflow",
+  "n_ok": 18,
+  "rule": "counterparty in {payment_platform}; whose_money in {business_takings,unknown}",
+  "examples": [
+   [
+    "payment_platform",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "no",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "reply": "thats the card machine settlement",
+  "expected": "REVENUE_PAYOUT",
+  "direction": "inflow",
+  "n_ok": 18,
+  "rule": "counterparty in {payment_platform}; whose_money in {business_takings,unknown}",
+  "examples": [
+   [
+    "payment_platform",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "no",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "reply": "they refunded a charge they got wrong",
+  "expected": "FEE_REVERSAL",
+  "direction": "inflow",
+  "n_ok": 9,
+  "rule": "counterparty in {bank}; whose_money in {unknown}",
+  "examples": [
+   [
+    "bank",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "bank",
+    "business",
+    "no",
+    "unknown"
+   ],
+   [
+    "bank",
+    "business",
+    "unknown",
+    "unknown"
+   ],
+   [
+    "bank",
+    "personal",
+    "yes",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "reply": "bank gave back the fee",
+  "expected": "FEE_REVERSAL",
+  "direction": "inflow",
+  "n_ok": 9,
+  "rule": "counterparty in {bank}; whose_money in {unknown}",
+  "examples": [
+   [
+    "bank",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "bank",
+    "business",
+    "no",
+    "unknown"
+   ],
+   [
+    "bank",
+    "business",
+    "unknown",
+    "unknown"
+   ],
+   [
+    "bank",
+    "personal",
+    "yes",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "reply": "paid cash in at the branch",
+  "expected": "CASH_DEPOSIT",
+  "direction": "inflow",
+  "n_ok": 18,
+  "rule": "counterparty in {bank,person}; whose_money in {business_takings}",
+  "examples": [
+   [
+    "bank",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "bank",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "bank",
+    "business",
+    "unknown",
+    "business_takings"
+   ],
+   [
+    "bank",
+    "personal",
+    "yes",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "came from my other account",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "inflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "topping up the savings pot again",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "thats what the team gets paid each month",
+  "expected": "SALARY_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {employee}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "knocking a bit off what we borrowed",
+  "expected": "LOAN_REPAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {lender}",
+  "examples": [
+   [
+    "lender",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "lender",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "lender",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "lender",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "settling the card balance before interest",
+  "expected": "CREDIT_CARD_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 27,
+  "rule": "counterparty in {card_issuer}",
+  "examples": [
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "card_issuer",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "one of the trades we owe money to",
+  "expected": "SUPPLIER_PAYMENT",
+  "direction": "outflow",
+  "n_ok": 9,
+  "rule": "counterparty in {supplier}; nature in {business}",
+  "examples": [
+   [
+    "supplier",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "money i lent the company coming back in",
+  "expected": "INTERNAL_TRANSFER",
+  "direction": "inflow",
+  "n_ok": 27,
+  "rule": "counterparty in {own_account}",
+  "examples": [
+   [
+    "own_account",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "own_account",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "own_account",
+    "business",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "the platform released our sales money",
+  "expected": "REVENUE_PAYOUT",
+  "direction": "inflow",
+  "n_ok": 18,
+  "rule": "counterparty in {payment_platform}; whose_money in {business_takings,unknown}",
+  "examples": [
+   [
+    "payment_platform",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "payment_platform",
+    "business",
+    "no",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "reply": "took the notes to the bank",
+  "expected": "CASH_DEPOSIT",
+  "direction": "inflow",
+  "n_ok": 18,
+  "rule": "counterparty in {bank,person}; whose_money in {business_takings}",
+  "examples": [
+   [
+    "bank",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "bank",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "bank",
+    "business",
+    "unknown",
+    "business_takings"
+   ],
+   [
+    "bank",
+    "personal",
+    "yes",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "not sure",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "cant remember",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "ill check and get back to you",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "leave it for now",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "ask my accountant",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "it was a bit of both",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "some of it was work some wasnt",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "moved some money",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "thats the one from last week",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "yes",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "ok",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "thanks",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "money came in",
+  "expected": "NOT_SURE",
+  "direction": "inflow",
+  "n_ok": 132,
+  "rule": "counterparty in {card_issuer,customer,employee,lender,person,supplier,tax_authority,unknown}; whose_money in {business_takings,unknown}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "reply": "not sure where that one came from",
+  "expected": "NOT_SURE",
+  "direction": "inflow",
+  "n_ok": 132,
+  "rule": "counterparty in {card_issuer,customer,employee,lender,person,supplier,tax_authority,unknown}; whose_money in {business_takings,unknown}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "reply": "that was a vat rebate from hmrc",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "paid the corporation tax",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "bought shares in a fund",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "petrol for the van",
+  "expected": "NOT_SURE",
+  "direction": "outflow",
+  "n_ok": 117,
+  "rule": "counterparty in {bank,customer,payment_platform,person,supplier,tax_authority,unknown}; nature in {business,unknown}",
+  "examples": [
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "own_funds"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "yes",
+    "unknown"
+   ],
+   [
+    "supplier",
+    "unknown",
+    "no",
+    "business_takings"
+   ]
+  ]
+ },
+ {
+  "reply": "a customer paid an invoice",
+  "expected": "NOT_SURE",
+  "direction": "inflow",
+  "n_ok": 132,
+  "rule": "counterparty in {card_issuer,customer,employee,lender,person,supplier,tax_authority,unknown}; whose_money in {business_takings,unknown}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "unknown"
+   ]
+  ]
+ },
+ {
+  "reply": "bank interest",
+  "expected": "NOT_SURE",
+  "direction": "inflow",
+  "n_ok": 132,
+  "rule": "counterparty in {card_issuer,customer,employee,lender,person,supplier,tax_authority,unknown}; whose_money in {business_takings,unknown}",
+  "examples": [
+   [
+    "employee",
+    "business",
+    "yes",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "yes",
+    "unknown"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "business_takings"
+   ],
+   [
+    "employee",
+    "business",
+    "no",
+    "unknown"
+   ]
+  ]
+ }
+]

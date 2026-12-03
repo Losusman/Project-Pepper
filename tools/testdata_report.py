@@ -24,7 +24,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-OUTDIR = os.path.join(ROOT, "output", "testdata")
+OUTDIR = (os.environ.get("PEPPER_RESULTS") or os.path.join(ROOT, "Demo", "Testing Result"))  # backend/pepper/results.py
 
 from testdata_score import EQUIV, PARKED          # noqa: E402  one source of truth
 
@@ -62,20 +62,36 @@ def main():
         return 2
     run = json.load(open(os.path.join(run_dir, "run.json"), encoding="utf-8"))
     decisions = json.load(open(os.path.join(run_dir, "decisions.json"), encoding="utf-8"))
-    part = os.path.join(ROOT, "Testing Data", run["part"])
+    # THE DATA MOVED TO WORKBOOKS and this tool was still reading the old jsonl pair.
+    # The engine reads `Companies dataset.xlsx` (seven columns, a bank statement); the
+    # truth lives in `Dataset answer key.xlsx` and is opened only here, after the run.
+    import openpyxl
+    SKIP = ("Summary", "Accounts", "Label counts", "Accounting treatment",
+            "Business context")
+
+    def _sheets(path):
+        wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+        for name in wb.sheetnames:
+            if name in SKIP:
+                continue
+            rows = wb[name].iter_rows(values_only=True)
+            try:
+                hdr = {str(h): i for i, h in enumerate(next(rows)) if h}
+            except StopIteration:
+                continue
+            if "txn_uid" in hdr:
+                yield rows, hdr
 
     labels = {}
-    with open(os.path.join(part, "labels.jsonl"), encoding="utf-8") as fh:
-        for line in fh:
-            if line.strip():
-                d = json.loads(line)
-                labels[d["txn_uid"]] = d
+    for rows, hdr in _sheets(os.path.join(ROOT, "Testing Data", "Dataset answer key.xlsx")):
+        for r in rows:
+            if r and r[hdr["txn_uid"]]:
+                labels[r[hdr["txn_uid"]]] = {k: r[i] for k, i in hdr.items() if i < len(r)}
     feed = {}
-    with open(os.path.join(part, "feed.jsonl"), encoding="utf-8") as fh:
-        for line in fh:
-            if line.strip():
-                d = json.loads(line)
-                feed[d["txn_uid"]] = d
+    for rows, hdr in _sheets(os.path.join(ROOT, "Testing Data", "Companies dataset.xlsx")):
+        for r in rows:
+            if r and r[hdr["txn_uid"]]:
+                feed[r[hdr["txn_uid"]]] = {k: r[i] for k, i in hdr.items() if i < len(r)}
 
     tot = collections.Counter()
     by_class = collections.defaultdict(collections.Counter)

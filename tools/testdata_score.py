@@ -37,7 +37,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-OUTDIR = os.path.join(ROOT, "output", "testdata")
+OUTDIR = (os.environ.get("PEPPER_RESULTS") or os.path.join(ROOT, "Demo", "Testing Result"))  # backend/pepper/results.py
 
 # Engine event -> the label class it satisfies. DECLARED, not inferred, and deliberately
 # narrow: anything not listed shows up in the "unmapped" report instead of being scored.
