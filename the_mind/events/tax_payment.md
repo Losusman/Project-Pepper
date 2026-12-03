@@ -2,7 +2,7 @@
 id: EV-TAX
 name: TAX_PAYMENT
 description: A payment to the tax authority settling a liability already recognised. Not an expense at the moment of payment.
-rule: {"priority": 93, "enabled": true, "handler": "simple", "min_status": "CORROBORATED", "cost_scope": "NOT_COST", "cost_scope_why": "settles a liability; the charge was recognised when it arose", "posting": {"outflow": ["Tax payable", "Bank"], "inflow": ["Bank", "Tax payable"]}, "ask": "Which tax was this — VAT, PAYE, corporation tax, or something else?"}
+rule: {"priority": 93, "archetype": "SETTLE_LIABILITY", "enabled": true, "handler": "simple", "min_status": "CORROBORATED", "cost_scope": "NOT_COST", "cost_scope_why": "settles a liability; the charge was recognised when it arose", "posting": {"outflow": ["Tax payable", "Bank"], "inflow": ["Bank", "Tax payable"]}, "ask": "Which tax was this \u2014 VAT, PAYE, corporation tax, or something else?"}
 ---
 The payment is a LIABILITY SETTLEMENT, not a cost. The charge was recognised when the
 obligation arose — corporation tax under IAS 12 as the profit was earned, PAYE and VAT as

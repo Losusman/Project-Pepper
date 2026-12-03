@@ -27,6 +27,7 @@ GUARDS (beyond the base spec, required for correctness):
 
 Stdlib only: a dataclass per Open Item, stored as JSON per counterparty.
 """
+from .. import serial as sz
 import json
 import re
 import os
@@ -86,6 +87,7 @@ class OpenItem:
     currency: str = ""                    # ISO code; blank = functional currency
     fx_rate: str = ""                     # the 21.21 spot rate at initial recognition
     original_fc: str = ""                 # the amount in that currency, never restated
+    outstanding_fc: str = ""              # what is still owed IN THAT CURRENCY
     item_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
 
     def __post_init__(self):
@@ -122,6 +124,9 @@ class OpenItem:
         return money(self.outstanding_amount)
 
 
+#: IAS 21.28 / IFRS for SMEs 30.10 - where exchange differences go
+FX_ACCOUNT = "Foreign exchange gains/(losses)"
+
 class CounterpartySubledger:
     def __init__(self, path=None):
         self.path = path
@@ -132,7 +137,8 @@ class CounterpartySubledger:
 
     # ---------------- Path 1: invoice-first inception ----------------
     def open_invoice(self, ledger, *, counterparty_id, account, gross, ifrs_classification,
-                     created_by_rule, invoice_no="", invoice_date="", due_date=""):
+                     created_by_rule, invoice_no="", invoice_date="", due_date="",
+                     currency="", fx_rate="", original_fc=""):
         """A captured invoice OPENS a payable (or ENRICHES a matching ghost). Returns the item."""
         gross = money(gross)
         if invoice_no and any(i.invoice_no == invoice_no and i.counterparty_id == counterparty_id
@@ -152,7 +158,10 @@ class CounterpartySubledger:
                         original_amount=str(gross), outstanding_amount=str(gross), account=account,
                         ifrs_classification=ifrs_classification, created_by_rule=created_by_rule,
                         invoice_no=invoice_no, invoice_date=invoice_date,
-                        due_date=due_date or self._default_due(invoice_date), status="OPEN")
+                        due_date=due_date or self._default_due(invoice_date), status="OPEN",
+                        currency=currency, fx_rate=str(fx_rate or ""),
+                        original_fc=str(original_fc or ""),
+                        outstanding_fc=str(original_fc or ""))
         self.items.append(item)
         ledger.post(invoice_date or due_date, "Invoice %s %s" % (invoice_no, counterparty_id),
                     (account, gross, "dr"), ("Trade payables", gross, "cr"))
@@ -181,8 +190,10 @@ class CounterpartySubledger:
         """Return the open item this bank line would settle (or None) WITHOUT posting."""
         return self._match(counterparty_id, money(amount), when, desc, matcher)
 
-    def settle(self, ledger, item, amount, when, bank_id, bank="Bank"):
+    def settle(self, ledger, item, amount, when, bank_id, bank="Bank", native=None):
         """Settle (or partially settle) a specific open item against a bank payment."""
+        if item.currency:
+            return self._settle_foreign(ledger, item, amount, when, bank_id, bank, native)
         amount = money(amount)
         pay = min(amount, item.out())
         item.outstanding_amount = str(item.out() - pay)
@@ -192,6 +203,80 @@ class CounterpartySubledger:
                     ("Trade payables", pay, "dr"), (bank, pay, "cr"))
         self._save()
         return pay
+
+    # ---------------- foreign currency: IAS 21.21 / 21.23(a) / 21.28 ----------------
+    def _settle_foreign(self, ledger, item, paid, when, bank_id, bank, native):
+        """A payable or receivable owed in a FOREIGN currency is settled.
+
+        It is cleared at its CARRYING amount (the rate it was recognised at, or the last
+        reporting-date rate); what was actually paid or received differs by the change in
+        the rate since - the exchange difference, recognised in profit or loss (IAS 21.28 /
+        IFRS for SMEs 30.10). A supplier invoice of USD 100 carried at EUR 800 and paid
+        with EUR 840: Dr Trade payables 800, Dr exchange loss 40, Cr Bank 840.
+
+        `native` is the foreign amount the payment covers - known when it left an account
+        in that currency. Paid in the functional currency against the invoice number, it
+        settles the whole foreign amount still owed."""
+        paid = money(paid)
+        owed_fc = Decimal(item.outstanding_fc or item.original_fc or "0")
+        native_paid = Decimal(str(native)) if native else owed_fc
+        if native_paid >= owed_fc or owed_fc - native_paid <= Decimal("0.01"):
+            native_paid, carrying = owed_fc, item.out()
+        else:
+            carrying = money(item.out() * native_paid / owed_fc) if owed_fc else item.out()
+        diff = money(paid - carrying)
+        payable = item.entry_type == "PAYABLE"
+        ctrl = "Trade payables" if payable else "Trade receivables"
+        legs = [(ctrl, carrying, "dr" if payable else "cr"),
+                (bank, paid, "cr" if payable else "dr")]
+        if diff:
+            # paying MORE for a payable is a loss; receiving MORE for a receivable a gain
+            loss = diff > 0 if payable else diff < 0
+            legs.append(("%s" % FX_ACCOUNT, abs(diff), "dr" if loss else "cr"))
+        ledger.post(when, "Settle %s %s (%s %s)" % (item.invoice_no or item.item_id,
+                                                     item.counterparty_id, item.currency,
+                                                     native_paid), *legs)
+        item.outstanding_amount = str(money(item.out() - carrying))
+        item.outstanding_fc = str(owed_fc - native_paid)
+        item.settlement_history.append({"bank_id": bank_id, "date": when, "amount": str(paid),
+                                        "native": str(native_paid), "exchange": str(diff)})
+        item.status = "CLOSED" if Decimal(item.outstanding_fc) <= 0 else "PARTIALLY_SETTLED"
+        if item.status == "CLOSED":
+            item.outstanding_amount = "0.00"
+        self._save()
+        return min(paid, carrying) if payable else paid
+
+    def retranslate(self, ledger, rate_for, as_of):
+        """IAS 21.23(a) at a REPORTING date: every open foreign payable and receivable is a
+        monetary item, carried at its outstanding foreign amount x the closing rate.
+        rate_for(currency) -> rate (functional per one unit). -> [row]."""
+        rows = []
+        for it in self.items:
+            if not it.currency or it.status not in ("OPEN", "PARTIALLY_SETTLED"):
+                continue
+            owed_fc = Decimal(it.outstanding_fc or it.original_fc or "0")
+            if owed_fc <= 0:
+                continue
+            rate = rate_for(it.currency)
+            new = money(owed_fc * Decimal(str(rate)))
+            delta = money(new - it.out())
+            if not delta:
+                continue
+            payable = it.entry_type == "PAYABLE"
+            ctrl = "Trade payables" if payable else "Trade receivables"
+            grows = delta > 0                          # the item is now worth MORE
+            loss = grows if payable else not grows
+            ledger.post(as_of, "IAS 21.23 retranslation %s %s %s @ %s"
+                        % (it.invoice_no or it.item_id, it.currency, owed_fc, rate),
+                        (ctrl, abs(delta), "cr" if payable == grows else "dr"),
+                        (FX_ACCOUNT, abs(delta), "dr" if loss else "cr"))
+            it.outstanding_amount = str(new)
+            it.fx_rate = str(rate)
+            rows.append({"item": it.item_id, "invoice": it.invoice_no, "currency": it.currency,
+                         "native": str(owed_fc), "new": str(new), "delta": str(delta)})
+        if rows:
+            self._save()
+        return rows
 
     def book_ghost(self, ledger, *, counterparty_id, amount, when, desc, bank_id, account,
                    ifrs_classification, created_by_rule, bank="Bank"):
@@ -219,7 +304,8 @@ class CounterpartySubledger:
 
     # ---------------- the RECEIVABLE side (IFRS 15: performance before cash) ----------------
     def open_receivable(self, ledger, *, counterparty_id, account, gross, ifrs_classification,
-                        created_by_rule, invoice_no="", invoice_date="", due_date=""):
+                        created_by_rule, invoice_no="", invoice_date="", due_date="",
+                        currency="", fx_rate="", original_fc=""):
         """An issued customer invoice OPENS a receivable — the unconditional right to
         consideration (IFRS 15.108): Dr Trade receivables / Cr `account` (Revenue when
         the obligation is satisfied; Deferred revenue when payment is due before
@@ -233,7 +319,10 @@ class CounterpartySubledger:
                         original_amount=str(gross), outstanding_amount=str(gross), account=account,
                         ifrs_classification=ifrs_classification, created_by_rule=created_by_rule,
                         invoice_no=invoice_no, invoice_date=invoice_date,
-                        due_date=due_date or self._default_due(invoice_date), status="OPEN")
+                        due_date=due_date or self._default_due(invoice_date), status="OPEN",
+                        currency=currency, fx_rate=str(fx_rate or ""),
+                        original_fc=str(original_fc or ""),
+                        outstanding_fc=str(original_fc or ""))
         self.items.append(item)
         ledger.post(invoice_date or due_date, "Customer invoice %s %s" % (invoice_no, counterparty_id),
                     ("Trade receivables", gross, "dr"), (account, gross, "cr"))
@@ -244,8 +333,10 @@ class CounterpartySubledger:
         """The open receivable this bank RECEIPT would settle (or None) — no posting."""
         return self._match(counterparty_id, money(amount), when, desc, None, kind="RECEIVABLE")
 
-    def settle_receivable(self, ledger, item, amount, when, bank_id, bank="Bank"):
+    def settle_receivable(self, ledger, item, amount, when, bank_id, bank="Bank", native=None):
         """Customer cash extinguishes the receivable: Dr Bank / Cr Trade receivables."""
+        if item.currency:
+            return self._settle_foreign(ledger, item, amount, when, bank_id, bank, native)
         amount = money(amount)
         pay = min(amount, item.out())
         item.outstanding_amount = str(item.out() - pay)
@@ -286,7 +377,11 @@ class CounterpartySubledger:
                     and it.invoice_no and it.invoice_no.lower() in low:
                 return it
         cands = self._open(cp, kind)                                  # 2. amount (+ date) within this counterparty
-        exact = [it for it in cands if abs(it.out() - amount) <= Decimal("0.05")]
+        # a FOREIGN item's carrying amount moves with the rate: what arrives is near it,
+        # not equal to it (the invoice number, step 1, is the strong evidence)
+        exact = [it for it in cands
+                 if abs(it.out() - amount) <= (max(Decimal("0.05"), it.out() * Decimal("0.05"))
+                                               if it.currency else Decimal("0.05"))]
         if len(exact) == 1:
             return exact[0]
         if len(exact) > 1:                                           # 3. disambiguate same-amount by date proximity
@@ -377,5 +472,4 @@ class CounterpartySubledger:
     def _save(self):
         if self.path:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
-            with open(self.path, "w", encoding="utf-8") as fh:
-                json.dump([asdict(i) for i in self.items], fh, indent=1)
+            sz.write_json(self.path, [asdict(i) for i in self.items], indent=1)

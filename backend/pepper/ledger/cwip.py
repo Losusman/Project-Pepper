@@ -49,6 +49,14 @@ from datetime import date
 from decimal import Decimal
 
 ZERO = Decimal("0.00")
+
+
+def normalise_name(s):
+    """Upper case, punctuation to spaces, one space between words."""
+    import re
+    return " ".join(re.sub(r"[^A-Za-z0-9]+", " ", str(s or "")).upper().split())
+
+
 CONTROL_ACCOUNT = "Capital work in progress"
 
 # Effects that mean the engine already decided this is capital under IAS 16.
@@ -338,6 +346,23 @@ class CwipRegister:
 
     def open_projects(self):
         return [p for p in self.projects.values() if p.status == "OPEN"]
+
+    def find_open(self, name):
+        """The open project a stated purpose refers to, or None.
+
+        Bank narratives are cut at a fixed width, so the same project arrives as
+        "POWER AND COOLING UPGR" on the lender's statement and "POWER AND COOLING
+        UPGRADE E13L6V" on the current account. One must be a PREFIX of the other, and
+        long enough (12 characters) that two unrelated projects cannot share it. Two
+        candidates is an ambiguity, and returns None rather than a guess."""
+        want = normalise_name(name)
+        if len(want) < 12:
+            return None
+        hits = [p for p in self.open_projects()
+                if min(len(want), len(normalise_name(p.name))) >= 12 and
+                (want.startswith(normalise_name(p.name)) or
+                 normalise_name(p.name).startswith(want))]
+        return hits[0] if len(hits) == 1 else None
 
     def _open_project(self, project_id):
         p = self.projects.get(project_id)

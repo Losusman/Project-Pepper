@@ -53,6 +53,14 @@ class Txn:
     # `TRANSFER FROM CURRENT` parked at 100%. Set by ingest for a single-account file, or
     # by the dialect for an aggregator feed that carries an account column.
     account_id: str = ""
+    # IAS 21.21 - set at the ingest boundary (orchestrator/foreign.py) for a row on an
+    # account held in a foreign currency. `amount` is then the FUNCTIONAL-currency
+    # translation every handler posts; `native_amount` is what the bank wrote.
+    currency: str = ""
+    native_amount: object = None
+    fx_rate: str = ""
+    fx_source: str = ""
+    fx_basis: str = ""
 
     @property
     def magnitude(self):
@@ -116,6 +124,11 @@ def bank_id(raw_row):
 _NARRATIVE_RAIL = (
     (r"^direct\s+debit\b", "direct_debit"),
     (r"^standing\s+order\b", "standing_order"),
+    # THE ABBREVIATIONS UK BANKS ACTUALLY PRINT. "DD MANCHESTER NQ OFFICE LEASE" and
+    # "SO KINGSWAY PROPERTY GROUP" were read as rail:unknown because only the spelled-out
+    # forms were listed - one fewer witness on every standing arrangement in the feed.
+    (r"^(dd|ddr)\b", "direct_debit"),
+    (r"^(so|sto)\b", "standing_order"),
     (r"^(faster\s+payment|fps|fp)\b", "faster_payment"),
     (r"^(bank\s+giro\s+credit|bgc)\b", "bank_giro_credit"),
     (r"^chaps\b", "chaps"),

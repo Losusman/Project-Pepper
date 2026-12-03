@@ -22,6 +22,28 @@ from . import double_entry as de
 from ..governance import audit_log as al
 
 
+#: The placeholder every early posting site used for "the bank". Once an entity has
+#: registered accounts it names NO account: it is cash that moved nowhere anyone can
+#: reconcile, which is how 13 prepayments credited £717,456.05 to a "Bank" that no
+#: statement carries while Wise and Santander each disagreed with their feed by the same.
+GENERIC_CASH = "Bank"
+
+
+class CashSourceError(PermissionError):
+    """A cash posting that cannot say which real account, and which input record, it
+    came from. Refused before anything is written."""
+
+
+def source_of(*txns, kind="row"):
+    """The source record for an entry: which account(s) moved, on which input row(s).
+
+    One row for an ordinary posting; two for a movement whose two legs are two rows (an
+    own-account transfer, a repayment seen on both the bank and the lender statement)."""
+    legs = [{"account_id": getattr(t, "account_id", "") or "",
+             "ref": getattr(t, "bank_id", "") or ""} for t in txns if t is not None]
+    return {"kind": kind, "legs": legs}
+
+
 class ChainedLedger(de.Ledger):
     def __init__(self, coa, path, secret=None, contra=()):
         super().__init__(coa, contra=contra)
@@ -29,7 +51,16 @@ class ChainedLedger(de.Ledger):
         self.secret = secret
         self.head = al.GENESIS
         self._did = None
+        self._src = None
         self._captured = {}
+        # gl -> account_id for every registered statement account. Empty means the
+        # entity never registered accounts (a single-"Bank" install), and nothing below
+        # is enforced — there is exactly one cash account and "Bank" is its name.
+        self.cash_gls = {}
+        # input refs every posted entry names as its source: the completeness census
+        # reads this to prove a row was POSTED rather than infer it from a side set.
+        self.posted_refs = set()
+        self.linked_refs = {}          # second-leg ref -> the ref its posting is filed under
         self._loading = True
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
@@ -54,11 +85,64 @@ class ChainedLedger(de.Ledger):
                                 "runtime-registered account."
                                 % (r.get("date"), str(r.get("narrative"))[:60], e.args[0]))
                         self.head = r.get("hash", self.head)
+                        if r.get("src"):
+                            self._note_refs(r["src"])
         self._loading = False
 
-    def begin(self, did):
-        """Open a decision context — every subsequent post is attributed to it."""
+    def _note_refs(self, src):
+        """Remember which input records an entry names. A two-leg entry LINKS its
+        second row to the posting made for the pair."""
+        legs = [l for l in (src.get("legs") or ()) if l.get("ref")]
+        for i, leg in enumerate(legs):
+            self.posted_refs.add(leg["ref"])
+            if src.get("kind") == "pair" and i:
+                self.linked_refs[leg["ref"]] = legs[0]["ref"]
+
+    def bind_cash(self, mapping):
+        """Declare the entity's statement accounts: {gl: account_id}."""
+        self.cash_gls = dict(mapping or {})
+
+    def begin(self, did, source=None):
+        """Open a decision context — every subsequent post is attributed to it.
+
+        `source` is the input record(s) the decision is about (`source_of(txn)`), or a
+        dict naming a non-row origin: {"kind": "opening"|"declaration"|"reversal",
+        "legs": [{"account_id": ..., "ref": ...}]}. Required for any entry that moves a
+        registered statement account."""
         self._did = did
+        self._src = source
+
+    def _check_cash(self, lines):
+        """THE RULE: a line on a statement account names that account's own source.
+
+        Two failures, both refused before anything is written:
+
+          * the generic "Bank" — an account no statement carries, so nothing can ever
+            reconcile it. Refused outright once accounts are registered.
+          * a registered account moved by an entry whose source does not name that
+            account — cash invented on an account whose statement never showed it.
+        """
+        if not self.cash_gls:
+            return
+        accts = [a for a, _x, _s in lines]
+        if GENERIC_CASH in accts and GENERIC_CASH not in self.cash_gls:
+            raise CashSourceError(
+                "GENERIC BANK REFUSED — a line to %r names no real account; post to the "
+                "source account's own control" % GENERIC_CASH)
+        moved = {self.cash_gls[a] for a in accts if a in self.cash_gls}
+        if not moved:
+            return
+        legs = (self._src or {}).get("legs") or []
+        named = {l.get("account_id") for l in legs if l.get("account_id")}
+        if not named:
+            raise CashSourceError(
+                "CASH POSTING WITHOUT A SOURCE — %s moved with no source account "
+                "identified" % ", ".join(sorted(moved)))
+        stray = moved - named
+        if stray:
+            raise CashSourceError(
+                "CASH ON AN ACCOUNT ITS SOURCE DOES NOT NAME — %s moved, source names %s"
+                % (", ".join(sorted(stray)), ", ".join(sorted(named))))
 
     def take(self, did):
         """The lines actually posted under a decision id (for the decision record)."""
@@ -71,11 +155,15 @@ class ChainedLedger(de.Ledger):
             raise PermissionError(
                 "UNATTRIBUTED POSTING REFUSED — call begin(decision_id) first; "
                 "no journal entry may exist without a decision record")
+        self._check_cash(lines)
         out = super().post(when, narrative, *lines)
         rec = {"date": str(when), "narrative": narrative,
                "lines": [[a, str(x), s] for a, x, s in lines],
                "did": self._did, "alg": "hmac-sha256" if self.secret else "sha256",
                "prev": self.head}
+        if self._src:
+            rec["src"] = self._src
+            self._note_refs(self._src)
         rec["hash"] = al.chain_hash(rec, self.head, self.secret)
         self.head = rec["hash"]
         os.makedirs(os.path.dirname(self.path), exist_ok=True)

@@ -30,13 +30,22 @@ def _run_sync(pepper_factory, connector, tenant):
                 client = connector.client_for(tenant)
                 if client is None:
                     return
-                from ..processors import stripe_sync
+                from . import sync as stripe_sync
                 p = pepper_factory()
                 stripe_sync.sync(p, client)
                 connector.mark_synced(tenant)
             except Exception:
                 pass                                    # surfaced via status/last_synced_at
     threading.Thread(target=work, daemon=True).start()
+
+
+def _page(title, body):
+    """A plain, self-contained page for the customer or the client - no app chrome."""
+    return ("<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' "
+            "content='width=device-width,initial-scale=1'><title>%s</title><style>"
+            "body{font-family:system-ui,sans-serif;max-width:520px;margin:12vh auto;"
+            "padding:0 16px;color:#1B1F1D;background:#fff}h2{color:#1F3A2E}</style></head>"
+            "<body><h2>%s</h2><p>%s</p></body></html>" % (title, title, body))
 
 
 def make_handler(connector, pepper_factory):
@@ -56,9 +65,78 @@ def make_handler(connector, pepper_factory):
         def log_message(self, fmt, *args):              # no query strings in logs
             pass                                        # (codes/state must never be logged)
 
+        def _redirect(self, location):
+            self.send_response(302)
+            self.send_header("Location", location)
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.end_headers()
+
+        def _payments_get(self, url, q):
+            """Invoice collection (online_payments.py). -> True when handled."""
+            from . import payments as sp
+            parts = [x for x in url.path.split("/") if x]
+            if url.path == "/integrations/stripe/link-existing":
+                # a client who ALREADY has Stripe: OAuth with read_write, which is what
+                # lets Pepper create a Checkout Session on that account
+                self._redirect(connector.authorize_url(q.get("tenant", "default"),
+                                                       scope="read_write"))
+                return True
+            if url.path in ("/integrations/stripe/onboard/return",
+                            "/integrations/stripe/onboard/refresh"):
+                p = pepper_factory()
+                try:
+                    writer = sp.platform_writer(p.root)
+                    if url.path.endswith("/refresh"):
+                        # the single-use link expired or was previewed: a fresh one
+                        base = (p.cfg.base_url or "").rstrip("/")
+                        link = writer.account_link_v2(
+                            p.stripe_state()["stripe_account_id"],
+                            refresh_url=base + "/integrations/stripe/onboard/refresh",
+                            return_url=base + "/integrations/stripe/onboard/return")
+                        self._redirect(link["url"])
+                        return True
+                    st = p.refresh_stripe_status(writer)
+                except Exception as exc:
+                    self._send(400, _page("Stripe", "Could not check your Stripe account: "
+                                                    "%s" % type(exc).__name__))
+                    return True
+                self._send(200, _page(
+                    "Stripe connected" if st.get("stripe_payments_enabled") else
+                    "Almost there",
+                    "Payments will be deposited into your Stripe account." if
+                    st.get("stripe_payments_enabled") else
+                    "Stripe still needs a few details before you can take payments. You "
+                    "can finish from Settings &rsaquo; Payments at any time."))
+                return True
+            if len(parts) == 3 and parts[0] == "pay":
+                p = pepper_factory()
+                try:
+                    with _LOCK:
+                        out = p.pay_from_link(sp.platform_writer(p.root), parts[1], parts[2])
+                except (KeyError, ValueError) as exc:
+                    out = {"error": str(exc)[:200]}
+                except Exception as exc:
+                    out = {"error": "payment is unavailable right now (%s)"
+                                    % type(exc).__name__}
+                if q.get("done"):
+                    self._send(200, _page("Thank you", "Your payment is being confirmed. "
+                                          "You can close this page."))
+                elif out.get("redirect"):
+                    self._redirect(out["redirect"])
+                elif out.get("paid"):
+                    self._send(200, _page("Already paid", "Invoice %s has been paid. "
+                                          "Thank you." % (out.get("number") or "")))
+                else:
+                    self._send(400, _page("Payment link", out.get("error") or
+                                          "This payment link is not valid."))
+                return True
+            return False
+
         def do_GET(self):
             url = urllib.parse.urlparse(self.path)
             q = dict(urllib.parse.parse_qsl(url.query))
+            if self._payments_get(url, q):
+                return
             if url.path == "/integrations/stripe/connect":
                 tenant = q.get("tenant", "default")
                 self.send_response(302)
@@ -66,6 +144,15 @@ def make_handler(connector, pepper_factory):
                 self.end_headers()
             elif url.path == "/integrations/stripe/callback":
                 r = connector.handle_callback(q)
+                if r.get("ok") and r.get("scope") == "read_write":
+                    # linked for COLLECTING: the company's payments account is this one
+                    try:
+                        from . import payments as sp
+                        p = pepper_factory()
+                        p.link_existing_stripe(r["stripe_account_id"])
+                        p.refresh_stripe_status(sp.platform_writer(p.root))
+                    except Exception:
+                        pass                            # status page shows the state
                 if r.get("ok"):
                     _run_sync(pepper_factory, connector, r["tenant"])
                     self._send(200, "<h2>Stripe connected.</h2><p>Pepper is importing "
@@ -74,7 +161,7 @@ def make_handler(connector, pepper_factory):
                     self._send(400, "<h2>Connection failed.</h2><p>%s</p>"
                                % r.get("error", "unknown"))
             elif url.path == "/webhooks/whatsapp":
-                from ..messaging import whatsapp as wa
+                from ...messaging import whatsapp as wa
                 p = pepper_factory()
                 echo = wa.challenge(q, p.cfg.whatsapp_verify_token or "unset")
                 if echo is None:
@@ -102,9 +189,35 @@ def make_handler(connector, pepper_factory):
                         if rec.get("status") == "connected":
                             _run_sync(pepper_factory, connector, tenant)
                 self._send(200, json.dumps({"received": True}), "application/json")
+            elif self.path == "/webhooks/stripe/payments":
+                # EVENTS ON CONNECTED ACCOUNTS (invoice collection): their own signing
+                # secret; fail CLOSED on a bad signature; the engine deduplicates by event
+                # id and refuses an event for any account but the company's own
+                from ...governance import crypto
+                from ...ingestion.webhooks import verify_stripe_signature
+                from . import payments as sp
+                p = pepper_factory()
+                whsec = crypto.get_api_key(p.root, "stripe_payments_webhook")
+                if not whsec or not verify_stripe_signature(
+                        payload, self.headers.get("Stripe-Signature", ""), whsec):
+                    self._send(400, json.dumps({"error": "bad_signature"}),
+                               "application/json")
+                    return
+                try:
+                    event = json.loads(payload.decode("utf-8"))
+                    with _LOCK:
+                        r = p.handle_stripe_event(event, sp.platform_writer(p.root))
+                except Exception as exc:
+                    # 500 -> Stripe retries; nothing was half-posted (mark_invoice_paid is
+                    # idempotent by PaymentIntent)
+                    self._send(500, json.dumps({"error": type(exc).__name__}),
+                               "application/json")
+                    return
+                self._send(200, json.dumps({"received": True, "ok": r.get("ok")}),
+                           "application/json")
             elif self.path == "/webhooks/whatsapp":
-                from ..messaging import whatsapp as wa
-                from ..governance import crypto
+                from ...messaging import whatsapp as wa
+                from ...governance import crypto
                 p = pepper_factory()
                 app_secret = crypto.get_api_key(p.root, "whatsapp_app_secret")
                 if not wa.verify_signature(payload,
@@ -119,8 +232,8 @@ def make_handler(connector, pepper_factory):
                     r = conn.handle_webhook(p, payload)
                 self._send(200, json.dumps(r, default=str), "application/json")
             elif self.path == "/webhooks/email":
-                from ..ingestion import email_in
-                from ..governance import crypto
+                from ...ingestion import email_in
+                from ...governance import crypto
                 p = pepper_factory()
                 whsec = crypto.get_api_key(p.root, "email_webhook")
                 if not email_in.verify_svix(payload, dict(self.headers), whsec or ""):

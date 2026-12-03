@@ -14,7 +14,7 @@ the original entry point."""
 from datetime import datetime, timezone
 from decimal import Decimal
 
-from . import base
+from ...processors import base
 
 CENT = Decimal("0.01")
 
@@ -32,9 +32,19 @@ class StripeDriver:
     name = "stripe"
     clearing_account = "Processor clearing"
 
-    def __init__(self, client):
+    def __init__(self, client, since=None):
         self.client = client
+        # THE WATERMARK, NOW ACTUALLY READ. `last_synced_at` was stored and never used,
+        # so every sync re-pulled the whole history - correct, because everything is
+        # idempotent by object id, but it meets Stripe's rate limits long before a real
+        # customer's third year. `connections.since()` rewinds a billing cycle before
+        # handing it over, because this filters on CREATION and an invoice created in
+        # March can be paid in July.
+        self.since = since
         self._ready = False
+
+    def _window(self):
+        return {"created": {"gte": int(self.since)}} if self.since else {}
 
     @property
     def calls(self):
@@ -48,7 +58,7 @@ class StripeDriver:
         for c in self.client.customers():
             self.names[c["id"]] = c.get("name") or c.get("email") or c["id"]
         self.fee_by_charge, self._rows = {}, []
-        for bt in self.client.balance_transactions():
+        for bt in self.client.balance_transactions(**self._window()):
             if bt.get("type") in ("charge", "payment"):
                 self.fee_by_charge[bt.get("source")] = bt.get("fee", 0)
             self._rows.append({"id": bt["id"], "object_type": "balance_transaction",
@@ -58,11 +68,17 @@ class StripeDriver:
                                "net": str(_money(bt.get("net"))),
                                "currency": bt.get("currency"),
                                "created": _iso(bt.get("created"))})
-        self._invoices = [i for i in self.client.invoices() if i.get("amount_paid")]
+        self._invoices = [i for i in self.client.invoices(**self._window()) if i.get("amount_paid")]
         self._invoiced = {i.get("charge") for i in self._invoices}
-        self._charges = [c for c in self.client.charges()
+        # NOT A SALE TWICE: a charge Pepper itself collected for one of its own invoices
+        # (online_payments.py) already settled that invoice's receivable - importing it
+        # again here would book the same money as a second sale.
+        skip = set(getattr(self, "skip_payment_intents", ()) or ())
+        self._charges = [c for c in self.client.charges(**self._window())
                          if c.get("paid") and not c.get("refunded")
-                         and not c.get("invoice") and c["id"] not in self._invoiced]
+                         and not c.get("invoice") and c["id"] not in self._invoiced
+                         and c.get("payment_intent") not in skip
+                         and not (c.get("metadata") or {}).get("pepper_invoice_id")]
 
     def raw_rows(self):
         self._prep()
@@ -115,6 +131,15 @@ class StripeDriver:
                    "status": po.get("status")}
 
 
-def sync(pepper, client):
+def sync(pepper, client, since=None):
     """Original entry point, now delegating to the generic engine."""
-    return base.sync(pepper, StripeDriver(client))
+    driver = StripeDriver(client, since=since)
+    if hasattr(pepper, "collected_payment_intents"):
+        driver.skip_payment_intents = pepper.collected_payment_intents()
+    return base.sync(pepper, driver)
+
+
+def reconcile(pepper, client, since=None):
+    """Place this connection's payouts on bank rows. Runs AFTER the bank feed is ingested —
+    `base.sync` captures charges before it, and the two must not be one call."""
+    return base.reconcile_payouts(pepper, StripeDriver(client, since=since))

@@ -70,15 +70,29 @@ ORDER = (ADDITION, DEPRECIATION, AMORTISATION, INTEREST, PAYMENT, SETTLEMENT,
 
 # decision route -> movement. Anything absent is UNCLASSIFIED and says so.
 ROUTE = {
+    # the position brought forward at onboarding — a movement note that omitted it
+    # would open every register at zero and show the whole balance as additions
+    "opening_balance": OPENING,
     "purchase": ADDITION,
     "capitalise": ADDITION,
     "capitalise_intangible": ADDITION,
     "contract": ADDITION,
     "prepaid": ADDITION,
     "expense": SETTLEMENT,
+    "lease_expense": SETTLEMENT,       # IFRS for SMEs 20.15: a lease payment, expensed
     "refund": SETTLEMENT,
     "revenue_payout": SETTLEMENT,
     "suspense": UNCLASSIFIED,          # parked ON PURPOSE — it must SHOW as unresolved
+    # Parked for a CONTRACT TERM. The payment is understood and cannot be
+    # recognised until somebody supplies the term, so it is unresolved in exactly
+    # the way suspense is - and hiding it in a caption would state a treatment the
+    # engine has explicitly declined to choose.
+    "ask_contract_terms": UNCLASSIFIED,
+    # Parked as an INVESTMENT question. Money to a broker either bought a financial
+    # asset or paid somebody who happens to be one, and the two are an addition and an
+    # expense respectively — opposite sides of the statements. Unresolved until asked,
+    # and a caption here would state the treatment the engine has just declined to pick.
+    "ask_investment": UNCLASSIFIED,
     "suspense_resolved": TRANSFER,
     "reversal": TRANSFER,              # unwinds a prior movement; never a new addition
     "close_step": TRANSFER,
@@ -93,10 +107,47 @@ ROUTE = {
     "mortgage_repayment": PAYMENT,
     "settle": SETTLEMENT,
     "customer_receipt": SETTLEMENT,
+    # an invoice we ISSUE adds to what customers owe; no cash moves until they pay
+    "customer_invoice": ADDITION,
+    # CASH HELD AGAINST A CUSTOMER. The money arrived, so it is a movement like any other
+    # receipt; what is pending is which obligation it answers, not whether it happened.
+    "unapplied_receipt": SETTLEMENT,
+    # And the answer: the held cash moves to the invoice, to revenue or to an advance.
+    # No cash moves a second time, so it is a transfer between captions.
+    "receipt_applied": TRANSFER,
+    # IAS 2. Buying stock ADDS to an asset; selling it SETTLES that asset into the P&L.
+    # Both are real movements in the inventory register and neither may fall through to
+    # UNCLASSIFIED — an unmapped route silently drops out of the cash flow statement, and
+    # a stock purchase is one of the largest operating outflows a trading company makes.
+    "inventory_purchase": ADDITION,
+    "cost_of_sales": SETTLEMENT,
+    # A cost recognised in the P&L whose CAPTION is still open. The money moved, so it is
+    # a settlement like any other expense; only the reporting line is pending.
+    "expense_review": SETTLEMENT,
+    # And the answer, when it arrives: value moves from the holding account to the real
+    # caption. No cash, so it is a transfer between captions, never a second expense.
+    "cost_allocation": TRANSFER,
     "revaluation": REVALUATION,
     "fair_value": FAIR_VALUE,
     "impairment": IMPAIRMENT,
     "impairment_reversal": IMPAIRMENT_REVERSAL,
+    # routes added with their modules (2026-09-30/10-01)
+    "employee_benefit": SETTLEMENT,
+    "employee_benefit_accrual": ADDITION,
+    "employee_benefit_declared": ADDITION,
+    "agency_sale": ADDITION,
+    "agency_commission": ADDITION,
+    "agency_settlement": SETTLEMENT,
+    "refund_granted": ADDITION,
+    "refund_settled": SETTLEMENT,
+    "client_money": SETTLEMENT,
+    "inventory_cost": ADDITION,
+    "hire_purchase": ADDITION,                # the asset and the liability, on recognition
+    "hire_purchase_payment": PAYMENT,
+    "hire_purchase_interest": INTEREST,
+    "fx_retranslation": REVALUATION,
+    "processor_conversion": REVALUATION,     # units the processor converted: fee + exchange
+    "revenue_role": TRANSFER,
 }
 
 # schedule source prefix -> movement, for legs the close tick posts. One route covers

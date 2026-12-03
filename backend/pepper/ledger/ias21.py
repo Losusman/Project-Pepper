@@ -156,7 +156,7 @@ def assess(txn=None, item=None, account=None, as_of=None, functional="GBP",
     if not spans:
         return Verdict(DOES_NOT_APPLY, why, "IAS 21.29",
                        detail={"note": "the feed's own amount IS the 21.21 spot "
-                                       "translation — 21.22 permits the actual rate used"})
+                                       "translation at the rate it was settled at (21.21, 21.26)"})
 
     # Only now does the currency matter: something is outstanding across two rate moments.
     tier, cur = foreign_currency(txn=txn, account=account, item=item, functional=functional)

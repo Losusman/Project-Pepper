@@ -189,8 +189,21 @@ class WhatsAppConnector:
                        channel="whatsapp", answer=choice,
                        actor="user:" + _mask(actor), question=q["question_id"],
                        evidence_tier="HUMAN_CONFIRMED")
+        # THE PERSON WHO REPLIED is who answered - checked and logged by the engine the
+        # same way as a click in the web app. A phone that belongs to nobody on a set-up
+        # company never reaches here (`evidence.authorize` escalates it).
+        u = evidence.user_for(pepper, actor) or {}
+        who = u.get("id") or ("system" if not getattr(pepper, "access", None) or
+                              not pepper.access.configured() else "unknown:" + _mask(actor))
+        if who == "system":
+            who = "founder"
         try:
-            pepper.resolve_suspense(q["bank_id"], target or choice)
+            with pepper.as_actor(who, "whatsapp"):
+                pepper.resolve_suspense(q["bank_id"], target or choice)
+        except PermissionError as e:
+            q["status"] = "refused"
+            self._save_q(q)
+            return {"ok": False, "error": str(e)[:80]}
         except (KeyError, ValueError) as e:
             q["status"] = "failed:" + type(e).__name__
             self._save_q(q)

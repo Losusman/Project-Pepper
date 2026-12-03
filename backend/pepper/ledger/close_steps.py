@@ -35,30 +35,56 @@ def transit_zero(ledger, **_):
             "position is incomplete by this amount" % bal, [])
 
 
-def fx_retranslate(ledger, register=None, accounts=None, as_of=None, **_):
-    """IAS 21.23(a) — monetary balances in a foreign currency, at the closing rate."""
+def fx_retranslate(ledger, register=None, accounts=None, as_of=None, functional="GBP",
+                   native=None, reporting=True, **_):
+    """IAS 21.23(a) / s30.9(a) — monetary balances in a foreign currency, at the closing
+    rate; the difference to profit or loss (21.28 / s30.10).
+
+    BLOCKING when it cannot run. A foreign balance with no closing rate is not a balance
+    with no movement — the period's P&L is wrong by an unknown amount, so the close waits
+    for the rate exactly as it waits for a stock count. With no foreign balance at all it
+    reports why nothing happened and passes, so a single-currency business never sees it."""
     from . import fx as fxmod
     if register is None or accounts is None:
         return ("fx_retranslate", True, "no FX accounts registered", [])
+    if not reporting:
+        # SAID, NOT SKIPPED IN SILENCE: an internal month-end is not a reporting date, and
+        # 21.23 measures at the end of the REPORTING period (founder, 2026-10-01)
+        return ("fx_retranslate", True, "not a reporting date - foreign balances stay at "
+                "their transaction rates until the reporting period ends (IAS 21.23 / "
+                "SMEs 30.9)", [])
     try:
-        rows, refused = fxmod.retranslate(ledger, register, accounts, as_of)
+        rows, refused = fxmod.retranslate(ledger, register, accounts, as_of,
+                                          functional=functional, native=native)
     except fxmod.MissingRate as e:
-        # a missing closing rate does not mean "no movement"
         return ("fx_retranslate", False, str(e), [])
+    unknown = [r for r in refused if r[1] == "INSUFFICIENT"]
+    if unknown:
+        return ("fx_retranslate", False,
+                "; ".join("%s: %s (%s)" % (g, w, c) for g, _s, w, c in unknown[:3]), [])
     if not rows:
         # SAY WHY NOTHING HAPPENED. For most businesses IAS 21 correctly does nothing, and
         # "did nothing" must be distinguishable from "did not run" — so the gate's own
         # reasons are reported instead of a bare zero.
-        why = "; ".join("%s: %s (%s)" % (g, w, c) for g, _s, w, c in refused[:3])             if refused else "no foreign-currency balances"
+        why = ("; ".join("%s: %s (%s)" % (g, w, c) for g, _s, w, c in refused[:3])
+               if refused else "no foreign-currency balances")
         return ("fx_retranslate", True, "nothing to retranslate — " + why, [])
     postings = []
-    for gl, native, old, new, delta, rate, source in rows:
+    for r in rows:
+        delta = r["delta"]
         side = "dr" if delta > 0 else "cr"
-        postings.append({"narrative": "IAS 21.23 retranslation %s @ %s" % (gl, rate),
-                         "lines": [(gl, abs(delta), side),
-                                   ("Foreign exchange gains/(losses)", abs(delta),
-                                    "cr" if side == "dr" else "dr")],
-                         "basis": "IAS 21.23(a) | rate %s (%s)" % (rate, source)})
+        postings.append({
+            "narrative": "IAS 21.23 retranslation %s %s %s @ %s"
+                         % (r["gl"], r["currency"], r["native"], r["rate"]),
+            "lines": [(r["gl"], abs(delta), side),
+                      (r.get("contra") or "Foreign exchange gains/(losses)", abs(delta),
+                       "cr" if side == "dr" else "dr")],
+            # the cash line names its own account (posting._check_cash)
+            "account_id": r["account_id"], "route": "fx_retranslation",
+            "basis": "IAS 21.23(a) / s30.9(a) closing rate; difference to P&L IAS 21.28 / "
+                     "s30.10 | %s %s held, carried %s, closing %s @ %s (%s)"
+                     % (r["currency"], r["native"], r["carrying"], r["new"], r["rate"],
+                        r["source"])})
     return ("fx_retranslate", True, "%d monetary balance(s) retranslated" % len(rows),
             postings)
 
@@ -115,7 +141,7 @@ STEPS = (transit_zero, fx_retranslate, interest_accrue, unmeasured_fv)
 # INPUTS — no closing rate, no terms, no fair value — which is a gap to report, not a
 # broken book, and a close that refused to run without a derivative valuation would simply
 # never run.
-BLOCKING = ("transit_zero",)
+BLOCKING = ("transit_zero", "fx_retranslate")
 
 
 def run(ledger, **ctx):

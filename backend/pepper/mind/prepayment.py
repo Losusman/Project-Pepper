@@ -30,6 +30,7 @@ reference fallback will harden it later.
 """
 import json
 import os
+import re
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -111,13 +112,60 @@ def pull_pricing(vendor, client):
         return []
 
 
+#: THE TERM THE STATEMENT ITSELF STATES.
+#:
+#: `identify` took only (signature, vendor, amount) and matched them against a price
+#: catalogue, so the description never reached it. `DD HISCOX INSURANCE ANNUAL PREMIUM`
+#: has the word ANNUAL printed in it and the detector was structurally incapable of
+#: seeing it — £3,209,315 across 196 rows in one corpus, every annual contract expensed
+#: in the month it was paid instead of spread across the twelve it covers.
+#:
+#: Ordered longest-phrase-first so "12 month" is read before a bare "month", and
+#: monthly is listed explicitly so it resolves to 1 and NOT to a prepayment rather than
+#: falling through to a guess.
+TERM_WORDS = (
+    (r"\b(12|twelve)[\s-]*month", 12), (r"\bannual|\byearly\b|\bper annum\b|\bp\.?a\.?\b", 12),
+    (r"\b(24|twenty[\s-]?four)[\s-]*month", 24),
+    (r"\b(6|six)[\s-]*month|\bsemi[\s-]?annual|\bhalf[\s-]?year", 6),
+    (r"\b(3|three)[\s-]*month|\bquarterly\b|\bquarter\b", 3),
+    (r"\bmonthly\b|\bper month\b|\bpcm\b", 1),
+)
+_TERM_RX = [(re.compile(p, re.I), n) for p, n in TERM_WORDS]
+
+
+def term_from_text(text):
+    """-> months the payment covers, per the narrative, or None if it does not say.
+
+    None means the words are silent, NEVER 'assume one month'. The two are different
+    answers and only the first is honest: a silent narrative sends the question on to the
+    price catalogue, where a registered plan may still know the term."""
+    s = str(text or "")
+    if not s.strip():
+        return None
+    for rx, months in _TERM_RX:
+        if rx.search(s):
+            return months
+    return None
+
+
 class PrepaymentModule:
     def __init__(self, catalogue):
         self.cat = catalogue
 
-    def identify(self, signature, vendor, amount, currency=None, client=None):
-        """Return {prepay, term, plan, source}. Catalogue first (zero recall);
-        only an unregistered price triggers a single API pull."""
+    def identify(self, signature, vendor, amount, currency=None, client=None,
+                 headline=""):
+        """Return {prepay, term, plan, source}.
+
+        THE NARRATIVE FIRST, then the catalogue, then an API pull. The catalogue was the
+        only rung and it is a 1.8KB file whose growth path — the API pull below — was
+        disabled by a hardcoded None at the callsite, so an unregistered vendor could
+        never become a prepayment however plainly its statement line described the term.
+        Reading the words costs nothing, needs no network, and answers the case the
+        catalogue was least likely to hold."""
+        stated = term_from_text(headline)
+        if stated and stated > 1:
+            return {"prepay": True, "term": stated, "plan": "stated: %s" % headline[:40],
+                    "source": "narrative"}
         plan, source = self.cat.match(signature, amount, currency), "catalogue"
         if plan is None and client is not None:               # price not registered -> API once
             plans = pull_pricing(vendor, client)

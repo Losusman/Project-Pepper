@@ -229,6 +229,23 @@ _LICENCE_FEES = re.compile(
     re.I)
 
 
+# WHAT MAKES A LICENCE AN ASSET. IAS 38.13 needs CONTROL of a resource and 38.21 future
+# benefits beyond the period; a licence that shows neither - "MONOTYPE FONT LICENCE",
+# paid again and again in varying amounts - is a fee for the right to use something now.
+# The word alone fired IAS 38.25 and capitalised font fees at three companies. These are
+# the words that DO establish a lasting right.
+_LASTING_RIGHT = re.compile(
+    r"\b(perpetual|outright|lifetime|patent|trademark|trade mark|copyright|domain|"
+    r"franchise|exclusive rights?|multi[- ]?year|\d+[- ]?(year|yr)s?|"
+    r"installed on (our|its) own)\b", re.I)
+
+
+def bare_licence(text):
+    """True when the only intangible evidence is the word "licence" - a fee for use."""
+    t = text or ""
+    return bool(re.search(r"\blicen[cs]", t, re.I)) and not _LASTING_RIGHT.search(t)
+
+
 def intangible_hints(text):
     """A capital-INTANGIBLE signal, not merely the word 'licence'."""
     t = text or ""

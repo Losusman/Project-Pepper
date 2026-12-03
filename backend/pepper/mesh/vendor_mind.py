@@ -121,9 +121,27 @@ def _strip(s):
     # Only from the END, only whole tokens, and never the last one standing — a signature
     # that strips to nothing would match every other empty signature, which is a far worse
     # failure than a stray "dd".
-    while len(toks) > 1 and toks[-1] in _RAIL_TOKENS:
+    #
+    # AND A REFERENCE CODE LEFT AT THE END. The code filter above catches `r042` and
+    # `abc123` - letters THEN digits - and missed the shape card processors print:
+    # `POSTMARK 8X9FMTW`, `MIXPANEL DQ8X5BB`, `CONTRIBUTOR BOUNTY 5TJVM89`. Every month
+    # minted a new signature, so the mesh never recognised a supplier on its second
+    # visit, and the reference rode into the enrichment prompt, where the model rightly
+    # answered "a reference code" with null (Pro Test 5: Postmark and Mixpanel parked
+    # every month). Same rules as the rail tokens: from the end, never the last one.
+    while len(toks) > 1 and (toks[-1] in _RAIL_TOKENS or _is_reference(toks[-1])):
         toks.pop()
     return toks
+
+
+def without_reference_tail(desc):
+    """The bank string as a reader would say it: trailing reference codes removed, the
+    words otherwise untouched. What the enrichment model is shown - it was shown
+    `POSTMARK 8X9FMTW` and, told to return null for reference codes, did."""
+    toks = str(desc or "").split()
+    while len(toks) > 1 and _is_reference(re.sub(r"[^A-Za-z0-9]", "", toks[-1])):
+        toks.pop()
+    return " ".join(toks)
 
 
 def raw_signature(desc):
@@ -142,6 +160,29 @@ def _skeleton(tok):
 
 _FACET_DROP = LEGAL | {"uk", "gb", "com", "eu", "us", "www", "co"}
 
+#: A FACET IS A PRODUCT LINE, NOT A TRANSACTION.
+#:
+#: `IG MARKETS BUY AZN 2Y0UPC` and `IG MARKETS BUY DGE H1LHME` produced facets
+#: `buy azn 2y0upc` and `buy dge h1lhme`, so ONE counterparty became two cost-review
+#: groups and the second record nested the first facet inside its own profile. Every
+#: further share purchase would have minted another "product line" of IG Markets. What
+#: distinguishes those rows is which share was bought and under what reference — the
+#: transaction, not the product — and neither belongs in a key meant to group.
+_NOT_A_FACET = {"buy", "sell", "sale", "purchase", "payment", "pmt", "txn", "trade",
+                "order", "ref", "reference", "inv", "invoice", "dd", "so", "fps", "bacs"}
+
+
+def _is_reference(tok):
+    """A bank reference wearing a word's clothes.
+
+    The existing filter caught `abc123` and pure digits and missed `2y0upc` — six
+    characters, letters and digits mixed, starting with a digit. `cost_assessment.clean`
+    already had the right test for exactly this shape; the facet builder never got it."""
+    t = str(tok or "")
+    if len(t) < 6 or not t.isalnum():
+        return False
+    return any(c.isdigit() for c in t) and any(c.isalpha() for c in t)
+
 
 def facet_of(raw_desc, ckey):
     """The FACET of a grouped vendor: one brand, many product lines. 'AMZN Mktp UK'
@@ -156,6 +197,8 @@ def facet_of(raw_desc, ckey):
     toks = []
     for t in s.split():
         if t in _FACET_DROP or re.fullmatch(r"\d+|[a-z]{1,3}\d{2,}[a-z0-9]*", t):
+            continue
+        if _is_reference(t) or t in _NOT_A_FACET:
             continue
         if _skeleton(t) in brand:
             continue
@@ -252,6 +295,24 @@ _PERSON_NAMED_BRANDS = {
 }
 
 
+def person_tokens(desc):
+    """The NAME WORDS in a payment to a person, with the rail plumbing and the bank's
+    reference removed: "BACS ADAM HARGREAVES KKUWAV" -> ["ADAM", "HARGREAVES"].
+
+    A stable handle for the same payee month after month. The reference changes every
+    time, so anything keyed on the raw description sees twenty-five different people -
+    which is exactly what stopped a proved payroll relationship being reused."""
+    d = (desc or "").strip()
+    prev = None
+    while prev != d:
+        prev = d
+        d = _RAIL_PREFIX.sub("", d, count=1).strip()
+        d = _RAIL_TAIL.sub("", d, count=1).strip(" ,-:")
+    words = [w for w in re.findall(r"[A-Za-z']+", d) if len(w) > 1
+             and w.lower() not in _RAIL_TOKENS]
+    return [w.upper() for w in words[:2]]
+
+
 def looks_personal(desc):
     """Person detector for P2P payments. A person is NOT a vendor: no enrichment, no
     profile, no library lookup, and above all their name never leaves the machine.
@@ -332,6 +393,25 @@ def looks_personal(desc):
 # re-enriched, exempt from the material-review gate).
 V_TIERS = ("INFERRED", "CORROBORATED", "PROVEN")
 
+# REPETITION IS NOT EVIDENCE OF IDENTITY (founder, 2026-09-30).
+#
+# The ladder used to promote on frequency: three sightings -> CORROBORATED, eight ->
+# PROVEN and LOCKED, and every payment whose bank reference differed counted as a new
+# "alias-variant" SOURCE. A contract manufacturer paid by 86 wires, each with its own
+# reference, went from a one-off model guess ("a logistics company") to a locked, proven
+# fact - exempt from review - by its eighth payment, and £2.62m of stock was booked to
+# Distribution on it. Repetition proves the RELATIONSHIP recurs. It says nothing about
+# whether the guess about WHO the counterparty is was right.
+#
+# So sightings are counted (recurrence) and never promote. A tier rises only on evidence
+# independent of the guess: the curated library, a document, the company's own
+# description, a registry, or a person.
+INDEPENDENT = ("library", "document", "company-context", "registry")
+
+
+def independent_sources(srcs):
+    return [s for s in (srcs or []) if s in INDEPENDENT or str(s).startswith("human:")]
+
 
 def _default_evidence(source):
     src = (source or "unknown").split("-")[0]
@@ -340,9 +420,11 @@ def _default_evidence(source):
     if src == "person":
         return {"tier": "CORROBORATED", "sightings": 1, "locked": False,
                 "sources": ["name-shape"]}
-    if src == "learner":                       # served only when shadow-trusted already
+    if source == "company-context":            # the company's own words named it
         return {"tier": "CORROBORATED", "sightings": 1, "locked": False,
-                "sources": ["learner-trusted"]}
+                "sources": ["company-context"]}
+    # a LEARNER hit is the API's own earlier answer replayed locally: agreement between
+    # the two is one guess seen twice, not two pieces of evidence
     return {"tier": "INFERRED", "sightings": 1, "locked": False, "sources": [src]}
 
 
@@ -436,30 +518,36 @@ class VendorMind:
             return None
         if "evidence" not in rec:                        # legacy record: infer from source
             rec["evidence"] = _default_evidence(rec.get("source"))
-        return rec["evidence"]
+        ev = rec["evidence"]
+        srcs = ev.get("sources") or []
+        if ev.get("tier") != "INFERRED" and not independent_sources(srcs) \
+                and "name-shape" not in srcs:
+            # PROMOTED BY REPETITION UNDER THE OLD LADDER: provisional again. Nothing
+            # independent ever confirmed it, so it is exactly as certain as the guess it
+            # started from - and it is no longer locked against being corrected.
+            ev = dict(ev, tier="INFERRED", locked=False,
+                      demoted="was %s on repetition alone" % ev.get("tier"))
+            rec["evidence"] = ev
+        return ev
 
     def corroborate(self, ckey, source="sighting"):
-        """One more consistent observation of this identity. Tier transitions are
-        DETERMINISTIC: >=3 sightings or a 2nd independent source -> CORROBORATED;
-        >=8 sightings while ENRICHED -> PROVEN + LOCKED. The record is re-appended
-        (append-only, last wins) only when the tier changes."""
+        """One more observation of this identity. A sighting - however many, whatever
+        the bank reference - counts RECURRENCE and never raises the tier. Only an
+        INDEPENDENT source (library, document, company context, registry, a person)
+        moves INFERRED to CORROBORATED; PROVEN is the library's or a person's word
+        (`confirm`). The record is re-appended only when the tier changes."""
         ev = self.evidence(ckey)
         if ev is None or ev.get("locked"):
             return ev and ev["tier"]
         rec = self.by_ckey[ckey]
         ev["sightings"] = ev.get("sightings", 1) + 1
         srcs = ev.setdefault("sources", [])
-        if source != "sighting" and source not in srcs and len(srcs) < 6:
-            srcs.append(source)                         # frequency is not independence:
-                                                        # plain sightings never count as
-                                                        # a second SOURCE
+        if (source in INDEPENDENT or str(source).startswith("human:")) \
+                and source not in srcs and len(srcs) < 8:
+            srcs.append(source)
         old = ev["tier"]
-        enriched = (rec.get("profile") or {}).get("business_type") not in (None, "", "unknown")
-        if ev["tier"] == "INFERRED" and (ev["sightings"] >= 3 or len(srcs) >= 2):
+        if ev["tier"] == "INFERRED" and independent_sources(srcs):
             ev["tier"] = "CORROBORATED"
-        if ev["tier"] == "CORROBORATED" and ev["sightings"] >= 8 and enriched:
-            ev["tier"] = "PROVEN"
-            ev["locked"] = True
         if ev["tier"] != old:
             rec["ts"] = datetime.now(timezone.utc).isoformat()
             self._append(rec)

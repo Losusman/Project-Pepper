@@ -25,6 +25,7 @@ genuinely needs a model, THIS is the only door, and it enforces the discipline:
 Clients stay dumb (plain chat_json). Callsites use pepper.llm(task) — a bound lane
 on this switchboard; test fakes pass through untouched.
 """
+import inspect
 import json
 from ..governance import data_class
 import os
@@ -32,6 +33,7 @@ import time
 import urllib.request
 
 from . import llm_client as llm
+from . import budget as bud
 
 SENSITIVE = ("reply_interpret", "question_word", "invoice_extract")
 FLOORS = {"sensitive": 85.0, "quality": 95.0}
@@ -51,7 +53,12 @@ REPORT_FILE = os.path.join("books", "model_shadow_report.json")
 #
 # Happily the two closed-world lanes are also the private ones, so the work a small
 # local model is actually good at is the same work we most want off the cloud.
-CLOSED_WORLD = ("reply_interpret", "question_word", "invoice_extract")
+CLOSED_WORLD = ("reply_interpret", "question_word", "invoice_extract",
+                # counterparty_role: "what kind of business is this signature?",
+                # answered from a closed list of the founder's declared roles.
+                # World knowledge, not IFRS judgment, and the payload is a scrubbed
+                # signature — so a clerk-class model may hold it.
+                "counterparty_role")
 OPEN_WORLD = ("vendor_enrich", "facet", "function_classify", "ias16_refine",
               "ias38_refine")
 
@@ -96,6 +103,19 @@ class Switchboard:
         self._chained_routes = set()
         self._task_clients = {}
         self._health = (0.0, False)
+        # ---- BOUNDED WAITING. See navigator/budget.py for what happened without it.
+        # A row gets ONE wall clock shared by every question it asks; the provider gets a
+        # breaker so an outage is discovered once rather than 2,318 times.
+        llmcfg = dict(getattr(cfg, "llm", None) or {})
+        self.row_seconds = float(llmcfg.get("row_budget_seconds", 90))
+        self.attempt_seconds = float(llmcfg.get("attempt_timeout_seconds", 45))
+        self.max_attempts = int(llmcfg.get("max_attempts", 2))
+        self.breaker = bud.CircuitBreaker(
+            threshold=int(llmcfg.get("breaker_failures", 6)),
+            cooldown=float(llmcfg.get("breaker_cooldown_seconds", 120)),
+            name="deepseek")
+        self.stages = bud.StageLog()
+        self._budget = None
 
     # ---- passthrough aggregates (runners read client.calls / cost) ----
     @property
@@ -281,6 +301,49 @@ class Switchboard:
         may, klass, why = data_class.may_leave(user, allow_up_to=allow)
         return (not may), klass, why
 
+    @staticmethod
+    def _dial(client, system, user, max_tokens, wait):
+        """Call a client, passing a timeout only to clients that accept one.
+
+        "Clients stay dumb (plain chat_json). Callsites use pepper.llm(task) - test fakes
+        pass through untouched" is this module's own contract, and a fake with the
+        three-argument signature is the commonest client in the repository. Forcing
+        `timeout=` on everything broke two of them with a TypeError that looked, from the
+        switchboard's side, exactly like a provider failure - so the breaker would have
+        counted a bad keyword as an outage."""
+        fn = client.chat_json
+        ok = getattr(fn, "_accepts_timeout", None)
+        if ok is None:
+            try:
+                ok = "timeout" in inspect.signature(fn).parameters
+            except (TypeError, ValueError):
+                ok = False
+        if ok and wait is not None:
+            return fn(system, user, max_tokens, timeout=wait)
+        return fn(system, user, max_tokens)
+
+    def begin_row(self, key=""):
+        """Open a wall clock for one row. Used as a context manager around a single
+        transaction, so every question that row asks shares one budget."""
+        board = self
+
+        class _Ctx(object):
+            def __enter__(self):
+                board._budget = bud.RowBudget(board.row_seconds, key)
+                return board._budget
+
+            def __exit__(self, *a):
+                board._budget = None
+                return False
+
+        return _Ctx()
+
+    def budget_left(self):
+        """Seconds left on the current row, or None when no budget is open. None means
+        UNBOUNDED, which is right for a CLI question a person is waiting on and wrong for
+        a corpus run - the runner opens a budget, an interactive caller need not."""
+        return None if self._budget is None else self._budget.remaining()
+
     def call(self, task, system, user, max_tokens=300):
         route = self._route(task)
 
@@ -324,23 +387,63 @@ class Switchboard:
         # this line whichever third party is on the other end of it.
         chosen = self.task_client(task) or self.primary
         pname = "task-model" if chosen is not self.primary else "deepseek"
-        try:
-            out = chosen.chat_json(system, user, max_tokens)
-            self._record(pname, getattr(chosen, "model", "?"), task, "primary")
-            return out
-        except Exception:
+        row = getattr(self._budget, "key", "") if self._budget else ""
+
+        # THE BREAKER ANSWERS BEFORE THE NETWORK DOES. An open breaker is not a failed
+        # call - no call was made, so nothing was learned about this row, and the caller
+        # must be told THAT rather than told the row is unintelligible.
+        if not self.breaker.allow():
+            self.stages.record(task, pname, "refused_open", 0.0, row=row,
+                               detail="breaker open, %.0fs of cooldown left"
+                                      % self.breaker.cooling_for())
+            raise bud.ProviderDown(
+                "%s is presumed down (%d consecutive failures); not calling for %.0fs"
+                % (pname, self.breaker.threshold, self.breaker.cooling_for()))
+
+        last = None
+        for attempt in range(1, self.max_attempts + 1):
+            # WHAT IS LEFT, NOT A FRESH TIMEOUT EACH TIME. This one line is the
+            # difference between a bounded row and a thirty-minute one.
+            wait = self.attempt_seconds if self._budget is None                 else self._budget.slice_for(self.attempt_seconds)
+            if self._budget is not None and wait <= 0:
+                self.stages.record(task, pname, "budget_exhausted", 0.0, attempt, row)
+                raise bud.BudgetExhausted(
+                    "row %s spent its %.0fs budget before %s could answer"
+                    % (row or "?", self.row_seconds, task))
+            t0 = time.time()
             try:
-                out = chosen.chat_json(system, user, max_tokens)         # one retry
+                out = self._dial(chosen, system, user, max_tokens, wait)
+                self.breaker.record_success()
+                self.stages.record(task, pname, "ok", time.time() - t0, attempt, row)
                 self._record(pname, getattr(chosen, "model", "?"), task, "primary")
                 return out
-            except Exception:
-                if self.local is not None and task not in SENSITIVE \
-                        and self._evidence_ok(task) and self._local_healthy():
-                    out = self.local.chat_json(system, user, max_tokens)
+            except Exception as exc:
+                last = exc
+                self.breaker.record_failure()
+                self.stages.record(task, pname, "timeouts", time.time() - t0, attempt,
+                                   row, str(exc)[:160])
+                if not self.breaker.allow():
+                    break                       # it just tripped; stop dialling
+
+        # THE LOCAL MODEL IS OPTIONAL, AND IT IS NOT WHAT MAKES A RUN SURVIVABLE - the
+        # budget and the breaker are. It earns its lane the same way everything does, and
+        # a run with no local model must degrade to "unresolved, ask again later" rather
+        # than to a 45-minute standstill.
+        if self.local is not None and task not in SENSITIVE                 and self._evidence_ok(task) and self._local_healthy():
+            wait = None if self._budget is None                 else self._budget.slice_for(self.attempt_seconds)
+            if wait is None or wait > 0:
+                t0 = time.time()
+                try:
+                    out = self._dial(self.local, system, user, max_tokens, wait)
+                    self.stages.record(task, "local", "fallbacks", time.time() - t0,
+                                       1, row)
                     self._record("local", getattr(self.local, "model", "?"), task,
                                  "fallback")
                     return out
-                raise
+                except Exception as exc:
+                    self.stages.record(task, "local", "timeouts", time.time() - t0,
+                                       1, row, str(exc)[:160])
+        raise last if last is not None else RuntimeError("no lane answered %s" % task)
 
     def status(self):
         tasks = getattr(self.cfg, "llm_tasks", None) or {}

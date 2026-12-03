@@ -10,6 +10,7 @@ the month-end run, and it is the rail IAS 40 rental income lands on.
 Straight-line legs use the no-penny-leak rule: the FINAL leg absorbs the rounding
 remainder so the legs sum exactly to the total.
 """
+from .. import serial as sz
 import json
 import os
 from decimal import Decimal, ROUND_HALF_UP
@@ -22,16 +23,48 @@ def _money(x):
 
 
 class TemporalRegister:
+    #: REGISTRATIONS ARE WRITTEN IN BATCHES, like the contract registry beside it.
+    #:
+    #: Every registration used to rewrite the whole file. An annual subscription adds
+    #: twelve release legs, so a processor sheet of 61,175 charges rewrote a register that
+    #: had grown past 6 MB once per contract - on a OneDrive-synced folder - and a run that
+    #: loaded ~200 charges a minute at the start was loading ~50 an hour later. The
+    #: existence check scanned every leg as well, so the cost grew with the square of the
+    #: register.
+    #:
+    #: What is batched and what is not:
+    #:   * registering a schedule   - batched; flushed every SAVE_EVERY and at the end of
+    #:                                every ingest, period open and close
+    #:   * POSTING a leg (`tick`)    - written at once. The journal is durable the moment a
+    #:                                leg posts, and a register that forgot it had posted
+    #:                                would post it again after a restart.
+    #:   * cancelling a leg         - written at once; rare, and it stops future charges.
+    SAVE_EVERY = 500
+
     def __init__(self, path=None):
         self.path = path
         self.legs = []
+        self._dirty = 0
         if path and os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
                 self.legs = json.load(fh)
+        self._sources = set(l["source"] for l in self.legs)
 
     # ---- registration (idempotent per source id) ----
     def has_source(self, source):
-        return any(l["source"] == source for l in self.legs)
+        return source in self._sources
+
+    def _registered(self, source):
+        """One registration made: index it, and write when the batch is full."""
+        self._sources.add(source)
+        self._dirty += 1
+        if self._dirty >= self.SAVE_EVERY:
+            self.flush()
+
+    def flush(self):
+        """Write the register if a registration has not been written yet."""
+        if self._dirty:
+            self._save()
 
     def add_on(self, source, on_date, amount, dr, cr, memo=""):
         """Register ONE future leg on a specific date (idempotent by source) — e.g. a
@@ -40,7 +73,7 @@ class TemporalRegister:
             return 0
         self.legs.append({"source": source, "date": on_date[:10], "dr": dr, "cr": cr,
                           "amount": str(_money(amount)), "memo": memo, "posted": False})
-        self._save()
+        self._registered(source)
         return 1
 
     def cancel(self, source, reason=""):
@@ -82,7 +115,7 @@ class TemporalRegister:
             m += 1
             if m > 12:
                 m, y = 1, y + 1
-        self._save()
+        self._registered(source)
         return months
 
     # ---- the heartbeat ----
@@ -121,7 +154,7 @@ class TemporalRegister:
                                   "memo": memo or "capital period %d" % period,
                                   "posted": False})
                 n += 1
-        self._save()
+        self._registered(source)
         return n
 
     def tick(self, ledger, as_of):
@@ -153,7 +186,8 @@ class TemporalRegister:
         return [l for l in self.legs if not l["posted"] and l["date"] <= as_of]
 
     def _save(self):
+        # every write is a whole write, so it clears the batch whoever calls it
+        self._dirty = 0
         if self.path:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
-            with open(self.path, "w", encoding="utf-8") as fh:
-                json.dump(self.legs, fh, indent=1)
+            sz.write_json(self.path, self.legs, indent=1)

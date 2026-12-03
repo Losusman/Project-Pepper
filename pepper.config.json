@@ -18,7 +18,12 @@
     "inventory": "FIFO"
   },
   "llm": {
-    "provider": "deepseek"
+    "provider": "deepseek",
+    "row_budget_seconds": 90,
+    "attempt_timeout_seconds": 45,
+    "max_attempts": 2,
+    "breaker_failures": 6,
+    "breaker_cooldown_seconds": 120
   },
   "llm_shadow": {
     "provider": "openai-compatible",

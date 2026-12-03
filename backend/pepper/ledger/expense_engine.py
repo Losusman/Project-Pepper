@@ -42,7 +42,16 @@ def post_expense(ledger, ppbook, *, date, vendor, signature, headline, amount,
 
     info = {"prepay": False, "term": 1, "plan": None}
     if basis == "accrual" and prepay is not None:
-        info = prepay.identify(signature, vendor, amount, currency, client)
+        # THE HEADLINE, WHICH THIS FUNCTION ALREADY HAS AND DID NOT PASS.
+        #
+        # Two callers asked `identify` the same question and got different answers. The
+        # pipeline asks with the narrative and reads "ANNUAL PREMIUM" as twelve months;
+        # this asked without it, got prepay=False, and returned an expense dict — so the
+        # pipeline entered its prepaid branch and then hit KeyError: 'schedule_id' on the
+        # result. It surfaced the moment the prepayment path ran for the first time,
+        # because until today it never ran at all.
+        info = prepay.identify(signature, vendor, amount, currency, client,
+                               headline=headline)
 
     if info["prepay"]:
         ledger.post(date, "%s — %s (prepaid %d mo)" % (vendor, headline, info["term"]),

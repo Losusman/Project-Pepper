@@ -25,9 +25,10 @@ import time
 import urllib.parse
 import urllib.request
 
-from ..governance import crypto
-from ..ingestion.webhooks import stripe_authorize_url, verify_stripe_signature
-from .stripe_client import StripeClient
+from ...governance import crypto
+from ...ingestion.webhooks import stripe_authorize_url, verify_stripe_signature
+from . import webhook
+from .client import StripeClient
 
 TOKEN_URL = "https://connect.stripe.com/oauth/token"
 DEAUTH_URL = "https://connect.stripe.com/oauth/deauthorize"
@@ -90,16 +91,21 @@ class OAuthConnector:
             fh.write(json.dumps(rec) + "\n")
 
     # ---- the outbound leg ----
-    def mint_state(self, tenant_id):
+    def mint_state(self, tenant_id, scope="read_only"):
         import secrets
         state = secrets.token_urlsafe(32)
-        self.states[state] = {"tenant": tenant_id, "exp": time.time() + STATE_TTL}
+        # the SCOPE travels with the state: a read_write grant is the one that lets
+        # Pepper create a Checkout Session on the client's own account (invoice PAY NOW)
+        self.states[state] = {"tenant": tenant_id, "exp": time.time() + STATE_TTL,
+                              "scope": scope}
         self._save_states()
         return state
 
-    def authorize_url(self, tenant_id):
+    def authorize_url(self, tenant_id, scope="read_only"):
+        if scope not in ("read_only", "read_write"):
+            raise ValueError("scope must be read_only or read_write")
         return stripe_authorize_url(self.client_id, self.redirect_uri,
-                                    self.mint_state(tenant_id))
+                                    self.mint_state(tenant_id, scope), scope=scope)
 
     # ---- the return leg ----
     def handle_callback(self, params):
@@ -129,6 +135,7 @@ class OAuthConnector:
             return {"ok": False, "error": tok.get("error", "no_account_in_response")}
         rec = {"tenant_id": entry["tenant"],
                "stripe_account_id": tok["stripe_user_id"],
+               "scope": tok.get("scope") or entry.get("scope", "read_only"),
                "livemode": bool(tok.get("livemode")),
                "access_token_sealed": crypto.seal(tok.get("access_token", ""), self.secret),
                "refresh_token_sealed": crypto.seal(tok.get("refresh_token", ""), self.secret),
@@ -136,7 +143,8 @@ class OAuthConnector:
                "last_synced_at": None, "revoked_at": None}
         self._append_conn(rec)
         return {"ok": True, "tenant": entry["tenant"],
-                "stripe_account_id": tok["stripe_user_id"], "livemode": rec["livemode"]}
+                "stripe_account_id": tok["stripe_user_id"], "livemode": rec["livemode"],
+                "scope": rec["scope"]}
 
     # ---- using the connection ----
     def client_for(self, tenant_id):
@@ -157,28 +165,21 @@ class OAuthConnector:
 
     # ---- webhooks ----
     def handle_webhook(self, payload, sig_header):
-        """Verify, then decide. Returns {ok, action: ignore|sync|revoked, ...}."""
-        whsec = crypto.get_api_key(self.root, "stripe_webhook")
-        if not whsec or not verify_stripe_signature(payload, sig_header, whsec):
-            return {"ok": False, "error": "bad_signature"}
-        try:
-            event = json.loads(payload if isinstance(payload, str)
-                               else payload.decode("utf-8"))
-        except Exception:
-            return {"ok": False, "error": "bad_payload"}
-        etype = event.get("type", "")
-        if etype == "account.application.deauthorized":
-            acct = event.get("account") or (event.get("data", {}).get("object", {})
-                                            .get("id", ""))
-            for t, rec in list(self.connections.items()):
-                if rec.get("stripe_account_id") == acct:
-                    self._append_conn(dict(rec, status="revoked",
-                                           revoked_at=time.strftime("%Y-%m-%dT%H:%M:%SZ")))
-                    return {"ok": True, "action": "revoked", "tenant": t}
-            return {"ok": True, "action": "revoked", "tenant": None}
-        if etype in SYNC_EVENTS:
-            return {"ok": True, "action": "sync", "event": etype}
-        return {"ok": True, "action": "ignore", "event": etype}
+        """Verify and classify in `webhook`, then ACT here.
+
+        The split is the point: verification is pure and belongs to a function over
+        bytes, while revoking a connection needs the records this object owns. Keeping
+        both here made the security half untestable without building a connector."""
+        res = webhook.receive(payload, sig_header, self.root)
+        if not res.get("ok") or res.get("action") != "revoked":
+            return res
+        acct = res.get("account") or ""
+        for t, rec in list(self.connections.items()):
+            if rec.get("stripe_account_id") == acct:
+                self._append_conn(dict(rec, status="revoked",
+                                       revoked_at=time.strftime("%Y-%m-%dT%H:%M:%SZ")))
+                return {"ok": True, "action": "revoked", "tenant": t}
+        return {"ok": True, "action": "revoked", "tenant": None}
 
     # ---- disconnect ----
     def disconnect(self, tenant_id):

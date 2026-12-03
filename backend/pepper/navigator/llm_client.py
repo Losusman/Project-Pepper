@@ -56,9 +56,13 @@ class DeepSeekClient:
     local base_url for the open-model path. One client, many providers."""
 
     def __init__(self, key_path=None, model=DEEPSEEK_MODEL, api_key=None,
-                 base_url=None, supports_json_mode=True, thinking=None):
+                 base_url=None, supports_json_mode=True, thinking=None, extra=None):
         self._key = api_key or (_read_key(key_path) if key_path else "local")
         self.model = model
+        # provider-specific body fields, sent as given - e.g. OpenRouter's
+        # {"provider": {"data_collection": "deny"}} so only providers that neither store
+        # nor train on the prompt may serve it
+        self.extra = dict(extra or {})
         self.url = (base_url.rstrip("/") + "/chat/completions") if base_url \
             else DEEPSEEK_URL
         self.supports_json_mode = supports_json_mode
@@ -82,7 +86,14 @@ class DeepSeekClient:
                     pass
             return {"_raw": content}
 
-    def chat_json(self, system, user, max_tokens=300):
+    #: Seconds a single attempt may wait. The switchboard passes a SMALLER number when
+    #: the row's budget has less than this left - see navigator/budget.py. It was a bare
+    #: literal inside `urlopen`, which meant no caller could ever shorten it, and a row
+    #: asking four questions through a retrying switchboard could wait sixteen minutes
+    #: without a single line of code choosing to.
+    TIMEOUT = 120
+
+    def chat_json(self, system, user, max_tokens=300, timeout=None):
         body = {"model": self.model,
                 "messages": [{"role": "system", "content": system + _JSON_GUARD},
                              {"role": "user", "content": user}],
@@ -91,12 +102,17 @@ class DeepSeekClient:
             body["response_format"] = {"type": "json_object"}
         if self.thinking is not None:
             body["thinking"] = {"type": "enabled" if self.thinking else "disabled"}
+        for k, v in self.extra.items():
+            body.setdefault(k, v)
         req = urllib.request.Request(
             self.url, data=json.dumps(body).encode("utf-8"), method="POST",
             headers={"Authorization": f"Bearer {self._key}",
                      "Content-Type": "application/json"},
         )
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        wait = self.TIMEOUT if timeout is None else float(timeout)
+        if wait <= 0:
+            raise TimeoutError("no time left in this row's budget to call %s" % self.model)
+        with urllib.request.urlopen(req, timeout=wait) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         self.calls += 1
         usage = data.get("usage") or {}

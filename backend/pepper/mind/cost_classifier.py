@@ -11,8 +11,11 @@ Two ideas working together:
    (employee benefits, depreciation, software, travel) lands in a different function
    depending on the role/department that consumes it:
 
-       cost_of_sales    delivering the live product/service (production hosting/compute,
-                        payment processing, contracted support).
+       cost_of_sales    what is NECESSARY to deliver what was sold - the product could
+                        not reach the customer without it, and it moves with delivery
+                        (production hosting/compute, payment processing, contracted
+                        support). Supplementary content or extras that make the product
+                        more attractive are not: they are selling.
        selling          the go-to-market engine — acquiring, retaining or growing
                         customers and generating revenue.
        distribution     physically moving the product to the customer after the sale.
@@ -260,8 +263,10 @@ def deepseek_function(headline, ess, vendor_profile, entity, client):
             f'Vendor: "{vendor_profile.get("canonical_name", "?")}" ({vendor_profile.get("business_type", "?")}).\n'
             f'Item: "{headline}"  (product type: {ess}).\n'
             'Classify by what the activity is FOR, for THIS entity (IAS 1.103): cost_of_sales '
-            '(delivers the live product — production compute/API, hosting, payment processing, '
-            'contracted support); r_and_d (building it — engineering, dev tools; IAS 38); selling '
+            '(NECESSARY to deliver what was sold: without it the product or service could not '
+            'reach the customer, and it moves with delivery — production compute/API, hosting, '
+            'payment processing, contracted support. Content, features or extras that make the '
+            'product more attractive or engaging are NOT cost_of_sales: they are selling); r_and_d (building it — engineering, dev tools; IAS 38); selling '
             '(winning/retaining customers — advertising, sales, commissions, CRM, customer growth); '
             'distribution (moving the product to the customer — delivery, courier, freight, postage, '
             'warehousing, fulfilment); administrative (running the company — finance, legal, HR, audit, '
@@ -275,7 +280,8 @@ def deepseek_function(headline, ess, vendor_profile, entity, client):
             'is unsure.\n'
             'Return JSON: {"function": one of cost_of_sales|r_and_d|selling|'
             'distribution|administrative|unsure, "matched": the words you applied, '
-            '"reason": short}')
+            '"necessary_to_deliver": true if the product or service sold could NOT be '
+            'delivered without this cost, else false, "reason": short}')
     if client is None:
         # NO MODEL CONFIGURED is not the same as a model that failed. Pepper runs
         # offline by design, and the deterministic ladder above has already had its
@@ -298,6 +304,15 @@ def deepseek_function(headline, ess, vendor_profile, entity, client):
             # reason, until its question was given a door marked unknown.
             return (unknown("model was unsure which IAS 1 function this serves"),
                     r.get("reason", ""))
+        if fn == "cost_of_sales" and r.get("necessary_to_deliver") is not True:
+            # THE NECESSITY TEST IS CHECKED, NOT TRUSTED. Cost of sales is what the sale
+            # cannot be delivered without. `NUTRITIONIST CONTENT` - articles in a nutrition
+            # app - was posted there because the definition said only "delivers the live
+            # product"; the app works without them, so they are supplementary, i.e.
+            # selling. A cost_of_sales answer that does not affirm necessity is a
+            # contradiction in the model's own reply, and a contradiction is asked about.
+            return (unknown("cost of sales claimed without affirming the cost is necessary "
+                            "to deliver what was sold"), r.get("reason", ""))
         if fn in FUNCTIONS:
             # THE CITATION IS RECORDED, NOT REQUIRED.
             #

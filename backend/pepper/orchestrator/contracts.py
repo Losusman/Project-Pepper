@@ -16,14 +16,16 @@ from decimal import Decimal
 from ..ledger import assets as fa
 from ..ledger import leases as lz
 from .money import ZERO, money, _month_after
+from .accountability import governed
 
 
 class ContractsMixin:
+    @governed("answer", target=lambda a, k: k.get("lease_id") or (a[0] if a else ""))
     def recognise_lease(self, lease_id, payment, months, timing="advance",
                         annual_rate=None, risk_free=None, spread=None,
                         asset="", lessor="", purchase_option=False, low_value=False,
                         commencement="", initial_direct_costs="0",
-                        incentives_received="0", restoration="0"):
+                        incentives_received="0", restoration="0", account_id=""):
         """Recognise a lease at commencement — IFRS 16.22, or take the 16.5 exemption.
 
         A LEASE IS NOT A BANK ROW. It arrives as a contract, so this is a declaration the
@@ -56,11 +58,16 @@ class ContractsMixin:
                           initial_direct_costs=initial_direct_costs,
                           incentives_received=incentives_received, restoration=restoration)
         did = uuid.uuid4().hex[:12]
-        self.ledger.begin(did)
+        # A PAYMENT AT COMMENCEMENT LEFT A REAL ACCOUNT. `account_id` names it; without
+        # one the ledger refuses the cash line rather than crediting a "Bank" no
+        # statement carries (the phantom that absorbed £717k of prepayments).
+        self.ledger.begin(did, {"kind": "declaration",
+                                "legs": [{"account_id": account_id,
+                                          "ref": "lease:%s" % lease_id}]})
         legs = [("Right-of-use assets", rou, "dr"),
                 ("Lease liabilities (non-current)", liability, "cr")]
         if paid_now:
-            legs.append(("Bank", paid_now, "cr"))
+            legs.append((self.cash_gl_of(account_id), paid_now, "cr"))
         self.ledger.post(commencement or "1900-01-01",
                          "LEASE COMMENCEMENT " + (asset or lease_id)[:30], *legs)
         sched = lz.schedule(payment, rate, months, timing)
@@ -103,6 +110,7 @@ class ContractsMixin:
             "liability": str(liability), "status": "active"}
         self._save("leases", self.leases)
 
+        self.register.flush()              # a declaration is a single act: written now
         out = {"recognised": True, "liability": liability, "rou": rou,
                "rate": str(rate), "provisional": provisional, "basis": basis,
                "monthly_depreciation": lz.depreciation(rou, months),
@@ -128,7 +136,8 @@ class ContractsMixin:
             return
         L[field] = str(money(Decimal(L.get(field, "0")) + Decimal(str(amount))))
 
-    def terminate_lease(self, lease_id, when, termination_payment="0", reason=""):
+    def terminate_lease(self, lease_id, when, termination_payment="0", reason="",
+                        account_id=""):
         """End a lease early — IFRS 16.46(a).
 
             Dr  Lease liability              what is still owed on THIS lease
@@ -168,14 +177,16 @@ class ContractsMixin:
             legs.append(("Accumulated depreciation — ROU", accum, "dr"))
         legs.append(("Right-of-use assets", rou, "cr"))
         if paid:
-            legs.append(("Bank", paid, "cr"))
+            legs.append((self.cash_gl_of(account_id), paid, "cr"))
         if result > 0:
             legs.append(("Other income — gain on lease termination", result, "cr"))
         elif result < 0:
             legs.append(("Other expense — loss on lease termination", -result, "dr"))
 
         did = uuid.uuid4().hex[:12]
-        self.ledger.begin(did)
+        self.ledger.begin(did, {"kind": "declaration",
+                                "legs": [{"account_id": account_id,
+                                          "ref": "lease-end:%s" % lease_id}]})
         self.ledger.post(str(when)[:10],
                          "LEASE TERMINATION " + (L.get("asset") or lease_id)[:30], *legs)
         cancelled = (self.register.cancel("leasedep:" + lease_id, reason or "terminated")
@@ -196,7 +207,7 @@ class ContractsMixin:
                 "loss": -result if result < 0 else ZERO,
                 "legs_cancelled": cancelled}
 
-    def dispose_asset(self, asset_id, proceeds, when, bank=None, reason=""):
+    def dispose_asset(self, asset_id, proceeds, when, bank=None, reason="", source=None):
         """Sell or scrap an asset — IAS 16.67-71.
 
             recorded in PPE -> carrying value -> sold -> transaction price
@@ -216,9 +227,14 @@ class ContractsMixin:
             return {"posted": False, "why": "no asset %r in the register" % asset_id}
         if a.status == fa.DISPOSED:
             return {"posted": False, "why": "%s was disposed on %s" % (asset_id, a.disposed_on)}
-        legs, cv, result = fa.disposal_legs(a, proceeds, bank=bank or "Bank")
+        # `source` is the bank row the proceeds arrived on (or the parked row being
+        # answered); its account is the cash leg. `bank` stays for a non-cash counter
+        # such as Suspense.
+        legs_src = (source or {}).get("legs") or []
+        cash = bank or self.cash_gl_of(legs_src[0].get("account_id", "") if legs_src else "")
+        legs, cv, result = fa.disposal_legs(a, proceeds, bank=cash)
         did = uuid.uuid4().hex[:12]
-        self.ledger.begin(did)
+        self.ledger.begin(did, source)
         self.ledger.post(str(when)[:10], "DISPOSAL " + (a.description or asset_id)[:34], *legs)
         self.assets.dispose(asset_id, proceeds, when)
         cancelled = self.register.cancel("dep:" + asset_id,

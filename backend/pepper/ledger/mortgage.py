@@ -112,6 +112,19 @@ def classify(description, direction=None):
     return (UNKNOWN, "")
 
 
+_PURPOSE = re.compile(r"\bpaid (?:direct(?:ly)? )?to (?:the )?vendor\b\s*[-:]?\s*(?P<p>.+)$", re.I)
+
+
+def purpose(description):
+    """What an advance paid for, in the lender's own words — or "".
+
+    "MORTGAGE ADVANCE DRAWN - PAID TO VENDOR POWER AND COOLING UPGR" names the
+    project; a bare "ADVANCE DRAWN" does not, and then the asset is a question."""
+    m = _PURPOSE.search(str(description or ""))
+    out = m.group("p").strip(" -:") if m else ""
+    return out if len(out.split()) >= 2 else ""
+
+
 def is_cash(event):
     """Does this row correspond to money actually moving in the BANK?
 

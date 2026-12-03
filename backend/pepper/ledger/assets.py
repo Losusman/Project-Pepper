@@ -39,6 +39,7 @@ customer receipt. 16.68 says gains "shall not be classified as revenue", so the 
 OTHER INCOME. Booking it as revenue overstates the top line, flatters every margin
 computed from it, and makes a business look like it grew when it actually sold a van.
 """
+from .. import serial as sz
 from decimal import Decimal, ROUND_HALF_UP
 
 ZERO = Decimal("0.00")
@@ -187,8 +188,7 @@ class AssetRegister:
         if not self.path:
             return
         import json
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump([a.to_dict() for a in self.assets.values()], fh, indent=1)
+        sz.write_json(self.path, [a.to_dict() for a in self.assets.values()], indent=1)
 
 
 def disposal_legs(asset, proceeds, bank="Bank", ppe="PPE",

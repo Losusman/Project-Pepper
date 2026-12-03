@@ -107,7 +107,9 @@ def _via_pypdf(data):
         out.append(page.extract_text() or "")
         if sum(len(p) for p in out) > MAX_TEXT_CHARS:
             break
-    return "\n".join(out)[:MAX_TEXT_CHARS]
+    # pages end in a FORM FEED, as pdftotext writes them - a fact read from a contract
+    # carries its page number, and a newline between pages would erase it
+    return "\f".join(out)[:MAX_TEXT_CHARS]
 
 
 def extract(data):
@@ -144,6 +146,34 @@ def extract(data):
         errors.append("pypdf: %s" % str(e)[:100])
 
     raise PdfExtractionError("; ".join(errors))
+
+
+def extract_all(data):
+    """Every extractor that can read these bytes -> [(extractor, text, degraded)].
+
+    ONE READER'S COLUMNS ARE ONE READER'S OPINION. `pdftotext -layout` rebuilds a table
+    from glyph positions, and on Close Router's payroll register it hands the ANNUAL
+    column to the wrong rows from the third employee down: James Pemberton loses his
+    57,490.92 and everyone below him inherits the person above. Every monthly figure is
+    right, so nothing downstream could see it - the register simply stated salaries that
+    were not in the document.
+
+    pypdf reads the same page in content order and gets that column right (and is worse
+    at other tables, which is why it is still the fallback and not the preference). So
+    the reconciliation is between READERS, and the caller decides using the document's
+    own arithmetic - never by preferring one library."""
+    out = []
+    exe = poppler_path()
+    if exe:
+        try:
+            out.append(("pdftotext -layout", _via_poppler(data, exe), False))
+        except Exception:
+            pass
+    try:
+        out.append(("pypdf", _via_pypdf(data), True))
+    except Exception:
+        pass
+    return out
 
 
 def _meta(extractor, degraded, text):

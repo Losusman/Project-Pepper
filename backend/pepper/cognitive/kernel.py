@@ -521,6 +521,24 @@ def _has(text, words):
     return any(re.search(BOUND + re.escape(w) + BOUND, text) for w in words)
 
 
+#: words that make a goods word about PHYSICAL things - "tool" and "device" are just as
+#: often software ("design tool", "device management")
+_AMBIGUOUS_GOODS = ("tool", "device")
+_DIGITAL = ("software", "saas", "subscription", "design", "digital", "online", "app", "cloud",
+            "licence", "license", "platform", "web", "collaboration")
+
+
+def _digital_tool(text, item):
+    """IAS 16.6 needs PHYSICAL SUBSTANCE. A profile whose only goods word is an ambiguous
+    one ("design tool" - Figma) and which otherwise describes software is not equipment.
+    Before this, the word "tool" made every Figma subscription a 36-month tangible asset
+    and the kernel capitalised it at all four Pro Test 3 companies."""
+    firm = [w for w in _GOODS if w not in _AMBIGUOUS_GOODS]
+    if _has(text, firm) or _has(item, _HARDWARE_ITEM):
+        return False
+    return _has(text, _AMBIGUOUS_GOODS) and _has(text, _DIGITAL)
+
+
 class ParsingClerk:
     """raw text + vendor profile (+ optional parsed document) -> economic-substance FactBase.
 
@@ -574,12 +592,12 @@ class ParsingClerk:
             fb.put(F.CONTROL_OBTAINED, True, source="derived", confidence=0.7)
             fb.put(F.BENEFIT_PERIOD_MONTHS, 480, source="derived", confidence=0.5)
             # PURPOSE deliberately NOT derived: own-use vs rental vs resale is unknowable from the string
-        elif _has(text, _GOODS) or _has(it, _HARDWARE_ITEM):
+        elif (_has(text, _GOODS) or _has(it, _HARDWARE_ITEM)) and not _digital_tool(text, it):
             fb.put(F.TANGIBLE, True, source="derived", confidence=0.9)
             fb.put(F.CONTROL_OBTAINED, True, source="derived", confidence=0.85)
             fb.put(F.PURPOSE, "own_use", source="derived", confidence=0.75)
             fb.put(F.BENEFIT_PERIOD_MONTHS, 36, source="derived", confidence=0.6)
-        elif _has(text, _SERVICE):
+        elif _has(text, _SERVICE) or _digital_tool(text, it):
             fb.put(F.TANGIBLE, False, source="derived", confidence=0.9)
             fb.put(F.CONTROL_OBTAINED, False, source="derived", confidence=0.8)   # SaaS = service, no control (IFRIC)
             fb.put(F.PURPOSE, "service", source="derived", confidence=0.85)

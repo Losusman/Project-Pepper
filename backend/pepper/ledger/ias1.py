@@ -26,6 +26,7 @@ _SOFP = {
     "PPE": ("Non-current assets", "IAS 1.66"),
     "Property, plant and equipment": ("Non-current assets", "IAS 1.66"),
     "Accumulated depreciation": ("Non-current assets", "IAS 1.66"),
+    "Capital work in progress": ("Non-current assets", "IAS 1.66 / IAS 16.55"),
     "Intangible assets": ("Non-current assets", "IAS 1.66"),
     "Investment property": ("Non-current assets", "IAS 1.66"),
     "Right-of-use assets": ("Non-current assets", "IAS 1.66"),
@@ -36,8 +37,20 @@ _SOFP = {
     "Inventories": ("Current assets", "IAS 1.66(a)"),
     "Owner's funding": ("Equity", "IAS 1.54(r)"),
     "Share capital": ("Equity", "IAS 1.54(r)"),
+    "Share premium": ("Equity", "IAS 1.54(r)"),
+    "Land": ("Non-current assets", "IAS 1.54(a)"),
     "Retained earnings": ("Equity", "IAS 1.54(r)"),
     "Trade payables": ("Current liabilities", "IAS 1.70"),      # working capital -> current
+    "Unapplied customer receipts": ("Current liabilities", "IAS 1.69 / IFRS 15.106"),
+    "Refund liability": ("Current liabilities", "IAS 1.69 / IFRS 15.55"),
+    "Client money payable": ("Current liabilities", "IAS 1.69 / IAS 32.11"),
+    "Due to principals (agency)": ("Current liabilities", "IAS 1.69 / IFRS 15.B36"),
+    "Withholding tax payable": ("Current liabilities", "IAS 1.69"),
+    # one line until the current portion is split out (IAS 1.69(d))
+    "Hire purchase liability": ("Non-current liabilities", "IAS 1.69 / IFRS 9.4.2.1"),
+    "Accrued employee benefits": ("Current liabilities", "IFRS for SMEs 28.3 / 28.6"),
+    "Long-term employee benefit obligations": ("Non-current liabilities",
+                                               "IFRS for SMEs 28.30"),
     "Accruals": ("Current liabilities", "IAS 1.70"),
     "Current tax": ("Current liabilities", "IAS 1.54(n)"),
     "Provisions (current)": ("Current liabilities", "IAS 1.69"),
@@ -129,7 +142,7 @@ def nature_note(ledger):
     return out
 
 
-def compliance(ledger, subledger=None, bank_accounts=()):
+def compliance(ledger, subledger=None):
     """The IAS 1 general features, each with its paragraph and a live check where possible."""
     rows = []
     if subledger is not None and "Trade payables" in ledger.coa:
@@ -145,26 +158,70 @@ def compliance(ledger, subledger=None, bank_accounts=()):
     return rows
 
 
-def render(ledger, report_date, subledger=None, out=print):
+def pack(ledger, report_date, subledger=None, bank_accounts=()):
+    """THE IAS 1 PACK AS DATA. Every number, no formatting.
+
+    `render` used to compute and print in one pass, so the only way to obtain a balance
+    sheet was to receive it as text and parse it back. That is fine for a terminal and
+    useless for an API, which needs the same numbers as JSON — and re-deriving them in a
+    second code path is how a screen and a printout start disagreeing.
+
+    So the arithmetic lives here and `render` became a formatter over it. One source of
+    the numbers, two presentations."""
+    sections, ta, te, tl = sofp(ledger, bank_accounts)
+    return {
+        "report_date": str(report_date),
+        "principles_loaded": len(load_ias1()),
+        "sofp": {
+            "sections": [{"section": sec,
+                          "lines": [{"account": a, "amount": amt, "paragraph": para}
+                                    for a, amt, para in sections[sec]]}
+                         for sec in SECTIONS if sections[sec]],
+            "total_assets": ta,
+            "total_equity": te,
+            "total_liabilities": tl,
+            "total_equity_and_liabilities": te + tl,
+            # The check is reported as a FACT, not implied by two totals a reader is
+            # expected to subtract. A statement that does not balance must say so.
+            "balances": ta == te + tl,
+            "difference": ta - te - tl,
+        },
+        "nature_note": [{"label": l, "amount": amt, "paragraph": para}
+                        for l, amt, para in nature_note(ledger)],
+        "compliance": [{"feature": n, "paragraph": para, "note": note}
+                       for n, para, note in compliance(ledger, subledger)],
+    }
+
+
+def render(ledger, report_date, subledger=None, out=print, bank_accounts=()):
+    """Print the IAS 1 pack. A FORMATTER over `pack` — it computes nothing itself.
+
+    `bank_accounts` is the registered sub-GL set, and it is not decoration: the overdraft
+    rule in `sofp` finds a bank by NAME unless it is told otherwise, so without it an
+    overdrawn 'Citi Checking 4021' presents as negative cash in current ASSETS instead of
+    a current liability (IAS 1.69).
+
+    It was used in the body and never declared, so every call raised NameError and the
+    whole pack was unreachable. Keyword with a default, so existing positional callers
+    are unchanged."""
     def g(x):
         return f"£{x:,.2f}"
-    principles = load_ias1()
-    out("IAS 1 PRESENTATION  (%d principles loaded; every line cites its paragraph)" % len(principles))
-    sections, ta, te, tl = sofp(ledger, bank_accounts)
+    d = pack(ledger, report_date, subledger, bank_accounts)
+    out("IAS 1 PRESENTATION  (%d principles loaded; every line cites its paragraph)"
+        % d["principles_loaded"])
     out("\nSTATEMENT OF FINANCIAL POSITION @ %s" % report_date)
-    for s in SECTIONS:
-        if not sections[s]:
-            continue
-        out("  %s" % s)
-        for acc, amt, para in sections[s]:
-            out(f"    {acc:<34}{g(amt):>13}   [{para}]")
+    for sec in d["sofp"]["sections"]:
+        out("  %s" % sec["section"])
+        for ln in sec["lines"]:
+            out(f"    {ln['account']:<34}{g(ln['amount']):>13}   [{ln['paragraph']}]")
     out(f"  {'-'*49}")
-    out(f"  {'TOTAL ASSETS':<34}{g(ta):>13}")
-    out(f"  {'TOTAL EQUITY + LIABILITIES':<34}{g(te + tl):>13}")
-    out(f"  >>> {'BALANCES' if ta == te + tl else 'OFF by ' + g(ta - te - tl)}  (IAS 1.60 current/non-current)")
+    out(f"  {'TOTAL ASSETS':<34}{g(d['sofp']['total_assets']):>13}")
+    out(f"  {'TOTAL EQUITY + LIABILITIES':<34}{g(d['sofp']['total_equity_and_liabilities']):>13}")
+    out(f"  >>> {'BALANCES' if d['sofp']['balances'] else 'OFF by ' + g(d['sofp']['difference'])}"
+        f"  (IAS 1.60 current/non-current)")
     out("\nNOTE — NATURE OF EXPENSES (IAS 1.104, required with the by-function P&L)")
-    for label, amt, para in nature_note(ledger):
-        out(f"    {label:<34}{g(amt):>13}   [{para}]")
+    for n in d["nature_note"]:
+        out(f"    {n['label']:<34}{g(n['amount']):>13}   [{n['paragraph']}]")
     out("\nGENERAL FEATURES / COMPLIANCE")
-    for name, para, note in compliance(ledger, subledger):
-        out(f"    {name:<22} [{para:<10}] {note}")
+    for c in d["compliance"]:
+        out(f"    {c['feature']:<22} [{c['paragraph']:<10}] {c['note']}")

@@ -2,7 +2,7 @@
 id: EV-INVESTMENT
 name: INVESTMENT
 description: Money moved into a brokerage, fund or investment account. An asset acquisition, never an expense.
-rule: {"priority": 92, "enabled": true, "handler": "simple", "min_status": "CORROBORATED", "cost_scope": "NOT_COST", "cost_scope_why": "acquiring a financial asset — the money is still the entity's", "posting": {"outflow": ["Investments", "Bank"], "inflow": ["Bank", "Investments"]}, "ask": "Is this a transfer into your own investment account, or a payment to someone?"}
+rule: {"priority": 92, "archetype": "INVESTMENT_OUT", "enabled": true, "handler": "simple", "min_status": "CORROBORATED", "cost_scope": "NOT_COST", "cost_scope_why": "acquiring a financial asset \u2014 the money is still the entity's", "posting": {"outflow": ["Investments", "Bank"], "inflow": ["Bank", "Investments"]}, "ask": "Is this a transfer into your own investment account, or a payment to someone?"}
 ---
 Cash exchanged for a financial asset. The entity is no poorer for it, so nothing reaches
 the P&L: the balance sheet composition changes and that is all. Later gains, losses and

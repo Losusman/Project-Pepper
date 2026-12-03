@@ -2,7 +2,7 @@
 id: IAS16.12
 name: subsequent-costs-repairs
 description: Day-to-day servicing, repairs, maintenance, consumables and warranties are recognised in profit or loss, not capitalised into the asset.
-rule: {"triggers": ["repair", "maintenance", "servicing", "service plan", "filter", "consumable", "warranty"], "effect": "EXPENSE", "priority": 80}
+rule: {"triggers": ["repair", "maintenance", "servicing", "service plan", "filter", "consumable", "warranty", "charger", "adapter", "spare part", "small part", "replacement battery"], "effect": "EXPENSE", "priority": 80}
 ---
 Under the recognition principle, an entity does not recognise in the carrying amount of an
 item the costs of its day-to-day servicing — labour, consumables, small parts, the

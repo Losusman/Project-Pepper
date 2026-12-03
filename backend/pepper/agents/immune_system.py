@@ -14,6 +14,7 @@ Checks (each with the minimum history to avoid noise):
   possible_duplicate  same vendor, same amount, within 3 days — the near-duplicate a
                    content-hash dedupe cannot see
 """
+from .. import serial as sz
 import json
 import os
 from datetime import date
@@ -73,5 +74,4 @@ class ImmuneSystem:
 
     def _save(self):
         if self.path:
-            with open(self.path, "w", encoding="utf-8") as fh:
-                json.dump(self.state, fh, indent=1)
+            sz.write_json(self.path, self.state, indent=1)

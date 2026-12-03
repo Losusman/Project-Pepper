@@ -32,6 +32,8 @@ import os
 import re
 from dataclasses import dataclass, field
 
+from .roles import ARCHETYPES
+
 TIERS = ("UNKNOWN", "INFERRED", "CORROBORATED", "PROVEN")
 
 
@@ -53,6 +55,29 @@ class Event:
     text: str
     path: str
     via: str = ""                  # "receivables": route the receipt THROUGH the control
+    #: WHAT EVIDENCE THIS EVENT NEEDS, declared by the event rather than assumed by the
+    #: identifier. `min_status` asks one question of every event — how many independent
+    #: families? — and a bank charging its own customer can never answer it, because it
+    #: has no counterparty and no payment rail to produce a second family with.
+    #:
+    #:   not_applicable   atom heads whose ABSENCE is meaningless here. A bank fee has no
+    #:                    merchant; reporting that none was found capped the whole class
+    #:                    at INFERRED for something that could never have existed.
+    #:   excluded_rails   rails whose PRESENCE argues against the event. A bank does not
+    #:                    charge you by Faster Payment — it debits the account — so
+    #:                    `FPS DELOITTE LLP ADVISORY FEE` is not a bank charge however
+    #:                    many times it says fee.
+    #:   account_subtypes declared subtypes that CORROBORATE this event. Deliberately
+    #:                    narrow: `current` is where all the money lives and
+    #:                    corroborates nothing.
+    #:   conflict_subtypes declared subtypes that CONTRADICT it (overdraft interest on a
+    #:                    savings account). A subtype on neither list is NEUTRAL - "not
+    #:                    typical" is not "impossible", and reading it so parked every
+    #:                    credit-interest row on a current account.
+    #:
+    #: Absent, an event behaves exactly as it did before — no flag day, and a file that
+    #: says nothing keeps the old contract.
+    evidence: dict = field(default_factory=dict)
     # THE SCOPE VETO. Whether the cost classifier may run at all once this event is
     # established. Declared per event in the Mind rather than as a list in code, so the
     # reason travels with the rule that carries it.
@@ -66,13 +91,20 @@ class Event:
     #   COST        a genuine purchase. This is the classifier's actual job.
     #   ASK         the event cannot tell them apart (a payment to a person may be
     #               salary, a contractor or drawings). A human decides.
+    # THE ARCHETYPE — the closed vocabulary this event belongs to (fer/roles.py
+    # ARCHETYPES). It changes no behaviour: it is the label that makes twenty-seven
+    # events legible as ten ideas on the setup screen, and the grouping the entity
+    # chart binds under. An entity may rename the ACCOUNTS an event posts to; it may
+    # never move an event to a different archetype, because that is accounting.
+    archetype: str = ""
     cost_scope: str = "ASK"
     cost_scope_why: str = ""
     problems: list = field(default_factory=list)
 
 
 _FM = re.compile(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", re.S)
-_HANDLERS = ("simple", "purchase", "settle", "settle_receivable", "refund", "suspense")
+_HANDLERS = ("simple", "purchase", "settle", "settle_receivable", "refund",
+             "unapplied_receipt", "lease_expense", "suspense")
 
 
 def _parse(content):
@@ -122,6 +154,8 @@ def load_events(directory):
             enabled=bool(rule.get("enabled", True)) and not problems,
             handler=handler, min_status=min_status, posting=posting,
             ask=rule.get("ask", ""), text=body, via=via,
+            evidence=(rule.get("evidence") or {}),
+            archetype=str(rule.get("archetype", "")).upper(),
             cost_scope=str(rule.get("cost_scope", "ASK")).upper(),
             cost_scope_why=rule.get("cost_scope_why", ""),
             path=os.path.join(directory, fn), problems=problems))
@@ -168,6 +202,14 @@ def lint(events, coa):
                 "cost classifier — a %s must never be given an IAS 1 function (%s)"
                 % (e.name, e.cost_scope, e.cost_scope.lower().replace("_", " "),
                    e.cost_scope_why or "no reason recorded"))
+        # An archetype outside the closed vocabulary is a typo that would silently drop
+        # the event out of its group on the setup screen — visible here instead.
+        if e.archetype and e.archetype not in ARCHETYPES:
+            findings.append("%s declares archetype %r, which is not in the closed "
+                            "vocabulary" % (e.name, e.archetype))
+        if e.enabled and e.name != "UNKNOWN" and not e.archetype:
+            findings.append("%s declares no archetype — it cannot be grouped on the "
+                            "setup screen, so nobody can bind its accounts" % e.name)
         if e.cost_scope not in ("COST", "KNOWN_COST", "NOT_COST", "ASK"):
             findings.append("%s declares an unknown cost_scope %r — it must be one of "
                             "COST / KNOWN_COST / NOT_COST / ASK" % (e.name, e.cost_scope))

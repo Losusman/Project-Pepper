@@ -11,7 +11,9 @@ from datetime import date
 
 
 from ..ledger import movements as mv
-from .money import ZERO
+from decimal import Decimal
+
+from .money import ZERO, money
 
 
 class ClosingMixin:
@@ -55,6 +57,25 @@ class ClosingMixin:
         return posted, did
 
     # ---------- what the liveness checks read (H4) ----------
+    def journal_records(self):
+        """Every journal entry as a dict, WITH its decision id — read from the chained
+        journal on disk rather than the in-memory list, because the in-memory one is the
+        base ledger's (date, narrative, lines) tuple and carries no attribution. Anything
+        deriving a statement from the books needs to know which decision caused a line."""
+        p = os.path.join(self._paths["books"], "journal.jsonl")
+        if not os.path.exists(p):
+            return []
+        out = []
+        with open(p, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line:
+                    try:
+                        out.append(json.loads(line))
+                    except ValueError:
+                        pass
+        return out
+
     def _decisions(self):
         """Every decision record, as dicts. The liveness sweep asks what HAPPENED, and
         the decision log is the only place that answers without re-deriving it."""
@@ -110,6 +131,52 @@ class ClosingMixin:
         Reported, never posted. An absence is a question for a human, and inventing an
         entry for a payment that did not happen would be the worse error by far."""
         return self.domains.liveness(self, start, end)
+
+    # ---------- THE INBOX: the engine's open questions, as data ----------
+    def inbox(self, limit=0, offset=0):
+        """Every open question, with the answers it will accept.
+
+        THE TRANSPORT IS NOT THE QUESTION. The engine writes a question to the suspense
+        queue and something else asks it: `gateway.py` asks in a terminal, `whatsapp.py`
+        asks on a phone. Both READ this same queue - neither is wired into the engine, and
+        that is why an application inbox is a third reader rather than a rewrite.
+
+        `options` is `build_options`, the same whitelist the other two transports use, so
+        an inbox cannot offer an answer WhatsApp would have refused. The whitelist IS the
+        safety model: a free-text reply can never name an account.
+
+        Returns {total, material, blocking_close, items:[...]}. `blocking_close` is the
+        link the close cockpit needs - material open items are what stop a period closing,
+        so the same list drives both the needs-action panel and the close checklist."""
+        from ..messaging import evidence as _ev
+        floor = money(Decimal(str(getattr(self.cfg, "materiality_floor", 500) or 500)))
+        rows = []
+        for bank_id, it in self.suspense.items():
+            if it.get("state") != "open":
+                continue
+            amt = money(abs(Decimal(str(it.get("amount") or 0))))
+            rows.append({
+                "id": bank_id,
+                "date": it.get("date"),
+                "description": it.get("desc"),
+                "amount": Decimal(str(it.get("amount") or 0)),
+                "event": it.get("event"),
+                "status": it.get("status"),
+                "missing": list(it.get("missing") or []),
+                "question": it.get("ask"),
+                "material": amt >= floor,
+                "options": _ev.build_options(self, it),
+                # the disposal shortlist, when the engine has one - a UI renders it as
+                # named candidates rather than asking "what economic event was this?"
+                "candidates": (it.get("disposal_hint") or {}).get("candidates", []),
+            })
+        rows.sort(key=lambda r: (not r["material"], r["date"] or "", r["id"]))
+        window = rows[offset:offset + limit] if limit else rows[offset:]
+        return {"total": len(rows),
+                "material": sum(1 for r in rows if r["material"]),
+                "materiality_floor": floor,
+                "blocking_close": sum(1 for r in rows if r["material"]),
+                "items": window}
 
     def t_account(self, account, since="", until=""):
         """The opening -> movements -> closing reconciliation for one account.

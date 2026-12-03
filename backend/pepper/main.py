@@ -27,6 +27,7 @@
     py backend/pepper/main.py ask-suspense <bank_id|--all-material> [phone]   WhatsApp ask
     py backend/pepper/main.py messaging-status                  question states
     py backend/pepper/main.py serve [port]                      OAuth + webhook surface (behind TLS)
+    py backend/pepper/main.py api [port] [--root DIR] [--writes]   read API + web app
     py backend/pepper/main.py stripe-disconnect [tenant]        deauthorize a connection
     py backend/pepper/main.py mesh                              vendor-mesh + learner report
     py backend/pepper/main.py mesh-heal [n]                     re-enrich stuck vendor profiles
@@ -180,9 +181,29 @@ def main(argv):
             print("  event-registry lint:  %s" % w)
     elif cmd == "contracts":
         print(json.dumps(p.capture_contracts(args[0]), indent=1))
+    elif cmd == "api":
+        from backend.pepper.web import api as web_api
+        flags = [a for a in args if a.startswith("--")]
+        rest = [a for a in args if not a.startswith("--")]
+        root = ROOT
+        for f in flags:
+            if f.startswith("--root="):
+                root = os.path.abspath(f.split("=", 1)[1])
+        if "--root" in args:                       # also accept "--root DIR"
+            i = args.index("--root")
+            if i + 1 < len(args):
+                root = os.path.abspath(args[i + 1])
+                rest = [a for a in rest if a != args[i + 1]]
+        # --root latest  ->  follow the newest test-run root, re-resolved per request,
+        # so "start the dashboard, then run the corpus" works without a restart.
+        follow = "--follow" in flags or root == os.path.abspath("latest")
+        if follow:
+            root = ROOT
+        web_api.serve(root, int(rest[0]) if rest else 8790,
+                      allow_writes="--writes" in flags, follow=follow)
     elif cmd == "serve":
-        from backend.pepper.processors.stripe_oauth import OAuthConnector
-        from backend.pepper.web import oauth_server
+        from backend.pepper.integrations.stripe.oauth import OAuthConnector
+        from backend.pepper.integrations.stripe import routes as oauth_server
         if not (p.cfg.stripe_client_id and p.cfg.base_url):
             print("set base_url and stripe_client_id in pepper.config.json first")
             return 1
@@ -191,7 +212,7 @@ def main(argv):
         oauth_server.serve(conn, lambda: Pepper(ROOT),
                            int(args[0]) if args else 8788)
     elif cmd == "stripe-disconnect":
-        from backend.pepper.processors.stripe_oauth import OAuthConnector
+        from backend.pepper.integrations.stripe.oauth import OAuthConnector
         conn = OAuthConnector(ROOT, client_id=p.cfg.stripe_client_id,
                               base_url=p.cfg.base_url or "https://localhost",
                               secret=p.secret)
@@ -326,8 +347,8 @@ def main(argv):
             print("  %-28s %s" % (k, v))
     elif cmd == "stripe-sync":
         from backend.pepper.governance import crypto
-        from backend.pepper.processors import stripe_client as sc, stripe_sync as ss
-        from backend.pepper.processors.stripe_oauth import OAuthConnector
+        from backend.pepper.integrations.stripe import client as sc, sync as ss
+        from backend.pepper.integrations.stripe.oauth import OAuthConnector
         conn = OAuthConnector(ROOT, client_id=p.cfg.stripe_client_id or "ca_none",
                               base_url=p.cfg.base_url or "https://localhost",
                               secret=p.secret)

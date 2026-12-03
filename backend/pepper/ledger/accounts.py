@@ -26,22 +26,43 @@ An alias that is not a whole word, and an alias short enough to match half a mer
 The register decides what "my own account" means, and a loose match here silently turns a
 supplier payment into a transfer, which is a misstatement that balances.
 """
+from .. import serial as sz
 import json
 import os
 import re
+
+#: Where the OTHER half of an opening position goes when only the bank side is known.
+#: Every bookkeeping system has this account under this name. It says "the composition of
+#: what was brought forward has not been given to us yet" — which is the truth at
+#: onboarding — and it must be cleared when the rest of the opening trial balance arrives.
+#: Retained earnings would assert a composition nobody supplied; Suspense would corrupt the
+#: one number that measures how much of the book is unexplained.
+OPENING_EQUITY = "Opening balance equity"
 
 DEPOSITORY = ("current", "savings")
 # Accounts whose statement is a DEBT SCHEDULE rather than a record of spending.
 LENDER_STATEMENT = ("mortgage", "loan")
 SUBTYPES = ("current", "savings", "credit_card", "loan", "overdraft", "broker", "fx",
-            "clearing", "mortgage")
+            "clearing", "mortgage",
+            # money held FOR clients in segregated accounts: every movement is the
+            # liability to them - see orchestrator/client_money.py
+            "client_money",
+            # a loan FROM / TO a director, employee or other related person: no lender
+            # sends a statement, so the bank line naming it is the whole evidence
+            "related_loan", "related_advance")
+# Loans whose only evidence is the entity's own bank line: they post DIRECTLY, never
+# through transit waiting for a statement that will not come (orchestrator/settlement.py)
+NO_STATEMENT = ("related_loan", "related_advance")
 
 # Which GL family each account subtype posts to. A credit card in credit is not cash, and
 # a loan is never an asset — this mapping is why per-account controls exist at all.
 FAMILY = {"current": "asset", "savings": "asset", "fx": "asset", "broker": "asset",
-          "clearing": "asset",
+          "clearing": "asset", "client_money": "asset",
           "credit_card": "liability", "loan": "liability", "overdraft": "liability",
-          "mortgage": "liability"}
+          "mortgage": "liability",
+          # money a related person lent the entity is owed back (IAS 32.11 liability);
+          # money the entity lent them is owed to it (a financial asset, IFRS 9 / s11)
+          "related_loan": "liability", "related_advance": "asset"}
 
 
 # WORDS THAT CANNOT IDENTIFY AN ACCOUNT, however long they are.
@@ -119,6 +140,11 @@ class Account:
         return self.subtype in LENDER_STATEMENT
 
     @property
+    def has_no_statement(self):
+        """A loan to or from a related person: nobody sends a statement for it."""
+        return self.subtype in NO_STATEMENT
+
+    @property
     def is_depository(self):
         return self.subtype in DEPOSITORY
 
@@ -129,7 +155,9 @@ class Account:
         base = {"current": "Bank", "savings": "Bank savings", "fx": "Bank FX",
                 "credit_card": "Credit card", "loan": "Loan", "overdraft": "Bank overdraft",
                 "broker": "Broker account", "clearing": "Bank clearing",
-                "mortgage": "Mortgage payable"}[self.subtype]
+                "mortgage": "Mortgage payable",
+                "client_money": "Client money", "related_loan": "Loan from related party",
+                "related_advance": "Loan to related party"}[self.subtype]
         # THE BANK'S OWN WORDS, when they are known.
         #
         # "Citi Checking", "Citi Savings", "Wells Fargo Checking", "Wells Fargo Clearing" —
@@ -143,7 +171,10 @@ class Account:
                                           "credit_card": "Credit card", "loan": "Loan",
                                           "overdraft": "Overdraft", "broker": "Broker",
                                           "fx": "FX", "clearing": "Clearing",
-                                          "mortgage": "Mortgage"}[self.subtype])
+                                          "mortgage": "Mortgage",
+                                          "client_money": "Client money",
+                                          "related_loan": "Loan from",
+                                          "related_advance": "Loan to"}[self.subtype])
         tail = (" ·%s" % self.mask) if self.mask else ""
         cur = (" (%s)" % self.currency) if self.currency and self.currency != "GBP" else ""
         return base + tail + cur
@@ -183,6 +214,11 @@ class AccountRegister:
         """{gl_name: family} for every registered account — the chart additions."""
         return {a.gl: a.family for a in self.accounts.values()}
 
+    def cash_gls(self):
+        """The registered controls that are the ENTITY'S cash. Client money is held for
+        clients and is not available to the firm (IAS 7.48), so it is not cash here."""
+        return [a.gl for a in self.accounts.values() if a.subtype != "client_money"]
+
     def match_alias(self, text, entity_id=""):
         """The account a description NAMES, or None.
 
@@ -214,5 +250,4 @@ class AccountRegister:
         if not self.path:
             return
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as fh:
-            json.dump([a.to_dict() for a in self.accounts.values()], fh, indent=1)
+        sz.write_json(self.path, [a.to_dict() for a in self.accounts.values()], indent=1)
