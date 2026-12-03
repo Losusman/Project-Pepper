@@ -3,26 +3,28 @@
   "vendor_key": "aws",
   "canonical": "AWS",
   "signatures": {
-   "aws": 8,
+   "aws": 9,
    "aws emea london": 1
   },
   "tokens": {
-   "aws": 9,
+   "aws": 10,
    "emea": 1,
    "london": 1
   },
   "facts": {
    "business_type": {
-    "cloud services": 9
+    "cloud services": 9,
+    "cloud infrastructure": 1
    },
    "is_platform": {
     "False": 9
    },
    "sells": {
-    "[\"cloud computing\", \"storage\", \"database\"]": 9
+    "[\"cloud computing\", \"storage\", \"database\"]": 9,
+    "[\"hosting\", \"compute\", \"storage\"]": 1
    }
   },
-  "samples": 9,
+  "samples": 10,
   "shadow_seen": 0,
   "shadow_agreed": 0
  },
@@ -418,6 +420,29 @@
    },
    "sells": {
     "[\"subscriptions\", \"ads\", \"recruitment\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "dell_latitude_laptop": {
+  "vendor_key": "dell_latitude_laptop",
+  "canonical": "DELL LATITUDE LAPTOP",
+  "signatures": {
+   "dell latitude laptop": 1
+  },
+  "tokens": {
+   "dell": 1,
+   "latitude": 1,
+   "laptop": 1
+  },
+  "facts": {
+   "business_type": {
+    "computer hardware manufacturer": 1
+   },
+   "sells": {
+    "[\"computers\"]": 1
    }
   },
   "samples": 1,

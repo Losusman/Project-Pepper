@@ -1325,6 +1325,56 @@
    "at": "2026-08-16T21:31:48Z",
    "is_platform": false,
    "alias_of": "octopus ener"
+  },
+  "wise": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments",
+    "fx"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "revolut": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments",
+    "fx"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "worldpay": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "adyen": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "sumup": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "payoneer": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
   }
  }
 }
