@@ -26,6 +26,7 @@ second copy of the truth to drift, and no cache to invalidate.
     GET  /api/registers          assets / leases / schedules / counterparties (AR+AP),
                                  each served with its GL control
     GET  /api/entities           the tenants this deployment serves
+    GET  /api/settings           the company's own settings and policy elections (read-only)
     GET  /api/transactions       the register: every posting as a transaction
     GET  /api/transaction?id=    one row, its evidence, and where its answer goes
     GET  /api/master             the vendor master: supplier, customer, both, unknown
@@ -506,6 +507,29 @@ def spotlight(engine, start, end, dimension="event", multiple=None, sigma=None):
             "count": len(hits), "items": hits}
 
 
+# THE COMPANY'S OWN SETTINGS, AND ONLY THOSE. The settings file also holds model
+# providers, endpoints, key names and channel ids - deployment detail a browser has no
+# business seeing - so this is a list of what may go out, never "the file minus X".
+SETTINGS_SHOWN = ("legal_name", "trading_names", "framework", "functional_currency",
+                  "financial_year_end", "interim_reporting", "holds_inventory",
+                  "lease_model", "invoice_revenue", "capitalisation_floor",
+                  "ppe_life_months", "intangible_life_months", "review_threshold")
+POLICY_SHOWN = ("ias16_model", "ias40_model", "inventory")
+
+
+def settings_view(root):
+    """What Company > Settings shows, read from the company's settings file through the
+    same loader the engine uses - so the screen and the books cannot disagree. Read-only."""
+    from backend.pepper import config as pcfg
+    cfg = pcfg.load(root)
+    out = {}
+    for k in SETTINGS_SHOWN:
+        v = getattr(cfg, k)
+        out[k] = (str(v) if isinstance(v, Decimal) else list(v) if isinstance(v, tuple) else v)
+    out["policy"] = {k: cfg.policy.get(k) for k in POLICY_SHOWN if k in cfg.policy}
+    return out
+
+
 def options_for(engine, bank_id):
     """The REAL whitelist, from the same builder the WhatsApp channel uses —
     so the web app offers exactly what the engine will accept, no more."""
@@ -654,6 +678,9 @@ def make_handler(root, _engine, allow_writes, ui_path):
                 return self._json(200, {"entities": reg.listing(),
                                         "default": reg.default_id,
                                         "problems": reg.problems})
+
+            if path == "/api/settings":
+                return self._json(200, settings_view(active))
 
             if path == "/":
                 try:

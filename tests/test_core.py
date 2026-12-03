@@ -9089,6 +9089,46 @@ def t_the_accountability_log_names_every_attempt_and_cannot_be_edited():
     shutil.rmtree(root, ignore_errors=True)
 
 
+def t_settings_show_the_company_and_never_the_deployment():
+    """Company > Settings reads /api/settings. It serves the company's own choices, read
+    through the engine's loader (so a value left out shows the default the engine uses),
+    and nothing about where models run, which keys they use or which phone they message.
+    Over HTTP too: the screen sat on "Not shown yet" because the route did not exist."""
+    import shutil, tempfile, threading
+    import urllib.request
+    from backend.pepper.web import api as web
+    root = tempfile.mkdtemp(prefix="pepper_settings_")
+    with open(os.path.join(root, "pepper.config.json"), "w", encoding="utf-8") as fh:
+        json.dump({"legal_name": "Nova Studio Ltd", "trading_names": ["Nova"],
+                   "functional_currency": "EUR", "capitalisation_floor": 400,
+                   "policy": {"ias16_model": "revaluation"},
+                   "llm": {"provider": "deepseek", "base_url": "https://example.invalid"},
+                   "whatsapp_verify_token": "do-not-send", "stripe_client_id": "ca_x",
+                   "base_url": "https://books.example.invalid"}, fh)
+    try:
+        s = web.settings_view(root)
+        assert s["legal_name"] == "Nova Studio Ltd" and s["trading_names"] == ["Nova"]
+        assert s["functional_currency"] == "EUR" and s["capitalisation_floor"] == "400"
+        assert s["policy"]["ias16_model"] == "revaluation"
+        assert s["invoice_revenue"] == "on_issue", "unset: the loader's default, not a guess"
+        assert set(s) == set(web.SETTINGS_SHOWN) | {"policy"}, sorted(s)
+        text = json.dumps(s)
+        for leak in ("deepseek", "example.invalid", "do-not-send", "ca_x"):
+            assert leak not in text, "settings leaked %s" % leak
+        srv = web._ExclusiveServer(("127.0.0.1", 0),
+                                   web.make_handler(root, web._Engine(root), False,
+                                                    os.path.join(root, "x.html")))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:%d/api/settings"
+                                        % srv.server_address[1], timeout=30) as r:
+                assert r.status == 200 and json.loads(r.read()) == s
+        finally:
+            srv.shutdown()
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def t_the_web_api_asks_who_is_acting_and_logs_it():
     """THE DOOR, OVER REAL HTTP.
 
@@ -11356,6 +11396,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_nobody_gives_out_what_they_do_not_hold,
          t_a_staff_answer_settles_but_does_not_teach_the_ai,
          t_the_accountability_log_names_every_attempt_and_cannot_be_edited,
+         t_settings_show_the_company_and_never_the_deployment,
          t_the_web_api_asks_who_is_acting_and_logs_it,
          t_the_assistant_reads_the_books_and_never_writes_them,
          t_the_assistant_tells_what_the_statements_do_not_show,
