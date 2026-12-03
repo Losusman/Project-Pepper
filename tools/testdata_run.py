@@ -790,13 +790,17 @@ def build_test_root(run_dir, entity_id="", ent=None):
         shutil.rmtree(troot)
     os.makedirs(troot)
     shutil.copytree(os.path.join(ROOT, "the_mind"), os.path.join(troot, "the_mind"))
-    for name in os.listdir(ROOT):
-        if name == "pepper.config.json" or name.endswith(".txt") or name == ".pepper_keys":
-            src = os.path.join(ROOT, name)
-            if os.path.isfile(src):
-                shutil.copy(src, troot)
-            elif os.path.isdir(src):
-                shutil.copytree(src, os.path.join(troot, name))
+    # KEYS COME FROM THE ENCRYPTED STORE, as in the live engine. This loop used to copy
+    # every root *.txt - the plaintext key files - into each run root (and asked for
+    # ".pepper_keys", a name that never existed, so the store itself was never copied and
+    # every run read plaintext). get_api_key no longer reads .txt files at all.
+    # .pepper.keys holds DPAPI blobs bound to this Windows account: the copy is no more
+    # readable than the original. A run on a machine without the store has no keys and
+    # says so (get_api_key returns None; preflight checks the store).
+    for name in ("pepper.config.json", ".pepper.keys"):
+        src = os.path.join(ROOT, name)
+        if os.path.isfile(src):
+            shutil.copy(src, troot)
     os.makedirs(os.path.join(troot, "books"), exist_ok=True)
     if ent is not None:
         with io.open(os.path.join(troot, "pepper.config.json"), "w", encoding="utf-8") as fh:

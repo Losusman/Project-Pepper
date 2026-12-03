@@ -1522,6 +1522,7 @@ def t_stripe_oauth_connector():
 
     _write(os.path.join(root, "Stripe Platform Secret.txt"), "sk_platform_secret")
     _write(os.path.join(root, "Stripe Webhook Secret.txt"), "whsec_shhh")
+    crypto.secure_keys(root)   # keys live in the encrypted store, never read from .txt
     conn = OAuthConnector(root, client_id="ca_pepper", base_url="https://app.pepper.uk",
                           secret=secret, transport=transport)
     url = conn.authorize_url("tenant-1")
@@ -1820,6 +1821,7 @@ def t_whatsapp_suspense_loop():
          "whatsapp_phone_number_id": "555"}))
     _write(os.path.join(root, "WhatsApp Token.txt"), "wa_token_test")
     _write(os.path.join(root, "WhatsApp App Secret.txt"), "app_secret_test")
+    crypto.secure_keys(root)   # keys live in the encrypted store, never read from .txt
     from backend.pepper.orchestrator.pipeline import Pepper
     p = Pepper(root, use_llm=False)
     feed = os.path.join(root, "feed.csv")
@@ -1910,6 +1912,7 @@ def t_human_evidence_rules():
              {"phone": "4477000222", "role": "junior",
               "can_resolve": ["INTERNAL_TRANSFER"], "materiality_limit": 100}]}))
     _write(os.path.join(root, "WhatsApp Token.txt"), "wa_token_test")
+    crypto.secure_keys(root)   # keys live in the encrypted store, never read from .txt
     from backend.pepper.orchestrator.pipeline import Pepper
     p = Pepper(root, use_llm=False)
     feed = os.path.join(root, "feed.csv")
@@ -1984,6 +1987,7 @@ def t_llm_conversation_boundary():
         {"own_accounts": ["savings pot"], "whatsapp_phone_number_id": "555",
          "whatsapp_recipient": "4477000111"}))
     _write(os.path.join(root, "WhatsApp Token.txt"), "wa_token_test")
+    crypto.secure_keys(root)   # keys live in the encrypted store, never read from .txt
     from backend.pepper.orchestrator.pipeline import Pepper
     p = Pepper(root, use_llm=False)
 

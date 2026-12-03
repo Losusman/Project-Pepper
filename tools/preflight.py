@@ -262,11 +262,47 @@ def check_machine():
                "a run is already going" if busy else "")
     except Exception:
         record("WARN", "machine", "no other run in progress", "could not check")
+    check_plaintext_keys()
     rc, out_, _ = run(["git", "status", "--porcelain"])
     n = len([l for l in out_.splitlines() if l.strip()])
     rc2, last, _ = run(["git", "log", "-1", "--format=%cd", "--date=short"])
     record("WARN" if n > 20 else "PASS", "machine", "work is committed",
            "%d uncommitted file(s); last commit %s" % (n, last.strip()))
+
+
+PLAINTEXT_KEY_PATTERNS = ("*key*.txt", "*api*.txt", "*token*.txt", "*secret*.txt")
+
+
+def find_plaintext_keys(top=None):
+    """{folder relative to top: count} of files named like plaintext credentials
+    (the .gitignore patterns, matched case-insensitively). Names only: no file is
+    opened, so nothing secret can reach the report."""
+    import fnmatch
+    top = top or ROOT
+    found = {}
+    for d, dirs, files in os.walk(top):
+        dirs[:] = [x for x in dirs if x != ".git"]
+        n = sum(1 for f in files
+                if any(fnmatch.fnmatchcase(f.lower(), p) for p in PLAINTEXT_KEY_PATTERNS))
+        if n:
+            found[os.path.relpath(d, top)] = n
+    return found
+
+
+def check_plaintext_keys():
+    """API keys live in the encrypted store (.pepper.keys) and nowhere else. A key in a
+    .txt is readable by anything that can read the folder - OneDrive sync, a backup, a
+    zip sent for support - so while one exists the machine is NOT READY. The fix is
+    `py backend/pepper/main.py secure-keys`, check, then delete the .txt files."""
+    found = find_plaintext_keys()
+    if not found:
+        record("PASS", "machine", "no plaintext key files", "")
+        return
+    record("FAIL", "machine", "no plaintext key files",
+           "%d file(s) in %d folder(s) - run secure-keys, then delete them"
+           % (sum(found.values()), len(found)))
+    for folder in sorted(found):
+        say("        %s (%d)" % (folder, found[folder]))
 
 
 # ── 4. DATA ──────────────────────────────────────────────────────────────────

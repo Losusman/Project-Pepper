@@ -8,8 +8,12 @@ Provides:
   encrypt(b) / decrypt(b)          the skeleton's original contract, DPAPI-backed
   get_secret(root)                 the 32-byte HMAC ROOT KEY that keys every chain
                                    (env PEPPER_HMAC_KEY > DPAPI file .pepper.secret > create)
-  get_api_key(root, name)          encrypted key store first, plaintext .txt fallback
+  get_api_key(root, name)          the encrypted key store ONLY (no plaintext fallback)
   secure_keys(root)                import the plaintext key .txts into the encrypted store
+
+FAIL-CLOSED. Where DPAPI does not exist (any non-Windows runtime), encrypt()/decrypt()
+RAISE EncryptionUnavailableError naming the remedy. They used to hand the plaintext
+back unchanged, so "encrypted" files on a Linux box were plaintext with a flag on them.
 """
 import base64
 import ctypes
@@ -50,11 +54,32 @@ def extract_key(text):
     return m.group(1) if m else lines[0]                # embedded in quotes/headers
 
 
+_DPAPI = os.name == "nt"           # decided once, at import
+
+
 def dpapi_available():
-    return os.name == "nt"
+    return _DPAPI
 
 
-if dpapi_available():
+class KeyUnavailableError(RuntimeError):
+    """The root secret exists but THIS runtime cannot decrypt it (DPAPI is bound to
+    the original Windows account). Carries the remedy, not just the failure."""
+
+
+class EncryptionUnavailableError(KeyUnavailableError):
+    """No encryption backend in this runtime. Raised instead of passing plaintext
+    through: data that cannot be protected is not written, and is never read as if
+    it had been."""
+
+
+_NO_BACKEND = ("no encryption backend in this runtime (Windows DPAPI is unavailable). "
+               "Refusing to store or read secrets as plaintext.\nRemedy: set "
+               "PEPPER_HMAC_KEY=<hex root key> for the chains and sealed tokens, and "
+               "configure a key source for API keys (run on Windows, or add an "
+               "encryption backend) - see docs/THREAT-MODEL.md.")
+
+
+if _DPAPI:
     import ctypes.wintypes
 
     class _BLOB(ctypes.Structure):
@@ -77,19 +102,19 @@ if dpapi_available():
 
     def decrypt(ciphertext: bytes) -> bytes:
         return _call(ctypes.windll.crypt32.CryptUnprotectData, ciphertext)
-else:                                                   # non-Windows fallback: no protection,
-    def encrypt(plaintext: bytes) -> bytes:             # flagged so callers can warn
-        return plaintext
+else:                                                   # FAIL CLOSED: no backend, no
+    def encrypt(plaintext: bytes) -> bytes:             # "encryption" that is plaintext
+        raise EncryptionUnavailableError(_NO_BACKEND)
 
     def decrypt(ciphertext: bytes) -> bytes:
-        return ciphertext
+        raise EncryptionUnavailableError(_NO_BACKEND)
 
 
 def secret_mode(root):
     if os.environ.get("PEPPER_HMAC_KEY"):
         return "env"
     if os.path.exists(os.path.join(root, _SECRET_FILE)):
-        return "dpapi" if dpapi_available() else "plain-file"
+        return "dpapi" if dpapi_available() else "unreadable"
     return "unset"
 
 
@@ -108,16 +133,27 @@ def _load_store(root):
     return {}
 
 
+_warned_plaintext = set()
+
+
 def get_api_key(root, name):
-    """Encrypted store first; falls back to the plaintext .txt (legacy)."""
+    """The encrypted store ONLY. The plaintext .txt fallback is gone: a key that sits
+    in a .txt beside the books is readable by anything that can read the folder, and
+    the fallback meant copies of those files were what actually ran the engine.
+
+    A key missing from the store returns None. If a plaintext file for it is lying
+    there, say so once (name and remedy only, never the value) - a feature quietly
+    switching off because a key was not migrated must not pass for success."""
     store = _load_store(root)
     if name in store:
         return decrypt(base64.b64decode(store[name]["blob"])).decode("utf-8")
-    src = os.path.join(root, _KEY_SOURCES.get(name, ""))
-    if os.path.exists(src):
-        with open(src, encoding="utf-8-sig") as fh:
-            k = extract_key(fh.read())
-        return k or None
+    fname = _KEY_SOURCES.get(name)
+    if fname and os.path.exists(os.path.join(root, fname)) and name not in _warned_plaintext:
+        _warned_plaintext.add(name)
+        import sys
+        print("pepper: key '%s' is not in the encrypted store (a plaintext '%s' exists but "
+              "is no longer read). Run `py backend/pepper/main.py secure-keys`."
+              % (name, fname), file=sys.stderr)
     return None
 
 
@@ -177,11 +213,6 @@ def unseal(token, secret):
     return bytes(a ^ b for a, b in zip(ct, _keystream(secret, nonce, len(ct)))).decode("utf-8")
 
 
-class KeyUnavailableError(RuntimeError):
-    """The root secret exists but THIS runtime cannot decrypt it (DPAPI is bound to
-    the original Windows account). Carries the remedy, not just the failure."""
-
-
 _DPAPI_MAGIC = bytes.fromhex("01000000d08c9ddf")
 
 
@@ -204,15 +235,16 @@ def load_secret_strict(root):
     if os.path.exists(path):
         with open(path, "rb") as fh:
             blob = fh.read()
-        if blob.startswith(_DPAPI_MAGIC) and not dpapi_available():
-            raise KeyUnavailableError(remedy)
+        if not dpapi_available():           # DPAPI blob OR a legacy plaintext file:
+            raise KeyUnavailableError(remedy)    # neither is read as a key off Windows
         try:
             return decrypt(blob)
         except OSError:
             raise KeyUnavailableError(remedy)
     key = os.urandom(32)
+    blob = encrypt(key)                     # raises off Windows BEFORE any file exists
     with open(path, "wb") as fh:
-        fh.write(encrypt(key))
+        fh.write(blob)
     return key
 
 
@@ -229,9 +261,11 @@ def export_secret(root, out_path=None):
 
 def import_secret(root, hex_path):
     """Recreate .pepper.secret on THIS machine from an exported hex file — the blob
-    is re-protected with THIS runtime's DPAPI (or plain-file mode off Windows)."""
+    is re-protected with THIS runtime's DPAPI. Off Windows there is nothing to protect
+    it with: encrypt() raises and no file is written (use PEPPER_HMAC_KEY instead)."""
     with open(hex_path, encoding="utf-8") as fh:
         key = bytes.fromhex(fh.read().strip())
+    blob = encrypt(key)
     with open(os.path.join(root, _SECRET_FILE), "wb") as fh:
-        fh.write(encrypt(key))
+        fh.write(blob)
     return len(key)
