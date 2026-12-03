@@ -66,6 +66,7 @@ function ent(){ return state.entityId ? '&entity=' + encodeURIComponent(state.en
 function clearCompanyData(){
   state.dash = null; state.series = null; state.spot = null; state.fs = null;
   state.dashError = null; state.controls = null; state.booksRange = null;
+  state.settings = null; state.settingsTried = false;   // another company's settings
   state.questions = []; state.halts = []; state.answers = {}; state.drafts = {};
   state.source = null; state.lastSig = null; state.expanded = {};
   state.tx = null; state.txError = null;

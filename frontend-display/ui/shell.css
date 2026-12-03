@@ -8,9 +8,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .nav{width:var(--nav-w);flex:0 0 var(--nav-w);background:var(--white);
   border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30}
 .brandrow{display:flex;align-items:center;gap:9px;padding:16px 16px 12px}
-/* the octopus, not a letter: the logo itself, drawn on transparent */
-.mark{width:30px;height:30px;display:block;flex-shrink:0;object-fit:contain}
-.brand{font-family:"Newsreader",Georgia,serif;font-size:19px;font-weight:600;color:var(--navy)}
+.brand{font-family:var(--display);font-size:19px;font-weight:600;color:var(--navy)}
 .brand span{color:var(--blue)}
 .workspace{margin:0 12px 14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;
   display:flex;align-items:center;gap:9px;width:calc(100% - 24px);text-align:left}
@@ -152,8 +150,8 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   padding:15px 17px 12px;display:flex;flex-direction:column;min-height:150px}
 .kpi .k{font-size:12.5px;font-weight:600;color:var(--ink-faint);display:flex;
   align-items:center;gap:7px;margin-bottom:6px}
-.kpi .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:25px;
-  font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.kpi .v{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:25px;
+  font-weight:500;letter-spacing:-.01em;line-height:1.15}
 .kpi .v.neg{color:var(--red)}
 .kpi .sub{font-size:12px;color:var(--ink-faint);margin-top:3px}
 .kpi .plot{margin-top:auto;padding-top:12px}
@@ -183,7 +181,7 @@ table.fs th{text-align:right;font-size:11px;letter-spacing:.06em;text-transform:
 table.fs th:first-child{text-align:left}
 table.fs td{padding:8px 10px;border-bottom:1px solid var(--line-soft);
   font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-table.fs td:first-child{font-family:"Public Sans",sans-serif;text-align:left}
+table.fs td:first-child{font-family:var(--sans);text-align:left}
 table.fs tr.tot td{font-weight:700;border-top:1.5px solid var(--navy);border-bottom:none}
 table.fs tr.tot td:first-child{color:var(--navy)}
 .spot{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
@@ -268,8 +266,8 @@ tr.zero{opacity:.5}
 @media(max-width:900px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ctile{border-radius:12px;padding:13px 15px;border:1px solid var(--line);background:var(--white)}
 .ctile .cl{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--ink-faint)}
-.ctile .cv{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:24px;
-  font-weight:600;line-height:1.15;margin-top:3px}
+.ctile .cv{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:24px;
+  font-weight:500;line-height:1.15;margin-top:3px}
 .ctile .cs{font-size:11.5px;margin-top:2px;color:var(--ink-faint)}
 /* Plain white, every one. They were tinted green / amber / red by state, which
    turned four numbers into a traffic light; the number and its line say it. */
@@ -282,16 +280,16 @@ tr.zero{opacity:.5}
   display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(27,42,65,.3);overflow:hidden}
 .dhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
   padding:16px 20px 12px;border-bottom:1px solid var(--line-soft)}
-.dhd h2{margin:0;font-family:"Newsreader",Georgia,serif;font-size:20px;font-weight:600}
+.dhd h2{margin:0;font-family:var(--display);font-size:20px;font-weight:600}
 .dbd{padding:16px 20px;overflow-y:auto}
 .dbd p{margin:0 0 12px;font-size:13.5px;color:var(--ink-soft)}
 .dft{display:flex;gap:9px;justify-content:flex-end;padding:12px 20px;
   border-top:1px solid var(--line-soft);background:var(--canvas)}
-.dlg textarea{width:100%;height:210px;font-family:var(--mono);font-size:11.5px;line-height:1.7;
+.dlg textarea{width:100%;height:210px;font-family:var(--code);font-size:11.5px;line-height:1.7;
   border:1px solid var(--line);border-radius:9px;padding:11px;resize:vertical;outline:none;
   background:var(--canvas);color:var(--ink)}
 .dlg textarea:focus{border-color:var(--blue)}
-.dlg code{font-family:var(--mono);font-size:12px;background:var(--sage);padding:1px 5px;border-radius:4px}
+.dlg code{font-family:var(--code);font-size:12px;background:var(--sage);padding:1px 5px;border-radius:4px}
 .x2{font-size:22px;line-height:1;color:var(--ink-faint);padding:2px 7px;border-radius:6px}
 .x2:hover{background:var(--sage);color:var(--ink)}
 .warn{background:var(--amber-bg);color:var(--amber);border-radius:9px;padding:11px 13px;font-size:12.5px;margin-bottom:12px}
@@ -322,7 +320,7 @@ tr.zero{opacity:.5}
   width:15px;height:15px;color:var(--ink-ghost);pointer-events:none}
 .reg{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .reghd{display:flex;align-items:center;gap:12px;padding:15px 18px 13px;border-bottom:1px solid var(--line-soft)}
-.reghd h3{margin:0;font-family:"Newsreader",Georgia,serif;font-size:18px;font-weight:600;
+.reghd h3{margin:0;font-family:var(--display);font-size:18px;font-weight:600;
   letter-spacing:-.01em;text-transform:none;color:var(--ink)}
 table.reg2{width:100%;border-collapse:collapse;font-size:13.5px}
 table.reg2 th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
@@ -364,14 +362,14 @@ table.reg2 tbody tr.on{background:var(--sage)}
 .drwhd .x2{position:absolute;top:14px;right:16px}
 .eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;
   color:var(--ink-faint);margin-bottom:7px;padding-right:34px}
-.drwhd h2{margin:0;font-family:"Newsreader",Georgia,serif;font-size:26px;font-weight:600;
+.drwhd h2{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
   letter-spacing:-.015em;padding-right:34px;line-height:1.2}
 .drwhd .sub2{color:var(--ink-faint);font-size:13.5px;margin-top:3px}
 .drwbd{padding:18px 22px 22px;overflow-y:auto;flex:1}
 .drwft{padding:14px 22px 18px;border-top:1px solid var(--line-soft);flex-shrink:0;background:var(--white)}
 .drwamt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.drwamt .big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:27px;
-  font-weight:600;letter-spacing:-.015em}
+.drwamt .big{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:27px;
+  font-weight:500;letter-spacing:-.015em}
 .drwamt .big.in{color:var(--green)}
 .drwmeta{font-size:12.5px;color:var(--ink-faint);margin-top:4px}
 .evbox{background:var(--canvas);border:1px solid var(--line);border-radius:11px;
@@ -439,12 +437,13 @@ table.reg2 tbody tr.on{background:var(--sage)}
 @media(max-width:1020px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 .mcard{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:18px 20px}
 .mcard+.mcard{margin-top:16px}
+.mcard h3{font-family:var(--display);font-weight:600}
 .mcard>h3{margin:0 0 3px;font-size:14.5px;font-weight:600}
 .mcard>.csub{margin:0 0 15px;font-size:12px;color:var(--ink-faint)}
 .mcard .mic{display:flex;align-items:center;gap:9px}
 .mcard .mic>svg{width:16px;height:16px;flex-shrink:0;color:var(--ink-faint)}
 /* progress */
-.pgbig{font-family:var(--mono);font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.pgbig{font-family:var(--display);font-size:30px;font-weight:500;line-height:1;letter-spacing:-.02em}
 .pgtop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:11px}
 .pgbar{height:7px;border-radius:99px;background:var(--line-soft);overflow:hidden}
 .pgbar>i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .4s}
@@ -465,6 +464,31 @@ table.reg2 tbody tr.on{background:var(--sage)}
 .prow .plb b{font-weight:500;display:block}
 .prow .plb span{font-size:11.5px;color:var(--ink-faint)}
 .prow .pvl{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+/* the Settings folder in the nav and the pages under it */
+.navpar.within{color:var(--ink);font-weight:600}
+.navpar.within .nic{color:var(--blue)}
+.navchev{font-size:9px;color:var(--ink-ghost);transition:transform .15s}
+.navchev.up{transform:rotate(180deg)}
+.navsub{padding-left:46px;font-size:13px}
+/* settings: one row per setting - what it is, what it means, its value */
+.kvcard{padding:4px 20px;max-width:860px}
+.kvrow{display:flex;align-items:center;gap:18px;padding:13px 0;border-top:1px solid var(--line-soft)}
+.kvrow:first-child{border-top:0}
+.kvl{flex:1;min-width:0;font-size:13px}
+.kvl b{font-weight:500;display:block}
+.kvl span{font-size:11.5px;color:var(--ink-faint)}
+.kvv{font-size:13px;font-weight:600;text-align:right;max-width:45%}
+.kvv.kvna{font-weight:400;color:var(--ink-ghost)}
+/* AI Close: the step headings and the checklist cards under them */
+.cstage{margin:22px 0 8px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-faint)}
+.cstage span{margin-left:10px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ink-ghost)}
+.ccard{padding:4px 20px}
+.ccard .prow:first-of-type{margin-top:0;border-top:0}
+.ccard .prow{padding:13px 0}
+.prow .cst{font-size:12px;font-weight:500;color:var(--ink-faint);white-space:nowrap}
+.prow .cact{flex-shrink:0;white-space:nowrap}
+.cnote{margin:12px 0 0;font-size:12.5px;color:var(--ink-faint);max-width:124ch}
 /* todo groups */
 .tdgrp{margin-top:16px}
 .tdgrp>h4{margin:0 0 2px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
@@ -481,7 +505,7 @@ table.reg2 tbody tr.on{background:var(--sage)}
   color:var(--red);font-weight:700;letter-spacing:.03em}
 /* right rail */
 .rail .mcard{padding:16px 17px}
-.rail .rbig{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.01em}
+.rail .rbig{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:-.01em}
 .rail .rdate{font-size:17px;font-weight:600}
 .rail .rrow{display:flex;gap:10px;font-size:12.5px;padding:7px 0;border-top:1px solid var(--line-soft)}
 .rail .rrow:first-of-type{margin-top:11px}

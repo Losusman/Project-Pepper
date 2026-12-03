@@ -467,17 +467,3 @@ document.addEventListener('input', function(e){
   clearTimeout(txTimer);
   txTimer = setTimeout(function(){ loadMaster(); }, 280);
 });
-
-
-/* THE FIRST PAINT GOES LAST. This used to sit a thousand lines higher, ahead of
-   31 top-level consts - money, fmtMoney, the greeting tables - so any render
-   path that touched one hit its temporal dead zone and threw, killing the rest
-   of the script on the way. The symptoms were odd and far away: clicking
-   Dashboard left the Inbox on screen, Data migration showed the general ledger,
-   because the crumb updated but the page HTML never got assigned. Painting
-   after every declaration removes the whole class. */
-render();
-
-/* THEN START. boot() talks to the API; it starts only once every file has
-   loaded, so a fast reply can never run ahead of code it needs. */
-boot();

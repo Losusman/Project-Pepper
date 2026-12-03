@@ -37,6 +37,16 @@ const ICON = {
              '<path d="M14.3 10.5h6"/><path d="m17.6 7.6 2.9 2.9-2.9 2.9"/>'),
   iAsk:  ico('<path d="M19.3 14.8c.65-1.1 1-2.35 1-3.68 0-4.03-3.45-7.3-7.7-7.3S4.9 7.09 4.9 11.12s3.45 7.3 7.7 7.3c.95 0 1.85-.16 2.68-.48l3.3 1.62-.62-4.76c.55-.57 1.02-1.24 1.34-2z"/>' +
              '<path d="m18.5 4.25.55 1.55 1.55.55-1.55.55-.55 1.55-.55-1.55-1.55-.55 1.55-.55.55-1.55Z"/>'),
+  /* AI Close: the month (a calendar page) ticked off, with the sparkle Ask Pepper
+     uses for "AI" in the corner the page leaves open for it */
+  iClose: ico('<path d="M13.4 20.5H6.3c-1 0-1.8-.8-1.8-1.8V6.8c0-1 .8-1.8 1.8-1.8h11.4c1 0 1.8.8 1.8 1.8v6.2"/>' +
+              '<path d="M8.5 3.3v3.4M15.5 3.3v3.4M4.5 9.6h15"/><path d="m8.4 14.5 2.1 2.1 3.9-3.9"/>' +
+              '<path d="m18.4 15.9.62 1.6 1.6.62-1.6.62-.62 1.6-.62-1.6-1.6-.62 1.6-.62.62-1.6Z"/>'),
+  /* Settings: a gear. Its teeth reach the edge of the grid, so it is drawn at 90%
+     with the stroke widened to match - the same ink weight as its neighbours. */
+  iGear: ico('<g transform="translate(12 12) scale(.9) translate(-12 -12)" stroke-width="1.89">' +
+             '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>' +
+             '<circle cx="12" cy="12" r="3"/></g>'),
   iSetup: ico('<rect x="4.3" y="3.4" width="15.4" height="17.2" rx="1.6"/>' +
               '<path d="M8 16.6v-3.3M11.5 16.6v-6M15 16.6v-8.7"/><path d="M7.6 18.1h8.8"/>'),
 
@@ -140,6 +150,8 @@ const SCREENS = [
   {id:'invoices', label:'Invoices', icon:'mDoc', group:'Sales',
    title:'Invoices', frame:'/invoice',
    lede:'Raise, repeat and track the invoices you send.'},
+  {id:'close', label:'AI Close', icon:'iClose', group:'Accounting', title:'AI Close',
+   lede:'Month-end, with Pepper doing the routine steps and showing you only what needs you.'},
   {id:'gl', label:'General ledger', icon:'mLedger', group:'Accounting',
    title:'General ledger',
    lede:'Every account in your records.'},
@@ -152,11 +164,19 @@ const SCREENS = [
   {id:'ask', label:'Ask Pepper', icon:'iAsk', group:'Reports',
    title:'Ask Pepper', frame:'/assistant',
    lede:'Questions about your numbers, answered from your own records - read only.'},
-  {id:'people', label:'People & roles', icon:'mPartner', group:'Settings',
+  {id:'people', label:'People & roles', icon:'mPartner', group:'Company',
    title:'People & roles', frame:'/people',
    lede:'Who can do what, and the record of what each person did.'},
-  {id:'payments', label:'Online payments', icon:'mPay', group:'Settings',
-   title:'Online payments', frame:'/payments',
+  /* Settings is a FOLDER in the nav, not a screen: it opens to show its two pages
+     and clicking it lands on the first. `kids` names them; each kid names its parent
+     so the nav draws it under the folder instead of as an item of its own. */
+  {id:'settings', label:'Settings', icon:'iGear', group:'Company', kids:['entity', 'policies']},
+  {id:'entity', label:'Entity', parent:'settings', group:'Company', title:'Entity',
+   lede:'Who the company is, and how its records are kept.'},
+  {id:'policies', label:'Policy elections', parent:'settings', group:'Company', title:'Policy elections',
+   lede:'The choices the accounting rules leave to you.'},
+  {id:'payments', label:'Integration', icon:'mPay', group:'Company',
+   title:'Integration', frame:'/payments',
    lede:'Let customers pay your invoices online through your own Stripe account.'}
 ];
 
@@ -168,9 +188,28 @@ function navIcon(key){
 function renderNav(){
   const open = openQs().length, blocked = state.halts.length;
   let lastGroup = 'Home';
+  const byId = {};
+  SCREENS.forEach(function(s){ byId[s.id] = s; });
   document.getElementById('navlist').innerHTML = SCREENS.filter(function(s){
-    return !s.hidden;
+    return !s.hidden && !s.parent;
   }).map(function(s){
+    if(s.kids){
+      const grp0 = s.group || 'Home';
+      const head0 = (grp0 !== lastGroup) ? '<div class="navsec">' + esc(grp0) + '</div>' : '';
+      lastGroup = grp0;
+      const inside = s.kids.indexOf(state.route) !== -1;
+      /* open ONLY while one of its pages is showing: go anywhere else and it folds
+         itself away. Inside, the reader can still fold it by hand. */
+      const open = inside && !(state.navFolded || {})[s.id];
+      return head0 + '<button class="navitem navpar' + (inside ? ' within' : '') + '" data-navpar="' + s.id +
+          '" aria-expanded="' + open + '">' + navIcon(s.icon) + '<span>' + esc(s.label) + '</span>' +
+          '<span class="grow"></span><span class="navchev' + (open ? ' up' : '') + '">&#9662;</span></button>' +
+        (open ? s.kids.map(function(k){
+          const kid = byId[k], on = state.route === k;
+          return '<button class="navitem navsub' + (on ? ' on' : '') + '" data-go="' + k + '"' +
+            (on ? ' aria-current="page"' : '') + '><span>' + esc(kid.label) + '</span></button>';
+        }).join('') : '');
+    }
     const on = state.route === s.id;
     const grp = s.group || 'Home';
     const header = (grp !== lastGroup) ? '<div class="navsec">' + esc(grp) + '</div>' : '';
@@ -495,6 +534,9 @@ function render(){
     (s.id === 'transactions') ? transactionsHTML() :
     (s.id === 'master') ? masterHTML() :
     (s.id === 'ledger') ? ledgerHTML() :
+    (s.id === 'close') ? closeHTML() :
+    (s.id === 'entity') ? entityHTML() :
+    (s.id === 'policies') ? policiesHTML() :
     (s.id === 'gl') ? glHTML() :
     (s.id === 'migration') ? migrationHTML() :
     '<div class="phead"><div class="grow"><h1>' + s.title + '</h1><p class="lede">' + s.lede + '</p></div></div>' +

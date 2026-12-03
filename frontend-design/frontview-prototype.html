@@ -1,0 +1,696 @@
+<title>Pepper Frontview Prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+/* Pepper Frontview — the product's light shell. Single-theme by intent: this is
+   a UI prototype of the real app, so every surface is painted explicitly. */
+:root{
+  --white:#FFFFFF; --sage:#ECF4E9; --canvas:#F6FAF5;
+  --forest:#1C3828; --pepper:#3ABE7C; --lime:#C5DE27;
+  --ink:#16211B; --ink-soft:#4E5F56; --ink-faint:#7A8F82; --ink-ghost:#9AAFA2;
+  --line:#DCE7DE; --line-soft:#EDF3EE; --inkgreen:#177247;
+  --posted:#2E7D4F; --posted-bg:#E8F2EC;
+  --parked:#9A6B15; --parked-bg:#F7EEDA;
+  --flagged:#5B4B8A; --flagged-bg:#ECE8F5;
+  --halted:#A93B2E; --halted-bg:#F7E5E1;
+  --mono:"Spline Sans Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);
+  font-family:"Public Sans",-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;}
+.shell{position:fixed;inset:0;display:flex;background:var(--canvas);overflow:hidden}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--pepper);outline-offset:2px;border-radius:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.mono{font-family:var(--mono)}
+
+/* ── sidebar ───────────────────────────────────────────── */
+.nav{width:214px;flex:0 0 214px;background:var(--white);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;overflow-y:auto}
+.brand{font-family:"Newsreader",Georgia,serif;font-size:21px;font-weight:600;padding:16px 16px 0;color:var(--forest)}
+.brand span{color:var(--pepper)}
+.entity{font-size:10px;letter-spacing:.13em;font-weight:700;color:var(--ink-faint);padding:2px 16px 12px}
+.addbtn{margin:0 12px 12px;padding:8px 0;background:var(--pepper);color:var(--forest);
+  font-weight:700;font-size:13px;border-radius:7px;width:calc(100% - 24px)}
+.addbtn:hover{background:#33ac6f}
+.navsec{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-ghost);padding:14px 16px 4px;font-weight:600}
+.navitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  padding:6px 16px;color:var(--ink-soft);font-size:13.5px;border-left:2px solid transparent}
+.navitem:hover{background:var(--sage)}
+.navitem.on{background:var(--sage);color:var(--ink);font-weight:600;border-left-color:var(--pepper)}
+.navitem .grow{flex:1}
+.badge{font-family:var(--mono);font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 7px;
+  background:var(--parked-bg);color:var(--parked)}
+.badge.halt{background:var(--halted-bg);color:var(--halted)}
+.beta{font-size:9px;font-weight:700;letter-spacing:.04em;background:var(--sage);color:var(--inkgreen);
+  border-radius:99px;padding:1px 6px}
+.chev{color:var(--ink-ghost);font-size:9px;transition:transform .15s}
+.chev.open{transform:rotate(180deg)}
+.subitem{display:block;width:100%;text-align:left;padding:4px 16px 4px 32px;font-size:12.5px;color:var(--ink-faint)}
+.subitem:hover{background:var(--sage);color:var(--ink)}
+.subitem.on{color:var(--inkgreen);font-weight:600}
+.navfoot{margin-top:auto;padding:12px 16px;border-top:1px solid var(--line-soft);
+  font-size:11.5px;color:var(--ink-ghost);display:flex;justify-content:space-between}
+
+/* ── main ──────────────────────────────────────────────── */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 22px;background:var(--white);
+  border-bottom:1px solid var(--line);flex-shrink:0}
+.period{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;
+  padding:4px 11px;font-size:13px;font-weight:600;background:var(--white)}
+.period:hover{background:var(--sage)}
+.ticker{flex:1;min-width:0;font-size:12px;color:var(--ink-faint);font-family:var(--mono);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker b{color:var(--inkgreen);font-weight:600}
+.tbtn{border:1px solid var(--line);border-radius:7px;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.tbtn:hover{background:var(--sage)}
+.scroll{flex:1;overflow-y:auto;padding:22px}
+.page{max-width:1080px}
+h1{font-family:"Newsreader",Georgia,serif;font-size:27px;font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
+.sub{color:var(--ink-faint);font-size:13px;margin:0 0 20px}
+h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
+  font-weight:700;margin:26px 0 10px}
+
+/* forest accent band — the one place lime lives */
+.band{background:var(--forest);border-radius:12px;padding:18px 8px 16px;display:flex;flex-wrap:wrap;margin-bottom:18px}
+.stat{flex:1;min-width:150px;padding:0 18px}
+.stat .rule{border-top:1.5px solid var(--lime);margin-bottom:10px}
+.stat .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:25px;font-weight:600;color:var(--lime);line-height:1.1}
+.stat .v.warn{color:#E3C34B}
+.stat .l{font-size:12px;color:var(--pepper);font-weight:600;margin-top:5px}
+.stat .s{font-size:11.5px;color:#9DBCA9;margin-top:1px}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1.5fr 1fr}
+@media(max-width:880px){.g2{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{margin:0 0 12px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint);
+  font-weight:700;padding:9px 12px;background:var(--sage);border-bottom:1px solid var(--line);position:sticky;top:0}
+th.num,td.num{text-align:right}
+td{padding:9px 12px;border-bottom:1px solid var(--line-soft)}
+.tbl{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl .wrap{overflow-x:auto}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--sage)}
+tr.sel td{background:var(--sage)}
+.plrow td{border:none;padding:6px 0}
+.plrow.tot td{border-top:1.5px solid var(--forest);font-weight:700;padding-top:9px}
+
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  padding:2px 8px;border-radius:99px;white-space:nowrap}
+.p-posted{background:var(--posted-bg);color:var(--posted)}
+.p-parked{background:var(--parked-bg);color:var(--parked)}
+.p-flagged{background:var(--flagged-bg);color:var(--flagged)}
+.p-halted{background:var(--halted-bg);color:var(--halted)}
+
+.btn{border:1px solid var(--line);border-radius:7px;padding:5px 13px;font-size:12.5px;font-weight:600;
+  background:var(--white);color:var(--ink-soft)}
+.btn:hover{background:var(--sage);color:var(--ink)}
+.btn.pri{background:var(--pepper);border-color:var(--pepper);color:var(--forest)}
+.btn.pri:hover{background:#33ac6f}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* inbox */
+.q{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin-bottom:11px;
+  transition:opacity .25s,transform .25s}
+.q.halt{border-left:3px solid var(--halted)}
+.q.gone{opacity:0;transform:translateX(26px)}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:7px}
+.qmeta{font-size:12.5px;font-weight:700}
+.qtext{font-size:14.5px;margin:0 0 12px;max-width:62ch}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tab{padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink-faint);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--pepper)}
+.tab:hover{color:var(--ink)}
+.empty{text-align:center;padding:56px 20px;color:var(--ink-faint)}
+.empty .big{font-size:34px;margin-bottom:8px}
+
+/* close runner */
+.stage{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink-faint);margin:20px 0 8px;display:flex;gap:9px;align-items:center}
+.stage .cnt{font-family:var(--mono);color:var(--ink-ghost);letter-spacing:0;text-transform:none}
+.row{display:flex;align-items:center;gap:11px;background:var(--white);border:1px solid var(--line);
+  border-radius:9px;padding:11px 14px;margin-bottom:8px;font-size:13.5px}
+.row.block{border-left:3px solid var(--halted)}
+.row .grow{flex:1;min-width:0}
+.ck{width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;font-size:11px;color:#fff;background:var(--line)}
+.ck.done{background:var(--posted)} .ck.blk{background:var(--halted)}
+.ck.run{background:var(--pepper);color:var(--forest)}
+.note{font-size:12.5px;color:var(--ink-faint)}
+
+/* drawer */
+.drawer{width:370px;flex:0 0 370px;background:var(--white);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;overflow-y:auto}
+.drawer[hidden]{display:none}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 18px 10px;border-bottom:1px solid var(--line-soft)}
+.dhead h3{margin:0;font-family:"Newsreader",serif;font-size:18px;font-weight:600}
+.dbody{padding:14px 18px 26px}
+.dsec{margin-bottom:16px}
+.dlab{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:5px}
+.entry{font-family:var(--mono);font-size:12px;background:var(--sage);border-radius:7px;padding:10px 12px;line-height:1.7}
+.quote{border-left:3px solid var(--pepper);background:var(--sage);padding:11px 13px;font-size:13px;
+  font-style:italic;color:var(--ink-soft);border-radius:0 6px 6px 0}
+.hash{font-family:var(--mono);font-size:11px;color:var(--ink-faint);word-break:break-all}
+.verified{color:var(--posted);font-weight:600;font-size:12.5px;margin-top:4px}
+.x{font-size:19px;color:var(--ink-faint);line-height:1;padding:2px 6px;border-radius:5px}
+.x:hover{background:var(--sage);color:var(--ink)}
+.hint{font-size:12px;color:var(--ink-ghost);margin-top:10px}
+.seal{background:var(--forest);border-radius:11px;padding:16px 18px;margin-bottom:10px;color:#BCD2C4;font-size:12.5px}
+.seal .t{color:var(--lime);font-weight:700;font-size:14px;font-family:var(--mono)}
+.seal .h{font-family:var(--mono);font-size:11px;color:#89A895;word-break:break-all;margin:5px 0 9px}
+.bar{height:9px;border-radius:99px;background:var(--sage);overflow:hidden;margin:10px 0 7px}
+.bar i{display:block;height:100%;background:var(--pepper)}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.kv:last-child{border:none}
+.kv .k{color:var(--ink-faint)}
+</style>
+
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Main"></nav>
+  <div class="main">
+    <div class="topbar">
+      <button class="period" id="period">August 2026 <span class="chev">▾</span></button>
+      <div class="ticker" id="ticker"></div>
+      <button class="tbtn" id="auditbtn">Audit log</button>
+    </div>
+    <div class="scroll" id="scroll"><div class="page" id="screen"></div></div>
+  </div>
+  <aside class="drawer" id="drawer" hidden></aside>
+</div>
+
+<script>
+const state = {
+  route:'dashboard', sub:null, open:{}, period:'August 2026',
+  inboxTab:'questions', answered:[], ran:[], acctTab:'coa'
+};
+
+const NAV = [
+  {sec:'Home', items:[
+    {id:'dashboard', label:'Dashboard'},
+    {id:'inbox', label:'Inbox', badge:()=>OPEN_Q().length},
+    {id:'downloads', label:'Downloads'},
+  ]},
+  {sec:'Accounting', items:[
+    {id:'aiclose', label:'AI close', beta:true},
+    {id:'checklist', label:'Close checklist', halt:1},
+    {id:'transactions', label:'Transactions', subs:[
+      {id:'all', label:'All · 312'},{id:'parked', label:'Parked · 12'},{id:'halted', label:'Halted · 2'}]},
+    {id:'accounting', label:'Accounting', subs:[
+      {id:'coa', label:'Chart of accounts'},{id:'assets', label:'Fixed assets'},
+      {id:'leases', label:'Leases'},{id:'prepay', label:'Prepayments'}]},
+    {id:'revenue', label:'Revenue', subs:[
+      {id:'contracts', label:'Contracts'},{id:'schedule', label:'Recognition'}]},
+    {id:'expenses', label:'Expenses', subs:[
+      {id:'vendors', label:'By counterparty'},{id:'open', label:'Open items'}]},
+    {id:'payroll', label:'Payroll'},
+  ]},
+  {sec:'Insights', items:[
+    {id:'ai', label:'Accounting AI'},
+    {id:'analysis', label:'Analysis', subs:[
+      {id:'pl', label:'Profit & loss'},{id:'bs', label:'Balance sheet'},{id:'t', label:'T-accounts'}]},
+  ]},
+  {sec:'Company', items:[
+    {id:'integrations', label:'Integrations'},
+    {id:'settings', label:'Settings', subs:[{id:'entity',label:'Entity'},{id:'policies',label:'Policy elections'}]},
+    {id:'tax', label:'Tax incentives'},
+  ]},
+];
+
+const QUESTIONS = [
+  {id:'q1', halt:true, meta:'HSBC ····4471 · £14,000.00 out · 12 Aug', tag:'HALTED · blocks the close',
+   text:'This £14,000 went to <b>Barratt Commercial Ltd</b>. Is this property the business will <b>use itself</b>, hold to <b>earn rent</b>, or hold <b>for resale</b>?',
+   chips:['Own use','To earn rent','For resale','It\'s a deposit','Type an answer…'],
+   why:'The cognitive kernel needs the economic substance before it can route: own use → IAS 16, rental → IAS 40, resale → IAS 2.'},
+  {id:'q2', meta:'Faster Payment · £2,140.55 out · 19 Aug', tag:'PARKED',
+   text:'£2,140.55 paid to <b>J. Okafor</b> — is this an employee\'s net salary, or a contractor invoice?',
+   chips:['Net salary','Contractor','Neither — explain…'],
+   why:'Net wages and contractor spend post to different accounts and carry different payroll obligations.'},
+  {id:'q3', meta:'Meta Platforms · £1,860.44 out · 9 Aug', tag:'PARKED · 4 similar',
+   text:'Four August charges from <b>Meta Ads</b> look like the same campaign spend. Post all four to Sales &amp; marketing?',
+   chips:['Yes — all four','Just this one','Something else…'],
+   why:'Answering once teaches the Mesh; every future Meta charge is then handled identically.'},
+  {id:'q4', meta:'Stripe payout · £8,410.00 in · 21 Aug', tag:'PARKED',
+   text:'This Stripe payout is <b>£8,410.00</b> but the matched invoices total <b>£8,455.20</b>. Is the £45.20 gap a processor fee?',
+   chips:['Yes — Stripe fee','No — investigate','Partial refund'],
+   why:'The reconciliation prover will not guess a gap; it wants the difference explained before it clears.'},
+];
+const OPEN_Q = () => QUESTIONS.filter(q => !state.answered.includes(q.id));
+
+const TXNS = [
+  {d:'14 Aug', n:'Adobe — annual Creative Cloud', c:'Adobe Systems', a:'(1,188.00)', s:'IAS 1 / 38', o:'posted',
+   entry:['DR  Prepayments — software      1,188.00','CR  Bank — HSBC ····4471       1,188.00'],
+   dec:'Route: prepayment module · annual term detected from invoice · 12 monthly releases scheduled',
+   para:'IAS 1 ¶27 — accrual basis of accounting',
+   quote:'"An entity shall prepare its financial statements, except for cash flow information, using the accrual basis of accounting."',
+   hash:'a71c…4d09', prev:'88be…12fa'},
+  {d:'13 Aug', n:'MachineryCo — CNC lathe', c:'MachineryCo Ltd', a:'(24,500.00)', s:'IAS 16', o:'posted',
+   entry:['DR  PP&E — Plant & machinery   24,500.00','CR  Bank — HSBC ····4471      24,500.00'],
+   dec:'Route: cognitive kernel → IAS 16 (own use, OWNS) · evidence tier 1 · asset FA-0042 created · 5-yr straight line',
+   para:'IAS 16 ¶16 — elements of cost',
+   quote:'"The cost of an item of property, plant and equipment comprises its purchase price… and any costs directly attributable to bringing the asset to the location and condition necessary for it to be capable of operating."',
+   hash:'9f31…c2ae', prev:'4b77…09d1'},
+  {d:'12 Aug', n:'Barratt Commercial Ltd', c:'Barratt Commercial', a:'(14,000.00)', s:'—', o:'halted',
+   entry:['DR  Suspense — unresolved     14,000.00','CR  Bank — HSBC ····4471      14,000.00'],
+   dec:'Kernel returned INSUFFICIENT — the substance of the purchase is unknown. Parked with a question; the books still balance.',
+   para:'No standard assigned yet',
+   quote:'"Pepper does not guess. A material fact is missing, so this item blocks the close until a human answers."',
+   hash:'c004…7712', prev:'9f31…c2ae'},
+  {d:'11 Aug', n:'Own transfer — HSBC → Monzo', c:'Internal', a:'10,000.00', s:'transfer', o:'posted',
+   entry:['DR  Bank — Monzo ····6490     10,000.00','CR  Bank — HSBC ····4471      10,000.00'],
+   dec:'Pass 1 transfer detection — both legs in view, self-named accounts from onboarding. One posting, no expense invented.',
+   para:'Own-account movement — not an economic event',
+   quote:'"A caption on an internal movement is an invented expense. Rows consumed by transfer detection never reach the resolver."',
+   hash:'3ab8…5510', prev:'c004…7712'},
+  {d:'09 Aug', n:'Meta Ads — July campaign', c:'Meta Platforms', a:'(1,860.44)', s:'IAS 1', o:'parked',
+   entry:['DR  Suspense — unresolved      1,860.44','CR  Bank — HSBC ····4471       1,860.44'],
+   dec:'Vendor known, function of expense not yet elected. Question raised; grouped with 3 similar August charges.',
+   para:'IAS 1 ¶103 — function of expense',
+   quote:'"An entity classifying expenses by function shall disclose additional information on the nature of expenses."',
+   hash:'77de…8831', prev:'3ab8…5510'},
+  {d:'07 Aug', n:'Rent — Kestrel Property', c:'Kestrel Property', a:'(3,200.00)', s:'IFRS 16', o:'posted',
+   entry:['DR  Lease liability            2,847.10','DR  Interest expense             352.90','CR  Bank — HSBC ····4471       3,200.00'],
+   dec:'Lease payment matched to LSE-0007 · discount rate 6.1% declared by you, 14 Jul · liability schedule ticked',
+   para:'IFRS 16 ¶36 — subsequent measurement',
+   quote:'"After the commencement date, a lessee shall measure the lease liability by increasing the carrying amount to reflect interest on the lease liability."',
+   hash:'51f2…9a03', prev:'77de…8831'},
+  {d:'05 Aug', n:'Payroll run — 6 employees', c:'Payroll', a:'(18,405.60)', s:'IAS 19', o:'flagged',
+   entry:['DR  Wages & salaries          18,405.60','CR  Bank — HSBC ····4471      18,405.60'],
+   dec:'Posted from the payroll register. Flagged: gross-to-net reconciliation not yet supplied, so employer NI sits unsplit.',
+   para:'IAS 19 ¶11 — short-term employee benefits',
+   quote:'"When an employee has rendered service during an accounting period, the entity shall recognise the undiscounted amount of short-term employee benefits expected to be paid."',
+   hash:'2c99…0f47', prev:'51f2…9a03'},
+  {d:'02 Aug', n:'Stripe payout — July sales', c:'Stripe', a:'42,180.00', s:'IFRS 15', o:'posted',
+   entry:['DR  Bank — Monzo ····6490     42,180.00','CR  Trade receivables         42,180.00'],
+   dec:'Settlement of open items — corroborated by contract, processor record and bank credit (the triangle).',
+   para:'IFRS 15 ¶31 — satisfaction of performance obligations',
+   quote:'"An entity shall recognise revenue when (or as) the entity satisfies a performance obligation by transferring a promised good or service to a customer."',
+   hash:'e880…31bc', prev:'2c99…0f47'},
+];
+
+/* ── screens ───────────────────────────────────────────── */
+const S = {};
+
+S.dashboard = () => `
+  <h1>Good morning — the books, live</h1>
+  <p class="sub">Northwind Ltd · August 2026 · last bank sync 07:42 · books balanced ✓</p>
+  <div class="band">
+    ${stat('£214,608','Cash','3 accounts · +£12.4k this month')}
+    ${stat('£86,210','Revenue · Aug','+9% vs July')}
+    ${stat('£23,882','Net profit · Aug','margin 27.7%')}
+    ${stat(String(OPEN_Q().length),'Questions waiting','1 halt blocks the close',true)}
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Profit &amp; loss — August, live</h3>
+      <table>
+        ${pl('Revenue','86,210')}${pl('Cost of sales','(31,420)')}
+        ${pl('Sales &amp; marketing','(14,655)')}${pl('General &amp; administrative','(16,253)')}
+        ${pl('Operating profit','23,882',true)}
+      </table>
+      <p class="hint">Every line drills to its postings — open Analysis to try it.</p>
+    </div>
+    <div class="card">
+      <h3>Trust strip</h3>
+      <div class="bar"><i style="width:94.2%"></i></div>
+      <div style="font-size:13px"><b>94.2%</b> of August activity posted</div>
+      <div class="note">${OPEN_Q().length} parked · £8,340 unresolved</div>
+      <div class="note">3 flagged for review · 1 halted</div>
+      <button class="btn pri" style="margin-top:12px" data-go="inbox">Answer questions →</button>
+    </div>
+  </div>`;
+
+const stat = (v,l,s,warn) => `<div class="stat"><div class="rule"></div>
+  <div class="v${warn?' warn':''}">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`;
+const pl = (l,v,tot) => `<tr class="plrow${tot?' tot':''}"><td>${l}</td><td class="num">${v}</td></tr>`;
+
+S.inbox = () => {
+  const open = OPEN_Q();
+  const tabs = ['questions','review','answered'];
+  const labels = {questions:`Questions ${open.length}`, review:'Review 3', answered:`Answered ${state.answered.length}`};
+  let body;
+  if (state.inboxTab === 'questions') {
+    body = open.length ? open.map(qcard).join('') : `<div class="empty"><div class="big">✓</div>
+      <b>Every question answered.</b><div class="note">The books are as complete as the evidence allows.</div></div>`;
+  } else if (state.inboxTab === 'review') {
+    body = `<div class="q"><div class="qhead"><span class="qmeta">Payroll run — 6 employees · £18,405.60 · 5 Aug</span>
+      <span class="pill p-flagged">FLAGGED</span></div>
+      <p class="qtext">Posted, but the gross-to-net reconciliation has not been supplied, so employer NI sits unsplit. This never blocks the close.</p>
+      <div class="chips"><button class="btn">Upload reconciliation</button><button class="btn">Leave as is</button></div></div>
+      <div class="q"><div class="qhead"><span class="qmeta">Duplicate risk — Adobe · £1,188.00</span><span class="pill p-flagged">FLAGGED</span></div>
+      <p class="qtext">A similar amount from the same vendor was seen 11 months ago. The immune system wants a human eye — it is probably the annual renewal.</p>
+      <div class="chips"><button class="btn">It's the renewal</button><button class="btn">It's a duplicate</button></div></div>`;
+  } else {
+    body = state.answered.length
+      ? state.answered.map(id => { const q = QUESTIONS.find(x=>x.id===id);
+          return `<div class="q"><div class="qhead"><span class="qmeta">${q.meta}</span><span class="pill p-posted">RESOLVED</span></div>
+          <p class="qtext" style="color:var(--ink-faint)">${q.text}</p>
+          <div class="note">Answered by you just now · posted to the ledger · decision recorded</div></div>`}).join('')
+      : `<div class="empty">Nothing answered yet in this session.</div>`;
+  }
+  return `<h1>Inbox</h1><p class="sub">The main screen. Pepper never guesses — it asks, and the books stay balanced while it waits.</p>
+    <div class="tabs">${tabs.map(t=>`<button class="tab${state.inboxTab===t?' on':''}" data-tab="${t}">${labels[t]}</button>`).join('')}</div>
+    ${body}`;
+};
+
+const qcard = q => `<div class="q${q.halt?' halt':''}" id="card-${q.id}">
+  <div class="qhead"><span class="qmeta">${q.meta}</span>
+    <span class="pill ${q.halt?'p-halted':'p-parked'}">${q.tag}</span></div>
+  <p class="qtext">${q.text}</p>
+  <div class="chips">${q.chips.map((c,i)=>
+    `<button class="btn${i===0?' pri':''}" data-answer="${q.id}">${c}</button>`).join('')}</div>
+  <p class="hint">Why Pepper is asking: ${q.why}</p></div>`;
+
+S.transactions = () => {
+  const filt = state.sub==='parked' ? TXNS.filter(t=>t.o==='parked')
+             : state.sub==='halted' ? TXNS.filter(t=>t.o==='halted') : TXNS;
+  return `<h1>Transactions</h1><p class="sub">Every posting, hash-chained. Click any row — the evidence drawer opens beside it.</p>
+    <div class="tbl"><div class="wrap"><table>
+    <thead><tr><th>Date</th><th>Counterparty / narrative</th><th class="num">Amount</th><th>Standard</th><th>Outcome</th></tr></thead>
+    <tbody>${filt.map((t,i)=>`<tr class="click${state.selTx===TXNS.indexOf(t)?' sel':''}" data-tx="${TXNS.indexOf(t)}">
+      <td class="mono">${t.d}</td><td>${t.n}</td><td class="num">${t.a}</td>
+      <td class="mono" style="font-size:12px">${t.s}</td><td><span class="pill p-${t.o}">${t.o.toUpperCase()}</span></td>
+    </tr>`).join('')}</tbody></table></div></div>`;
+};
+
+S.aiclose = () => {
+  const done = id => state.ran.includes(id);
+  return `<h1>AI close — August 2026</h1>
+    <p class="sub">Period open · 1 blocker · the deterministic steps mostly complete themselves.</p>
+    <div class="stage">Stage 1 · Schedules <span class="cnt">2 of 2 posted</span></div>
+    ${crow('done','Depreciation ticked — 3 assets, £612.40','<span class="pill p-posted">POSTED</span>')}
+    ${crow('done','Prepayment releases — Adobe, insurance','<span class="pill p-posted">POSTED</span>')}
+    <div class="stage">Stage 2 · Close steps <span class="cnt">${done('fx')?2:1} of 2</span></div>
+    ${crow('done','FX retranslation — no open FX balances','<span class="pill p-posted">DONE</span>')}
+    ${crow(done('fx')?'done':'', 'Transit accounts to zero',
+      done('fx') ? '<span class="pill p-posted">DONE</span>' : '<button class="btn pri" data-run="fx">Run</button>')}
+    <div class="stage">Stage 3 · Invariants <span class="cnt">1 blocked</span></div>
+    ${crow('blk','Material suspense: Barratt Commercial, £14,000',
+      '<button class="btn pri" data-go="inbox">Answer in Inbox →</button>','block')}
+    ${crow('done','Trial balance in balance — 0.00 difference','<span class="pill p-posted">PASS</span>')}
+    <div class="stage">Stage 4 · Seal</div>
+    ${crow('','Seal &amp; anchor (RFC 3161 · git)','<button class="btn" disabled>Blocked by 1 invariant</button>')}
+    <p class="hint">The seal stays disabled until every invariant passes. That is the point — a sealed period means something.</p>`;
+};
+const crow = (ck,label,right,cls='') => `<div class="row ${cls}">
+  <span class="ck ${ck}">${ck==='done'?'✓':ck==='blk'?'!':''}</span>
+  <span class="grow">${label}</span>${right}</div>`;
+
+S.checklist = () => `<h1>Close checklist</h1>
+  <p class="sub">The manual counterpart to the runner, and the sealed history.</p>
+  <h2>August 2026 — open</h2>
+  ${crow('done','Bank feeds reconciled to statement','<span class="pill p-posted">✓</span>')}
+  ${crow('done','All registers agree to their control accounts','<span class="pill p-posted">✓</span>')}
+  ${crow('blk','Material suspense cleared','<span class="pill p-halted">1 open</span>','block')}
+  ${crow('','Statements reviewed','<button class="btn">Mark done</button>')}
+  <h2>Sealed periods</h2>
+  <div class="seal"><div class="t">JULY 2026 — SEALED</div>
+    <div class="h">seal 6d21a9f3…e4c7 · anchored RFC 3161 · 2026-08-01 00:14:22Z · git c6f0157</div>
+    <button class="btn">Verify chain</button></div>
+  <div class="seal"><div class="t">JUNE 2026 — SEALED</div>
+    <div class="h">seal 1af7cc02…9b30 · anchored RFC 3161 · 2026-07-01 00:11:08Z · git 8e4d221</div>
+    <button class="btn">Verify chain</button></div>`;
+
+S.accounting = () => {
+  const t = state.sub || 'coa';
+  if (t==='assets') return reg('Fixed assets',
+    [['Asset','Cost','Depreciation','Carrying','Status']],
+    [['FA-0042 · CNC lathe','24,500.00','(408.33)','24,091.67','<span class="pill p-posted">IN USE</span>'],
+     ['FA-0038 · Delivery van','18,900.00','(6,300.00)','12,600.00','<span class="pill p-posted">IN USE</span>'],
+     ['FA-0031 · Office fit-out','11,240.00','(4,683.33)','6,556.67','<span class="pill p-posted">IN USE</span>']],
+    'Each row carries its forward schedule from the Temporal Register — 5-yr straight line on FA-0042, next leg 30 Sep.');
+  if (t==='leases') return reg('Leases',
+    [['Lease','Liability','Right-of-use','Rate','Ends']],
+    [['LSE-0007 · Kestrel Property','142,880.10','151,204.00','6.1%','31 Mar 2030'],
+     ['LSE-0011 · Vehicle — Ford','9,412.55','10,880.00','5.4%','30 Jun 2028']],
+    'Rate 6.1% was declared by you on 14 Jul — a bank feed can never tell you this, so Pepper asked.');
+  if (t==='prepay') return reg('Prepayments',
+    [['Item','Original','Released','Remaining','Next release']],
+    [['Adobe Creative Cloud','1,188.00','(99.00)','1,089.00','30 Sep'],
+     ['Insurance — annual','2,400.00','(800.00)','1,600.00','30 Sep']],
+    'Multi-period payments split into expense and asset, released monthly by the accruals engine.');
+  return reg('Chart of accounts',
+    [['Code','Account','Type','Balance']],
+    [['1010','Bank — HSBC ····4471','Asset','128,404.22'],
+     ['1020','Bank — Monzo ····6490','Asset','86,204.10'],
+     ['1200','Trade receivables','Asset','31,880.00'],
+     ['1400','Prepayments','Asset','2,689.00'],
+     ['1600','PP&E — Plant &amp; machinery','Asset','43,248.34'],
+     ['2100','Trade payables','Liability','(18,442.00)'],
+     ['2400','Lease liabilities','Liability','(152,292.65)'],
+     ['9999','Suspense — unresolved','Control','(14,000.00)']],
+    'The suspense control is never plugged — it is a live roll-up of open items, and it blocks the close while material.');
+};
+const reg = (title, head, rows, note) => `<h1>${title}</h1><p class="sub">${note}</p>
+  <div class="tbl"><div class="wrap"><table><thead><tr>${head[0].map((h,i)=>
+    `<th${i>0&&i<head[0].length-1?' class="num"':''}>${h}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(r=>`<tr>${r.map((c,i)=>
+    `<td${i>0&&i<r.length-1?' class="num"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+
+S.revenue = () => `<h1>Revenue</h1>
+  <p class="sub">IFRS 15 runs on <b>contracts</b>, never on bank credits. A payment settles an obligation; it does not create revenue.</p>
+  <div class="tbl"><div class="wrap"><table>
+  <thead><tr><th>Contract</th><th>Customer</th><th class="num">Value</th><th class="num">Recognised</th><th>Step</th></tr></thead>
+  <tbody>
+  <tr><td>CTR-0114 · Annual platform</td><td>Halden Group</td><td class="num">96,000.00</td><td class="num">56,000.00</td><td><span class="pill p-posted">5 · over time</span></td></tr>
+  <tr><td>CTR-0121 · Implementation</td><td>Vera Logistics</td><td class="num">24,000.00</td><td class="num">24,000.00</td><td><span class="pill p-posted">COMPLETE</span></td></tr>
+  <tr><td>CTR-0126 · Pilot + licence</td><td>Northgate</td><td class="num">18,500.00</td><td class="num">0.00</td><td><span class="pill p-parked">2 · obligations</span></td></tr>
+  </tbody></table></div></div>
+  <p class="hint">CTR-0126 is parked at step 2: Pepper cannot tell whether the pilot and the licence are one performance obligation or two, so it asks rather than assumes.</p>`;
+
+S.expenses = () => state.sub==='open' ? `<h1>Open items</h1>
+  <p class="sub">The counterparty subledger — the GL control account is a live roll-up of exactly these rows.</p>
+  <div class="tbl"><div class="wrap"><table>
+  <thead><tr><th>Counterparty</th><th>Document</th><th class="num">Amount</th><th class="num">Age</th><th>Status</th></tr></thead>
+  <tbody>
+  <tr><td>MachineryCo Ltd</td><td>INV-88421</td><td class="num">6,200.00</td><td class="num">18 d</td><td><span class="pill p-parked">OPEN</span></td></tr>
+  <tr><td>Kestrel Property</td><td>RENT-08</td><td class="num">3,200.00</td><td class="num">2 d</td><td><span class="pill p-posted">MATCHED</span></td></tr>
+  <tr><td>Halden Group</td><td>INV-0114-08</td><td class="num">8,000.00</td><td class="num">31 d</td><td><span class="pill p-parked">OPEN</span></td></tr>
+  </tbody></table></div></div>` : `<h1>Expenses</h1>
+  <p class="sub">The Mesh, under a name founders already use. Once a counterparty is understood, every future transaction from it is handled identically.</p>
+  <div class="tbl"><div class="wrap"><table>
+  <thead><tr><th>Counterparty</th><th>Learned treatment</th><th class="num">Aug spend</th><th class="num">Seen</th><th>Confidence</th></tr></thead>
+  <tbody>
+  <tr><td>Adobe Systems</td><td>Annual SaaS → prepay &amp; release monthly</td><td class="num">1,188.00</td><td class="num">14×</td><td><span class="pill p-posted">HIGH</span></td></tr>
+  <tr><td>Meta Platforms</td><td>—  awaiting your first answer</td><td class="num">7,441.76</td><td class="num">9×</td><td><span class="pill p-parked">LEARNING</span></td></tr>
+  <tr><td>Kestrel Property</td><td>Lease payment → LSE-0007 schedule</td><td class="num">3,200.00</td><td class="num">7×</td><td><span class="pill p-posted">HIGH</span></td></tr>
+  <tr><td>MachineryCo Ltd</td><td>Capex → IAS 16, asset register</td><td class="num">24,500.00</td><td class="num">3×</td><td><span class="pill p-posted">HIGH</span></td></tr>
+  <tr><td>Stripe</td><td>Processor — fees + payouts</td><td class="num">412.20</td><td class="num">31×</td><td><span class="pill p-posted">HIGH</span></td></tr>
+  </tbody></table></div></div>
+  <p class="hint">"This is wrong" on any treatment raises a correction question — you never edit a journal by hand.</p>`;
+
+S.payroll = () => `<h1>Payroll</h1>
+  <p class="sub">Net wages are the single largest unresolved bucket in a real bank feed, so they get their own screen rather than hiding inside Expenses.</p>
+  <div class="tbl"><div class="wrap"><table>
+  <thead><tr><th>Run</th><th>People</th><th class="num">Net paid</th><th class="num">Employer NI</th><th>Status</th></tr></thead>
+  <tbody>
+  <tr><td>August 2026</td><td>6</td><td class="num">18,405.60</td><td class="num">—</td><td><span class="pill p-flagged">NEEDS RECON</span></td></tr>
+  <tr><td>July 2026</td><td>6</td><td class="num">18,405.60</td><td class="num">2,114.30</td><td><span class="pill p-posted">POSTED</span></td></tr>
+  <tr><td>June 2026</td><td>5</td><td class="num">15,880.00</td><td class="num">1,801.55</td><td><span class="pill p-posted">POSTED</span></td></tr>
+  </tbody></table></div></div>
+  <p class="hint">August is flagged, not halted — it posted, but the gross-to-net split is unproven, so it wants a human eye without blocking the close.</p>`;
+
+S.ai = () => `<h1>Accounting AI</h1>
+  <p class="sub">What the model did — and how little it was trusted with. The decision of <i>what is correct</i> is never the model's.</p>
+  <div class="grid g2">
+    <div class="card"><h3>This period</h3>
+      <div class="kv"><span class="k">Rows seen</span><span class="mono">312</span></div>
+      <div class="kv"><span class="k">Classified by model</span><span class="mono">188 (60.3%)</span></div>
+      <div class="kv"><span class="k">Deterministic, no model</span><span class="mono">112 (35.9%)</span></div>
+      <div class="kv"><span class="k">Escalated to you</span><span class="mono">12 (3.8%)</span></div>
+      <div class="kv"><span class="k">Model entries invented</span><span class="mono" style="color:var(--posted)">0 — by construction</span></div>
+    </div>
+    <div class="card"><h3>Model lanes</h3>
+      <div class="kv"><span class="k">DeepSeek — primary</span><span class="pill p-posted">LICENSED</span></div>
+      <div class="kv"><span class="k">Local qwen 7B — clerk</span><span class="pill p-parked">CLOSED-WORLD</span></div>
+      <div class="kv"><span class="k">Embeddings — matcher</span><span class="pill p-posted">LICENSED</span></div>
+      <div class="kv"><span class="k">Shadow candidate</span><span class="pill p-flagged">LOGGED ONLY</span></div>
+    </div>
+  </div>
+  <h2>The Mind — knowledge loaded right now</h2>
+  <div class="tbl"><div class="wrap"><table>
+  <thead><tr><th>Standard</th><th class="num">Principles</th><th>Last edited</th><th></th></tr></thead>
+  <tbody>
+  <tr><td>IAS 1 — Presentation</td><td class="num">23</td><td>12 Jul 2026</td><td><button class="btn">Browse</button></td></tr>
+  <tr><td>IAS 16 — PP&amp;E</td><td class="num">20</td><td>02 Aug 2026</td><td><button class="btn">Browse</button></td></tr>
+  <tr><td>IFRS 16 — Leases</td><td class="num">17</td><td>28 Jul 2026</td><td><button class="btn">Browse</button></td></tr>
+  <tr><td>IFRS 15 — Revenue</td><td class="num">12</td><td>19 Aug 2026</td><td><button class="btn">Browse</button></td></tr>
+  <tr><td>IAS 38 — Intangibles</td><td class="num">17</td><td>05 Jul 2026</td><td><button class="btn">Browse</button></td></tr>
+  </tbody></table></div></div>
+  <p class="hint">Read-only in v1: you author the Mind in files, and this screen proves exactly what the engine is running on.</p>`;
+
+S.analysis = () => {
+  const t = state.sub || 'pl';
+  if (t==='bs') return `<h1>Balance sheet</h1><p class="sub">As at 31 August 2026 · IAS 1 presentation · <span class="pill p-parked">LIVE — ${OPEN_Q().length} unresolved</span></p>
+    <div class="card" style="max-width:560px"><table>
+    ${pl('<b>Assets</b>','')}${pl('Property, plant &amp; equipment','43,248')}${pl('Trade receivables','31,880')}
+    ${pl('Prepayments','2,689')}${pl('Cash &amp; equivalents','214,608')}${pl('Total assets','292,425',true)}
+    ${pl('<b>Liabilities</b>','')}${pl('Trade payables','(18,442)')}${pl('Lease liabilities','(152,293)')}
+    ${pl('Suspense — unresolved','(14,000)')}${pl('Total liabilities','(184,735)',true)}
+    ${pl('<b>Net assets</b>','107,690',true)}</table></div>
+    <p class="hint">The suspense line is shown, not hidden. A statement that quietly absorbs unresolved items is a statement you cannot trust.</p>`;
+  if (t==='t') return `<h1>T-accounts</h1><p class="sub">Opening, what moved and why, closing — for any account.</p>
+    <div class="card" style="max-width:620px"><h3>1600 · PP&amp;E — Plant &amp; machinery</h3><table>
+    ${pl('Opening — 1 Aug','19,157')}${pl('13 Aug · CNC lathe (IAS 16 ¶16)','24,500')}
+    ${pl('31 Aug · Depreciation','(408)')}${pl('Closing — 31 Aug','43,248',true)}</table></div>`;
+  return `<h1>Profit &amp; loss</h1><p class="sub">August 2026 · live · every line drills to its postings</p>
+    <div class="card" style="max-width:560px"><table>
+    ${pl('Revenue','86,210')}${pl('Cost of sales','(31,420)')}${pl('Gross profit','54,790',true)}
+    ${pl('Sales &amp; marketing','(14,655)')}${pl('General &amp; administrative','(16,253)')}
+    ${pl('Operating profit','23,882',true)}</table>
+    <button class="btn" style="margin-top:14px" data-go="transactions">Drill into transactions →</button></div>`;
+};
+
+S.downloads = () => `<h1>Downloads</h1><p class="sub">Statements, audit packs and extracts. A sealed period's pack includes its anchor proof.</p>
+  <div class="tbl"><div class="wrap"><table>
+  <thead><tr><th>Document</th><th>Period</th><th>Format</th><th></th></tr></thead>
+  <tbody>
+  <tr><td>Financial statements</td><td>July 2026 (sealed)</td><td class="mono">PDF</td><td><button class="btn">Download</button></td></tr>
+  <tr><td>Audit pack — full chain</td><td>July 2026 (sealed)</td><td class="mono">ZIP</td><td><button class="btn">Download</button></td></tr>
+  <tr><td>Transaction extract</td><td>August 2026 (live)</td><td class="mono">XLSX</td><td><button class="btn">Download</button></td></tr>
+  <tr><td>Fixed asset register</td><td>As at 31 Aug</td><td class="mono">XLSX</td><td><button class="btn">Download</button></td></tr>
+  </tbody></table></div></div>`;
+
+S.integrations = () => `<h1>Integrations</h1><p class="sub">Where Pepper's evidence comes from. Read-only by construction — Pepper never moves money.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Bank feeds</h3>
+      <div class="kv"><span class="k">HSBC ····4471</span><span class="pill p-posted">SYNCED 07:42</span></div>
+      <div class="kv"><span class="k">Monzo ····6490</span><span class="pill p-posted">SYNCED 07:42</span></div>
+      <div class="kv"><span class="k">Physical card ····2545</span><span class="pill p-parked">CSV UPLOAD</span></div></div>
+    <div class="card"><h3>Processors &amp; channels</h3>
+      <div class="kv"><span class="k">Stripe</span><span class="pill p-posted">CONNECTED</span></div>
+      <div class="kv"><span class="k">PayPal</span><span class="pill p-flagged">NOT CONNECTED</span></div>
+      <div class="kv"><span class="k">Invoice email-in</span><span class="mono" style="font-size:11px">nw-8f2a@in.pepper.eu</span></div>
+      <div class="kv"><span class="k">WhatsApp questions</span><span class="mono" style="font-size:11px">+44 7700 ···451</span></div></div>
+  </div>`;
+
+S.settings = () => state.sub==='policies' ? `<h1>Policy elections</h1>
+  <p class="sub">Choices IFRS leaves to the entity. Pepper will not pick one for you — an unmade election becomes a question.</p>
+  <div class="card" style="max-width:640px">
+    <div class="kv"><span class="k">PP&amp;E measurement (IAS 16 ¶29)</span><b>Cost model</b></div>
+    <div class="kv"><span class="k">Investment property (IAS 40)</span><b>Fair value</b></div>
+    <div class="kv"><span class="k">Expense presentation (IAS 1 ¶99)</span><b>By function</b></div>
+    <div class="kv"><span class="k">Short-life lease exemption</span><b>Applied — 12 months</b></div>
+    <div class="kv"><span class="k">Capitalisation floor</span><span class="mono">£500.00</span></div>
+    <div class="kv"><span class="k">Materiality floor — close blocking</span><span class="mono">£1,000.00</span></div>
+  </div>` : `<h1>Settings</h1><p class="sub">Entity and reporting basis.</p>
+  <div class="card" style="max-width:640px">
+    <div class="kv"><span class="k">Entity</span><b>Northwind Ltd</b></div>
+    <div class="kv"><span class="k">Reporting framework</span><b>IFRS</b></div>
+    <div class="kv"><span class="k">Presentation currency</span><b>GBP</b></div>
+    <div class="kv"><span class="k">Year end</span><b>31 December</b></div>
+    <div class="kv"><span class="k">Books root</span><span class="mono" style="font-size:11px">/tenants/northwind/books</span></div>
+  </div>`;
+
+S.tax = () => `<h1>Tax incentives</h1>
+  <div class="empty"><div class="big">🌱</div>
+    <b>Reserved — nothing to show yet.</b>
+    <div class="note" style="max-width:44ch;margin:8px auto 0">VAT and R&amp;D relief are skeletons in the engine.
+    This screen ships empty on purpose: Pepper would rather show you nothing than show you a number it cannot prove.</div></div>`;
+
+/* ── drawer ────────────────────────────────────────────── */
+function drawer(){
+  const d = document.getElementById('drawer');
+  if (state.selTx == null) { d.hidden = true; d.innerHTML=''; return; }
+  const t = TXNS[state.selTx];
+  d.hidden = false;
+  d.innerHTML = `<div class="dhead"><h3>${t.n}</h3><button class="x" id="closeDrawer" aria-label="Close">×</button></div>
+    <div class="dbody">
+      <div class="dsec"><div class="dlab">The entry · ${t.d} 2026</div>
+        <div class="entry">${t.entry.join('<br>')}</div></div>
+      <div class="dsec"><div class="dlab">The decision</div><div style="font-size:13px">${t.dec}</div></div>
+      <div class="dsec"><div class="dlab">The principle · ${t.para}</div>
+        <div class="quote">${t.quote}</div></div>
+      <div class="dsec"><div class="dlab">The chain</div>
+        <div class="hash">hash ${t.hash} · prev ${t.prev}</div>
+        <div class="verified">✓ chain verified · period open</div></div>
+      <button class="btn" data-go="ai">View the full principle →</button>
+    </div>`;
+}
+
+/* ── render ────────────────────────────────────────────── */
+function renderNav(){
+  document.getElementById('nav').innerHTML = `
+    <div class="brand">Pepper<span>.</span></div>
+    <div class="entity">NORTHWIND LTD</div>
+    <button class="addbtn" data-go="inbox">Add / Review</button>
+    ${NAV.map(g=>`<div class="navsec">${g.sec}</div>${g.items.map(it=>{
+      const on = state.route===it.id;
+      const badge = it.badge ? `<span class="badge">${it.badge()}</span>` :
+                    it.halt ? `<span class="badge halt">${it.halt}</span>` : '';
+      const beta = it.beta ? `<span class="beta">Beta</span>` : '';
+      const chev = it.subs ? `<span class="chev${state.open[it.id]?' open':''}">▾</span>` : '';
+      const subs = (it.subs && state.open[it.id]) ? it.subs.map(s=>
+        `<button class="subitem${on&&state.sub===s.id?' on':''}" data-go="${it.id}" data-sub="${s.id}">${s.label}</button>`).join('') : '';
+      return `<button class="navitem${on?' on':''}" data-go="${it.id}">
+        <span>${it.label}</span>${beta}<span class="grow"></span>${badge}${chev}</button>${subs}`;
+    }).join('')}`).join('')}
+    <div class="navfoot"><span>Shortcuts</span><span class="mono">⌘K</span></div>`;
+}
+
+function render(){
+  renderNav();
+  const fn = S[state.route] || S.dashboard;
+  document.getElementById('screen').innerHTML = fn();
+  if (state.route !== 'transactions') state.selTx = null;
+  drawer();
+  document.getElementById('scroll').scrollTop = 0;
+}
+
+function tick(msg){
+  document.getElementById('ticker').innerHTML = msg;
+}
+tick('07:42 <b>Pepper (engine)</b>: posted £1,188 Adobe as annual prepayment');
+
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go){
+    const id = go.dataset.go, sub = go.dataset.sub || null;
+    const item = NAV.flatMap(g=>g.items).find(i=>i.id===id);
+    if (item && item.subs && !sub) state.open[id] = !state.open[id];
+    state.route = id; state.sub = sub;
+    if (sub) state.open[id] = true;
+    render(); return;
+  }
+  const tab = e.target.closest('[data-tab]');
+  if (tab){ state.inboxTab = tab.dataset.tab; render(); return; }
+
+  const ans = e.target.closest('[data-answer]');
+  if (ans){
+    const id = ans.dataset.answer, label = ans.textContent;
+    const card = document.getElementById('card-'+id);
+    if (card) card.classList.add('gone');
+    tick(`now <b>you</b>: answered "${label}" — Pepper posted the entry and recorded the decision`);
+    setTimeout(()=>{ state.answered.push(id); render(); }, 260);
+    return;
+  }
+  const run = e.target.closest('[data-run]');
+  if (run){
+    state.ran.push(run.dataset.run);
+    tick('now <b>Pepper (engine)</b>: transit accounts cleared to zero — 2 postings');
+    render(); return;
+  }
+  const tx = e.target.closest('[data-tx]');
+  if (tx){ state.selTx = +tx.dataset.tx; render(); return; }
+  if (e.target.closest('#closeDrawer')){ state.selTx = null; render(); return; }
+  if (e.target.closest('#auditbtn')){
+    tick('audit log: 312 decisions this period, hash-chained, 0 anonymous entries'); return;
+  }
+  if (e.target.closest('#period')){
+    state.period = state.period==='August 2026' ? 'July 2026 (sealed)' : 'August 2026';
+    document.getElementById('period').innerHTML = state.period + ' <span class="chev">▾</span>';
+    tick(state.period.includes('sealed')
+      ? 'July 2026 is <b>sealed</b> — this period is read-only and externally anchored'
+      : '07:42 <b>Pepper (engine)</b>: posted £1,188 Adobe as annual prepayment');
+    return;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && state.selTx != null){ state.selTx = null; render(); }
+});
+
+state.open.transactions = true;
+render();
+</script>

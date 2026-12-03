@@ -375,7 +375,9 @@ function greetBand(h){
   if(h < 5)  return 'lateNight';
   if(h < 9)  return 'earlyMorning';
   if(h < 12) return 'morning';
-  if(h < 18) return 'afternoon';
+  // Evening from 4pm - "good evening" is what people say from late afternoon in
+  // the Gulf, and "Afternoon" at half past four read as wrong (founder, 2026-10-09).
+  if(h < 16) return 'afternoon';
   if(h < 22) return 'evening';
   return 'lateNight';
 }
@@ -662,7 +664,7 @@ function firstRunCard(noBooks){
      go:'setup', cta:'Open statement layout'},
     {n:'Take card payments on your invoices',
      d:'Optional. Customers pay online and Pepper matches the money to the invoice.',
-     go:'payments', cta:'Set up online payments'}
+     go:'payments', cta:'Open Integration'}
   ];
   const rows = steps.map(function(s, i){
     const action = s.done

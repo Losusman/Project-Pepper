@@ -64,8 +64,25 @@ function toast(msg){
 
 /* ── events ────────────────────────────────────────── */
 document.addEventListener('click', function(e){
+  /* the Settings folder: opening it lands on its first page; clicking it again while
+     open folds it away and leaves you where you are */
+  const par = e.target.closest('[data-navpar]');
+  if(par){
+    const id = par.dataset.navpar;
+    const folder = SCREENS.filter(function(x){ return x.id === id; })[0];
+    state.navFolded = state.navFolded || {};
+    if(folder.kids.indexOf(state.route) === -1){
+      state.route = folder.kids[0]; state.navFolded[id] = false;   // arriving: open on its first page
+      document.body.classList.remove('navopen');
+    } else {
+      state.navFolded[id] = !state.navFolded[id];                  // already inside: fold / unfold
+    }
+    render();
+    return;
+  }
   const go = e.target.closest('[data-go]');
   if(go){
+    state.navFolded = {};          // a folder folded by hand opens again next time it is entered
     state.route = go.dataset.go; document.body.classList.remove('navopen'); render();
     // A screen fetches on ARRIVAL, not on a timer. The register is 26,000 rows over a
     // whole run; polling it every five seconds would rebuild it 720 times an hour to
@@ -73,6 +90,7 @@ document.addEventListener('click', function(e){
     if(state.route === 'transactions') loadTransactions();
     if(state.route === 'master') loadMaster();
     if(state.route === 'gl' && !state.gl) loadGL();
+    if(state.route === 'close') loadClose();      // fresh on every arrival; the old view stays up meanwhile
     return;
   }
   if(e.target.closest('#burger')){ document.body.classList.add('navopen'); return; }

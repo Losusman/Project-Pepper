@@ -1,0 +1,800 @@
+<title>Pepper Frontview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ground: #FFFFFF;
+    --surface: #FFFFFF;
+    --ink: #16211B;
+    --ink-soft: #4E5F56;
+    --ink-faint: #85958C;
+    --line: #E3E9E5;
+    --line-strong: #C6D1CA;
+    --accent: #177247;
+    --accent-bright: #3ABE7C;
+    --lime: #C5DE27;
+    --forest: #1C3828;
+    --accent-soft: #ECF4E9;
+    --posted: #2E7D4F;
+    --posted-bg: #E8F2EC;
+    --parked: #9A6B15;
+    --parked-bg: #F7EEDA;
+    --flagged: #5B4B8A;
+    --flagged-bg: #ECE8F5;
+    --halted: #A93B2E;
+    --halted-bg: #F7E5E1;
+    --code-bg: #ECF4E9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0F1712;
+      --surface: #17221B;
+      --ink: #E6EDE8;
+      --ink-soft: #A3B3A9;
+      --ink-faint: #6E7F74;
+      --line: #24312A;
+      --line-strong: #3A4A40;
+      --accent: #3ABE7C;
+      --accent-bright: #3ABE7C;
+      --lime: #C5DE27;
+      --forest: #1C3828;
+      --accent-soft: #1C3828;
+      --posted: #6DBE8C;
+      --posted-bg: #1E3226;
+      --parked: #D8A94E;
+      --parked-bg: #37301C;
+      --flagged: #A594D6;
+      --flagged-bg: #2B2640;
+      --halted: #E07B6B;
+      --halted-bg: #3D231F;
+      --code-bg: #1E2A22;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0F1712;
+    --surface: #17221B;
+    --ink: #E6EDE8;
+    --ink-soft: #A3B3A9;
+    --ink-faint: #6E7F74;
+    --line: #24312A;
+    --line-strong: #3A4A40;
+    --accent: #3ABE7C;
+    --accent-bright: #3ABE7C;
+    --lime: #C5DE27;
+    --forest: #1C3828;
+    --accent-soft: #1C3828;
+    --posted: #6DBE8C;
+    --posted-bg: #1E3226;
+    --parked: #D8A94E;
+    --parked-bg: #37301C;
+    --flagged: #A594D6;
+    --flagged-bg: #2B2640;
+    --halted: #E07B6B;
+    --halted-bg: #3D231F;
+    --code-bg: #1E2A22;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Public Sans", -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0 24px 96px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .wide { max-width: 1020px; margin-left: auto; margin-right: auto; }
+
+  h1, h2, h3 {
+    font-family: "Newsreader", Georgia, serif;
+    text-wrap: balance;
+    line-height: 1.15;
+  }
+  h1 { font-size: 46px; font-weight: 500; margin: 0 0 8px; }
+  h2 {
+    font-size: 30px; font-weight: 500;
+    margin: 72px 0 16px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line-strong);
+  }
+  h3 { font-size: 21px; font-weight: 600; margin: 40px 0 8px; }
+  p { margin: 0 0 16px; }
+  a { color: var(--accent); }
+
+  .eyebrow {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    margin: 64px 0 6px;
+  }
+  .lede { font-size: 19px; color: var(--ink-soft); margin-bottom: 32px; }
+  .meta {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 13px; color: var(--ink-faint);
+    margin-bottom: 48px;
+  }
+  strong { font-weight: 600; }
+  code, .mono {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 0.88em;
+    background: var(--code-bg);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+
+  table {
+    border-collapse: collapse; width: 100%;
+    font-size: 14.5px; margin: 20px 0 28px;
+  }
+  th {
+    text-align: left; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-faint);
+    padding: 8px 14px 8px 0;
+    border-bottom: 1.5px solid var(--line-strong);
+  }
+  td {
+    padding: 9px 14px 9px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .tablewrap { overflow-x: auto; }
+
+  .pill {
+    display: inline-block;
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 2px 8px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  .p-posted  { color: var(--posted);  background: var(--posted-bg); }
+  .p-parked  { color: var(--parked);  background: var(--parked-bg); }
+  .p-flagged { color: var(--flagged); background: var(--flagged-bg); }
+  .p-halted  { color: var(--halted);  background: var(--halted-bg); }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ————— wireframe figures ————— */
+  figure { margin: 36px 0 12px; }
+  figcaption {
+    font-size: 13.5px; color: var(--ink-faint);
+    margin-top: 10px; max-width: 760px;
+  }
+  .mock {
+    /* Wireframes depict the product's light UI deliberately; colors are literal by design */
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: "Public Sans", sans-serif;
+    color: #16211B;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  }
+  .mock * { line-height: 1.4; }
+  .chrome {
+    display: flex; align-items: center; gap: 6px;
+    background: #ECF4E9; padding: 8px 12px;
+    border-bottom: 1px solid #C6D1CA;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #B9C9BD; }
+  .urlbar {
+    flex: 1; margin-left: 8px;
+    background: #FFFFFF; border-radius: 5px;
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 10.5px; color: #85958C;
+    padding: 3px 10px;
+  }
+  .app { display: flex; min-height: 560px; }
+  .snav {
+    width: 186px; flex-shrink: 0;
+    background: #FFFFFF; color: #3A4A40;
+    border-right: 1px solid #DCE7DE;
+    padding: 12px 0;
+    font-size: 11.5px;
+  }
+  .navbtn {
+    margin: 0 12px 10px; padding: 6px 0;
+    background: #3ABE7C; color: #16211B;
+    font-weight: 700; font-size: 11px; text-align: center;
+    border-radius: 6px;
+  }
+  .chev { color: #9AAFA2; font-size: 9px; }
+  .snav .brand {
+    font-family: "Newsreader", serif;
+    font-size: 17px; font-weight: 600; color: #1C3828;
+    padding: 2px 14px 2px;
+  }
+  .snav .brand span { color: #3ABE7C; }
+  .entity {
+    font-size: 9.5px; letter-spacing: 0.12em; font-weight: 700;
+    color: #7A8F82; padding: 2px 14px 10px;
+  }
+  .ni { padding: 4.5px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .ni.on {
+    background: #ECF4E9; color: #16211B; font-weight: 600;
+    border-left: 2px solid #3ABE7C; padding-left: 12px;
+  }
+  .ni .n {
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 10px; background: #F7EEDA; color: #9A6B15; font-weight: 600;
+    border-radius: 99px; padding: 0 6px;
+  }
+  .ni .nh { background: #F7E5E1; color: #A93B2E; }
+  .beta {
+    font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em;
+    background: #ECF4E9; color: #177247;
+    border-radius: 99px; padding: 1px 6px;
+  }
+  .sub-ni { padding: 3.5px 14px 3.5px 26px; color: #7A8F82; font-size: 11px; }
+  .nsec {
+    font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase;
+    color: #9AAFA2; padding: 12px 14px 3px;
+  }
+  .stg {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 700; color: #7A8F82; margin: 12px 0 6px;
+  }
+  .tick { font-family: "Spline Sans Mono", monospace; font-size: 10px; color: #7A8F82; }
+  .main { flex: 1; padding: 18px 22px; min-width: 0; background: #F5FAF3; }
+  .mhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .mtitle { font-family: "Newsreader", serif; font-size: 21px; font-weight: 600; }
+  .msub { font-size: 11px; color: #7A8F82; font-family: "Spline Sans Mono", monospace; }
+  .cards { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card {
+    flex: 1; min-width: 130px;
+    background: #fff; border: 1px solid #DCE7DE; border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .statband {
+    display: flex; background: #1C3828; border-radius: 8px;
+    padding: 14px 4px 12px; margin-bottom: 14px;
+  }
+  .stat { flex: 1; padding: 0 14px; }
+  .stat .rule { border-top: 1.5px solid #C5DE27; margin-bottom: 8px; }
+  .stat .sv {
+    font-family: "Spline Sans Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 20px; font-weight: 600; color: #C5DE27;
+  }
+  .stat .sl { font-size: 10px; color: #3ABE7C; font-weight: 600; margin-top: 2px; }
+  .stat .ss { font-size: 9.5px; color: #BCD2C4; margin-top: 2px; }
+  .card .lab { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #7A8F82; }
+  .card .val {
+    font-family: "Spline Sans Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 20px; font-weight: 600; margin-top: 2px;
+  }
+  .card .sub { font-size: 10.5px; color: #7A8F82; margin-top: 2px; }
+  .up { color: #2E7D4F; } .warn { color: #9A6B15; } .bad { color: #A93B2E; }
+  .mt { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #DCE7DE; border-radius: 8px; overflow: hidden; font-size: 11.5px; }
+  .mt th { font-size: 9.5px; letter-spacing: 0.09em; color: #6F8A7A; background: #ECF4E9; padding: 7px 10px; border-bottom: 1px solid #DCE7DE; }
+  .mt td { padding: 7px 10px; border-bottom: 1px solid #EDF3EE; color: #16211B; }
+  .mt tr:last-child td { border-bottom: none; }
+  .num { font-family: "Spline Sans Mono", monospace; font-variant-numeric: tabular-nums; text-align: right; }
+  .mp {
+    display: inline-block; font-family: "Spline Sans Mono", monospace;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.04em;
+    padding: 1px 7px; border-radius: 99px;
+  }
+  .mp-posted  { color: #2E7D4F; background: #E8F2EC; }
+  .mp-parked  { color: #9A6B15; background: #F7EEDA; }
+  .mp-flagged { color: #5B4B8A; background: #ECE8F5; }
+  .mp-halted  { color: #A93B2E; background: #F7E5E1; }
+  .qcard {
+    background: #fff; border: 1px solid #DCE7DE; border-radius: 8px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .qtop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .qv { font-weight: 700; font-size: 12.5px; }
+  .qq { font-size: 12.5px; margin: 4px 0 10px; color: #202521; }
+  .qbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .qb {
+    font-size: 10.5px; font-weight: 600;
+    border: 1px solid #C6D1CA; border-radius: 5px;
+    padding: 3px 10px; background: #fff; color: #3A4A40;
+  }
+  .qb.pri { background: #3ABE7C; border-color: #3ABE7C; color: #16211B; }
+  .drawer {
+    width: 300px; flex-shrink: 0;
+    background: #fff; border-left: 1px solid #C6D1CA;
+    padding: 14px 16px; font-size: 11px;
+  }
+  .drawer h4 { font-family: "Newsreader", serif; font-size: 15px; margin: 0 0 8px; }
+  .dfield { margin-bottom: 8px; }
+  .dfield .lab { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #7A8F82; }
+  .dfield .v { font-size: 11px; }
+  .dquote {
+    border-left: 2.5px solid #3ABE7C; background: #ECF4E9;
+    padding: 8px 10px; font-size: 10.5px; font-style: italic;
+    color: #3A4A40; margin: 8px 0; border-radius: 0 4px 4px 0;
+  }
+  .hash { font-family: "Spline Sans Mono", monospace; font-size: 9px; color: #7A8F82; word-break: break-all; }
+  .closerow { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #DCE7DE; border-radius: 7px; padding: 8px 12px; margin-bottom: 7px; font-size: 11.5px; }
+  .ck { width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #fff; }
+  .ck-done { background: #2E7D4F; } .ck-todo { background: #C6D1CA; } .ck-block { background: #A93B2E; }
+  .grow { flex: 1; }
+
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 8px; }
+  .sw { width: 116px; }
+  .sw .chip { height: 52px; border-radius: 7px; border: 1px solid var(--line); }
+  .sw .nm { font-size: 12px; font-weight: 600; margin-top: 6px; }
+  .sw .hx { font-family: "Spline Sans Mono", monospace; font-size: 11px; color: var(--ink-faint); }
+
+  .phase {
+    display: grid; grid-template-columns: 92px 1fr;
+    gap: 0 20px; padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .phase .pn {
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    padding-top: 3px;
+  }
+  .phase h4 { margin: 0 0 4px; font-size: 16px; }
+  .phase p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 4px; }
+  .phase .ship { font-size: 13px; color: var(--ink); }
+  .phase .ship strong { color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Project Pepper · Design &amp; build plan</p>
+  <h1>Pepper Frontview</h1>
+  <p class="lede">The frontend plan for Pepper — a real-time IFRS engine that already works. The job of this interface is to let a founder answer its questions fast, trust its numbers completely, and reach the <em>why</em> behind every figure in two clicks.</p>
+  <p class="meta">v3 plan · 30 Aug 2026 · visuals: Rillet · structure: Puzzle · engine state: 19 packages, ~14k lines, books/*.jsonl</p>
+
+  <h2 id="thesis">1 · What this frontend actually is</h2>
+  <p>Pepper's engine is unusual: it refuses to guess. Every bank row ends in exactly one of four outcomes, and about half of a real feed lands <strong>parked with a question</strong> on the first pass. That inverts the normal accounting-app hierarchy:</p>
+  <div class="callout">
+    <p><strong>The product is not the dashboard. The product is the question queue.</strong> The dashboard is the reward for answering it. Frontview's primary screen is the Inbox; the Founder's View is the home page that proves the answering was worth it.</p>
+  </div>
+  <p>Three principles fall out of the engine's architecture, and every screen below obeys them:</p>
+  <ol>
+    <li><strong>Every number is a door.</strong> Every posting carries a decision id, an IFRS standard, and a paragraph reference in <code>decisions.jsonl</code>. So every figure — a P&amp;L line, a journal amount, a depreciation charge — opens an evidence drawer showing the chain: statement line → journal entry → decision record → the verbatim IFRS principle that drove it. No competitor can show this, because no competitor has it.</li>
+    <li><strong>The four outcomes are the universal vocabulary.</strong> <span class="pill p-posted">POSTED</span> <span class="pill p-parked">PARKED</span> <span class="pill p-flagged">FLAGGED</span> <span class="pill p-halted">HALTED</span> appear identically everywhere — same colors, same pills, same meaning. A user learns them once.</li>
+    <li><strong>The UI is read-only against the books.</strong> The frontend never writes a journal entry. It does exactly two kinds of writes: <em>answers</em> (facts flowing into suspense resolution, same path as the WhatsApp clerk) and <em>elections</em> (policy choices, terms, onboarding facts). Everything else is a projection of <code>books/</code>.</li>
+  </ol>
+
+  <h3>What we take from Rillet — and what we don't</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Rillet pattern</th><th>Adopt?</th><th>Pepper translation</th></tr>
+    <tr><td>Dark sidebar + light, dense work canvas</td><td>Yes</td><td>Same shell. Calm, data-forward, zero decoration on the canvas.</td></tr>
+    <tr><td>Drill-down from statement to source, everywhere</td><td>Yes, deeper</td><td>Rillet stops at the journal entry. Pepper drills one level further — to the IFRS paragraph and the hash-chained decision record.</td></tr>
+    <tr><td>AI drafts, accountant approves</td><td>Inverted</td><td>Pepper's core is deterministic; the AI only classifies. So the review surface isn't "approve AI drafts" — it's "answer factual questions." Less anxiety, better questions.</td></tr>
+    <tr><td>Close checklist as a first-class screen</td><td>Yes</td><td>Pepper's close is already a ceremony (tick schedules → invariants → seal → anchor). The UI stages it as one.</td></tr>
+    <tr><td>Charts built into the ledger UI</td><td>Sparingly</td><td>Founder's View gets real charts; working screens stay tabular. Tables are the chart.</td></tr>
+    <tr><td>Multi-entity consolidation switcher</td><td>Not v1</td><td>Pepper is single-entity per tenant today. Leave the top-left entity slot in the layout so it can become a switcher later without redesign.</td></tr>
+  </table></div>
+
+  <h3>The structural model: Puzzle's operating shell</h3>
+  <p>Rillet supplies the visual language; <strong>Puzzle.io supplies the skeleton</strong> — the vision doc already names it as Pepper's closest spiritual comparable. Four structural patterns from Puzzle's app are adopted wholesale:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Puzzle pattern</th><th>Pepper translation</th></tr>
+    <tr><td>Light shell: white sidebar, grouped and expandable (Home / Accounting / Insights / Company), with a pinned primary-action button above the nav and the entity name at the top</td><td>Replicated exactly, labels included — <strong>the same group names and the same item names</strong> (§3), the same pinned <strong>Add / Review</strong> button, the same entity slot. The shell is light: white sidebar, sage-tinted canvas.</td></tr>
+    <tr><td>Period selector in the top bar ("May 2026 ▾") scoping every screen</td><td>Identical: a global period chip; every table, statement, and runner is scoped by it. Sealed periods render read-only with the seal badge.</td></tr>
+    <tr><td>Live activity ticker in the top bar ("1:05pm Bob Ward (AI): Category assigned…") + an Audit log button</td><td>Pepper's engine narrates itself: <span class="mono">"07:42 Pepper (engine): posted £1,188 Adobe as prepayment"</span> streaming from decisions.jsonl over SSE, with <strong>Audit log</strong> pinned top-right. Attribution is honest — Pepper (engine), the clerk, or you.</td></tr>
+    <tr><td>The staged task runner: "Tasks 0 of 7" rows with status pills, Run buttons, and a "Review &amp; finalize" stage</td><td>The Close screen becomes exactly this — a staged checklist runner (§4.7). The twist: Pepper's steps are deterministic, so most rows complete themselves; <em>Run</em> appears only where a human trigger belongs, and blockers deep-link to the Inbox.</td></tr>
+  </table></div>
+
+  <h2 id="language">2 · Visual language</h2>
+  <p>Financial software earns trust through restraint. The language is Pepper's own brand palette — forest, Pepper green, white, lime, and sage — carried by serifed page titles over an all-business grotesque, and monospaced tabular figures for anything countable. This document itself is set in the system it proposes.</p>
+
+  <h3>Color — the brand palette and its jobs</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#1C3828"></div><div class="nm">Forest</div><div class="hx">#1C3828 · text, accent bands, seals</div></div>
+    <div class="sw"><div class="chip" style="background:#3ABE7C"></div><div class="nm">Pepper green</div><div class="hx">#3ABE7C · primary action, markers, fills</div></div>
+    <div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="nm">White</div><div class="hx">#FFFFFF · the shell: sidebar, cards, tables</div></div>
+    <div class="sw"><div class="chip" style="background:#C5DE27"></div><div class="nm">Lime</div><div class="hx">#C5DE27 · the voice on forest: numbers, headlines, actions</div></div>
+    <div class="sw"><div class="chip" style="background:#ECF4E9"></div><div class="nm">Sage</div><div class="hx">#ECF4E9 · tints, insets, table headers</div></div>
+  </div>
+  <p>What makes this palette work is not the colors but the <strong>pairings</strong> — studied from the brand's source (the RÖDL web identity). Each color has sanctioned grounds, and the pairs are strict:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Ground</th><th>Goes on it</th><th>Used for</th></tr>
+    <tr><td><strong>White</strong> — the shell</td><td>Forest text · pepper-green marks</td><td>Sidebar, cards, tables. The app shell is <strong>light</strong>, following Puzzle: white sidebar with forest labels, sage active state, pepper-green left marker and brand mark. The primary action (<strong>Add / Review</strong>) is a pepper-green fill with forest text.</td></tr>
+    <tr><td><strong>Sage #ECF4E9</strong></td><td>Forest text</td><td>The canvas behind cards, active nav rows, table headers, principle-quote insets, hovers. This is the colour that makes the light shell feel like Pepper rather than generic white SaaS.</td></tr>
+    <tr><td><strong>Pepper green #3ABE7C</strong></td><td><strong>Forest text only</strong></td><td>Primary buttons, selected states, tags, progress fills. Never white text on it, and never itself small text on white — where the accent must read as text on a light ground, use the derived ink-green <span class="mono">#177247</span> (same hue, WCAG AA).</td></tr>
+    <tr><td><strong>Forest #1C3828</strong> — the accent band</td><td><strong>Lime</strong> — the signature pair</td><td>Because the shell went light, forest is now spent deliberately: the "by the numbers" KPI band, seal certificates, the audit-log panel, the marketing surfaces. <strong>Lime lives only here</strong> — stat figures, hairline rules over them, key links — and it is generous, not a timid dot.</td></tr>
+    <tr><td>Forest</td><td>Pepper green · sage-white text</td><td>The second and third voices on those dark bands: labels under lime figures, body copy, secondary links.</td></tr>
+  </table></div>
+  <p>And one prohibition that keeps the identity crisp: <strong>lime never touches white or sage</strong> — it exists only against forest.</p>
+  <p>Semantic state colors stay separate from the brand accent and are reserved exclusively for the four outcomes: posted <span class="pill p-posted">#2E7D4F</span>, parked <span class="pill p-parked">#9A6B15</span>, flagged <span class="pill p-flagged">#5B4B8A</span>, halted <span class="pill p-halted">#A93B2E</span>. Posted is a deeper, quieter green than the brand accent on purpose: ~90&nbsp;% of settled rows are posted, so it must recede, while parked and halted pull the eye — and actions (Pepper green) stay visually distinct from states.</p>
+
+  <h3>Type</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Role</th><th>Face</th><th>Where</th></tr>
+    <tr><td>Display</td><td style="font-family:'Newsreader',serif;font-size:17px">Newsreader</td><td>Page titles, statement headers, the brand. A ledger-book serif; used with restraint, never in tables.</td></tr>
+    <tr><td>UI / body</td><td>Public Sans</td><td>Everything operable: nav, labels, buttons, questions, table text.</td></tr>
+    <tr><td>Data</td><td class="mono" style="background:none;padding:0">Spline Sans Mono</td><td>Every number, date, hash, account code — always with <code>tabular-nums</code> so columns of money align to the penny.</td></tr>
+  </table></div>
+
+  <h3>Density and components</h3>
+  <ul>
+    <li><strong>Tables are the primary component.</strong> 13–14px row text, 36px rows, right-aligned monospaced amounts, sticky headers, hover reveals the row's actions. No zebra striping — hairline rules only.</li>
+    <li><strong>The evidence drawer</strong> is the signature interaction: a 380px right-side panel that slides over any screen when a row is clicked. It never navigates away — context stays put. Layered content inside it (entry → decision → principle) stacks as expandable sections.</li>
+    <li><strong>Question cards</strong> are the other signature: the engine's own <code>ask</code> text, verbatim, with structured answer chips where the expected answer type is known (yes/no, a date, an amount, a choice of accounts). Free text is always available — the same clerk that parses WhatsApp replies parses it.</li>
+    <li>Radius 6–8px, shadows nearly absent (one level for drawers/menus), 8px spacing grid. Icons: Lucide, 16px, stroke.</li>
+  </ul>
+
+  <h2 id="ia">3 · Information architecture</h2>
+  <p>The shell replicates Puzzle's structure: a grouped sidebar with expandable subtrees, a pinned primary action above the nav, and a top bar that scopes and narrates everything. The labels are Puzzle's own, so nothing in the UI leaks the engine's vocabulary — the Mesh ships as <em>Expenses</em>, the FER as plain transactions.</p>
+
+  <h3>The sidebar tree</h3>
+  <p>The nav labels are Puzzle's, one-for-one — familiar to any founder who has used a modern accounting SaaS, and none of them leak Pepper's internals. What changes is what each one <em>holds</em>:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Group</th><th>Item</th><th>Reads from</th><th>What it holds in Pepper</th></tr>
+    <tr><td>—</td><td><strong>Add / Review</strong> (pinned button)</td><td><code>suspense.json</code>, email-in, uploads</td><td>The pinned primary action: review what's waiting, or add a document/statement by hand.</td></tr>
+    <tr><td rowspan="3"><strong>Home</strong></td><td>Dashboard</td><td>statements(), <code>suspense</code>, <code>halts</code></td><td>The Founder's View: live P&amp;L + BS, cash, trust strip.</td></tr>
+    <tr><td>Inbox <span class="pill p-parked">12</span></td><td><code>suspense</code>, <code>halts</code>, <code>review</code></td><td><strong>The main screen.</strong> Questions, halts pinned, flagged as a tab.</td></tr>
+    <tr><td>Downloads</td><td>audit_pack(), statements</td><td>Statement PDFs, audit packs, XLSX extracts.</td></tr>
+    <tr><td rowspan="7"><strong>Accounting</strong></td><td>AI close <span class="pill p-flagged">Beta</span></td><td>schedules, close_steps, invariants</td><td>The staged close runner (§4.7) — the screen that mirrors Puzzle's structure most directly.</td></tr>
+    <tr><td>Close checklist <span class="pill p-halted">1</span></td><td>invariants, <code>seals/</code></td><td>The manual counterpart: period checklist, blockers, seal certificates and their anchors.</td></tr>
+    <tr><td>Transactions ▾</td><td><code>journal</code>, <code>events</code>, <code>decisions</code></td><td>The ledger. Subtree filters by outcome: All · Posted · Parked · Flagged · Halted.</td></tr>
+    <tr><td>Accounting ▾</td><td><code>accounts</code>, registers, <code>movements</code></td><td>The books proper. Subtree: Chart of accounts · T-accounts · Fixed assets · Leases · Loans · Prepayments · CWIP — each register row carrying its Temporal Register schedule.</td></tr>
+    <tr><td>Revenue ▾</td><td><code>revenue/ifrs15</code>, corroborate</td><td>Contracts, performance obligations, recognition schedule, the corroboration triangle.</td></tr>
+    <tr><td>Expenses ▾</td><td>vendor mesh, <code>subledger</code></td><td>Where the Mesh lives, under a name founders already use: spend by counterparty, each vendor's learned treatment, open items and aging.</td></tr>
+    <tr><td>Payroll</td><td>wage events, <code>subledger</code></td><td>Net wages, the single largest unresolved bucket in a real feed — so it earns its own screen rather than hiding inside Expenses.</td></tr>
+    <tr><td rowspan="2"><strong>Insights</strong></td><td>Accounting AI</td><td>switchboard, decisions, <code>the_mind/</code></td><td>What the AI actually did and may do: model lanes and licenses, classification confidence, shadow logs — plus the read-only <strong>Mind</strong> browser of loaded principles.</td></tr>
+    <tr><td>Analysis ▾</td><td>statements(), t_account()</td><td>P&amp;L, Balance Sheet, cash, T-accounts. Every line drills to its postings.</td></tr>
+    <tr><td rowspan="3"><strong>Company</strong></td><td>Integrations</td><td>providers, processors</td><td>Bank feeds, Stripe/PayPal, email-in address, WhatsApp number.</td></tr>
+    <tr><td>Settings ▾</td><td><code>pepper.config.json</code></td><td>Entity, policy elections, materiality floors, LLM lanes.</td></tr>
+    <tr><td>Tax incentives</td><td>—</td><td>Reserved. VAT is a skeleton in the engine (<code>ledger/vat.py</code>), so this ships as a placeholder the engine fills later — never a screen that pretends to compute.</td></tr>
+  </table></div>
+
+  <h3>The top bar</h3>
+  <p>Three fixed elements on every screen, straight from Puzzle's shell:</p>
+  <ul>
+    <li><strong>Period selector</strong> — <span class="mono">August 2026 ▾</span> — scopes every table, statement, and the close runner. A sealed period turns the whole app read-only for that scope and shows the seal badge.</li>
+    <li><strong>Live activity ticker</strong> — the engine narrating its latest decision from <code>decisions.jsonl</code> over SSE: <span class="mono">07:42 Pepper (engine): posted £1,188 Adobe as annual prepayment</span>. Attribution is always honest: <em>Pepper (engine)</em>, <em>the clerk (from your reply)</em>, or <em>you</em>. This single element does more trust-building than any chart.</li>
+    <li><strong>Audit log</strong> — pinned top-right, opening the full hash-chained decision record filtered to the current screen's scope.</li>
+  </ul>
+
+  <h2 id="screens">4 · The screens</h2>
+
+  <h3>4.1 · Dashboard — the Founder's View</h3>
+  <p>Answers three questions in five seconds: <em>how is the business doing, can I trust these numbers right now, and is Pepper waiting on me?</em> The trust strip is the novel element — it states coverage honestly: "94.2% of this month's activity is posted; 12 questions pending worth £8,340." Unresolved value is never hidden inside pretty charts.</p>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="mock">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="urlbar">app.pepper.eu / home</span></div>
+      <div class="app">
+        <div class="snav">
+          <div class="brand">Pepper<span>.</span></div>
+          <div class="entity">NORTHWIND LTD</div>
+          <div class="navbtn">Add / Review</div>
+          <div class="nsec">Home</div>
+          <div class="ni on">Dashboard</div>
+          <div class="ni">Inbox <span class="n">12</span></div>
+          <div class="ni">Downloads</div>
+          <div class="nsec">Accounting</div>
+          <div class="ni">AI close <span class="beta">Beta</span></div>
+          <div class="ni">Close checklist <span class="n nh">1</span></div>
+          <div class="ni">Transactions <span class="chev">▾</span></div>
+          <div class="ni">Accounting <span class="chev">▾</span></div>
+          <div class="ni">Revenue <span class="chev">▾</span></div>
+          <div class="ni">Expenses <span class="chev">▾</span></div>
+          <div class="ni">Payroll</div>
+          <div class="nsec">Insights</div>
+          <div class="ni">Accounting AI</div>
+          <div class="ni">Analysis <span class="chev">▾</span></div>
+          <div class="nsec">Company</div>
+          <div class="ni">Integrations</div>
+          <div class="ni">Settings <span class="chev">▾</span></div>
+          <div class="ni">Tax incentives</div>
+        </div>
+        <div class="main">
+          <div class="mhead">
+            <span class="mtitle">Good morning — the books, live</span>
+            <span class="msub">August 2026 ▾ &nbsp;·&nbsp; 07:42 Pepper (engine): posted £1,188 Adobe prepayment &nbsp;·&nbsp; Audit log</span>
+          </div>
+          <div class="statband">
+            <div class="stat"><div class="rule"></div><div class="sv">£214,608</div><div class="sl">Cash</div><div class="ss">3 accounts · +£12.4k this month</div></div>
+            <div class="stat"><div class="rule"></div><div class="sv">£86,210</div><div class="sl">Revenue · Aug</div><div class="ss">+9% vs Jul</div></div>
+            <div class="stat"><div class="rule"></div><div class="sv">£23,882</div><div class="sl">Net profit · Aug</div><div class="ss">margin 27.7%</div></div>
+            <div class="stat"><div class="rule"></div><div class="sv" style="color:#D8A94E">12</div><div class="sl">Questions waiting</div><div class="ss" style="color:#E07B6B">1 halt blocks the close</div></div>
+          </div>
+          <div class="cards">
+            <div class="card" style="flex:1.6">
+              <div class="lab">P&amp;L — August (live)</div>
+              <table class="mt" style="border:none;margin-top:6px">
+                <tr><td>Revenue</td><td class="num">86,210</td></tr>
+                <tr><td>Cost of sales</td><td class="num">(31,420)</td></tr>
+                <tr><td>Sales &amp; marketing</td><td class="num">(14,655)</td></tr>
+                <tr><td>General &amp; administrative</td><td class="num">(16,253)</td></tr>
+                <tr><td><b>Operating profit</b></td><td class="num"><b>23,882</b></td></tr>
+              </table>
+            </div>
+            <div class="card" style="flex:1">
+              <div class="lab">Trust strip</div>
+              <div style="height:8px;border-radius:99px;background:#ECF4E9;margin:10px 0 6px;overflow:hidden"><div style="width:94%;height:100%;background:#3ABE7C"></div></div>
+              <div class="sub"><b>94.2%</b> of August activity posted</div>
+              <div class="sub">12 parked · £8,340 unresolved</div>
+              <div class="sub">3 flagged for review</div>
+              <div class="sub" style="margin-top:8px;color:#177247"><b>→ Answer questions</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption><strong>The shell.</strong> Puzzle's structure and labels exactly: entity name, pinned <em>Add / Review</em>, and the Home / Accounting / Insights / Company groups — rendered light, with a sage active row and a pepper-green marker. The KPI row is the one forest band on the screen, where lime does its work: figures over hairlines, pepper-green labels. The trust strip states unresolved value plainly instead of hiding it.</figcaption>
+  </figure>
+</div>
+
+<div class="wrap">
+  <h3>4.2 · Inbox — the main screen</h3>
+  <p>One question per card, in the engine's own words. Sorted: halts first (they block the close), then parked by materiality. Each card carries the transaction context, the outcome pill, and <strong>structured answer chips</strong> generated from the expected fact type — a click resolves most questions without typing. The answer flows down the identical path as a WhatsApp reply: the clerk extracts facts, the core decides, the entry posts, the card animates out and the trust strip ticks up. That loop — <em>question → tap → the books visibly improve</em> — is the product's dopamine.</p>
+  <p>Tabs: <strong>Questions</strong> (parked + halted) · <strong>Review</strong> (flagged; never blocks) · <strong>Answered</strong> (archive with the resulting entries). A batch rail groups same-vendor questions ("4 questions about Meta Ads — answer once, apply to all").</p>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="mock">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="urlbar">app.pepper.eu / inbox</span></div>
+      <div class="app" style="min-height:390px">
+        <div class="snav">
+          <div class="brand">Pepper<span>.</span></div>
+          <div class="entity">NORTHWIND LTD</div>
+          <div class="navbtn">Add / Review</div>
+          <div class="nsec">Home</div>
+          <div class="ni">Dashboard</div>
+          <div class="ni on">Inbox <span class="n">12</span></div>
+          <div class="ni">Downloads</div>
+          <div class="nsec">Accounting</div>
+          <div class="ni">AI close <span class="beta">Beta</span></div>
+          <div class="ni">Close checklist <span class="n nh">1</span></div>
+          <div class="ni">Transactions <span class="chev">▾</span></div>
+          <div class="ni">Accounting <span class="chev">▾</span></div>
+          <div class="ni">Revenue <span class="chev">▾</span></div>
+          <div class="ni">Expenses <span class="chev">▾</span></div>
+          <div class="ni">Payroll</div>
+          <div class="nsec">Insights</div>
+          <div class="ni">Accounting AI</div>
+          <div class="ni">Analysis <span class="chev">▾</span></div>
+          <div class="nsec">Company</div>
+          <div class="ni">Integrations</div>
+          <div class="ni">Settings <span class="chev">▾</span></div>
+          <div class="ni">Tax incentives</div>
+        </div>
+        <div class="main">
+          <div class="mhead">
+            <span class="mtitle">Inbox</span>
+            <span class="msub">August 2026 ▾ &nbsp;·&nbsp; Questions 12 · Review 3 · Answered 148</span>
+          </div>
+          <div class="qcard" style="border-left:3px solid #A93B2E">
+            <div class="qtop"><span class="qv">HSBC ····4471 &nbsp;·&nbsp; £14,000.00 out &nbsp;·&nbsp; 12 Aug</span><span class="mp mp-halted">HALTED · blocks close</span></div>
+            <div class="qq">This £14,000 went to <b>Barratt Commercial Ltd</b>. Is this a purchase of property the business will <b>use itself</b>, hold to <b>earn rent</b>, or hold <b>for resale</b>?</div>
+            <div class="qbtns"><span class="qb pri">Own use</span><span class="qb">To earn rent</span><span class="qb">For resale</span><span class="qb">It's a deposit</span><span class="qb">Type an answer…</span></div>
+          </div>
+          <div class="qcard">
+            <div class="qtop"><span class="qv">Stripe payout &nbsp;·&nbsp; £2,140.55 in &nbsp;·&nbsp; 19 Aug</span><span class="mp mp-parked">PARKED</span></div>
+            <div class="qq">Wages of <b>£2,140.55</b> paid to <b>J. Okafor</b> — is this an employee's net salary, or a contractor invoice?</div>
+            <div class="qbtns"><span class="qb pri">Net salary</span><span class="qb">Contractor</span><span class="qb">Neither — explain…</span></div>
+          </div>
+          <div class="qcard" style="opacity:0.75">
+            <div class="qtop"><span class="qv">Meta Ads &nbsp;·&nbsp; 4 similar questions</span><span class="mp mp-parked">BATCH</span></div>
+            <div class="qq">Answer once, apply to all four August charges →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption><strong>The Inbox.</strong> Halts wear a red spine and sit on top. Answer chips come from the expected fact type; the engine's own <code>ask</code> text is shown verbatim — the UI never rewrites the question.</figcaption>
+  </figure>
+</div>
+
+<div class="wrap">
+  <h3>4.3 · Transactions + the evidence drawer</h3>
+  <p>A single dense ledger of postings with filter pills (period · outcome · standard · counterparty · account). Clicking any row opens the drawer — the same drawer used on Analysis, Accounting, and Expenses:</p>
+  <ol>
+    <li><strong>The entry</strong> — narrative, debit/credit lines, date, source bank row.</li>
+    <li><strong>The decision</strong> — route taken, evidence tier, standard and paragraph (<code>IAS 16 ¶16</code>), decision id.</li>
+    <li><strong>The principle</strong> — the actual Mind text quoted, styled as a quotation. The moment of trust.</li>
+    <li><strong>The chain</strong> — entry hash, previous hash, "verify chain" action, seal status if the period is closed.</li>
+  </ol>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="mock">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="urlbar">app.pepper.eu / transactions</span></div>
+      <div class="app" style="min-height:360px">
+        <div class="snav">
+          <div class="brand">Pepper<span>.</span></div>
+          <div class="entity">NORTHWIND LTD</div>
+          <div class="navbtn">Add / Review</div>
+          <div class="nsec">Home</div>
+          <div class="ni">Dashboard</div>
+          <div class="ni">Inbox <span class="n">12</span></div>
+          <div class="ni">Downloads</div>
+          <div class="nsec">Accounting</div>
+          <div class="ni">AI close <span class="beta">Beta</span></div>
+          <div class="ni">Close checklist <span class="n nh">1</span></div>
+          <div class="ni on">Transactions <span class="chev">▾</span></div>
+          <div class="sub-ni">All · 312</div>
+          <div class="sub-ni">Parked · 12</div>
+          <div class="sub-ni">Halted · 2</div>
+          <div class="ni">Accounting <span class="chev">▾</span></div>
+          <div class="ni">Revenue <span class="chev">▾</span></div>
+          <div class="ni">Expenses <span class="chev">▾</span></div>
+          <div class="ni">Payroll</div>
+          <div class="nsec">Insights</div>
+          <div class="ni">Accounting AI</div>
+          <div class="ni">Analysis <span class="chev">▾</span></div>
+        </div>
+        <div class="main">
+          <div class="mhead"><span class="mtitle">Transactions</span><span class="msub">August 2026 ▾ · all outcomes · 312 rows · Audit log</span></div>
+          <table class="mt">
+            <tr><th>Date</th><th>Counterparty / narrative</th><th style="text-align:right">Amount</th><th>Standard</th><th>Outcome</th></tr>
+            <tr><td class="num">14 Aug</td><td>Adobe — annual Creative Cloud, prepaid</td><td class="num">(1,188.00)</td><td class="num">IAS 1/38</td><td><span class="mp mp-posted">POSTED</span></td></tr>
+            <tr style="background:#ECF4E9"><td class="num">13 Aug</td><td><b>MachineryCo — CNC lathe</b></td><td class="num">(24,500.00)</td><td class="num">IAS 16</td><td><span class="mp mp-posted">POSTED</span></td></tr>
+            <tr><td class="num">12 Aug</td><td>Barratt Commercial Ltd</td><td class="num">(14,000.00)</td><td class="num">—</td><td><span class="mp mp-halted">HALTED</span></td></tr>
+            <tr><td class="num">11 Aug</td><td>Own transfer — HSBC → Monzo</td><td class="num">10,000.00</td><td class="num">transfer</td><td><span class="mp mp-posted">POSTED</span></td></tr>
+            <tr><td class="num">09 Aug</td><td>Meta Ads — Jul campaign</td><td class="num">(1,860.44)</td><td class="num">IAS 1</td><td><span class="mp mp-parked">PARKED</span></td></tr>
+          </table>
+        </div>
+        <div class="drawer">
+          <h4>MachineryCo — CNC lathe</h4>
+          <div class="dfield"><div class="lab">Entry · 13 Aug 2026</div>
+            <div class="v mono" style="background:none;padding:0;font-size:10px">
+              DR&nbsp; PP&amp;E — Plant &amp; machinery&nbsp;&nbsp;24,500.00<br>
+              CR&nbsp; Bank — HSBC ····4471&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;24,500.00
+            </div>
+          </div>
+          <div class="dfield"><div class="lab">Decision · D-2026-081341</div>
+            <div class="v">Route: cognitive kernel → <b>IAS 16</b> (own use, OWNS) · evidence tier 1 · asset register #FA-0042 created · 5-yr straight line scheduled</div>
+          </div>
+          <div class="dfield"><div class="lab">The principle · IAS 16 ¶16</div>
+            <div class="dquote">"The cost of an item of property, plant and equipment comprises its purchase price… and any costs directly attributable to bringing the asset to the location and condition necessary for it to be capable of operating…"</div>
+          </div>
+          <div class="dfield"><div class="lab">Integrity</div>
+            <div class="hash">hash 9f31…c2ae · prev 4b77…09d1</div>
+            <div class="v" style="color:#2E7D4F;font-weight:600">✓ chain verified · period open</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption><strong>The evidence drawer</strong> — entry, decision, quoted IFRS principle, hash chain. This exact drawer opens from every numeric surface in the app: reports, registers, counterparty pages.</figcaption>
+  </figure>
+</div>
+
+<div class="wrap">
+  <h3>4.4 · Expenses — the Mesh made visible</h3>
+  <p>The index is a table: canonical name, learned treatment ("annual SaaS → prepay &amp; release monthly"), open balance, aging, activity sparkline, confidence. A vendor page has three panes: <strong>Treatment</strong> (the rule Pepper learned, in plain English, with "every future transaction from this vendor will be handled identically" stated explicitly — this is the differentiator, so say it); <strong>Open items</strong> (the subledger register with invoice-to-payment matching status); <strong>History</strong> (all postings, drawer-enabled). A "this is wrong" action on the treatment routes to a correction question — the founder never edits a journal directly.</p>
+
+  <h3>4.5 · Accounting — what the entity owns and owes</h3>
+  <p>The registers, under the sidebar's <em>Accounting</em> subtree: <strong>Chart of accounts · T-accounts · Fixed assets · Leases · Loans · Prepayments · CWIP</strong>. Every row is an object with a life, so every row expands to a schedule view — the Temporal Register's future legs drawn as a simple timeline (depreciation ticks, lease interest, prepayment releases, revenue recognition points). Where a fact came from the founder (a loan's rate, a lease term), the row says so: <em>"rate 6.1% — declared by you, 14 Jul"</em>. Missing terms surface as inbox questions, not as blank cells.</p>
+
+  <h3>4.6 · Analysis — the statements</h3>
+  <p>P&amp;L, Balance Sheet, and T-accounts, at any <code>as_of</code> date, in IAS 1 presentation. Set in Newsreader like a printed statement — this is the one screen allowed to feel like a document. Every line drills: statement line → contributing accounts → postings → drawer. A period selector distinguishes <strong>sealed</strong> periods (badge: <span class="pill p-posted">SEALED ✓ anchored</span>) from the live one (<span class="pill p-parked">LIVE — 12 unresolved</span>). Audit pack and statement export (PDF/XLSX) live here.</p>
+
+  <h3>4.7 · AI close — the staged runner</h3>
+  <p>This screen replicates Puzzle's "AI close" task runner structure exactly — staged groups of task rows with progress counts, status per row, and action buttons — with one honest difference: Puzzle's rows are AI tasks a human runs and reviews; Pepper's rows are deterministic steps that mostly complete themselves. So <strong>Run</strong> appears only where a human trigger genuinely belongs, a blocked row is a first-class state that deep-links to its Inbox question, and the final stage is a ceremony no other tool has: <strong>Seal &amp; anchor</strong> (RFC 3161, git). Completed closes render as certificates — period, hash, anchor timestamp, a "verify" button.</p>
+</div>
+
+<div class="wide">
+  <figure>
+    <div class="mock">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="urlbar">app.pepper.eu / close</span></div>
+      <div class="app" style="min-height:400px">
+        <div class="snav">
+          <div class="brand">Pepper<span>.</span></div>
+          <div class="entity">NORTHWIND LTD</div>
+          <div class="navbtn">Add / Review</div>
+          <div class="nsec">Home</div>
+          <div class="ni">Dashboard</div>
+          <div class="ni">Inbox <span class="n">12</span></div>
+          <div class="ni">Downloads</div>
+          <div class="nsec">Accounting</div>
+          <div class="ni on">AI close <span class="beta">Beta</span></div>
+          <div class="ni">Close checklist <span class="n nh">1</span></div>
+          <div class="ni">Transactions <span class="chev">▾</span></div>
+          <div class="ni">Accounting <span class="chev">▾</span></div>
+          <div class="ni">Revenue <span class="chev">▾</span></div>
+          <div class="ni">Expenses <span class="chev">▾</span></div>
+          <div class="ni">Payroll</div>
+          <div class="nsec">Insights</div>
+          <div class="ni">Accounting AI</div>
+          <div class="ni">Analysis <span class="chev">▾</span></div>
+          <div class="nsec">Company</div>
+          <div class="ni">Integrations</div>
+          <div class="ni">Settings <span class="chev">▾</span></div>
+          <div class="ni">Tax incentives</div>
+        </div>
+        <div class="main">
+          <div class="mhead">
+            <span class="mtitle">AI close — August 2026</span>
+            <span class="msub">August 2026 ▾ · period open · 1 blocker · Audit log</span>
+          </div>
+          <div class="stg">1 · Schedules — 4 of 4 posted</div>
+          <div class="closerow"><span class="ck ck-done">✓</span> Depreciation ticked — 3 assets, £612.40 <span class="grow"></span><span class="mp mp-posted">POSTED</span></div>
+          <div class="closerow"><span class="ck ck-done">✓</span> Prepayment releases — Adobe, insurance <span class="grow"></span><span class="mp mp-posted">POSTED</span></div>
+          <div class="stg">2 · Close steps — 1 of 2</div>
+          <div class="closerow"><span class="ck ck-done">✓</span> FX retranslation — no open FX balances <span class="grow"></span><span class="mp mp-posted">DONE</span></div>
+          <div class="closerow"><span class="ck ck-todo"></span> Transit accounts to zero <span class="grow"></span><span class="qb pri">Run</span></div>
+          <div class="stg">3 · Invariants — 1 blocked</div>
+          <div class="closerow" style="border-left:3px solid #A93B2E"><span class="ck ck-block">!</span> Material suspense: Barratt Commercial, £14,000 <span class="grow"></span><span class="qb pri">Answer in Inbox →</span></div>
+          <div class="stg">4 · Seal</div>
+          <div class="closerow" style="opacity:0.6"><span class="ck ck-todo"></span> Seal &amp; anchor (RFC 3161 · git) <span class="grow"></span><span class="qb">Blocked by 1 invariant</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><strong>The close runner</strong> — Puzzle's staged-checklist structure on Pepper's deterministic close. Stages 1–2 largely complete themselves; the blocker wears the halted spine and deep-links to its Inbox question; the seal stays disabled until the invariants pass.</figcaption>
+  </figure>
+</div>
+
+<div class="wrap">
+  <h3>4.8 · Accounting AI — what the model did, and the Mind behind it</h3>
+  <p>Puzzle puts "Accounting AI" in Insights; Pepper's version has more to show, because Pepper can say exactly how little the AI was trusted with. Two panes. <strong>What the AI did</strong>: every classification this period with its confidence, which model lane handled it (the switchboard's narrow licenses), what the shadow candidate would have said, and the escalation rate. <strong>The Mind</strong>: a browser of loaded knowledge — principles by standard (rendered markdown with frontmatter shown as metadata), event definitions, bank dialects, and the vendor mesh file. Read-only, but linked <em>into</em> from every evidence drawer ("view full principle"). Its job is inspectability — the founder authors the Mind in files; the UI proves what the engine is actually running on. Editing in the UI is a later phase, gated by the same review discipline as code.</p>
+
+  <h2 id="stack">5 · Technical plan</h2>
+  <div class="callout"><p>MAP.md says it plainly: <em>"There is no REST API. These files are the interface until someone writes one."</em> The first frontend deliverable is therefore not a screen — it's the read API.</p></div>
+
+  <h3>5.1 · The API layer</h3>
+  <p>A thin <strong>FastAPI</strong> service inside the existing backend (<code>backend/pepper/web/</code> already hosts an HTTP server for OAuth — extend that surface, same stdlib-first spirit, FastAPI justified by the frontend's needs). Read endpoints are projections over <code>books/*.jsonl</code> and the engine's existing functions (<code>statements()</code>, <code>t_account()</code>); no new state. Write endpoints are exactly two, matching the read-only principle: <code>POST /answers</code> (into the suspense-resolution path the WhatsApp gateway already uses) and <code>POST /elections</code> (terms, policies, onboarding facts). Server-sent events push new questions and postings so the trust strip moves in real time. Auth: single-tenant session first; the multi-tenant story rides on the existing per-tenant root design.</p>
+
+  <h3>5.2 · The frontend stack</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Choice</th><th>Pick</th><th>Why</th></tr>
+    <tr><td>Framework</td><td>React 19 + TypeScript + Vite</td><td>Boring, fast, hireable. No SSR need — it's an authenticated app.</td></tr>
+    <tr><td>Data</td><td>TanStack Query + SSE</td><td>Polling-free live books; cache keyed by period.</td></tr>
+    <tr><td>Tables</td><td>TanStack Table</td><td>The app is 60% tables; virtualized rows for 6k+ line feeds.</td></tr>
+    <tr><td>Styling</td><td>Tailwind v4 + tokens above; shadcn/ui as the component base, restyled</td><td>Speed without the default shadcn look.</td></tr>
+    <tr><td>Charts</td><td>Recharts, Founder's View only</td><td>Everywhere else, tables are the chart.</td></tr>
+    <tr><td>Money</td><td>Integer minor units end-to-end, formatted at the edge</td><td>The ledger already thinks in exact amounts; the UI must never float.</td></tr>
+  </table></div>
+  <p>Repo shape: <code>frontend/</code> beside <code>backend/</code>, sharing the repo and the regression discipline. Playwright tests run against the <strong>live engine on the synthetic corpus</strong> (4 companies, 5,634 transactions) — honoring the live-testing rule: no mocked books; the fixture <em>is</em> a real engine root.</p>
+
+  <h2 id="phases">6 · Build order</h2>
+  <p>Each phase ships something the founder uses that week. The Inbox comes before the dashboard on purpose: answering is the product.</p>
+
+  <div class="phase"><div class="pn">Phase 0<br>~3 days</div><div>
+    <h4>The read API + shell</h4>
+    <p>FastAPI projections over <code>books/</code>; app shell with sidebar, theming, routing; live badge counts.</p>
+    <div class="ship">Ships: <strong>Pepper opens in a browser and shows real books.</strong></div>
+  </div></div>
+  <div class="phase"><div class="pn">Phase 1<br>~1 wk</div><div>
+    <h4>Inbox + answer path</h4>
+    <p>Question cards, answer chips, free-text to the clerk, halts pinned, batch rail, answered archive. SSE so resolution is visible instantly.</p>
+    <div class="ship">Ships: <strong>the founder stops answering in a terminal.</strong> Gateway.py retires.</div>
+  </div></div>
+  <div class="phase"><div class="pn">Phase 2<br>~1 wk</div><div>
+    <h4>Transactions + the evidence drawer</h4>
+    <p>The ledger table, filters, and the four-layer drawer (entry → decision → principle → chain). Drawer built as a shared component from day one.</p>
+    <div class="ship">Ships: <strong>every number is a door.</strong> The demo that sells Pepper.</div>
+  </div></div>
+  <div class="phase"><div class="pn">Phase 3<br>~1 wk</div><div>
+    <h4>Dashboard + Analysis</h4>
+    <p>Founder's View with trust strip; P&amp;L/BS/T-accounts with line drill-down; sealed vs live period badges; Downloads.</p>
+    <div class="ship">Ships: <strong>the real-time P&amp;L the vision doc promised.</strong></div>
+  </div></div>
+  <div class="phase"><div class="pn">Phase 4<br>~1 wk</div><div>
+    <h4>Expenses + Accounting + Payroll</h4>
+    <p>Mesh index and vendor pages; the register subtree with schedule timelines; wages; "this is wrong" correction path.</p>
+    <div class="ship">Ships: <strong>the vendor-wise differentiator, visible.</strong></div>
+  </div></div>
+  <div class="phase"><div class="pn">Phase 5<br>~4 days</div><div>
+    <h4>AI close + Close checklist + Accounting AI + Company</h4>
+    <p>The staged runner with blockers linking to the Inbox; seal certificates with verify; the Accounting AI and Mind panes; Integrations &amp; Settings.</p>
+    <div class="ship">Ships: <strong>a close you can perform, and prove.</strong></div>
+  </div></div>
+
+  <h2 id="open">7 · Open questions for the founder</h2>
+  <ol>
+    <li><strong>WhatsApp vs Inbox precedence.</strong> When both channels are live, does a question go to both simultaneously, or WhatsApp only after n hours unanswered? (Proposal: both, first answer wins, the other channel shows "answered via WhatsApp".)</li>
+    <li><strong>Materiality ordering in the Inbox</strong> — sort purely by amount, or let the materiality learner rank? (Proposal: amount in v1; the learner is not yet licensed for this lane.)</li>
+    <li><strong>VAT surfaces.</strong> <code>ledger/vat.py</code> is a skeleton — the sidebar reserves <em>Tax incentives</em> for it, but that screen ships empty until the engine leads.</li>
+    <li><strong>Tenant hosting.</strong> Frontview assumes the engine runs server-side per tenant. If the local-first (DPAPI, on-machine) posture must hold, the same React app can ship against localhost — worth deciding before Phase 0's auth work.</li>
+  </ol>
+
+  <p style="margin-top:48px;color:var(--ink-faint);font-size:13.5px">Grounded in <code>docs/MAP.md</code>, <code>docs/00-vision.md</code>, and the books/ state files; Rillet patterns from public product pages. This document is set in the proposed Frontview design system.</p>
+</div>
