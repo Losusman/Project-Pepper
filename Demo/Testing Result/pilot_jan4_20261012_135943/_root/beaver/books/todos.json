@@ -1,0 +1,22 @@
+{
+ "processor_reconciliation:stripe": {
+  "kind": "processor_reconciliation",
+  "key": "stripe",
+  "ask": "Upload the Stripe customer reconciliation so each payout can be recognised per contract (IFRS 15.35) rather than on the day the batch arrived",
+  "rows": 16,
+  "amount": "25373.70",
+  "first": "2025-01-01",
+  "last": "2025-01-28",
+  "state": "open"
+ },
+ "rd_purpose:contributor bounty": {
+  "kind": "rd_purpose",
+  "key": "contributor bounty",
+  "ask": "We have booked costs paid to contributor bounty as Research and development. Are you building something new with them - a product, software or a process? If not, they are ordinary running costs and we will move them.",
+  "rows": 3,
+  "amount": "797.49",
+  "first": "2025-01-10",
+  "last": "2025-01-17",
+  "state": "open"
+ }
+}

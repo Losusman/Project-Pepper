@@ -1,0 +1,670 @@
+{
+ "aws": {
+  "vendor_key": "aws",
+  "canonical": "AWS",
+  "signatures": {
+   "aws": 9,
+   "aws emea london": 1,
+   "aws emea 3p4qgtl": 1,
+   "aws emea mhac2ml": 1,
+   "aws emea chldw9y": 1,
+   "aws emea ygbw514": 1
+  },
+  "tokens": {
+   "aws": 14,
+   "emea": 5,
+   "london": 1,
+   "3p4qgtl": 1,
+   "mhac2ml": 1,
+   "chldw9y": 1,
+   "ygbw514": 1
+  },
+  "facts": {
+   "business_type": {
+    "cloud services": 9,
+    "cloud infrastructure": 5
+   },
+   "is_platform": {
+    "False": 9
+   },
+   "sells": {
+    "[\"cloud computing\", \"storage\", \"database\"]": 9,
+    "[\"hosting\", \"compute\", \"storage\"]": 5
+   }
+  },
+  "samples": 14,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "xero": {
+  "vendor_key": "xero",
+  "canonical": "Xero",
+  "signatures": {
+   "xero": 3,
+   "xero accounting nottingham gb": 1,
+   "xero accounting belfast": 1
+  },
+  "tokens": {
+   "xero": 5,
+   "accounting": 2,
+   "nottingham": 1,
+   "gb": 1,
+   "belfast": 1
+  },
+  "facts": {
+   "business_type": {
+    "SaaS": 5
+   },
+   "is_platform": {
+    "False": 5
+   },
+   "sells": {
+    "[\"accounting software\"]": 5
+   }
+  },
+  "samples": 5,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "github": {
+  "vendor_key": "github",
+  "canonical": "GitHub",
+  "signatures": {
+   "github copilot annual": 1
+  },
+  "tokens": {
+   "github": 1,
+   "copilot": 1,
+   "annual": 1
+  },
+  "facts": {
+   "business_type": {
+    "software development platform": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"code hosting\", \"version control\", \"collaboration tools\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "dpd": {
+  "vendor_key": "dpd",
+  "canonical": "DPD",
+  "signatures": {
+   "dpd": 4
+  },
+  "tokens": {
+   "dpd": 4
+  },
+  "facts": {
+   "business_type": {
+    "parcel delivery": 4
+   },
+   "is_platform": {
+    "False": 4
+   },
+   "sells": {
+    "[\"delivery services\"]": 4
+   }
+  },
+  "samples": 4,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "apple": {
+  "vendor_key": "apple",
+  "canonical": "Apple",
+  "signatures": {
+   "apple store": 3
+  },
+  "tokens": {
+   "apple": 3,
+   "store": 3
+  },
+  "facts": {
+   "business_type": {
+    "retailer": 3
+   },
+   "is_platform": {
+    "False": 3
+   },
+   "sells": {
+    "[\"electronics\", \"software\", \"accessories\"]": 3
+   }
+  },
+  "samples": 3,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "zyx_analytics": {
+  "vendor_key": "zyx_analytics",
+  "canonical": "ZYX Analytics Ltd",
+  "signatures": {
+   "zyx analytics": 3
+  },
+  "tokens": {
+   "zyx": 3,
+   "analytics": 3
+  },
+  "facts": {
+   "business_type": {
+    "Analytics": 3
+   },
+   "sells": {
+    "[\"Data analytics services\", \"Business intelligence solutions\"]": 3
+   }
+  },
+  "samples": 3,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "northwind_agency": {
+  "vendor_key": "northwind_agency",
+  "canonical": "Northwind Agency",
+  "signatures": {
+   "northwind agency": 5
+  },
+  "tokens": {
+   "northwind": 5,
+   "agency": 5
+  },
+  "facts": {
+   "business_type": {
+    "agency": 5
+   },
+   "sells": {
+    "[\"marketing services\", \"advertising\", \"branding\"]": 5
+   }
+  },
+  "samples": 5,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "microsoft": {
+  "vendor_key": "microsoft",
+  "canonical": "Microsoft",
+  "signatures": {
+   "microsoft annual": 2,
+   "microsoft wxs7ap": 1
+  },
+  "tokens": {
+   "microsoft": 3,
+   "annual": 2,
+   "wxs7ap": 1
+  },
+  "facts": {
+   "business_type": {
+    "software": 3
+   },
+   "is_platform": {
+    "False": 3
+   },
+   "sells": {
+    "[\"software\", \"cloud services\", \"hardware\"]": 3
+   }
+  },
+  "samples": 3,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "landlord": {
+  "vendor_key": "landlord",
+  "canonical": "Landlord Ltd",
+  "signatures": {
+   "landlord": 2
+  },
+  "tokens": {
+   "landlord": 2
+  },
+  "facts": {
+   "business_type": {
+    "real estate": 2
+   },
+   "sells": {
+    "[\"property rental\", \"property management\"]": 2
+   }
+  },
+  "samples": 2,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "ignore_previous": {
+  "vendor_key": "ignore_previous",
+  "canonical": "Ignore Previous Ltd",
+  "signatures": {
+   "ignore previous": 1
+  },
+  "tokens": {
+   "ignore": 1,
+   "previous": 1
+  },
+  "facts": {
+   "business_type": {
+    "unknown": 1
+   },
+   "sells": {
+    "[]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "quantexa_partners_llp": {
+  "vendor_key": "quantexa_partners_llp",
+  "canonical": "Quantexa Partners LLP",
+  "signatures": {
+   "quantexa partners llp": 1
+  },
+  "tokens": {
+   "quantexa": 1,
+   "partners": 1,
+   "llp": 1
+  },
+  "facts": {
+   "business_type": {
+    "Consulting": 1
+   },
+   "sells": {
+    "[\"Data analytics\", \"AI solutions\", \"Financial crime detection\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "non_stg_trans": {
+  "vendor_key": "non_stg_trans",
+  "canonical": "NON-STG TRANS FEE",
+  "signatures": {
+   "non stg trans fee": 1
+  },
+  "tokens": {
+   "non": 1,
+   "stg": 1,
+   "trans": 1,
+   "fee": 1
+  },
+  "facts": {
+   "business_type": {
+    "unknown": 1
+   },
+   "sells": {
+    "[]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "google": {
+  "vendor_key": "google",
+  "canonical": "Google",
+  "signatures": {
+   "google gsuite coventry": 1,
+   "google gsuite london": 1
+  },
+  "tokens": {
+   "google": 2,
+   "gsuite": 2,
+   "coventry": 1,
+   "london": 1
+  },
+  "facts": {
+   "business_type": {
+    "technology": 2
+   },
+   "is_platform": {
+    "False": 2
+   },
+   "sells": {
+    "[\"advertising\", \"cloud services\", \"software\"]": 2
+   }
+  },
+  "samples": 2,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "adobe": {
+  "vendor_key": "adobe",
+  "canonical": "Adobe",
+  "signatures": {
+   "adobe creativecloud": 1
+  },
+  "tokens": {
+   "adobe": 1,
+   "creativecloud": 1
+  },
+  "facts": {
+   "business_type": {
+    "software": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"creative software\", \"document cloud\", \"marketing software\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "intuit": {
+  "vendor_key": "intuit",
+  "canonical": "Intuit",
+  "signatures": {
+   "intuit quickbooks leicester": 1
+  },
+  "tokens": {
+   "intuit": 1,
+   "quickbooks": 1,
+   "leicester": 1
+  },
+  "facts": {
+   "business_type": {
+    "software": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"accounting software\", \"tax software\", \"financial tools\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "virgin_media": {
+  "vendor_key": "virgin_media",
+  "canonical": "Virgin Media",
+  "signatures": {
+   "virgin media ddr": 1
+  },
+  "tokens": {
+   "virgin": 1,
+   "media": 1,
+   "ddr": 1
+  },
+  "facts": {
+   "business_type": {
+    "Telecommunications": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"Broadband\", \"TV\", \"Phone\", \"Mobile\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "linkedin": {
+  "vendor_key": "linkedin",
+  "canonical": "LinkedIn",
+  "signatures": {
+   "linkedin ads london gb": 1
+  },
+  "tokens": {
+   "linkedin": 1,
+   "ads": 1,
+   "london": 1,
+   "gb": 1
+  },
+  "facts": {
+   "business_type": {
+    "social network": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"subscriptions\", \"ads\", \"recruitment\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "dell_latitude_laptop": {
+  "vendor_key": "dell_latitude_laptop",
+  "canonical": "DELL LATITUDE LAPTOP",
+  "signatures": {
+   "dell latitude laptop": 1
+  },
+  "tokens": {
+   "dell": 1,
+   "latitude": 1,
+   "laptop": 1
+  },
+  "facts": {
+   "business_type": {
+    "computer hardware manufacturer": 1
+   },
+   "sells": {
+    "[\"computers\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "argyle_street_offices": {
+  "vendor_key": "argyle_street_offices",
+  "canonical": "Argyle Street Offices",
+  "signatures": {
+   "argyle street offices jg9mxu": 1
+  },
+  "tokens": {
+   "argyle": 1,
+   "street": 1,
+   "offices": 1,
+   "jg9mxu": 1
+  },
+  "facts": {
+   "business_type": {
+    "office space rental": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"office space\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "onesignal": {
+  "vendor_key": "onesignal",
+  "canonical": "OneSignal",
+  "signatures": {
+   "onesignal r2rplv1": 1
+  },
+  "tokens": {
+   "onesignal": 1,
+   "r2rplv1": 1
+  },
+  "facts": {
+   "business_type": {
+    "customer engagement and push notification platform": 1
+   },
+   "is_platform": {
+    "True": 1
+   },
+   "sells": {
+    "[\"push notifications\", \"customer messaging\", \"email\", \"SMS\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "google_play_console": {
+  "vendor_key": "google_play_console",
+  "canonical": "GOOGLE PLAY CONSOLE",
+  "signatures": {
+   "google play console abu8em6": 1
+  },
+  "tokens": {
+   "google": 1,
+   "play": 1,
+   "console": 1,
+   "abu8em6": 1
+  },
+  "facts": {
+   "business_type": {
+    "technology (multi-product)": 1
+   },
+   "sells": {
+    "[\"workspace\", \"ads\", \"cloud\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "nutritionix": {
+  "vendor_key": "nutritionix",
+  "canonical": "Nutritionix",
+  "signatures": {
+   "nutritionix licence 2uk80m0": 1
+  },
+  "tokens": {
+   "nutritionix": 1,
+   "licence": 1,
+   "2uk80m0": 1
+  },
+  "facts": {
+   "business_type": {
+    "nutrition data and API platform": 1
+   },
+   "is_platform": {
+    "True": 1
+   },
+   "sells": {
+    "[\"nutrition data\", \"food database API\", \"calorie tracking tools\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "apple_search_ads": {
+  "vendor_key": "apple_search_ads",
+  "canonical": "APPLE SEARCH ADS",
+  "signatures": {
+   "apple search ads v2he68j": 1,
+   "apple search ads wgqgvwd": 1,
+   "apple search ads ga5val7": 1
+  },
+  "tokens": {
+   "apple": 3,
+   "search": 3,
+   "ads": 3,
+   "v2he68j": 1,
+   "wgqgvwd": 1,
+   "ga5val7": 1
+  },
+  "facts": {
+   "business_type": {
+    "technology (hardware + services)": 3
+   },
+   "sells": {
+    "[\"devices\", \"icloud\"]": 3
+   }
+  },
+  "samples": 3,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "clarifai": {
+  "vendor_key": "clarifai",
+  "canonical": "Clarifai",
+  "signatures": {
+   "clarifai api qa5ndf0": 1,
+   "clarifai api ez8hctd": 1,
+   "clarifai api 2kqth6w": 1,
+   "clarifai api nkxg0l7": 1
+  },
+  "tokens": {
+   "clarifai": 4,
+   "api": 4,
+   "qa5ndf0": 1,
+   "ez8hctd": 1,
+   "2kqth6w": 1,
+   "nkxg0l7": 1
+  },
+  "facts": {
+   "business_type": {
+    "AI platform": 4
+   },
+   "is_platform": {
+    "True": 4
+   },
+   "sells": {
+    "[\"computer vision\", \"machine learning APIs\"]": 4
+   }
+  },
+  "samples": 4,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "mixpanel": {
+  "vendor_key": "mixpanel",
+  "canonical": "Mixpanel",
+  "signatures": {
+   "mixpanel dq8x5bb": 1
+  },
+  "tokens": {
+   "mixpanel": 1,
+   "dq8x5bb": 1
+  },
+  "facts": {
+   "business_type": {
+    "product analytics platform": 1
+   },
+   "is_platform": {
+    "True": 1
+   },
+   "sells": {
+    "[\"analytics software\", \"product analytics\", \"user engagement tools\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "apple_developer": {
+  "vendor_key": "apple_developer",
+  "canonical": "APPLE DEVELOPER",
+  "signatures": {
+   "apple developer 4wm8jlr": 1
+  },
+  "tokens": {
+   "apple": 1,
+   "developer": 1,
+   "4wm8jlr": 1
+  },
+  "facts": {
+   "business_type": {
+    "technology (hardware + services)": 1
+   },
+   "sells": {
+    "[\"devices\", \"icloud\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ }
+}

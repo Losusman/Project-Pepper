@@ -1,0 +1,10 @@
+{
+  "id": "plaid_synth_v1",
+  "description": "Plaid-style aggregator feed (Testing Data). POSITIVE amount = money OUT of the account, which is the inverse of pepper_v1's signed column. Expressed here as DEBIT/CREDIT columns so the engine derives direction itself (credit - debit) rather than a harness silently negating 25,000 rows. Fed raw into pepper_v1 every row inverts: revenue books as expense.",
+  "fingerprint": ["Date", "Description", "Reference", "Debit", "Credit"],
+  "columns": {"date": "Date", "description": "Description", "reference": "Reference",
+              "debit": "Debit", "credit": "Credit"},
+  "date_format": "iso",
+  "order": "forward",
+  "currency": "GBP"
+}

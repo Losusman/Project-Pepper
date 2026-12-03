@@ -1,0 +1,23 @@
+{
+  "description": "Example IFRS-tagged chart of accounts (minimal). Real CoA is authored per the founder's design. 'role_hints' show which rule account_roles typically map here; the actual role->account mapping is per tenant (account_role_map).",
+  "accounts": [
+    { "code": "1000", "name": "Bank",                 "type": "asset",     "ifrs_tag": "cash_and_cash_equivalents", "role_hints": ["bank"] },
+    { "code": "1200", "name": "Prepaid Expenses",      "type": "asset",     "ifrs_tag": "prepayments",               "role_hints": ["prepaid_expense"] },
+    { "code": "1400", "name": "VAT Input (receivable)","type": "asset",     "ifrs_tag": "current_tax_assets",        "role_hints": ["vat_input"] },
+    { "code": "2100", "name": "VAT Output (payable)",  "type": "liability", "ifrs_tag": "current_tax_liabilities",   "role_hints": ["vat_output"] },
+    { "code": "2000", "name": "Trade Payables",        "type": "liability", "ifrs_tag": "trade_and_other_payables",  "role_hints": ["accounts_payable"] },
+    { "code": "3000", "name": "Share Capital",         "type": "equity",    "ifrs_tag": "issued_capital",            "role_hints": [] },
+    { "code": "4000", "name": "Revenue",               "type": "income",    "ifrs_tag": "revenue",                   "role_hints": ["revenue"] },
+    { "code": "6000", "name": "Software Subscriptions", "type": "expense",  "ifrs_tag": "operating_expenses",        "role_hints": ["subscription_expense"] },
+    { "code": "6900", "name": "Bank Fees",             "type": "expense",   "ifrs_tag": "operating_expenses",        "role_hints": ["bank_fee_expense"] },
+
+    { "code": "1500", "name": "PPE — Cost",                "type": "asset",     "ifrs_tag": "property_plant_and_equipment", "role_hints": ["ppe_cost"] },
+    { "code": "1510", "name": "Accumulated Depreciation",      "type": "asset",     "ifrs_tag": "accumulated_depreciation",     "role_hints": ["accumulated_depreciation"], "contra": true },
+    { "code": "1520", "name": "Accumulated Impairment",        "type": "asset",     "ifrs_tag": "accumulated_impairment",       "role_hints": ["accumulated_impairment"], "contra": true },
+    { "code": "1600", "name": "Capital Work in Progress",      "type": "asset",     "ifrs_tag": "property_plant_and_equipment", "role_hints": ["cwip"] },
+    { "code": "3200", "name": "Revaluation Surplus (OCI)",     "type": "equity",    "ifrs_tag": "revaluation_surplus",          "role_hints": ["revaluation_surplus"] },
+    { "code": "4200", "name": "Gain/Loss on Disposal of PPE",  "type": "income",    "ifrs_tag": "other_income",                 "role_hints": ["gain_loss_on_disposal"] },
+    { "code": "7000", "name": "Depreciation Expense",          "type": "expense",   "ifrs_tag": "depreciation_amortisation",    "role_hints": ["depreciation_expense"] },
+    { "code": "7100", "name": "Impairment Loss",               "type": "expense",   "ifrs_tag": "impairment_loss",              "role_hints": ["impairment_loss"] }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+ "95968297669": {
+  "rows": 1,
+  "months": 1,
+  "shape": "fx",
+  "atoms": [
+   "statement:currency-usd"
+  ],
+  "tier": "PROVEN",
+  "excluded": [],
+  "ambiguous": [],
+  "declared": "fx"
+ },
+ "GB36CLRB04783510948429": {
+  "rows": 1,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:1-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "savings"
+ },
+ "GB44MYMB23346004004375": {
+  "rows": 1,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:1-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "overdraft"
+ },
+ "GB67ALLI60455848317035": {
+  "rows": 30,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:30-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "current"
+ },
+ "GB73REVO04197957822289": {
+  "rows": 1,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:1-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "current"
+ }
+}

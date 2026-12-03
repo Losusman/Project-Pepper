@@ -1,0 +1,42 @@
+{
+ "processor_reconciliation:stripe": {
+  "kind": "processor_reconciliation",
+  "key": "stripe",
+  "ask": "Upload the Stripe customer reconciliation so each payout can be recognised per contract (IFRS 15.35) rather than on the day the batch arrived",
+  "rows": 8,
+  "amount": "22548.25",
+  "first": "2025-01-01",
+  "last": "2025-01-28",
+  "state": "open"
+ },
+ "rd_purpose:linear subscription twsywb": {
+  "kind": "rd_purpose",
+  "key": "linear subscription twsywb",
+  "ask": "We have booked costs paid to linear subscription twsywb as Research and development. Are you building something new with them - a product, software or a process? If not, they are ordinary running costs and we will move them.",
+  "rows": 1,
+  "amount": "45.36",
+  "first": "2025-01-08",
+  "last": "2025-01-08",
+  "state": "open"
+ },
+ "rd_purpose:linear subscription": {
+  "kind": "rd_purpose",
+  "key": "linear subscription",
+  "ask": "We have booked costs paid to linear subscription as Research and development. Are you building something new with them - a product, software or a process? If not, they are ordinary running costs and we will move them.",
+  "rows": 1,
+  "amount": "45.36",
+  "first": "2025-01-18",
+  "last": "2025-01-18",
+  "state": "open"
+ },
+ "rd_purpose:apple developer": {
+  "kind": "rd_purpose",
+  "key": "apple developer",
+  "ask": "We have booked costs paid to apple developer as Research and development. Are you building something new with them - a product, software or a process? If not, they are ordinary running costs and we will move them.",
+  "rows": 1,
+  "amount": "36.80",
+  "first": "2025-01-26",
+  "last": "2025-01-26",
+  "state": "open"
+ }
+}

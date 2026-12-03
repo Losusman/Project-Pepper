@@ -1,0 +1,126 @@
+{
+ "b34aaeb97d59": {
+  "date": "2025-01-13",
+  "desc": "CLARIFAI*API QA5NDF0",
+  "amount": "-403.79",
+  "event": "UNKNOWN",
+  "status": "UNCLASSIFIED",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 403.79? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "state": "open",
+  "reason": "named_fact_required"
+ },
+ "214e3e5e9d93": {
+  "date": "2025-01-18",
+  "desc": "CLARIFAI*API 2KQTH6W",
+  "amount": "-351.22",
+  "event": "UNKNOWN",
+  "status": "UNCLASSIFIED",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 351.22? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "state": "open",
+  "reason": "named_fact_required"
+ },
+ "935a3c820105": {
+  "date": "2025-01-26",
+  "desc": "CLARIFAI*API NKXG0L7",
+  "amount": "-394.19",
+  "event": "UNKNOWN",
+  "status": "UNCLASSIFIED",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 394.19? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "state": "open",
+  "reason": "named_fact_required"
+ },
+ "181a4220f9c0": {
+  "date": "2025-01-31",
+  "desc": "BACS PRIYA OKONKWO ASLREN",
+  "amount": "-1683.93",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "845062b8cc31": {
+  "date": "2025-01-31",
+  "desc": "BACS RYAN RUTHERFORD U0TC4Z",
+  "amount": "-1049.78",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "893685210eb6": {
+  "date": "2025-01-31",
+  "desc": "BACS CHLOE BHATTI F9AHC0",
+  "amount": "-1753.01",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "e8a8a0203f00": {
+  "date": "2025-01-31",
+  "desc": "BACS GRACE HARGREAVES 91USSG",
+  "amount": "-1442.41",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "f35a565f7a1b": {
+  "date": "2025-01-31",
+  "desc": "BACS EMILY FAIRBANKS KQ5JGZ",
+  "amount": "-1480.89",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ }
+}

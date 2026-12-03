@@ -1,0 +1,87 @@
+{
+ "3b5e04acb724": {
+  "date": "2025-01-31",
+  "desc": "BACS MOHAMMED HARGREAVES ZHPB4C",
+  "amount": "-964.36",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "513e1ae58760": {
+  "date": "2025-01-31",
+  "desc": "BACS RYAN IQBAL VFQLSD",
+  "amount": "-1454.98",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "5a57bfac7b77": {
+  "date": "2025-01-31",
+  "desc": "BACS THOMAS NKEMDIRIM CYW09R",
+  "amount": "-1513.58",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "dc4ee10191c0": {
+  "date": "2025-01-31",
+  "desc": "BACS NATHAN NASSER P1RKN0",
+  "amount": "-1534.94",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "e62aa3fb9c49": {
+  "date": "2025-01-31",
+  "desc": "BACS HANNAH OKONKWO DDA809",
+  "amount": "-1374.48",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ }
+}

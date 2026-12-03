@@ -1,0 +1,185 @@
+{
+ "_README": [
+  "THE ROLE DECK — what a counterparty is FOR. Founder-editable.",
+  "",
+  "roles  AUTHORED, closed. Each maps a direction to an EVENT that already exists in",
+  "       the_mind/events/. The engine may propose a new role; only the founder adds one.",
+  "       'archetype' is the closed IFRS vocabulary (see fer/roles.py ARCHETYPES) and",
+  "       exists to make the deck legible — it is checked, never used to post.",
+  "",
+  "cards  LEARNED and seeded. signature or pattern -> role. The engine mints these",
+  "       (tier CORROBORATED, flagged to review) and the founder or the gateway mints",
+  "       PROVEN ones. Two contradictions quarantine a card: it stops claiming rows and",
+  "       they park again, out loud.",
+  "",
+  "SEED CARDS ARE WORLD FACTS, NOT CORPUS FACTS. 'HMRC is the UK tax authority' and",
+  "'Stripe is a payment processor' are true of any book on any feed. Nothing here was",
+  "fitted to a test set, and processor/broker cards deliberately require an ACTION word",
+  "(fee, buy, sell) so that a transfer to a Wise account can never read as a Wise fee."
+ ],
+ "roles": {
+  "TAX_AUTHORITY": {
+   "archetype": {
+    "outflow": "SETTLE_LIABILITY",
+    "inflow": "COST_REVERSAL"
+   },
+   "event": {
+    "outflow": "TAX_PAYMENT",
+    "inflow": "REFUND_IN"
+   },
+   "why": "Paying the state settles a liability already recognised — the charge arose when the profit was earned or the payroll ran, not when the cash left. Booking it as a cost charges it twice."
+  },
+  "PAYMENT_PROCESSOR": {
+   "archetype": {
+    "outflow": "BANK_COST",
+    "inflow": "CUSTOMER_CASH"
+   },
+   "event": {
+    "outflow": "PROCESSOR_FEE",
+    "inflow": "REVENUE_PAYOUT"
+   },
+   "why": "The same name sends money both ways and means opposite things: the payout is revenue collected, the deduction is the cost of collecting it."
+  },
+  "BROKER": {
+   "archetype": {
+    "outflow": "INVESTMENT_OUT",
+    "inflow": "DISPOSAL_PROCEEDS"
+   },
+   "event": {
+    "outflow": "INVESTMENT",
+    "inflow": "INVESTMENT"
+   },
+   "why": "Buying securities moves cash into an asset. It is not spending, and a classifier asked to caption it can only produce an expense that does not exist."
+  },
+  "PENSION_PROVIDER": {
+   "archetype": {
+    "outflow": "STAFF_COST"
+   },
+   "event": {
+    "outflow": "SALARY_PAYMENT"
+   },
+   "why": "Employer pension contributions are employee benefits under IAS 19 — the same staff cost as the wage they accompany."
+  },
+  "SALES_AGENT": {
+   "archetype": {
+    "outflow": "OPERATING_COST"
+   },
+   "event": {
+    "outflow": "CONTRACT_COST"
+   },
+   "why": "A commission that wins a contract is an IFRS 15.91 cost of obtaining it. Whether it capitalises depends on the contract term, which a bank feed never carries — so the event asks."
+  },
+  "LENDER": {
+   "archetype": {
+    "outflow": "SETTLE_LIABILITY",
+    "inflow": "BORROWING_IN"
+   },
+   "event": {
+    "outflow": "LOAN_REPAYMENT"
+   },
+   "why": "Repaying borrowing extinguishes a liability. Only the interest element is a cost, and the schedule decides the split — never the description."
+  },
+  "CARD_ISSUER": {
+   "archetype": {
+    "outflow": "SETTLE_LIABILITY"
+   },
+   "event": {
+    "outflow": "CREDIT_CARD_PAYMENT"
+   },
+   "why": "Paying a card bill settles the card liability; the spending it represents was recognised when each purchase happened."
+  },
+  "CUSTOMER": {
+   "archetype": {
+    "inflow": "CUSTOMER_CASH"
+   },
+   "event": {
+    "inflow": "CUSTOMER_RECEIPT"
+   },
+   "why": "Cash from a customer settles a receivable or earns revenue — the subledger decides which, never the caption."
+  },
+  "UTILITY": {
+   "archetype": {
+    "outflow": "OPERATING_COST"
+   },
+   "event": {
+    "outflow": "MERCHANT_PURCHASE"
+   },
+   "why": "A genuine consumed service. The purchase ladder captions it, which is the classifier's actual job."
+  },
+  "INSURER": {
+   "archetype": {
+    "outflow": "OPERATING_COST"
+   },
+   "event": {
+    "outflow": "MERCHANT_PURCHASE"
+   },
+   "why": "Premiums are a real cost, and where they cover a future period the prepayment engine spreads them."
+  },
+  "LANDLORD": {
+   "archetype": {
+    "outflow": "OPERATING_COST"
+   },
+   "event": {
+    "outflow": "MERCHANT_PURCHASE"
+   },
+   "why": "Rent on a lease the engine already recognised is matched upstream; anything reaching here is short-term or exempt occupancy cost."
+  },
+  "LIQUIDATOR": {
+   "archetype": {
+    "inflow": "DISPOSAL_PROCEEDS"
+   },
+   "event": {},
+   "why": "Money from a liquidation or auction house is very likely disposal proceeds, and a bank feed never says 'sale of asset'. No event is routed yet — the founder decides whether it opens the disposal flow or asks first."
+  }
+ },
+ "cards": [
+  {
+   "role": "TAX_AUTHORITY",
+   "sig": "hmrc",
+   "tier": "PROVEN",
+   "minted_by": "founder-seed",
+   "hits": 0,
+   "contradictions": 0
+  },
+  {
+   "role": "TAX_AUTHORITY",
+   "pattern": "\\bhm revenue\\b|\\bhmrc\\b",
+   "tier": "PROVEN",
+   "minted_by": "founder-seed",
+   "hits": 0,
+   "contradictions": 0
+  },
+  {
+   "role": "PAYMENT_PROCESSOR",
+   "pattern": "\\b(stripe|paypal|wise|revolut|gocardless|worldpay|square|sumup|adyen|mollie|checkout\\.com)\\b[^\\n]*\\b(processing fee|proc(?:essing)? charge|merchant fee|service charge|fee)\\b",
+   "tier": "PROVEN",
+   "minted_by": "founder-seed",
+   "hits": 0,
+   "contradictions": 0
+  },
+  {
+   "role": "BROKER",
+   "pattern": "\\b(hargreaves lansdown|aj bell|youinvest|interactive investor|vanguard|fidelity|charles stanley|freetrade|trading ?212)\\b[^\\n]*\\b(buy|sell|purchase|subscription|invest\\w*)\\b",
+   "tier": "PROVEN",
+   "minted_by": "founder-seed",
+   "hits": 0,
+   "contradictions": 0
+  },
+  {
+   "role": "PENSION_PROVIDER",
+   "pattern": "\\bpension\\b",
+   "tier": "PROVEN",
+   "minted_by": "founder-seed",
+   "hits": 0,
+   "contradictions": 0
+  },
+  {
+   "role": "SALES_AGENT",
+   "pattern": "\\bsales commission\\b|\\bcommission run\\b",
+   "tier": "PROVEN",
+   "minted_by": "founder-seed",
+   "hits": 0,
+   "contradictions": 0
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "moduler:influencer fee:581": {
+  "candidates": [
+   {
+    "item": "unknown",
+    "typical_life_months": 0,
+    "kind": "unknown"
+   }
+  ]
+ },
+ "moduler:influencer fee:725": {
+  "candidates": [
+   {
+    "item": "Influencer marketing fee, one campaign",
+    "typical_life_months": 0,
+    "kind": "servicing"
+   },
+   {
+    "item": "Influencer retainer, monthly",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "Influencer content package, prepaid",
+    "typical_life_months": 0,
+    "kind": "prepaid_service"
+   }
+  ]
+ },
+ "moduler:influencer fee:492": {
+  "candidates": [
+   {
+    "item": "Influencer marketing fee",
+    "typical_life_months": 0,
+    "kind": "servicing"
+   }
+  ]
+ },
+ "moduler:figma:20": {
+  "candidates": [
+   {
+    "item": "Figma Professional seat, monthly",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "Figma Organization seat, monthly",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "Figma starter/education add-on",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   }
+  ]
+ }
+}

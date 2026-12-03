@@ -1,0 +1,2973 @@
+[
+ {
+  "entity_id": "beaver",
+  "summary": {
+   "opening": {
+    "posted": 7,
+    "accounts": 6,
+    "as_of": "2024-12-31",
+    "opening_balance_equity": "-237182.43"
+   },
+   "documents": [
+    {
+     "read": [],
+     "problems": [],
+     "invoices": 0,
+     "contracts": 0,
+     "payroll_rows": 0,
+     "parked_fx": 0,
+     "parked_fx_value": "0.00"
+    }
+   ],
+   "periods": [
+    {
+     "start": "2025-01-01",
+     "end": "2025-01-31",
+     "bank_rows": 183,
+     "documents": {
+      "read": [],
+      "problems": [],
+      "invoices": 0,
+      "contracts": 0,
+      "payroll_rows": 0,
+      "parked_fx": 0,
+      "parked_fx_value": "0.00"
+     },
+     "processor": {
+      "processor": "workbook",
+      "api_calls": 0,
+      "processor_txns": 68,
+      "contracts_derived": 56,
+      "captured": 56,
+      "halted": 0,
+      "duplicate": 0,
+      "payouts_pending": 16,
+      "refunds": {
+       "refunds": 12,
+       "value": "84.10"
+      },
+      "conversions": 9,
+      "agency": {},
+      "non_functional_currency_parked": 0,
+      "clearing_balance": "27737.96",
+      "clearing_balances": {
+       "Processor clearing": "27737.96"
+      }
+     },
+     "registers": {},
+     "ingest": {
+      "accounts": 5,
+      "dialect": "plaid_synth_v1",
+      "fx_translated": 130,
+      "fx_conversions": 15,
+      "merchants_identified": 25,
+      "INTERNAL_TRANSFER": 16,
+      "TRANSFER(IN_TRANSIT)": 4,
+      "PAYROLL_REMITTANCE": 2,
+      "REVENUE_PAYOUT": 16,
+      "expense": 115,
+      "ASK(CAPITAL_NATURE)": 1,
+      "suspense": 2,
+      "expense_review": 1,
+      "INTEREST_EARNED": 4,
+      "OVERDRAFT_INTEREST": 1,
+      "SUSPENSE(PERSON_PAYMENT)": 5,
+      "cleared_by_pattern": {
+       "by_series": 0,
+       "by_lease_policy": 0,
+       "value": "0.00"
+      },
+      "completeness": {
+       "posted": 159,
+       "linked": 16,
+       "pending": 8
+      },
+      "review_flags": 13
+     },
+     "reconciliation": {
+      "processor": "workbook",
+      "bank_rows_considered": 145,
+      "payouts_matched": 0,
+      "payouts_in_transit": 0,
+      "payouts_unmatched": 0,
+      "payouts_ambiguous": 16,
+      "clearing_balance": "2386.71"
+     },
+     "closes": [
+      {
+       "closed": false,
+       "blockers": [
+        {
+         "kind": "step",
+         "check": "transit_zero",
+         "detail": "-590.02 stranded in transit \u2014 one or more account feeds are missing; the cash position is incomplete by this amount"
+        }
+       ],
+       "steps": [],
+       "checks_failed": [
+        [
+         "No material unresolved suspense (close gate)",
+         "8 open, 5 material (>= 500)"
+        ],
+        [
+         "Normal balances respected (contras declared)",
+         "Transfers in transit -590.02"
+        ],
+        [
+         "Expense allocation complete (close gate)",
+         "1 expenses awaiting a business function"
+        ]
+       ],
+       "checks_total": 40,
+       "period": "2025-01-31"
+      }
+     ],
+     "close": {
+      "closed": false,
+      "blockers": [
+       {
+        "kind": "step",
+        "check": "transit_zero",
+        "detail": "-590.02 stranded in transit \u2014 one or more account feeds are missing; the cash position is incomplete by this amount"
+       }
+      ],
+      "steps": [],
+      "checks_failed": [
+       [
+        "No material unresolved suspense (close gate)",
+        "8 open, 5 material (>= 500)"
+       ],
+       [
+        "Normal balances respected (contras declared)",
+        "Transfers in transit -590.02"
+       ],
+       [
+        "Expense allocation complete (close gate)",
+        "1 expenses awaiting a business function"
+       ]
+      ],
+      "checks_total": 40,
+      "period": "2025-01-31"
+     },
+     "secs": {
+      "begin_period": 0.0,
+      "documents": 0.01,
+      "processor_sync": 0.41,
+      "ingest": 158.79,
+      "reconcile": 0.03,
+      "closes": 4.28
+     },
+     "secs_total": 163.52
+    }
+   ],
+   "registers": {
+    "consumed": {},
+    "not_consumed": {}
+   },
+   "mode": "coverage",
+   "mode_requested": "coverage",
+   "coverage_run": true,
+   "periods_not_fully_closed": true,
+   "paused": null,
+   "period_gate": {
+    "active_through": "2025-01-31",
+    "closed_through": "",
+    "open_periods": [
+     "2025-01-31"
+    ],
+    "next_to_close": "2025-01-31"
+   },
+   "months_worked": 1,
+   "months_closed": 0,
+   "stopped_at_blocker": false,
+   "score": {
+    "unexplained": "7649.63",
+    "gross_assets": "195166.80",
+    "suspense_share": 0.0391953447000207,
+    "open_items": 8,
+    "feed_gap": "0.00",
+    "accounts_not_tying": 0
+   }
+  },
+  "decided": {
+   "beaver_txn_000133": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "2845.01",
+    "rail": "unknown"
+   },
+   "beaver_txn_000653": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:direct_debit",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-1576.36",
+    "rail": "direct_debit"
+   },
+   "beaver_txn_000715": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-228.93",
+    "rail": "unknown"
+   },
+   "beaver_txn_000135": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "808.56",
+    "rail": "unknown"
+   },
+   "beaver_txn_000668": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-287.01",
+    "rail": "unknown"
+   },
+   "beaver_txn_000137": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "1260.78",
+    "rail": "unknown"
+   },
+   "beaver_txn_000761": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-95.70",
+    "rail": "unknown"
+   },
+   "beaver_txn_000785": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-493.97",
+    "rail": "unknown"
+   },
+   "beaver_txn_000139": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "1703.38",
+    "rail": "unknown"
+   },
+   "beaver_txn_000666": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-131.93",
+    "rail": "unknown"
+   },
+   "beaver_txn_000773": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-113.59",
+    "rail": "unknown"
+   },
+   "beaver_txn_000141": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "4210.67",
+    "rail": "unknown"
+   },
+   "beaver_txn_000716": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-419.13",
+    "rail": "unknown"
+   },
+   "beaver_txn_000787": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-196.38",
+    "rail": "unknown"
+   },
+   "beaver_txn_000786": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-107.14",
+    "rail": "unknown"
+   },
+   "beaver_txn_000821": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-226.35",
+    "rail": "unknown"
+   },
+   "beaver_txn_000143": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "677.83",
+    "rail": "unknown"
+   },
+   "beaver_txn_000667": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-241.09",
+    "rail": "unknown"
+   },
+   "beaver_txn_000713": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-172.18",
+    "rail": "unknown"
+   },
+   "beaver_txn_000145": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "648.39",
+    "rail": "unknown"
+   },
+   "beaver_txn_000665": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-127.91",
+    "rail": "unknown"
+   },
+   "beaver_txn_000714": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-451.72",
+    "rail": "unknown"
+   },
+   "beaver_txn_000147": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "757.62",
+    "rail": "unknown"
+   },
+   "beaver_txn_000836": {
+    "event": "OVERDRAFT_INTEREST",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "pattern:overdraft",
+     "consistency:interest-ties",
+     "account:overdraft",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "-114.59",
+    "rail": "unknown"
+   },
+   "beaver_txn_000004": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1739.85",
+    "rail": "bacs"
+   },
+   "beaver_txn_000007": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1141.44",
+    "rail": "bacs"
+   },
+   "beaver_txn_001127": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "38.52",
+    "rail": "unknown"
+   },
+   "beaver_txn_000008": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1233.55",
+    "rail": "bacs"
+   },
+   "beaver_txn_000003": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1033.33",
+    "rail": "bacs"
+   },
+   "beaver_txn_000006": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1703.97",
+    "rail": "bacs"
+   },
+   "beaver_txn_001135": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "66.07",
+    "rail": "unknown"
+   },
+   "beaver_txn_001049": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "account:savings",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "228.57",
+    "rail": "unknown"
+   }
+  },
+  "rows": [
+   "beaver_txn_000134",
+   "beaver_txn_000323",
+   "beaver_txn_000324",
+   "beaver_txn_000133",
+   "beaver_txn_000653",
+   "beaver_txn_000325",
+   "beaver_txn_000326",
+   "beaver_txn_000327",
+   "beaver_txn_000328",
+   "beaver_txn_000329",
+   "beaver_txn_000330",
+   "beaver_txn_000331",
+   "beaver_txn_000715",
+   "beaver_txn_000136",
+   "beaver_txn_000332",
+   "beaver_txn_000333",
+   "beaver_txn_000334",
+   "beaver_txn_000335",
+   "beaver_txn_000135",
+   "beaver_txn_000668",
+   "beaver_txn_000336",
+   "beaver_txn_000337",
+   "beaver_txn_000338",
+   "beaver_txn_000339",
+   "beaver_txn_000340",
+   "beaver_txn_000341",
+   "beaver_txn_000342",
+   "beaver_txn_000343",
+   "beaver_txn_000344",
+   "beaver_txn_000345",
+   "beaver_txn_000138",
+   "beaver_txn_000346",
+   "beaver_txn_000347",
+   "beaver_txn_000137",
+   "beaver_txn_000761",
+   "beaver_txn_000348",
+   "beaver_txn_000349",
+   "beaver_txn_000350",
+   "beaver_txn_000351",
+   "beaver_txn_000352",
+   "beaver_txn_000353",
+   "beaver_txn_000785",
+   "beaver_txn_000354",
+   "beaver_txn_000355",
+   "beaver_txn_000356",
+   "beaver_txn_000140",
+   "beaver_txn_000357",
+   "beaver_txn_000358",
+   "beaver_txn_000359",
+   "beaver_txn_000139",
+   "beaver_txn_000360",
+   "beaver_txn_000361",
+   "beaver_txn_000362",
+   "beaver_txn_000363",
+   "beaver_txn_000364",
+   "beaver_txn_000365",
+   "beaver_txn_000366",
+   "beaver_txn_000894",
+   "beaver_txn_000666",
+   "beaver_txn_000893",
+   "beaver_txn_000367",
+   "beaver_txn_000368",
+   "beaver_txn_000369",
+   "beaver_txn_000370",
+   "beaver_txn_000773",
+   "beaver_txn_000142",
+   "beaver_txn_000371",
+   "beaver_txn_000372",
+   "beaver_txn_000373",
+   "beaver_txn_000896",
+   "beaver_txn_000141",
+   "beaver_txn_000716",
+   "beaver_txn_000895",
+   "beaver_txn_000374",
+   "beaver_txn_000375",
+   "beaver_txn_000376",
+   "beaver_txn_000377",
+   "beaver_txn_000898",
+   "beaver_txn_000786",
+   "beaver_txn_000787",
+   "beaver_txn_000897",
+   "beaver_txn_000378",
+   "beaver_txn_000379",
+   "beaver_txn_000380",
+   "beaver_txn_000381",
+   "beaver_txn_000900",
+   "beaver_txn_000011",
+   "beaver_txn_000899",
+   "beaver_txn_000382",
+   "beaver_txn_000383",
+   "beaver_txn_000384",
+   "beaver_txn_000385",
+   "beaver_txn_000902",
+   "beaver_txn_000821",
+   "beaver_txn_000901",
+   "beaver_txn_000144",
+   "beaver_txn_000386",
+   "beaver_txn_000387",
+   "beaver_txn_000388",
+   "beaver_txn_000143",
+   "beaver_txn_000389",
+   "beaver_txn_000390",
+   "beaver_txn_000391",
+   "beaver_txn_000904",
+   "beaver_txn_000667",
+   "beaver_txn_000713",
+   "beaver_txn_000903",
+   "beaver_txn_000392",
+   "beaver_txn_000393",
+   "beaver_txn_000394",
+   "beaver_txn_000906",
+   "beaver_txn_000010",
+   "beaver_txn_000905",
+   "beaver_txn_000395",
+   "beaver_txn_000396",
+   "beaver_txn_000397",
+   "beaver_txn_000908",
+   "beaver_txn_000907",
+   "beaver_txn_000146",
+   "beaver_txn_000398",
+   "beaver_txn_000399",
+   "beaver_txn_000400",
+   "beaver_txn_000910",
+   "beaver_txn_000145",
+   "beaver_txn_000909",
+   "beaver_txn_000401",
+   "beaver_txn_000402",
+   "beaver_txn_000403",
+   "beaver_txn_000404",
+   "beaver_txn_000912",
+   "beaver_txn_000911",
+   "beaver_txn_000405",
+   "beaver_txn_000406",
+   "beaver_txn_000407",
+   "beaver_txn_000914",
+   "beaver_txn_000665",
+   "beaver_txn_000913",
+   "beaver_txn_000408",
+   "beaver_txn_000409",
+   "beaver_txn_000410",
+   "beaver_txn_000411",
+   "beaver_txn_000916",
+   "beaver_txn_000714",
+   "beaver_txn_000915",
+   "beaver_txn_000148",
+   "beaver_txn_000412",
+   "beaver_txn_000413",
+   "beaver_txn_000414",
+   "beaver_txn_000918",
+   "beaver_txn_000147",
+   "beaver_txn_000917",
+   "beaver_txn_000415",
+   "beaver_txn_000416",
+   "beaver_txn_000417",
+   "beaver_txn_000418",
+   "beaver_txn_000920",
+   "beaver_txn_000919",
+   "beaver_txn_000419",
+   "beaver_txn_000420",
+   "beaver_txn_000421",
+   "beaver_txn_000422",
+   "beaver_txn_000922",
+   "beaver_txn_000921",
+   "beaver_txn_000423",
+   "beaver_txn_000424",
+   "beaver_txn_000425",
+   "beaver_txn_000426",
+   "beaver_txn_000924",
+   "beaver_txn_001061",
+   "beaver_txn_001147",
+   "beaver_txn_000836",
+   "beaver_txn_000003",
+   "beaver_txn_000004",
+   "beaver_txn_000006",
+   "beaver_txn_000007",
+   "beaver_txn_000008",
+   "beaver_txn_000923",
+   "beaver_txn_001016",
+   "beaver_txn_001062",
+   "beaver_txn_001127",
+   "beaver_txn_001135",
+   "beaver_txn_001015",
+   "beaver_txn_001049"
+  ]
+ },
+ {
+  "entity_id": "denver",
+  "summary": {
+   "opening": {
+    "posted": 7,
+    "accounts": 6,
+    "as_of": "2024-12-31",
+    "opening_balance_equity": "-107825.31"
+   },
+   "documents": [
+    {
+     "read": [],
+     "problems": [],
+     "invoices": 0,
+     "contracts": 0,
+     "payroll_rows": 0,
+     "parked_fx": 0,
+     "parked_fx_value": "0.00"
+    }
+   ],
+   "periods": [
+    {
+     "start": "2025-01-01",
+     "end": "2025-01-31",
+     "bank_rows": 41,
+     "documents": {
+      "read": [],
+      "problems": [],
+      "invoices": 0,
+      "contracts": 0,
+      "payroll_rows": 0,
+      "parked_fx": 0,
+      "parked_fx_value": "0.00"
+     },
+     "processor": {
+      "processor": "workbook",
+      "api_calls": 0,
+      "processor_txns": 29,
+      "contracts_derived": 27,
+      "captured": 27,
+      "halted": 0,
+      "duplicate": 0,
+      "payouts_pending": 8,
+      "refunds": {
+       "refunds": 2,
+       "value": "31.98"
+      },
+      "conversions": 5,
+      "agency": {},
+      "non_functional_currency_parked": 0,
+      "clearing_balance": "25101.62",
+      "clearing_balances": {
+       "Processor clearing": "25101.62"
+      }
+     },
+     "registers": {},
+     "ingest": {
+      "accounts": 6,
+      "dialect": "plaid_synth_v1",
+      "fx_translated": 5,
+      "merchants_identified": 3,
+      "PAYROLL_REMITTANCE": 2,
+      "REVENUE_PAYOUT": 8,
+      "expense": 20,
+      "INTEREST_EARNED": 5,
+      "SUSPENSE(PERSON_PAYMENT)": 5,
+      "OVERDRAFT_INTEREST": 1,
+      "cleared_by_pattern": {
+       "by_series": 0,
+       "by_lease_policy": 0,
+       "value": "0.00"
+      },
+      "completeness": {
+       "posted": 36,
+       "pending": 5
+      },
+      "review_flags": 15
+     },
+     "reconciliation": {
+      "processor": "workbook",
+      "bank_rows_considered": 39,
+      "payouts_matched": 0,
+      "payouts_in_transit": 0,
+      "payouts_unmatched": 0,
+      "payouts_ambiguous": 8,
+      "clearing_balance": "2617.14"
+     },
+     "closes": [
+      {
+       "closed": false,
+       "blockers": [
+        {
+         "kind": "invariant",
+         "check": "No material unresolved suspense (close gate)",
+         "detail": "5 open, 5 material (>= 500)"
+        }
+       ],
+       "steps": [],
+       "checks_failed": [
+        [
+         "No material unresolved suspense (close gate)",
+         "5 open, 5 material (>= 500)"
+        ]
+       ],
+       "checks_total": 41,
+       "period": "2025-01-31"
+      }
+     ],
+     "close": {
+      "closed": false,
+      "blockers": [
+       {
+        "kind": "invariant",
+        "check": "No material unresolved suspense (close gate)",
+        "detail": "5 open, 5 material (>= 500)"
+       }
+      ],
+      "steps": [],
+      "checks_failed": [
+       [
+        "No material unresolved suspense (close gate)",
+        "5 open, 5 material (>= 500)"
+       ]
+      ],
+      "checks_total": 41,
+      "period": "2025-01-31"
+     },
+     "secs": {
+      "begin_period": 0.01,
+      "documents": 0.01,
+      "processor_sync": 0.17,
+      "ingest": 42.62,
+      "reconcile": 0.01,
+      "closes": 0.17
+     },
+     "secs_total": 42.99
+    }
+   ],
+   "registers": {
+    "consumed": {},
+    "not_consumed": {}
+   },
+   "mode": "coverage",
+   "mode_requested": "coverage",
+   "coverage_run": true,
+   "periods_not_fully_closed": true,
+   "paused": null,
+   "period_gate": {
+    "active_through": "2025-01-31",
+    "closed_through": "",
+    "open_periods": [
+     "2025-01-31"
+    ],
+    "next_to_close": "2025-01-31"
+   },
+   "months_worked": 1,
+   "months_closed": 0,
+   "stopped_at_blocker": false,
+   "score": {
+    "unexplained": "6842.34",
+    "gross_assets": "138487.56",
+    "suspense_share": 0.049407614662284466,
+    "open_items": 5,
+    "feed_gap": "0.00",
+    "accounts_not_tying": 0
+   }
+  },
+  "decided": {
+   "denver_txn_000109": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "475.51",
+    "rail": "unknown"
+   },
+   "denver_txn_000328": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:direct_debit",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-1403.98",
+    "rail": "direct_debit"
+   },
+   "denver_txn_000343": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-81.29",
+    "rail": "unknown"
+   },
+   "denver_txn_000424": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-680.18",
+    "rail": "unknown"
+   },
+   "denver_txn_000389": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-90.71",
+    "rail": "unknown"
+   },
+   "denver_txn_000320": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-45.36",
+    "rail": "unknown"
+   },
+   "denver_txn_000425": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-357.15",
+    "rail": "unknown"
+   },
+   "denver_txn_000426": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-293.77",
+    "rail": "unknown"
+   },
+   "denver_txn_000111": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "3167.70",
+    "rail": "unknown"
+   },
+   "denver_txn_000473": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-136.31",
+    "rail": "unknown"
+   },
+   "denver_txn_000521": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-205.96",
+    "rail": "unknown"
+   },
+   "denver_txn_000508": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-24.55",
+    "rail": "unknown"
+   },
+   "denver_txn_000390": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-159.12",
+    "rail": "unknown"
+   },
+   "denver_txn_000472": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-54.28",
+    "rail": "unknown"
+   },
+   "denver_txn_000321": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-45.36",
+    "rail": "unknown"
+   },
+   "denver_txn_000341": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-125.78",
+    "rail": "unknown"
+   },
+   "denver_txn_000113": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "1046.14",
+    "rail": "unknown"
+   },
+   "denver_txn_000427": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-428.42",
+    "rail": "unknown"
+   },
+   "denver_txn_000340": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-281.95",
+    "rail": "unknown"
+   },
+   "denver_txn_000342": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-382.46",
+    "rail": "unknown"
+   },
+   "denver_txn_000496": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-36.80",
+    "rail": "unknown"
+   },
+   "denver_txn_000520": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-246.08",
+    "rail": "unknown"
+   },
+   "denver_txn_000388": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-35.94",
+    "rail": "unknown"
+   },
+   "denver_txn_000115": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "4931.82",
+    "rail": "unknown"
+   },
+   "denver_txn_000001": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-964.36",
+    "rail": "bacs"
+   },
+   "denver_txn_000006": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1454.98",
+    "rail": "bacs"
+   },
+   "denver_txn_000007": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1513.58",
+    "rail": "bacs"
+   },
+   "denver_txn_000004": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1534.94",
+    "rail": "bacs"
+   },
+   "denver_txn_000005": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1374.48",
+    "rail": "bacs"
+   },
+   "denver_txn_000660": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "21.85",
+    "rail": "unknown"
+   },
+   "denver_txn_000672": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "29.44",
+    "rail": "unknown"
+   },
+   "denver_txn_000561": {
+    "event": "OVERDRAFT_INTEREST",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "pattern:overdraft",
+     "consistency:interest-ties",
+     "account:overdraft",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "-108.50",
+    "rail": "unknown"
+   },
+   "denver_txn_000640": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "account:savings",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "93.89",
+    "rail": "unknown"
+   },
+   "denver_txn_000684": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "22.18",
+    "rail": "unknown"
+   }
+  },
+  "rows": [
+   "denver_txn_000110",
+   "denver_txn_000109",
+   "denver_txn_000328",
+   "denver_txn_000343",
+   "denver_txn_000424",
+   "denver_txn_000389",
+   "denver_txn_000425",
+   "denver_txn_000320",
+   "denver_txn_000426",
+   "denver_txn_000112",
+   "denver_txn_000111",
+   "denver_txn_000473",
+   "denver_txn_000390",
+   "denver_txn_000521",
+   "denver_txn_000508",
+   "denver_txn_000472",
+   "denver_txn_000321",
+   "denver_txn_000009",
+   "denver_txn_000341",
+   "denver_txn_000114",
+   "denver_txn_000113",
+   "denver_txn_000008",
+   "denver_txn_000342",
+   "denver_txn_000427",
+   "denver_txn_000340",
+   "denver_txn_000520",
+   "denver_txn_000388",
+   "denver_txn_000496",
+   "denver_txn_000116",
+   "denver_txn_000115",
+   "denver_txn_000696",
+   "denver_txn_000001",
+   "denver_txn_000004",
+   "denver_txn_000005",
+   "denver_txn_000006",
+   "denver_txn_000007",
+   "denver_txn_000660",
+   "denver_txn_000672",
+   "denver_txn_000561",
+   "denver_txn_000640",
+   "denver_txn_000684"
+  ]
+ },
+ {
+  "entity_id": "helsinki",
+  "summary": {
+   "opening": {
+    "posted": 7,
+    "accounts": 6,
+    "as_of": "2024-12-31",
+    "opening_balance_equity": "-190939.48"
+   },
+   "documents": [
+    {
+     "read": [],
+     "problems": [],
+     "invoices": 0,
+     "contracts": 0,
+     "payroll_rows": 0,
+     "parked_fx": 0,
+     "parked_fx_value": "0.00"
+    }
+   ],
+   "periods": [
+    {
+     "start": "2025-01-01",
+     "end": "2025-01-31",
+     "bank_rows": 177,
+     "documents": {
+      "read": [],
+      "problems": [],
+      "invoices": 0,
+      "contracts": 0,
+      "payroll_rows": 0,
+      "parked_fx": 0,
+      "parked_fx_value": "0.00"
+     },
+     "processor": {
+      "processor": "workbook",
+      "api_calls": 0,
+      "processor_txns": 202,
+      "contracts_derived": 182,
+      "captured": 182,
+      "halted": 0,
+      "duplicate": 0,
+      "payouts_pending": 50,
+      "refunds": {
+       "refunds": 20,
+       "value": "118.68"
+      },
+      "conversions": 27,
+      "agency": {},
+      "non_functional_currency_parked": 0,
+      "clearing_balance": "26658.93",
+      "clearing_balances": {
+       "Processor clearing": "26658.93"
+      }
+     },
+     "registers": {},
+     "ingest": {
+      "accounts": 6,
+      "dialect": "plaid_synth_v1",
+      "fx_translated": 107,
+      "fx_conversions": 7,
+      "merchants_identified": 17,
+      "INTERNAL_TRANSFER": 7,
+      "PAYROLL_REMITTANCE": 2,
+      "expense": 56,
+      "REVENUE_PAYOUT": 50,
+      "ASK(CAPITAL_NATURE)": 2,
+      "ASK(SUPPLIER_IDENTITY)": 42,
+      "INTEREST_EARNED": 5,
+      "SUSPENSE(PERSON_PAYMENT)": 5,
+      "OVERDRAFT_INTEREST": 1,
+      "cleared_by_pattern": {
+       "by_series": 0,
+       "by_lease_policy": 0,
+       "value": "0.00"
+      },
+      "completeness": {
+       "posted": 121,
+       "pending": 49,
+       "linked": 7
+      },
+      "review_flags": 12
+     },
+     "reconciliation": {
+      "processor": "workbook",
+      "bank_rows_considered": 161,
+      "payouts_matched": 0,
+      "payouts_in_transit": 0,
+      "payouts_unmatched": 0,
+      "payouts_ambiguous": 50,
+      "clearing_balance": "1703.15"
+     },
+     "closes": [
+      {
+       "closed": false,
+       "blockers": [
+        {
+         "kind": "invariant",
+         "check": "No material unresolved suspense (close gate)",
+         "detail": "49 open, 25 material (>= 500)"
+        },
+        {
+         "kind": "invariant",
+         "check": "controls: controls: no caption is one vendor",
+         "detail": "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+        },
+        {
+         "kind": "invariant",
+         "check": "controls: controls: suspense in proportion",
+         "detail": "27854.97 of 201093.28 total assets = 13.9%"
+        }
+       ],
+       "steps": [],
+       "checks_failed": [
+        [
+         "No material unresolved suspense (close gate)",
+         "49 open, 25 material (>= 500)"
+        ],
+        [
+         "controls: controls: no caption is one vendor",
+         "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+        ],
+        [
+         "controls: controls: suspense in proportion",
+         "27854.97 of 201093.28 total assets = 13.9%"
+        ]
+       ],
+       "checks_total": 41,
+       "period": "2025-01-31"
+      }
+     ],
+     "close": {
+      "closed": false,
+      "blockers": [
+       {
+        "kind": "invariant",
+        "check": "No material unresolved suspense (close gate)",
+        "detail": "49 open, 25 material (>= 500)"
+       },
+       {
+        "kind": "invariant",
+        "check": "controls: controls: no caption is one vendor",
+        "detail": "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+       },
+       {
+        "kind": "invariant",
+        "check": "controls: controls: suspense in proportion",
+        "detail": "27854.97 of 201093.28 total assets = 13.9%"
+       }
+      ],
+      "steps": [],
+      "checks_failed": [
+       [
+        "No material unresolved suspense (close gate)",
+        "49 open, 25 material (>= 500)"
+       ],
+       [
+        "controls: controls: no caption is one vendor",
+        "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+       ],
+       [
+        "controls: controls: suspense in proportion",
+        "27854.97 of 201093.28 total assets = 13.9%"
+       ]
+      ],
+      "checks_total": 41,
+      "period": "2025-01-31"
+     },
+     "secs": {
+      "begin_period": 0.0,
+      "documents": 0.01,
+      "processor_sync": 1.18,
+      "ingest": 113.81,
+      "reconcile": 0.03,
+      "closes": 0.48
+     },
+     "secs_total": 115.51
+    }
+   ],
+   "registers": {
+    "consumed": {},
+    "not_consumed": {}
+   },
+   "mode": "coverage",
+   "mode_requested": "coverage",
+   "coverage_run": true,
+   "periods_not_fully_closed": true,
+   "paused": null,
+   "period_gate": {
+    "active_through": "2025-01-31",
+    "closed_through": "",
+    "open_periods": [
+     "2025-01-31"
+    ],
+    "next_to_close": "2025-01-31"
+   },
+   "months_worked": 1,
+   "months_closed": 0,
+   "stopped_at_blocker": false,
+   "score": {
+    "unexplained": "27854.97",
+    "gross_assets": "201093.28",
+    "suspense_share": 0.1385176570793415,
+    "open_items": 49,
+    "feed_gap": "0.00",
+    "accounts_not_tying": 0
+   }
+  },
+  "decided": {
+   "helsinki_txn_000098": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "205.64",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000100": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "456.61",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000102": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "240.38",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001404": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-69.74",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000104": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "575.73",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001440": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-1184.00",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000106": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "319.98",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000108": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "558.52",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000110": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "300.28",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001274": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-136.88",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001142": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-132.33",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000112": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "237.84",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001275": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-319.06",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001216": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-129.68",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000114": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "184.46",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001140": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-67.59",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001214": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-304.80",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000116": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "336.29",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001358": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-682.83",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000118": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "89.76",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001322": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-581.80",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001188": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-35.10",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000120": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "547.72",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001215": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-321.77",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000122": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "338.60",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001143": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-171.17",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001321": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-725.92",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001428": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-33.71",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001320": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-492.98",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000124": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "183.64",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000126": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "387.70",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000128": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "534.33",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001213": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-352.57",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001189": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-130.37",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001357": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-203.06",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000130": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "302.94",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001141": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-42.46",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000132": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "528.50",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000134": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "732.27",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000136": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "54.41",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000138": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "539.29",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000140": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "254.59",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001212": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-272.85",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000142": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "170.37",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001272": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-180.18",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001392": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-20.60",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001273": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-202.50",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000144": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "1652.99",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001356": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-580.71",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001416": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-71.89",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000146": {
+    "event": "REVENUE_PAYOUT",
+    "status": "INFERRED",
+    "evidence": [
+     "provider:stripe",
+     "rail:unknown"
+    ],
+    "missing": [],
+    "amount": "622.74",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000004": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1257.02",
+    "rail": "bacs"
+   },
+   "helsinki_txn_001714": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "77.06",
+    "rail": "unknown"
+   },
+   "helsinki_txn_000003": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1822.91",
+    "rail": "bacs"
+   },
+   "helsinki_txn_000002": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1356.47",
+    "rail": "bacs"
+   },
+   "helsinki_txn_000007": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-889.56",
+    "rail": "bacs"
+   },
+   "helsinki_txn_000006": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1059.94",
+    "rail": "bacs"
+   },
+   "helsinki_txn_001734": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "19.21",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001722": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "44.44",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001634": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "account:savings",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "223.01",
+    "rail": "unknown"
+   },
+   "helsinki_txn_001455": {
+    "event": "OVERDRAFT_INTEREST",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "pattern:overdraft",
+     "consistency:interest-ties",
+     "account:overdraft",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "-59.47",
+    "rail": "unknown"
+   }
+  },
+  "rows": [
+   "helsinki_txn_000099",
+   "helsinki_txn_000696",
+   "helsinki_txn_000697",
+   "helsinki_txn_000098",
+   "helsinki_txn_000101",
+   "helsinki_txn_000698",
+   "helsinki_txn_000699",
+   "helsinki_txn_000100",
+   "helsinki_txn_000103",
+   "helsinki_txn_000700",
+   "helsinki_txn_000701",
+   "helsinki_txn_000102",
+   "helsinki_txn_000105",
+   "helsinki_txn_000702",
+   "helsinki_txn_000703",
+   "helsinki_txn_000704",
+   "helsinki_txn_000104",
+   "helsinki_txn_001404",
+   "helsinki_txn_001440",
+   "helsinki_txn_000107",
+   "helsinki_txn_000705",
+   "helsinki_txn_000706",
+   "helsinki_txn_000707",
+   "helsinki_txn_000106",
+   "helsinki_txn_000109",
+   "helsinki_txn_000708",
+   "helsinki_txn_000709",
+   "helsinki_txn_000710",
+   "helsinki_txn_000108",
+   "helsinki_txn_001142",
+   "helsinki_txn_000111",
+   "helsinki_txn_000711",
+   "helsinki_txn_000712",
+   "helsinki_txn_000110",
+   "helsinki_txn_001216",
+   "helsinki_txn_001274",
+   "helsinki_txn_000113",
+   "helsinki_txn_000713",
+   "helsinki_txn_000714",
+   "helsinki_txn_000715",
+   "helsinki_txn_000112",
+   "helsinki_txn_000716",
+   "helsinki_txn_000717",
+   "helsinki_txn_000718",
+   "helsinki_txn_001275",
+   "helsinki_txn_000115",
+   "helsinki_txn_000719",
+   "helsinki_txn_000720",
+   "helsinki_txn_000721",
+   "helsinki_txn_000114",
+   "helsinki_txn_001214",
+   "helsinki_txn_000117",
+   "helsinki_txn_000722",
+   "helsinki_txn_000723",
+   "helsinki_txn_000724",
+   "helsinki_txn_000116",
+   "helsinki_txn_001140",
+   "helsinki_txn_001215",
+   "helsinki_txn_000119",
+   "helsinki_txn_000725",
+   "helsinki_txn_000118",
+   "helsinki_txn_001188",
+   "helsinki_txn_001320",
+   "helsinki_txn_001322",
+   "helsinki_txn_001358",
+   "helsinki_txn_000121",
+   "helsinki_txn_000726",
+   "helsinki_txn_000727",
+   "helsinki_txn_000120",
+   "helsinki_txn_001143",
+   "helsinki_txn_000123",
+   "helsinki_txn_000728",
+   "helsinki_txn_000729",
+   "helsinki_txn_000122",
+   "helsinki_txn_000125",
+   "helsinki_txn_000730",
+   "helsinki_txn_000124",
+   "helsinki_txn_001321",
+   "helsinki_txn_001428",
+   "helsinki_txn_000127",
+   "helsinki_txn_000731",
+   "helsinki_txn_000732",
+   "helsinki_txn_000733",
+   "helsinki_txn_000126",
+   "helsinki_txn_001357",
+   "helsinki_txn_000129",
+   "helsinki_txn_000734",
+   "helsinki_txn_000735",
+   "helsinki_txn_000736",
+   "helsinki_txn_000128",
+   "helsinki_txn_001189",
+   "helsinki_txn_000737",
+   "helsinki_txn_000738",
+   "helsinki_txn_000739",
+   "helsinki_txn_001543",
+   "helsinki_txn_000009",
+   "helsinki_txn_001213",
+   "helsinki_txn_001542",
+   "helsinki_txn_000131",
+   "helsinki_txn_000740",
+   "helsinki_txn_000741",
+   "helsinki_txn_000742",
+   "helsinki_txn_001545",
+   "helsinki_txn_000130",
+   "helsinki_txn_001141",
+   "helsinki_txn_001544",
+   "helsinki_txn_000133",
+   "helsinki_txn_000743",
+   "helsinki_txn_000744",
+   "helsinki_txn_000132",
+   "helsinki_txn_000135",
+   "helsinki_txn_000745",
+   "helsinki_txn_000746",
+   "helsinki_txn_001547",
+   "helsinki_txn_000134",
+   "helsinki_txn_001546",
+   "helsinki_txn_000137",
+   "helsinki_txn_000747",
+   "helsinki_txn_000748",
+   "helsinki_txn_000749",
+   "helsinki_txn_001549",
+   "helsinki_txn_000008",
+   "helsinki_txn_000136",
+   "helsinki_txn_001548",
+   "helsinki_txn_000139",
+   "helsinki_txn_000750",
+   "helsinki_txn_000751",
+   "helsinki_txn_000752",
+   "helsinki_txn_000138",
+   "helsinki_txn_001212",
+   "helsinki_txn_001272",
+   "helsinki_txn_000141",
+   "helsinki_txn_000753",
+   "helsinki_txn_000754",
+   "helsinki_txn_000140",
+   "helsinki_txn_001273",
+   "helsinki_txn_001356",
+   "helsinki_txn_000143",
+   "helsinki_txn_000755",
+   "helsinki_txn_000756",
+   "helsinki_txn_001551",
+   "helsinki_txn_000142",
+   "helsinki_txn_001416",
+   "helsinki_txn_001550",
+   "helsinki_txn_000145",
+   "helsinki_txn_000757",
+   "helsinki_txn_000758",
+   "helsinki_txn_000759",
+   "helsinki_txn_001553",
+   "helsinki_txn_000144",
+   "helsinki_txn_001392",
+   "helsinki_txn_001552",
+   "helsinki_txn_000760",
+   "helsinki_txn_000147",
+   "helsinki_txn_000761",
+   "helsinki_txn_000762",
+   "helsinki_txn_000763",
+   "helsinki_txn_000146",
+   "helsinki_txn_000764",
+   "helsinki_txn_000765",
+   "helsinki_txn_000766",
+   "helsinki_txn_000767",
+   "helsinki_txn_000768",
+   "helsinki_txn_001555",
+   "helsinki_txn_001554",
+   "helsinki_txn_000769",
+   "helsinki_txn_001746",
+   "helsinki_txn_000002",
+   "helsinki_txn_000003",
+   "helsinki_txn_000004",
+   "helsinki_txn_000006",
+   "helsinki_txn_000007",
+   "helsinki_txn_001714",
+   "helsinki_txn_001734",
+   "helsinki_txn_001722",
+   "helsinki_txn_001634",
+   "helsinki_txn_001455"
+  ]
+ },
+ {
+  "entity_id": "pangur",
+  "summary": {
+   "opening": {
+    "posted": 7,
+    "accounts": 6,
+    "as_of": "2024-12-31",
+    "opening_balance_equity": "-289591.58"
+   },
+   "documents": [
+    {
+     "read": [],
+     "problems": [],
+     "invoices": 0,
+     "contracts": 0,
+     "payroll_rows": 0,
+     "parked_fx": 0,
+     "parked_fx_value": "0.00"
+    }
+   ],
+   "periods": [
+    {
+     "start": "2025-01-01",
+     "end": "2025-01-31",
+     "bank_rows": 34,
+     "documents": {
+      "read": [],
+      "problems": [],
+      "invoices": 0,
+      "contracts": 0,
+      "payroll_rows": 0,
+      "parked_fx": 0,
+      "parked_fx_value": "0.00"
+     },
+     "processor": {
+      "processor": "workbook",
+      "api_calls": 0,
+      "processor_txns": 21,
+      "contracts_derived": 15,
+      "captured": 15,
+      "halted": 0,
+      "duplicate": 0,
+      "payouts_pending": 0,
+      "refunds": {
+       "refunds": 6,
+       "value": "268.68"
+      },
+      "conversions": 2,
+      "agency": {},
+      "non_functional_currency_parked": 0,
+      "clearing_balance": "14494.68",
+      "clearing_balances": {
+       "Processor clearing": "14494.68"
+      }
+     },
+     "registers": {},
+     "ingest": {
+      "accounts": 5,
+      "dialect": "plaid_synth_v1",
+      "fx_translated": 1,
+      "merchants_identified": 8,
+      "PAYROLL_REMITTANCE": 2,
+      "LEASE_EXPENSE": 2,
+      "expense": 13,
+      "ASK(CAPITAL_NATURE)": 6,
+      "expense_review": 1,
+      "INTEREST_EARNED": 4,
+      "OVERDRAFT_INTEREST": 1,
+      "SUSPENSE(PERSON_PAYMENT)": 5,
+      "cleared_by_pattern": {
+       "by_series": 0,
+       "by_lease_policy": 0,
+       "value": "0.00"
+      },
+      "completeness": {
+       "posted": 23,
+       "pending": 11
+      },
+      "review_flags": 18
+     },
+     "reconciliation": {
+      "processor": "workbook",
+      "bank_rows_considered": 32,
+      "payouts_matched": 0,
+      "payouts_in_transit": 0,
+      "payouts_unmatched": 0,
+      "payouts_ambiguous": 0,
+      "clearing_balance": "14494.68"
+     },
+     "closes": [
+      {
+       "closed": false,
+       "blockers": [
+        {
+         "kind": "invariant",
+         "check": "No material unresolved suspense (close gate)",
+         "detail": "11 open, 6 material (>= 500)"
+        }
+       ],
+       "steps": [],
+       "checks_failed": [
+        [
+         "No material unresolved suspense (close gate)",
+         "11 open, 6 material (>= 500)"
+        ]
+       ],
+       "checks_total": 40,
+       "period": "2025-01-31"
+      }
+     ],
+     "close": {
+      "closed": false,
+      "blockers": [
+       {
+        "kind": "invariant",
+        "check": "No material unresolved suspense (close gate)",
+        "detail": "11 open, 6 material (>= 500)"
+       }
+      ],
+      "steps": [],
+      "checks_failed": [
+       [
+        "No material unresolved suspense (close gate)",
+        "11 open, 6 material (>= 500)"
+       ]
+      ],
+      "checks_total": 40,
+      "period": "2025-01-31"
+     },
+     "secs": {
+      "begin_period": 0.0,
+      "documents": 0.0,
+      "processor_sync": 0.1,
+      "ingest": 60.41,
+      "reconcile": 0.01,
+      "closes": 1.59
+     },
+     "secs_total": 62.11
+    }
+   ],
+   "registers": {
+    "consumed": {},
+    "not_consumed": {}
+   },
+   "mode": "coverage",
+   "mode_requested": "coverage",
+   "coverage_run": true,
+   "periods_not_fully_closed": true,
+   "paused": null,
+   "period_gate": {
+    "active_through": "2025-01-31",
+    "closed_through": "",
+    "open_periods": [
+     "2025-01-31"
+    ],
+    "next_to_close": "2025-01-31"
+   },
+   "months_worked": 1,
+   "months_closed": 0,
+   "stopped_at_blocker": false,
+   "score": {
+    "unexplained": "10328.09",
+    "gross_assets": "312231.44",
+    "suspense_share": 0.03307831523949029,
+    "open_items": 11,
+    "feed_gap": "0.00",
+    "accounts_not_tying": 0
+   }
+  },
+  "decided": {
+   "pangur_txn_000230": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:direct_debit",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-795.31",
+    "rail": "direct_debit"
+   },
+   "pangur_txn_000362": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-32.72",
+    "rail": "unknown"
+   },
+   "pangur_txn_000317": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-343.22",
+    "rail": "unknown"
+   },
+   "pangur_txn_000242": {
+    "event": "OPERATING_LEASE",
+    "status": "CORROBORATED",
+    "evidence": [
+     "pattern:lease",
+     "rail:direct_debit"
+    ],
+    "missing": [],
+    "amount": "-514.51",
+    "rail": "direct_debit"
+   },
+   "pangur_txn_000398": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-16.22",
+    "rail": "unknown"
+   },
+   "pangur_txn_000254": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-881.84",
+    "rail": "unknown"
+   },
+   "pangur_txn_000459": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-181.97",
+    "rail": "unknown"
+   },
+   "pangur_txn_000411": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-476.11",
+    "rail": "unknown"
+   },
+   "pangur_txn_000266": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-403.79",
+    "rail": "unknown"
+   },
+   "pangur_txn_000268": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-76.36",
+    "rail": "unknown"
+   },
+   "pangur_txn_000410": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-489.37",
+    "rail": "unknown"
+   },
+   "pangur_txn_000434": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-155.00",
+    "rail": "unknown"
+   },
+   "pangur_txn_000460": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-300.51",
+    "rail": "unknown"
+   },
+   "pangur_txn_000314": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-186.82",
+    "rail": "unknown"
+   },
+   "pangur_txn_000269": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-351.22",
+    "rail": "unknown"
+   },
+   "pangur_txn_000374": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-176.76",
+    "rail": "unknown"
+   },
+   "pangur_txn_000458": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-494.36",
+    "rail": "unknown"
+   },
+   "pangur_txn_000316": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-376.67",
+    "rail": "unknown"
+   },
+   "pangur_txn_000435": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-803.39",
+    "rail": "unknown"
+   },
+   "pangur_txn_000386": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:library"
+    ],
+    "missing": [],
+    "amount": "-8.08",
+    "rail": "unknown"
+   },
+   "pangur_txn_000315": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-61.09",
+    "rail": "unknown"
+   },
+   "pangur_txn_000267": {
+    "event": "MERCHANT_PURCHASE",
+    "status": "INFERRED",
+    "evidence": [
+     "rail:unknown",
+     "merchant:mesh"
+    ],
+    "missing": [],
+    "amount": "-394.19",
+    "rail": "unknown"
+   },
+   "pangur_txn_000574": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "account:savings",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "582.45",
+    "rail": "unknown"
+   },
+   "pangur_txn_000539": {
+    "event": "OVERDRAFT_INTEREST",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "pattern:overdraft",
+     "consistency:interest-ties",
+     "account:overdraft",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "-121.17",
+    "rail": "unknown"
+   },
+   "pangur_txn_000005": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1683.93",
+    "rail": "bacs"
+   },
+   "pangur_txn_000004": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1049.78",
+    "rail": "bacs"
+   },
+   "pangur_txn_000001": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1753.01",
+    "rail": "bacs"
+   },
+   "pangur_txn_000008": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1442.41",
+    "rail": "bacs"
+   },
+   "pangur_txn_000007": {
+    "event": "PERSON_PAYMENT",
+    "status": "CORROBORATED",
+    "evidence": [
+     "rail:bacs",
+     "person:name-shape"
+    ],
+    "missing": [],
+    "amount": "-1480.89",
+    "rail": "bacs"
+   },
+   "pangur_txn_000588": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "24.10",
+    "rail": "unknown"
+   },
+   "pangur_txn_000600": {
+    "event": "INTEREST_EARNED",
+    "status": "PROVEN",
+    "evidence": [
+     "pattern:interest-lexicon",
+     "rail:n/a",
+     "consistency:interest-ties",
+     "statement:bank-levied"
+    ],
+    "missing": [],
+    "amount": "28.07",
+    "rail": "unknown"
+   }
+  },
+  "rows": [
+   "pangur_txn_000230",
+   "pangur_txn_000317",
+   "pangur_txn_000362",
+   "pangur_txn_000242",
+   "pangur_txn_000398",
+   "pangur_txn_000254",
+   "pangur_txn_000459",
+   "pangur_txn_000411",
+   "pangur_txn_000266",
+   "pangur_txn_000268",
+   "pangur_txn_000314",
+   "pangur_txn_000410",
+   "pangur_txn_000434",
+   "pangur_txn_000460",
+   "pangur_txn_000269",
+   "pangur_txn_000011",
+   "pangur_txn_000374",
+   "pangur_txn_000458",
+   "pangur_txn_000316",
+   "pangur_txn_000010",
+   "pangur_txn_000315",
+   "pangur_txn_000386",
+   "pangur_txn_000435",
+   "pangur_txn_000267",
+   "pangur_txn_000612",
+   "pangur_txn_000574",
+   "pangur_txn_000539",
+   "pangur_txn_000001",
+   "pangur_txn_000004",
+   "pangur_txn_000005",
+   "pangur_txn_000007",
+   "pangur_txn_000008",
+   "pangur_txn_000588",
+   "pangur_txn_000600"
+  ]
+ }
+]

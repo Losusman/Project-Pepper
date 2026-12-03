@@ -1,0 +1,1010 @@
+[
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_128829879:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "90.18",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_128829879:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_128829879:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "81.46",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_128829879:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_128829879:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "165.56",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_128829879:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_128829879:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "149.53",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_128829879:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_128829879:2:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1110.96",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_128829879:2 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_128829879:2:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1003.45",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_128829879:2 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_192737517:5:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "101.95",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_192737517:5 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_192737517:5:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "92.08",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_192737517:5 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_192737517:6:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "174.27",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_192737517:6 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_192737517:6:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "157.40",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_192737517:6 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_850150533:10:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "119.51",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_850150533:10 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_850150533:10:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "119.51",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_850150533:10 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_850150533:11:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "174.29",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_850150533:11 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_850150533:11:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "174.28",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_850150533:11 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_197047238:15:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "111.60",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_197047238:15 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_197047238:15:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "136.97",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_197047238:15 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_197047238:16:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "225.46",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_197047238:16 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_197047238:16:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "276.70",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_197047238:16 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_276894238:19:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "69.79",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_276894238:19 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_276894238:19:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "104.69",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_276894238:19 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_276894238:20:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "222.52",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_276894238:20 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_276894238:20:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "333.78",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_276894238:20 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_989465728:23:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "29.86",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_989465728:23 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_989465728:23:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "53.75",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_989465728:23 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_989465728:24:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "78.42",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_989465728:24 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_989465728:24:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "141.16",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_989465728:24 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_015573755:27:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "34.93",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_015573755:27 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_015573755:27:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "94.30",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_015573755:27 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_015573755:28:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "109.58",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_015573755:28 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_015573755:28:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "295.86",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_015573755:28 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_166608381:32:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "20.72",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_166608381:32 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_166608381:32:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "93.24",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_166608381:32 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_166608381:33:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "52.18",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_166608381:33 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_166608381:33:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "234.82",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_166608381:33 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_850809211:36:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "10.55",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_850809211:36 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe EUR:po_850809211:36:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "94.94",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe EUR:po_850809211:36 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_128829879:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "108.76",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_128829879:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_128829879:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "98.24",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_128829879:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_128829879:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "52.54",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_128829879:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_128829879:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "47.46",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_128829879:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_192737517:6:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "122.95",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_192737517:6 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_192737517:6:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "111.05",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_192737517:6 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_192737517:7:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "42.03",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_192737517:7 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_192737517:7:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "37.97",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_192737517:7 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_850150533:11:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "171.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_850150533:11 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_850150533:11:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "171.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_850150533:11 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_850150533:12:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "190.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_850150533:12 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_850150533:12:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "190.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_850150533:12 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_197047238:16:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "189.92",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_197047238:16 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_197047238:16:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "233.08",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_197047238:16 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_197047238:17:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "269.39",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_197047238:17 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_197047238:17:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "330.61",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_197047238:17 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_276894238:21:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "90.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_276894238:21 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_276894238:21:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "135.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_276894238:21 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_276894238:22:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "200.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_276894238:22 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_276894238:22:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "300.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_276894238:22 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_276894238:23:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1160.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_276894238:23 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_276894238:23:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1740.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_276894238:23 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_989465728:27:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "45.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_989465728:27 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_989465728:27:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "81.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_989465728:27 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_989465728:28:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "100.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_989465728:28 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_989465728:28:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "180.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_989465728:28 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_015573755:33:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "38.92",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_015573755:33 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_015573755:33:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "105.08",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_015573755:33 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_166608381:38:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "27.82",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_166608381:38 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_166608381:38:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "125.18",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_166608381:38 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_166608381:39:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "43.64",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_166608381:39 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_166608381:39:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "196.36",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_166608381:39 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_850809211:44:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "18.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_850809211:44 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_850809211:44:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "162.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_850809211:44 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_850809211:45:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "42.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_850809211:45 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe GBP:po_850809211:45:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "378.00",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe GBP:po_850809211:45 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_128829879:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "286.84",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_128829879:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_128829879:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "259.08",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_128829879:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_128829879:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "335.49",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_128829879:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_128829879:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "303.02",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_128829879:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_128829879:2:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1174.20",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_128829879:2 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_128829879:2:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1060.57",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_128829879:2 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_192737517:6:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "354.78",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_192737517:6 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_192737517:6:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "320.44",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_192737517:6 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_192737517:7:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "478.07",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_192737517:7 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_192737517:7:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "431.80",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_192737517:7 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850150533:11:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "431.53",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850150533:11 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850150533:11:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "431.52",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850150533:11 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850150533:12:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "668.85",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850150533:12 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850150533:12:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "668.84",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850150533:12 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_197047238:15:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "390.57",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_197047238:15 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_197047238:15:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "479.34",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_197047238:15 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_197047238:16:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "503.26",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_197047238:16 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_197047238:16:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "617.63",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_197047238:16 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_276894238:19:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "239.91",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_276894238:19 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_276894238:19:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "359.86",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_276894238:19 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_276894238:20:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "276.44",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_276894238:20 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_276894238:20:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "414.65",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_276894238:20 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_989465728:23:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "123.89",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_989465728:23 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_989465728:23:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "223.01",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_989465728:23 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_989465728:24:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "205.02",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_989465728:24 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_989465728:24:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "369.04",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_989465728:24 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_015573755:28:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "108.21",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_015573755:28 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_015573755:28:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "292.16",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_015573755:28 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_015573755:29:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "104.93",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_015573755:29 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_015573755:29:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "283.31",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_015573755:29 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_166608381:33:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "76.51",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_166608381:33 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_166608381:33:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "344.27",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_166608381:33 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_166608381:34:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "79.14",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_166608381:34 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_166608381:34:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "356.14",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_166608381:34 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850809211:37:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "39.86",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850809211:37 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850809211:37:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "358.78",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850809211:37 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850809211:38:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "61.21",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850809211:38 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850809211:38:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "550.85",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850809211:38 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850809211:39:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "76.51",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850809211:39 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Beaver Stripe USD:po_850809211:39:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "688.56",
+  "memo": "IFRS 15.31 workbook:Beaver Stripe USD:po_850809211:39 PERIOD",
+  "posted": false
+ }
+]

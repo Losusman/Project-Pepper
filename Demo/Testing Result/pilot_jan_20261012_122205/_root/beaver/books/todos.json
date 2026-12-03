@@ -1,0 +1,12 @@
+{
+ "processor_reconciliation:stripe": {
+  "kind": "processor_reconciliation",
+  "key": "stripe",
+  "ask": "Upload the Stripe customer reconciliation so each payout can be recognised per contract (IFRS 15.35) rather than on the day the batch arrived",
+  "rows": 15,
+  "amount": "24629.02",
+  "first": "2025-01-01",
+  "last": "2025-01-28",
+  "state": "open"
+ }
+}

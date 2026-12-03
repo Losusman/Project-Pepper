@@ -1,0 +1,84 @@
+{
+ "15313942638": {
+  "rows": 5,
+  "months": 1,
+  "shape": "fx",
+  "atoms": [
+   "statement:currency-usd"
+  ],
+  "tier": "PROVEN",
+  "excluded": [],
+  "ambiguous": [],
+  "declared": "fx"
+ },
+ "GB41HAND40296213611226": {
+  "rows": 32,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:32-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "current"
+ },
+ "GB42TRWI23892086150176": {
+  "rows": 1,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:1-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "current"
+ },
+ "GB50CITI18556980379192": {
+  "rows": 1,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:1-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "overdraft"
+ },
+ "GB82ALLI60320399304669": {
+  "rows": 1,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:1-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "savings"
+ },
+ "GB98LOYD30316676962444": {
+  "rows": 1,
+  "months": 1,
+  "shape": null,
+  "atoms": [
+   "history:1-rows-over-1-months"
+  ],
+  "tier": "UNKNOWN",
+  "excluded": [],
+  "ambiguous": [
+   "too little of the account to judge"
+  ],
+  "declared": "current"
+ }
+}

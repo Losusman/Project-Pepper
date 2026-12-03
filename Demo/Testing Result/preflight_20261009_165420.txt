@@ -1,0 +1,42 @@
+PEPPER PREFLIGHT  2026-10-09 16:54
+
+1. CODE
+  PASS  test_balance_history.py            13/13 passed (0s)
+  PASS  test_bank_events.py                20/20 passed (0s)
+  PASS  test_cold_start.py                 11/11 passed (0s)
+  PASS  test_core.py                       216/216 passed (34s)
+  PASS  test_cost_review.py                Ran 12 tests in 1.605s, OK (2s)
+  PASS  test_provider_budget.py            14/14 passed (1s)
+  PASS  test_strict_period_gate.py         10/10 passed (0s)
+  PASS  test_ui.py                         7/7 passed (1s)
+  PASS  every Python file compiles         
+  PASS  every app script parses            
+  FAIL  app calls only routes the API serves calls missing routes: /api/settings
+  PASS  the Mind passes its gates          
+  PASS  benchmarks measure production      
+  SKIP  saboteur                           run with --deep (10-20 min)
+
+2. MODELS
+  PASS  local model qwen2.5:7b             loaded and warm (1s); unloads after 30m idle
+  PASS  primary model deepseek-v4-flash    answered in 1.6s
+  WARN  DeepSeek balance                   3.51 USD - low for a multi-company run
+
+3. MACHINE
+  PASS  results folder writable            C:\Users\losus\OneDrive\Documents\Project Pepper\Demo\Testing Result (0 earlier runs there)
+  PASS  disk space                         54.5 GB free
+  WARN  memory                             0.3 GB free of 7.7 GB - close other apps; a run will spill to disk and slow down
+  PASS  no other run in progress           
+  WARN  work is committed                  253 uncommitted file(s); last commit 2026-10-09
+
+4. DATA
+  FAIL  test data in Testing Data          nothing there - newest generator output is Pro Test 5 FEED.xlsx (09 Oct 00:02), not yet copied in
+
+==============================================================================
+NOT READY - 2 to fix before the run:
+  - app calls only routes the API serves: calls missing routes: /api/settings
+  - test data in Testing Data: nothing there - newest generator output is Pro Test 5 FEED.xlsx (09 Oct 00:02), not yet copied in
+Worth a look (3):
+  - DeepSeek balance: 3.51 USD - low for a multi-company run
+  - memory: 0.3 GB free of 7.7 GB - close other apps; a run will spill to disk and slow down
+  - work is committed: 253 uncommitted file(s); last commit 2026-10-09
+(23 checks, 50 s)

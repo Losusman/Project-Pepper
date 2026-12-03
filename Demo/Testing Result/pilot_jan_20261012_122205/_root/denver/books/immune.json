@@ -1,0 +1,158 @@
+{
+ "regus": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-01",
+    1403.98
+   ]
+  ]
+ },
+ "twilio 607x2tl": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-03",
+    81.29
+   ]
+  ]
+ },
+ "aws": {
+  "essences": {
+   "general": 4
+  },
+  "recent": [
+   [
+    "2025-01-04",
+    680.18
+   ],
+   [
+    "2025-01-08",
+    357.15
+   ],
+   [
+    "2025-01-09",
+    293.77
+   ],
+   [
+    "2025-01-22",
+    428.42
+   ]
+  ]
+ },
+ "unipile": {
+  "essences": {
+   "api_compute": 3
+  },
+  "recent": [
+   [
+    "2025-01-06",
+    90.71
+   ],
+   [
+    "2025-01-14",
+    159.12
+   ],
+   [
+    "2025-01-27",
+    35.94
+   ]
+  ]
+ },
+ "linear subscription twsywb": {
+  "essences": {
+   "saas_seat": 1
+  },
+  "recent": [
+   [
+    "2025-01-08",
+    45.36
+   ]
+  ]
+ },
+ "trainline": {
+  "essences": {
+   "general": 2
+  },
+  "recent": [
+   [
+    "2025-01-12",
+    205.96
+   ],
+   [
+    "2025-01-26",
+    246.08
+   ]
+  ]
+ },
+ "google play console jwnlxjp": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-13",
+    24.55
+   ]
+  ]
+ },
+ "linear subscription qfr4rp": {
+  "essences": {
+   "saas_seat": 1
+  },
+  "recent": [
+   [
+    "2025-01-18",
+    45.36
+   ]
+  ]
+ },
+ "twilio flsqf31": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-18",
+    125.78
+   ]
+  ]
+ },
+ "twilio fhj5frd": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-23",
+    281.95
+   ]
+  ]
+ },
+ "twilio z6qegs6": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-24",
+    382.46
+   ]
+  ]
+ },
+ "apple developer 5ubwtvd": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-26",
+    36.8
+   ]
+  ]
+ }
+}

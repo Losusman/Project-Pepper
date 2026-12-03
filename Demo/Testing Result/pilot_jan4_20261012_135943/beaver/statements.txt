@@ -1,0 +1,67 @@
+TRIAL BALANCE
+  Suspense                           6852.14              
+  Processor clearing                 2386.71              
+  Deferred revenue                                17072.82
+  Revenue                                         11829.52
+  Other Income                                      345.67
+  Sales returns                        84.10              
+  Expenses awaiting allocation        226.35              
+  Cost of sales                     80121.64              
+  Payment processing fees            1236.94              
+  Research and development            797.49              
+  Administration                     1689.95              
+  Staff costs                        3006.11              
+  Finance costs                       114.59              
+  Foreign exchange gains/(losses)                      179.11
+  Transfers in transit                              590.02
+  Opening balance equity                         237182.43
+  Revolut Business Beaver           12849.55              
+  Allica Bank Beaver                51984.65              
+  ClearBank Beaver                  55238.01              
+  Handelsbanken Beaver Reserve      65058.25              
+  Metro Bank Beaver Facility                      13882.55
+  Wise Business Beaver USD (USD)                      564.36
+  TOTALS                           281646.48     281646.48   TIES
+
+P&L — IAS 1 STATUTORY (by function)
+  Revenue 11745.42 | Cost of sales (81358.58) | Gross -69613.16
+    Research and development            (797.49)
+    Selling and distribution expenses   (0.00)
+    Expenses awaiting allocation        (226.35)
+    Administrative expenses             (4696.06)
+    Other expenses                      (-179.11)
+    Finance costs                       (114.59)
+  Operating profit -75268.54 -> Net -74922.87
+
+IAS 1 PRESENTATION  (23 principles loaded; every line cites its paragraph)
+
+STATEMENT OF FINANCIAL POSITION @ 2026-10-12
+  Current assets
+    Suspense                              £6,852.14   [IAS 1.66]
+    Processor clearing                    £2,386.71   [IAS 1.66]
+    Transfers in transit                   £-590.02   [IAS 1.66]
+    Revolut Business Beaver              £12,849.55   [IAS 1.66]
+    Allica Bank Beaver                   £51,984.65   [IAS 1.66]
+    ClearBank Beaver                     £55,238.01   [IAS 1.66]
+    Handelsbanken Beaver Reserve         £65,058.25   [IAS 1.66]
+  Equity
+    Opening balance equity              £237,182.43   [IAS 1.54(r)]
+    Retained earnings (result for the period)  £-74,922.87   [IAS 1.106]
+  Current liabilities
+    Deferred revenue                     £17,072.82   [IAS 1.69]
+    Metro Bank Beaver Facility           £13,882.55   [IAS 1.69]
+    Wise Business Beaver USD (USD) — overdrawn      £564.36   [IAS 1.69 (bank overdraft)]
+  -------------------------------------------------
+  TOTAL ASSETS                        £193,779.29
+  TOTAL EQUITY + LIABILITIES          £193,779.29
+  >>> BALANCES  (IAS 1.60 current/non-current)
+
+NOTE — NATURE OF EXPENSES (IAS 1.104, required with the by-function P&L)
+    Employee benefits expense             £3,006.11   [IAS 1.104]
+
+GENERAL FEATURES / COMPLIANCE
+    Accrual basis          [IAS 1.27  ] payables recognised when incurred; subledger ties to GL OK
+    No offsetting          [IAS 1.32  ] assets and liabilities presented gross; no netting
+    Going concern          [IAS 1.25  ] prepared on a going concern basis; no material uncertainties
+    Materiality            [IAS 1.29  ] every item treated as material (v1 policy)
+    No extraordinary items [IAS 1.87  ] no item presented as extraordinary

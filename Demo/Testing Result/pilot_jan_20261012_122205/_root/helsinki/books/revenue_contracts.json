@@ -1,0 +1,5678 @@
+{
+ "workbook:Helsinki Stripe EUR:po_767853727:0": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_767853727:0",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "33.17",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.38",
+  "fx": {
+   "currency": "EUR",
+   "gross": "40.00",
+   "fee": "1.66",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "33.17",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_924954107:4": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_924954107:4",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "82.92",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.85",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.44",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "82.92",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_924954107:5": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_924954107:5",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-01",
+  "contract_value": "149.25",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.12",
+  "fx": {
+   "currency": "EUR",
+   "gross": "180.00",
+   "fee": "6.18",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "149.25",
+    "start_date": "2025-01-01",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_044471850:8": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_044471850:8",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "66.33",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.39",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "2.88",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "66.33",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_044471850:9": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_044471850:9",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-01",
+  "contract_value": "82.92",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.98",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.59",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "82.92",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_542204330:13": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_542204330:13",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "66.33",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.24",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "2.70",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "66.33",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_542204330:14": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_542204330:14",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-01",
+  "contract_value": "149.25",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.05",
+  "fx": {
+   "currency": "EUR",
+   "gross": "180.00",
+   "fee": "6.09",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "149.25",
+    "start_date": "2025-01-01",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_931569036:18": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_931569036:18",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-03",
+  "contract_value": "66.39",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.39",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "2.88",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "66.39",
+    "start_date": "2025-01-03",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_931569036:19": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_931569036:19",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-03",
+  "contract_value": "82.99",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.98",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.59",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "82.99",
+    "start_date": "2025-01-03",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_565965006:22": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_565965006:22",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-04",
+  "contract_value": "82.99",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.03",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.65",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "82.99",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_565965006:23": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_565965006:23",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-04",
+  "contract_value": "82.99",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.03",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.65",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "82.99",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_206627748:26": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_206627748:26",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-04",
+  "contract_value": "66.39",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.39",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "2.88",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "66.39",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_206627748:27": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_206627748:27",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-04",
+  "contract_value": "82.99",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.98",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.59",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "82.99",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_560477064:30": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_560477064:30",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-05",
+  "contract_value": "66.39",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.76",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "3.32",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "66.39",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_286428264:33": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_286428264:33",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-07",
+  "contract_value": "33.17",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.38",
+  "fx": {
+   "currency": "EUR",
+   "gross": "40.00",
+   "fee": "1.66",
+   "rate": "0.82915000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "33.17",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_876915394:36": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_876915394:36",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-08",
+  "contract_value": "66.72",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.40",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "2.88",
+   "rate": "0.83403000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "66.72",
+    "start_date": "2025-01-08",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_876915394:37": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_876915394:37",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-08",
+  "contract_value": "83.40",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.99",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.59",
+   "rate": "0.83403000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "83.40",
+    "start_date": "2025-01-08",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_054963728:40": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_054963728:40",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-10",
+  "contract_value": "33.48",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.39",
+  "fx": {
+   "currency": "EUR",
+   "gross": "40.00",
+   "fee": "1.66",
+   "rate": "0.83693000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "33.48",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_972294413:43": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_972294413:43",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-10",
+  "contract_value": "83.69",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.05",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.65",
+   "rate": "0.83693000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "83.69",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_972294413:44": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_972294413:44",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-10",
+  "contract_value": "83.69",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.05",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.65",
+   "rate": "0.83693000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "83.69",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_977218758:47": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_977218758:47",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-11",
+  "contract_value": "66.95",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.41",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "2.88",
+   "rate": "0.83693000",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "66.95",
+    "start_date": "2025-01-11",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_977218758:48": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_977218758:48",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-11",
+  "contract_value": "83.69",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.00",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.59",
+   "rate": "0.83693000",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "83.69",
+    "start_date": "2025-01-11",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_574918351:51": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_574918351:51",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-12",
+  "contract_value": "33.48",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.39",
+  "fx": {
+   "currency": "EUR",
+   "gross": "40.00",
+   "fee": "1.66",
+   "rate": "0.83693000",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "33.48",
+    "start_date": "2025-01-12",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_320306794:54": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_320306794:54",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-14",
+  "contract_value": "101.15",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.73",
+  "fx": {
+   "currency": "EUR",
+   "gross": "120.00",
+   "fee": "4.43",
+   "rate": "0.84288000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "101.15",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_320306794:55": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_320306794:55",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-14",
+  "contract_value": "84.29",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.12",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.70",
+   "rate": "0.84288000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.29",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_912817129:59": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_912817129:59",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-15",
+  "contract_value": "84.31",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.83",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.36",
+   "rate": "0.84313000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.31",
+    "start_date": "2025-01-15",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_912817129:60": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_912817129:60",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-15",
+  "contract_value": "84.31",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.83",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.36",
+   "rate": "0.84313000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.31",
+    "start_date": "2025-01-15",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_912817129:61": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_912817129:61",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-15",
+  "contract_value": "151.76",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.10",
+  "fx": {
+   "currency": "EUR",
+   "gross": "180.00",
+   "fee": "6.05",
+   "rate": "0.84313000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "151.76",
+    "start_date": "2025-01-15",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_493430457:65": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_493430457:65",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-16",
+  "contract_value": "50.55",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.79",
+  "fx": {
+   "currency": "EUR",
+   "gross": "60.00",
+   "fee": "2.12",
+   "rate": "0.84258000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "50.55",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_493430457:66": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_493430457:66",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-16",
+  "contract_value": "84.26",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.97",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.52",
+   "rate": "0.84258000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.26",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_876348492:69": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_876348492:69",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-17",
+  "contract_value": "84.45",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.08",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.65",
+   "rate": "0.84453000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.45",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_876348492:70": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_876348492:70",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-17",
+  "contract_value": "84.45",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.08",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.65",
+   "rate": "0.84453000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.45",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_107848883:73": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_107848883:73",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-18",
+  "contract_value": "33.78",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.16",
+  "fx": {
+   "currency": "EUR",
+   "gross": "40.00",
+   "fee": "1.37",
+   "rate": "0.84453000",
+   "source": "ECB euro reference rate (as at 2025-01-17)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "33.78",
+    "start_date": "2025-01-18",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_107848883:74": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_107848883:74",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-18",
+  "contract_value": "84.45",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.91",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.44",
+   "rate": "0.84453000",
+   "source": "ECB euro reference rate (as at 2025-01-17)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.45",
+    "start_date": "2025-01-18",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_960754229:78": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_960754229:78",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-19",
+  "contract_value": "16.89",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "0.70",
+  "fx": {
+   "currency": "EUR",
+   "gross": "20.00",
+   "fee": "0.83",
+   "rate": "0.84453000",
+   "source": "ECB euro reference rate (as at 2025-01-17)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "16.89",
+    "start_date": "2025-01-19",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_123259066:81": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_123259066:81",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-20",
+  "contract_value": "84.59",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.84",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.36",
+   "rate": "0.84588000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.59",
+    "start_date": "2025-01-20",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_123259066:82": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_123259066:82",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-20",
+  "contract_value": "84.59",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.84",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.36",
+   "rate": "0.84588000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.59",
+    "start_date": "2025-01-20",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_123259066:83": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_123259066:83",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-20",
+  "contract_value": "152.26",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.12",
+  "fx": {
+   "currency": "EUR",
+   "gross": "180.00",
+   "fee": "6.05",
+   "rate": "0.84588000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "152.26",
+    "start_date": "2025-01-20",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_546075684:86": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_546075684:86",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-21",
+  "contract_value": "67.64",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.81",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "3.32",
+   "rate": "0.84553000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "67.64",
+    "start_date": "2025-01-21",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_703395711:89": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_703395711:89",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-22",
+  "contract_value": "33.79",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.16",
+  "fx": {
+   "currency": "EUR",
+   "gross": "40.00",
+   "fee": "1.37",
+   "rate": "0.84466000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "33.79",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_703395711:90": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_703395711:90",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-22",
+  "contract_value": "84.47",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.91",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.44",
+   "rate": "0.84466000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.47",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_232788718:93": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_232788718:93",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-24",
+  "contract_value": "67.53",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.02",
+  "fx": {
+   "currency": "EUR",
+   "gross": "80.00",
+   "fee": "2.39",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "67.53",
+    "start_date": "2025-01-24",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_232788718:94": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_232788718:94",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-24",
+  "contract_value": "84.41",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.52",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "2.98",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.41",
+    "start_date": "2025-01-24",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_232788718:95": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_232788718:95",
+  "customer_id": "Business - per seat",
+  "contract_date": "2025-01-24",
+  "contract_value": "1350.61",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "40.31",
+  "fx": {
+   "currency": "EUR",
+   "gross": "1600.00",
+   "fee": "47.75",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1350.61",
+    "start_date": "2025-01-24",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_854462691:98": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_854462691:98",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-25",
+  "contract_value": "50.65",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.65",
+  "fx": {
+   "currency": "EUR",
+   "gross": "60.00",
+   "fee": "1.96",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "50.65",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_854462691:99": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_854462691:99",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-25",
+  "contract_value": "84.41",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.76",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.27",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "84.41",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_854462691:100": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_854462691:100",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-25",
+  "contract_value": "151.94",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.96",
+  "fx": {
+   "currency": "EUR",
+   "gross": "180.00",
+   "fee": "5.88",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "151.94",
+    "start_date": "2025-01-25",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_921804484:103": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_921804484:103",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-30",
+  "contract_value": "50.21",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.77",
+  "fx": {
+   "currency": "EUR",
+   "gross": "60.00",
+   "fee": "2.12",
+   "rate": "0.83685000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "50.21",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_921804484:104": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_921804484:104",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-30",
+  "contract_value": "83.69",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.95",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.52",
+   "rate": "0.83685000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "83.69",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_157119956:107": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_157119956:107",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-30",
+  "contract_value": "100.42",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.71",
+  "fx": {
+   "currency": "EUR",
+   "gross": "120.00",
+   "fee": "4.43",
+   "rate": "0.83685000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.42",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe EUR:po_157119956:108": {
+  "contract_id": "workbook:Helsinki Stripe EUR:po_157119956:108",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-30",
+  "contract_value": "83.69",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.10",
+  "fx": {
+   "currency": "EUR",
+   "gross": "100.00",
+   "fee": "3.70",
+   "rate": "0.83685000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "83.69",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_767853727:0": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_767853727:0",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "80.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.76",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "80.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_767853727:1": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_767853727:1",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-01",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.46",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_924954107:5": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_924954107:5",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "140.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.99",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "140.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_924954107:6": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_924954107:6",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-01",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.57",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_044471850:9": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_044471850:9",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.90",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_542204330:12": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_542204330:12",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.27",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_542204330:13": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_542204330:13",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-01",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.27",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_542204330:14": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_542204330:14",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-01",
+  "contract_value": "180.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.88",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "180.00",
+    "start_date": "2025-01-01",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_931569036:19": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_931569036:19",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-03",
+  "contract_value": "80.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.76",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "80.00",
+    "start_date": "2025-01-03",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_931569036:20": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_931569036:20",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-03",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.46",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-03",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_565965006:24": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_565965006:24",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-04",
+  "contract_value": "140.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.66",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "140.00",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_565965006:25": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_565965006:25",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-04",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.33",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_565965006:26": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_565965006:26",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-04",
+  "contract_value": "180.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.99",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "180.00",
+    "start_date": "2025-01-04",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_206627748:30": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_206627748:30",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-04",
+  "contract_value": "60.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.04",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "60.00",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_206627748:31": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_206627748:31",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-04",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.40",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_560477064:35": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_560477064:35",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-05",
+  "contract_value": "80.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.76",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "80.00",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_560477064:36": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_560477064:36",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-05",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.46",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_286428264:41": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_286428264:41",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-07",
+  "contract_value": "60.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.04",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "60.00",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_286428264:42": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_286428264:42",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-07",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.40",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_876915394:47": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_876915394:47",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-08",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.50",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-08",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_876915394:48": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_876915394:48",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-08",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.50",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-08",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_054963728:53": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_054963728:53",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-10",
+  "contract_value": "60.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.34",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "60.00",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_972294413:56": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_972294413:56",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-10",
+  "contract_value": "120.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.96",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "120.00",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_972294413:57": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_972294413:57",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-10",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.30",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_972294413:58": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_972294413:58",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-10",
+  "contract_value": "180.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.94",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "180.00",
+    "start_date": "2025-01-10",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_977218758:62": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_977218758:62",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-11",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.50",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-11",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_977218758:63": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_977218758:63",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-11",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.50",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-11",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_574918351:67": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_574918351:67",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-12",
+  "contract_value": "60.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.04",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "60.00",
+    "start_date": "2025-01-12",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_574918351:68": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_574918351:68",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-12",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.40",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-12",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_320306794:74": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_320306794:74",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-14",
+  "contract_value": "120.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.24",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "120.00",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_320306794:75": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_320306794:75",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-14",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.54",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_912817129:79": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_912817129:79",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-15",
+  "contract_value": "140.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.99",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "140.00",
+    "start_date": "2025-01-15",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_912817129:80": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_912817129:80",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-15",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.57",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-15",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_493430457:84": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_493430457:84",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-16",
+  "contract_value": "80.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.76",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "80.00",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_493430457:85": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_493430457:85",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-16",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.46",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_876348492:89": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_876348492:89",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-17",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.27",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_876348492:90": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_876348492:90",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-17",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.27",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_876348492:91": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_876348492:91",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-17",
+  "contract_value": "180.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.88",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "180.00",
+    "start_date": "2025-01-17",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_107848883:94": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_107848883:94",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-18",
+  "contract_value": "40.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.20",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "40.00",
+    "start_date": "2025-01-18",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_107848883:95": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_107848883:95",
+  "customer_id": "Business - per seat",
+  "contract_date": "2025-01-18",
+  "contract_value": "600.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "17.96",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "600.00",
+    "start_date": "2025-01-18",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_960754229:99": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_960754229:99",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-19",
+  "contract_value": "40.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "1.56",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "40.00",
+    "start_date": "2025-01-19",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_123259066:103": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_123259066:103",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-20",
+  "contract_value": "140.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.99",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "140.00",
+    "start_date": "2025-01-20",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_123259066:104": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_123259066:104",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-20",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.57",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-20",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_546075684:108": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_546075684:108",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-21",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.50",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-21",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_546075684:109": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_546075684:109",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-21",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.50",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-21",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_703395711:114": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_703395711:114",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-22",
+  "contract_value": "60.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.34",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "60.00",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_232788718:119": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_232788718:119",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-24",
+  "contract_value": "120.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.24",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "120.00",
+    "start_date": "2025-01-24",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_232788718:120": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_232788718:120",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-24",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.54",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-24",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_854462691:125": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_854462691:125",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-25",
+  "contract_value": "80.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.59",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "80.00",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_854462691:126": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_854462691:126",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-25",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.23",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_854462691:127": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_854462691:127",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-25",
+  "contract_value": "180.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.82",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "180.00",
+    "start_date": "2025-01-25",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_921804484:132": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_921804484:132",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-30",
+  "contract_value": "60.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.04",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "60.00",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_921804484:133": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_921804484:133",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-30",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.40",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_157119956:136": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_157119956:136",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-30",
+  "contract_value": "120.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.24",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "120.00",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe GBP:po_157119956:137": {
+  "contract_id": "workbook:Helsinki Stripe GBP:po_157119956:137",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-30",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.54",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_767853727:0": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_767853727:0",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "175.59",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.46",
+  "fx": {
+   "currency": "USD",
+   "gross": "220.00",
+   "fee": "8.10",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "175.59",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_767853727:1": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_767853727:1",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-01",
+  "contract_value": "79.81",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.94",
+  "fx": {
+   "currency": "USD",
+   "gross": "100.00",
+   "fee": "3.68",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "79.81",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_767853727:2": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_767853727:2",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-01",
+  "contract_value": "143.66",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.28",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.62",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "143.66",
+    "start_date": "2025-01-01",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_924954107:6": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_924954107:6",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "351.18",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "11.16",
+  "fx": {
+   "currency": "USD",
+   "gross": "440.00",
+   "fee": "13.98",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "351.18",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_924954107:7": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_924954107:7",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-01",
+  "contract_value": "239.44",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "7.61",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "9.53",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "239.44",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_924954107:8": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_924954107:8",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-01",
+  "contract_value": "143.66",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.57",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "5.72",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "143.66",
+    "start_date": "2025-01-01",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_924954107:9": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_924954107:9",
+  "customer_id": "Business - per seat",
+  "contract_date": "2025-01-01",
+  "contract_value": "1596.27",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "50.72",
+  "fx": {
+   "currency": "USD",
+   "gross": "2000.00",
+   "fee": "63.55",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1596.27",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_044471850:11": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_044471850:11",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "207.51",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "7.57",
+  "fx": {
+   "currency": "USD",
+   "gross": "260.00",
+   "fee": "9.49",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "207.51",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_044471850:12": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_044471850:12",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-01",
+  "contract_value": "159.63",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.83",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.30",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "159.63",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_044471850:13": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_044471850:13",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-01",
+  "contract_value": "143.66",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.24",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.57",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "143.66",
+    "start_date": "2025-01-01",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_542204330:15": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_542204330:15",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "287.33",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.59",
+  "fx": {
+   "currency": "USD",
+   "gross": "360.00",
+   "fee": "13.27",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "287.33",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_542204330:16": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_542204330:16",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-01",
+  "contract_value": "239.44",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.83",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "11.06",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "239.44",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_542204330:17": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_542204330:17",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-01",
+  "contract_value": "143.66",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.29",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.63",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "143.66",
+    "start_date": "2025-01-01",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_931569036:21": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_931569036:21",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-03",
+  "contract_value": "225.63",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.28",
+  "fx": {
+   "currency": "USD",
+   "gross": "280.00",
+   "fee": "10.28",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "225.63",
+    "start_date": "2025-01-03",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_931569036:22": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_931569036:22",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-03",
+  "contract_value": "161.17",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.92",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.35",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "161.17",
+    "start_date": "2025-01-03",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_931569036:23": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_931569036:23",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-03",
+  "contract_value": "145.05",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.33",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.61",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "145.05",
+    "start_date": "2025-01-03",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_565965006:26": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_565965006:26",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-04",
+  "contract_value": "290.10",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.69",
+  "fx": {
+   "currency": "USD",
+   "gross": "360.00",
+   "fee": "13.27",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "290.10",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_565965006:27": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_565965006:27",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-04",
+  "contract_value": "241.75",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.91",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "11.06",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "241.75",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_565965006:28": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_565965006:28",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-04",
+  "contract_value": "145.05",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.34",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.63",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "145.05",
+    "start_date": "2025-01-04",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_206627748:30": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_206627748:30",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-04",
+  "contract_value": "209.52",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "7.65",
+  "fx": {
+   "currency": "USD",
+   "gross": "260.00",
+   "fee": "9.49",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "209.52",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_206627748:31": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_206627748:31",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-04",
+  "contract_value": "161.17",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.88",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.30",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "161.17",
+    "start_date": "2025-01-04",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_206627748:32": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_206627748:32",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-04",
+  "contract_value": "145.05",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.29",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.57",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "145.05",
+    "start_date": "2025-01-04",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_560477064:35": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_560477064:35",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-05",
+  "contract_value": "177.28",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.79",
+  "fx": {
+   "currency": "USD",
+   "gross": "220.00",
+   "fee": "8.42",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "177.28",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_560477064:36": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_560477064:36",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-05",
+  "contract_value": "161.17",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.17",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.66",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "161.17",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_286428264:40": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_286428264:40",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-07",
+  "contract_value": "127.65",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.76",
+  "fx": {
+   "currency": "USD",
+   "gross": "160.00",
+   "fee": "5.97",
+   "rate": "0.79779659",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "127.65",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_286428264:41": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_286428264:41",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-07",
+  "contract_value": "159.56",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.96",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.47",
+   "rate": "0.79779659",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "159.56",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_876915394:44": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_876915394:44",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-08",
+  "contract_value": "259.47",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.47",
+  "fx": {
+   "currency": "USD",
+   "gross": "320.00",
+   "fee": "11.68",
+   "rate": "0.81083998",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "259.47",
+    "start_date": "2025-01-08",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_876915394:45": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_876915394:45",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-08",
+  "contract_value": "243.25",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.88",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "10.95",
+   "rate": "0.81083998",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "243.25",
+    "start_date": "2025-01-08",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_876915394:46": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_876915394:46",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-08",
+  "contract_value": "145.95",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.33",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.57",
+   "rate": "0.81083998",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "145.95",
+    "start_date": "2025-01-08",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_054963728:49": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_054963728:49",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-10",
+  "contract_value": "129.96",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.12",
+  "fx": {
+   "currency": "USD",
+   "gross": "160.00",
+   "fee": "6.30",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "129.96",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_054963728:50": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_054963728:50",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-10",
+  "contract_value": "81.22",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.20",
+  "fx": {
+   "currency": "USD",
+   "gross": "100.00",
+   "fee": "3.94",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "81.22",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_972294413:52": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_972294413:52",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-10",
+  "contract_value": "324.90",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "12.08",
+  "fx": {
+   "currency": "USD",
+   "gross": "400.00",
+   "fee": "14.87",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "324.90",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_972294413:53": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_972294413:53",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-10",
+  "contract_value": "243.67",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.06",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "11.15",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "243.67",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_972294413:54": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_972294413:54",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-10",
+  "contract_value": "146.20",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.44",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.70",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "146.20",
+    "start_date": "2025-01-10",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_977218758:58": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_977218758:58",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-11",
+  "contract_value": "259.92",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.23",
+  "fx": {
+   "currency": "USD",
+   "gross": "320.00",
+   "fee": "12.60",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "259.92",
+    "start_date": "2025-01-11",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_977218758:59": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_977218758:59",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-11",
+  "contract_value": "162.45",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.40",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.88",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "162.45",
+    "start_date": "2025-01-11",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_574918351:63": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_574918351:63",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-12",
+  "contract_value": "113.71",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.57",
+  "fx": {
+   "currency": "USD",
+   "gross": "140.00",
+   "fee": "4.40",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "113.71",
+    "start_date": "2025-01-12",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_574918351:64": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_574918351:64",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-12",
+  "contract_value": "81.22",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.56",
+  "fx": {
+   "currency": "USD",
+   "gross": "100.00",
+   "fee": "3.15",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "81.22",
+    "start_date": "2025-01-12",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_574918351:65": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_574918351:65",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-12",
+  "contract_value": "146.20",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.60",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "5.66",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "146.20",
+    "start_date": "2025-01-12",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_574918351:66": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_574918351:66",
+  "customer_id": "Business - per seat",
+  "contract_date": "2025-01-12",
+  "contract_value": "649.79",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "20.44",
+  "fx": {
+   "currency": "USD",
+   "gross": "800.00",
+   "fee": "25.17",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate (as at 2025-01-10)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "649.79",
+    "start_date": "2025-01-12",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_320306794:71": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_320306794:71",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-14",
+  "contract_value": "345.54",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "12.51",
+  "fx": {
+   "currency": "USD",
+   "gross": "420.00",
+   "fee": "15.21",
+   "rate": "0.82272328",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "345.54",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_320306794:72": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_320306794:72",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-14",
+  "contract_value": "246.82",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.94",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "10.87",
+   "rate": "0.82272328",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "246.82",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_320306794:73": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_320306794:73",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-14",
+  "contract_value": "296.18",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.73",
+  "fx": {
+   "currency": "USD",
+   "gross": "360.00",
+   "fee": "13.04",
+   "rate": "0.82272328",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "296.18",
+    "start_date": "2025-01-14",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_912817129:77": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_912817129:77",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-15",
+  "contract_value": "327.43",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "12.17",
+  "fx": {
+   "currency": "USD",
+   "gross": "400.00",
+   "fee": "14.87",
+   "rate": "0.81857282",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "327.43",
+    "start_date": "2025-01-15",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_912817129:78": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_912817129:78",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-15",
+  "contract_value": "245.57",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.13",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "11.15",
+   "rate": "0.81857282",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "245.57",
+    "start_date": "2025-01-15",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_912817129:79": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_912817129:79",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-15",
+  "contract_value": "147.34",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.48",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.70",
+   "rate": "0.81857282",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "147.34",
+    "start_date": "2025-01-15",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_493430457:82": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_493430457:82",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-16",
+  "contract_value": "180.46",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.39",
+  "fx": {
+   "currency": "USD",
+   "gross": "220.00",
+   "fee": "7.79",
+   "rate": "0.82026869",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "180.46",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_493430457:83": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_493430457:83",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-16",
+  "contract_value": "246.08",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.72",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "10.63",
+   "rate": "0.82026869",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "246.08",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_493430457:84": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_493430457:84",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-16",
+  "contract_value": "147.65",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.23",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.38",
+   "rate": "0.82026869",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "147.65",
+    "start_date": "2025-01-16",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_876348492:87": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_876348492:87",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-17",
+  "contract_value": "229.63",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.29",
+  "fx": {
+   "currency": "USD",
+   "gross": "280.00",
+   "fee": "10.11",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "229.63",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_876348492:88": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_876348492:88",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-17",
+  "contract_value": "246.03",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.88",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "10.83",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "246.03",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_876348492:89": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_876348492:89",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-17",
+  "contract_value": "147.62",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.33",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.50",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "147.62",
+    "start_date": "2025-01-17",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_107848883:92": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_107848883:92",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-18",
+  "contract_value": "147.62",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.34",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.51",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate (as at 2025-01-17)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "147.62",
+    "start_date": "2025-01-18",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_107848883:93": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_107848883:93",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-18",
+  "contract_value": "82.01",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.97",
+  "fx": {
+   "currency": "USD",
+   "gross": "100.00",
+   "fee": "3.62",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate (as at 2025-01-17)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "82.01",
+    "start_date": "2025-01-18",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_107848883:94": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_107848883:94",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-18",
+  "contract_value": "147.62",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.34",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.51",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate (as at 2025-01-17)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "147.62",
+    "start_date": "2025-01-18",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_960754229:97": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_960754229:97",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-19",
+  "contract_value": "114.81",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.48",
+  "fx": {
+   "currency": "USD",
+   "gross": "140.00",
+   "fee": "5.46",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate (as at 2025-01-17)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "114.81",
+    "start_date": "2025-01-19",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_960754229:98": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_960754229:98",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-19",
+  "contract_value": "82.01",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.20",
+  "fx": {
+   "currency": "USD",
+   "gross": "100.00",
+   "fee": "3.90",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate (as at 2025-01-17)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "82.01",
+    "start_date": "2025-01-19",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_123259066:102": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_123259066:102",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-20",
+  "contract_value": "360.79",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "12.68",
+  "fx": {
+   "currency": "USD",
+   "gross": "440.00",
+   "fee": "15.46",
+   "rate": "0.81996898",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "360.79",
+    "start_date": "2025-01-20",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_123259066:103": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_123259066:103",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-20",
+  "contract_value": "245.99",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.64",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "10.54",
+   "rate": "0.81996898",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "245.99",
+    "start_date": "2025-01-20",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_123259066:104": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_123259066:104",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-20",
+  "contract_value": "147.59",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.18",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.32",
+   "rate": "0.81996898",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "147.59",
+    "start_date": "2025-01-20",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_123259066:105": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_123259066:105",
+  "customer_id": "Business - per seat",
+  "contract_date": "2025-01-20",
+  "contract_value": "327.99",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "11.53",
+  "fx": {
+   "currency": "USD",
+   "gross": "400.00",
+   "fee": "14.06",
+   "rate": "0.81996898",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "327.99",
+    "start_date": "2025-01-20",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_546075684:109": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_546075684:109",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-21",
+  "contract_value": "228.59",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.91",
+  "fx": {
+   "currency": "USD",
+   "gross": "280.00",
+   "fee": "10.92",
+   "rate": "0.81638505",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "228.59",
+    "start_date": "2025-01-21",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_546075684:110": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_546075684:110",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-21",
+  "contract_value": "163.28",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.37",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.80",
+   "rate": "0.81638505",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "163.28",
+    "start_date": "2025-01-21",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_703395711:113": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_703395711:113",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-22",
+  "contract_value": "97.06",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.74",
+  "fx": {
+   "currency": "USD",
+   "gross": "120.00",
+   "fee": "4.63",
+   "rate": "0.80882888",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "97.06",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_703395711:114": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_703395711:114",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-22",
+  "contract_value": "80.88",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.11",
+  "fx": {
+   "currency": "USD",
+   "gross": "100.00",
+   "fee": "3.85",
+   "rate": "0.80882888",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "80.88",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_232788718:118": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_232788718:118",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-24",
+  "contract_value": "290.19",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.88",
+  "fx": {
+   "currency": "USD",
+   "gross": "360.00",
+   "fee": "13.50",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "290.19",
+    "start_date": "2025-01-24",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_232788718:119": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_232788718:119",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-24",
+  "contract_value": "161.22",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.05",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.50",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "161.22",
+    "start_date": "2025-01-24",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_232788718:120": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_232788718:120",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-24",
+  "contract_value": "145.09",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.45",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.76",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "145.09",
+    "start_date": "2025-01-24",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_854462691:123": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_854462691:123",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-25",
+  "contract_value": "193.46",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "7.46",
+  "fx": {
+   "currency": "USD",
+   "gross": "240.00",
+   "fee": "9.25",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "193.46",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_854462691:124": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_854462691:124",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-25",
+  "contract_value": "161.22",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.21",
+  "fx": {
+   "currency": "USD",
+   "gross": "200.00",
+   "fee": "7.71",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "161.22",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_921804484:128": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_921804484:128",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-30",
+  "contract_value": "128.71",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.61",
+  "fx": {
+   "currency": "USD",
+   "gross": "160.00",
+   "fee": "5.73",
+   "rate": "0.80443141",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "128.71",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_921804484:129": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_921804484:129",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-30",
+  "contract_value": "80.44",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "2.88",
+  "fx": {
+   "currency": "USD",
+   "gross": "100.00",
+   "fee": "3.58",
+   "rate": "0.80443141",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "80.44",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_921804484:130": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_921804484:130",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-30",
+  "contract_value": "144.80",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.19",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.45",
+   "rate": "0.80443141",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "144.80",
+    "start_date": "2025-01-30",
+    "end_date": "2026-01-30"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_157119956:132": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_157119956:132",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-30",
+  "contract_value": "321.77",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "11.96",
+  "fx": {
+   "currency": "USD",
+   "gross": "400.00",
+   "fee": "14.87",
+   "rate": "0.80443141",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "321.77",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_157119956:133": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_157119956:133",
+  "customer_id": "Monthly Max",
+  "contract_date": "2025-01-30",
+  "contract_value": "241.33",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.97",
+  "fx": {
+   "currency": "USD",
+   "gross": "300.00",
+   "fee": "11.15",
+   "rate": "0.80443141",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "241.33",
+    "start_date": "2025-01-30",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Helsinki Stripe USD:po_157119956:134": {
+  "contract_id": "workbook:Helsinki Stripe USD:po_157119956:134",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-30",
+  "contract_value": "144.80",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.39",
+  "fx": {
+   "currency": "USD",
+   "gross": "180.00",
+   "fee": "6.70",
+   "rate": "0.80443141",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "144.80",
+    "start_date": "2025-01-30",
+    "end_date": "2026-01-30"
+   }
+  ],
+  "source": "workbook"
+ }
+}

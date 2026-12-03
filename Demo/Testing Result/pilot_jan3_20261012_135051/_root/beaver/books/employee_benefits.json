@@ -1,0 +1,22 @@
+{
+ "streams": {
+  "pension:nest": {
+   "kind": "pension",
+   "covered": [
+    "2025-01"
+   ],
+   "last_amount": "1398.01",
+   "last_date": "2025-01-18"
+  },
+  "payroll_tax:hmrc": {
+   "kind": "payroll_tax",
+   "covered": [
+    "2025-01"
+   ],
+   "last_amount": "1608.10",
+   "last_date": "2025-01-22"
+  }
+ },
+ "accruals": {},
+ "declared": {}
+}

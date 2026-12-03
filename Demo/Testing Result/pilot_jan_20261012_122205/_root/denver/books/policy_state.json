@@ -1,0 +1,43 @@
+{
+ "groups": {},
+ "pending": {
+  "apple developer 5ubwtvd": [
+   {
+    "bank_id": "088b74ed8cfc",
+    "amount": "36.80",
+    "date": "2025-01-26",
+    "account": null,
+    "account_id": "GB41HAND40296213611226"
+   }
+  ]
+ },
+ "rd": {
+  "answers": {},
+  "pending": {
+   "linear subscription twsywb": [
+    {
+     "bank_id": "13d3d7d235a0",
+     "amount": "45.36",
+     "date": "2025-01-08",
+     "account_id": "GB41HAND40296213611226"
+    }
+   ],
+   "linear subscription qfr4rp": [
+    {
+     "bank_id": "5dbb1bb4f6f0",
+     "amount": "45.36",
+     "date": "2025-01-18",
+     "account_id": "GB41HAND40296213611226"
+    }
+   ],
+   "apple developer 5ubwtvd": [
+    {
+     "bank_id": "088b74ed8cfc",
+     "amount": "36.80",
+     "date": "2025-01-26",
+     "account_id": "GB41HAND40296213611226"
+    }
+   ]
+  }
+ }
+}

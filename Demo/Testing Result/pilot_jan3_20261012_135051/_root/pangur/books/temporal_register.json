@@ -1,0 +1,812 @@
+[
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "168.73",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1138.96",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "7.35",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "51.46",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-03-31",
+  "date": "2025-03-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "56.98",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-04-30",
+  "date": "2025-04-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "55.14",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-05-31",
+  "date": "2025-05-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "56.98",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-06-30",
+  "date": "2025-06-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "55.14",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-07-31",
+  "date": "2025-07-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "56.98",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-08-31",
+  "date": "2025-08-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "56.98",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-09-30",
+  "date": "2025-09-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "55.14",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-10-31",
+  "date": "2025-10-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "56.98",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-11-30",
+  "date": "2025-11-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "55.14",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2025-12-31",
+  "date": "2025-12-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "56.98",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store EUR:243K2YER2Y:1:PERIOD:2026-01-31",
+  "date": "2026-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "49.61",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store EUR:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "239.88",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1619.19",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "12.27",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "85.91",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-03-31",
+  "date": "2025-03-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "95.11",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-04-30",
+  "date": "2025-04-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "92.04",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-05-31",
+  "date": "2025-05-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "95.11",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-06-30",
+  "date": "2025-06-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "92.04",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-07-31",
+  "date": "2025-07-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "95.11",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-08-31",
+  "date": "2025-08-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "95.11",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-09-30",
+  "date": "2025-09-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "92.04",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-10-31",
+  "date": "2025-10-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "95.11",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-11-30",
+  "date": "2025-11-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "92.04",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2025-12-31",
+  "date": "2025-12-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "95.11",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store GBP:243K2YER2Y:1:PERIOD:2026-01-31",
+  "date": "2026-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "82.86",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store GBP:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "473.30",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "3194.74",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "31.04",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "217.29",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-03-31",
+  "date": "2025-03-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "240.57",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-04-30",
+  "date": "2025-04-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "232.81",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-05-31",
+  "date": "2025-05-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "240.57",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-06-30",
+  "date": "2025-06-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "232.81",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-07-31",
+  "date": "2025-07-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "240.57",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-08-31",
+  "date": "2025-08-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "240.57",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-09-30",
+  "date": "2025-09-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "232.81",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-10-31",
+  "date": "2025-10-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "240.57",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-11-30",
+  "date": "2025-11-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "232.81",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2025-12-31",
+  "date": "2025-12-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "240.57",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Apple App Store USD:243K2YER2Y:1:PERIOD:2026-01-31",
+  "date": "2026-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "209.54",
+  "memo": "IFRS 15.31 workbook:Pangur Apple App Store USD:243K2YER2Y:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "64.90",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "438.06",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "3.68",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "25.73",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-03-31",
+  "date": "2025-03-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "28.49",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-04-30",
+  "date": "2025-04-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "27.57",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-05-31",
+  "date": "2025-05-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "28.49",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-06-30",
+  "date": "2025-06-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "27.57",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-07-31",
+  "date": "2025-07-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "28.49",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-08-31",
+  "date": "2025-08-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "28.49",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-09-30",
+  "date": "2025-09-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "27.57",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-10-31",
+  "date": "2025-10-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "28.49",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-11-30",
+  "date": "2025-11-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "27.57",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2025-12-31",
+  "date": "2025-12-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "28.49",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play EUR:QT3GKB8ULA:1:PERIOD:2026-01-31",
+  "date": "2026-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "24.80",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play EUR:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "82.54",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "557.14",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "5.26",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "36.82",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-03-31",
+  "date": "2025-03-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "40.76",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-04-30",
+  "date": "2025-04-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "39.45",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-05-31",
+  "date": "2025-05-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "40.76",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-06-30",
+  "date": "2025-06-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "39.45",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-07-31",
+  "date": "2025-07-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "40.76",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-08-31",
+  "date": "2025-08-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "40.76",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-09-30",
+  "date": "2025-09-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "39.45",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-10-31",
+  "date": "2025-10-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "40.76",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-11-30",
+  "date": "2025-11-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "39.45",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2025-12-31",
+  "date": "2025-12-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "40.76",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play GBP:QT3GKB8ULA:1:PERIOD:2026-01-31",
+  "date": "2026-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "35.50",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play GBP:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:0:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "257.41",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:0 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:0:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "1737.49",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:0 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-01-31",
+  "date": "2025-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "13.40",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": true
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-02-28",
+  "date": "2025-02-28",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "93.83",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-03-31",
+  "date": "2025-03-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "103.88",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-04-30",
+  "date": "2025-04-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "100.53",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-05-31",
+  "date": "2025-05-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "103.88",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-06-30",
+  "date": "2025-06-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "100.53",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-07-31",
+  "date": "2025-07-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "103.88",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-08-31",
+  "date": "2025-08-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "103.88",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-09-30",
+  "date": "2025-09-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "100.53",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-10-31",
+  "date": "2025-10-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "103.88",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-11-30",
+  "date": "2025-11-30",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "100.53",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2025-12-31",
+  "date": "2025-12-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "103.88",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ },
+ {
+  "source": "rev:workbook:Pangur Google Play USD:QT3GKB8ULA:1:PERIOD:2026-01-31",
+  "date": "2026-01-31",
+  "dr": "Deferred revenue",
+  "cr": "Revenue",
+  "amount": "90.51",
+  "memo": "IFRS 15.31 workbook:Pangur Google Play USD:QT3GKB8ULA:1 PERIOD",
+  "posted": false
+ }
+]

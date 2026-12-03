@@ -1,0 +1,38 @@
+{
+ "workbook:Pangur Apple App Store EUR:243K2YER2Y:3": {
+  "amount": "15.19",
+  "date": "2025-01-28",
+  "processor": "Apple App Store",
+  "settled_by": "processor"
+ },
+ "workbook:Pangur Apple App Store GBP:243K2YER2Y:3": {
+  "amount": "29.27",
+  "date": "2025-01-28",
+  "processor": "Apple App Store",
+  "settled_by": "processor"
+ },
+ "workbook:Pangur Apple App Store USD:243K2YER2Y:3": {
+  "amount": "163.28",
+  "date": "2025-01-28",
+  "processor": "Apple App Store",
+  "settled_by": "processor"
+ },
+ "workbook:Pangur Google Play EUR:QT3GKB8ULA:3": {
+  "amount": "4.31",
+  "date": "2025-01-28",
+  "processor": "Apple App Store",
+  "settled_by": "processor"
+ },
+ "workbook:Pangur Google Play GBP:QT3GKB8ULA:3": {
+  "amount": "8.60",
+  "date": "2025-01-28",
+  "processor": "Apple App Store",
+  "settled_by": "processor"
+ },
+ "workbook:Pangur Google Play USD:QT3GKB8ULA:3": {
+  "amount": "48.03",
+  "date": "2025-01-28",
+  "processor": "Apple App Store",
+  "settled_by": "processor"
+ }
+}

@@ -1,0 +1,1380 @@
+{
+ "_doc": "Global vendor library — deterministic seed for common vendors so they NEVER hit the LLM, for any tenant. Keyed by canonical signature (vendor_mind.raw_signature). 'default_function' is the typical COGS/OpEx for a SOFTWARE/SaaS business; multi-purpose vendors (google, apple, openai, anthropic...) omit it so the ITEM decides (their API usage -> cost_of_sales by essence; their seats -> r_and_d/g_and_a). PRINCIPLE: production inference/compute consumed to SERVE customers is cost-to-serve = Cost of Sales, not R&D — so pure-inference AI/API providers (deepseek, mistral, cohere, groq...) default to cost_of_sales. R&D is compute for BUILDING/experimenting; dev tools (github, cursor) are r_and_d. Goods vendors carry nature only (usually capex, excluded before the function step).",
+ "vendors": {
+  "aws": {
+   "business_type": "cloud infrastructure",
+   "sells": [
+    "hosting",
+    "compute",
+    "storage"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "vercel": {
+   "business_type": "cloud platform",
+   "sells": [
+    "hosting",
+    "deployment"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "netlify": {
+   "business_type": "cloud platform",
+   "sells": [
+    "hosting"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "supabase": {
+   "business_type": "backend platform (BaaS)",
+   "sells": [
+    "database",
+    "auth"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "cloudflare": {
+   "business_type": "cloud/CDN",
+   "sells": [
+    "cdn",
+    "edge"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "deepgram": {
+   "business_type": "AI speech API",
+   "sells": [
+    "speech-to-text api"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "elevenlabs": {
+   "business_type": "AI voice API",
+   "sells": [
+    "voice api"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "deepseek": {
+   "business_type": "LLM inference API (production compute)",
+   "sells": [
+    "llm api",
+    "inference"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "openai_api": {
+   "business_type": "LLM inference API",
+   "sells": [
+    "llm api"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "openrouter": {
+   "business_type": "LLM inference API gateway",
+   "sells": [
+    "llm api"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "mistral": {
+   "business_type": "LLM inference API",
+   "sells": [
+    "llm api"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "cohere": {
+   "business_type": "LLM inference API",
+   "sells": [
+    "llm api",
+    "embeddings"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "together": {
+   "business_type": "GPU/LLM inference cloud",
+   "sells": [
+    "inference",
+    "gpu"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "replicate": {
+   "business_type": "model inference cloud",
+   "sells": [
+    "inference"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "groq": {
+   "business_type": "LLM inference (LPU) cloud",
+   "sells": [
+    "inference"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "fireworks": {
+   "business_type": "LLM inference cloud",
+   "sells": [
+    "inference"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "huggingface": {
+   "business_type": "ML models / inference API",
+   "sells": [
+    "inference",
+    "models"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "resend": {
+   "business_type": "transactional email API",
+   "sells": [
+    "email api"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "twilio": {
+   "business_type": "communications API",
+   "sells": [
+    "sms",
+    "voice api"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "namecheap": {
+   "business_type": "domain registrar",
+   "sells": [
+    "domains"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "stripe": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "paypal": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "github": {
+   "business_type": "software development platform",
+   "sells": [
+    "version control"
+   ],
+   "default_function": "r_and_d"
+  },
+  "gitlab": {
+   "business_type": "software development platform",
+   "sells": [
+    "devops"
+   ],
+   "default_function": "r_and_d"
+  },
+  "jetbrains": {
+   "business_type": "developer tools",
+   "sells": [
+    "ides"
+   ],
+   "default_function": "r_and_d"
+  },
+  "cursor": {
+   "business_type": "AI developer tool",
+   "sells": [
+    "ide"
+   ],
+   "default_function": "r_and_d"
+  },
+  "figma": {
+   "business_type": "design tool",
+   "sells": [
+    "design"
+   ],
+   "default_function": "r_and_d"
+  },
+  "linear": {
+   "business_type": "developer tool",
+   "sells": [
+    "issue tracking"
+   ],
+   "default_function": "r_and_d"
+  },
+  "hubspot": {
+   "business_type": "marketing/CRM SaaS",
+   "sells": [
+    "crm"
+   ],
+   "default_function": "selling"
+  },
+  "mailchimp": {
+   "business_type": "email marketing",
+   "sells": [
+    "email marketing"
+   ],
+   "default_function": "selling"
+  },
+  "canva": {
+   "business_type": "design SaaS",
+   "sells": [
+    "design"
+   ],
+   "default_function": "selling"
+  },
+  "reddit": {
+   "business_type": "advertising platform",
+   "sells": [
+    "ads"
+   ],
+   "default_function": "selling"
+  },
+  "tiktok": {
+   "business_type": "advertising platform",
+   "sells": [
+    "ads"
+   ],
+   "default_function": "selling"
+  },
+  "linkedin": {
+   "business_type": "professional network / recruiting",
+   "sells": [
+    "recruiting"
+   ],
+   "default_function": "administrative"
+  },
+  "xero": {
+   "business_type": "accounting SaaS",
+   "sells": [
+    "accounting"
+   ],
+   "default_function": "administrative"
+  },
+  "intuit": {
+   "business_type": "accounting software",
+   "sells": [
+    "accounting"
+   ],
+   "default_function": "administrative"
+  },
+  "notion": {
+   "business_type": "productivity SaaS",
+   "sells": [
+    "docs"
+   ],
+   "default_function": "administrative"
+  },
+  "slack": {
+   "business_type": "team communication SaaS",
+   "sells": [
+    "chat"
+   ],
+   "default_function": "administrative"
+  },
+  "zoom": {
+   "business_type": "video conferencing SaaS",
+   "sells": [
+    "video"
+   ],
+   "default_function": "administrative"
+  },
+  "calendly": {
+   "business_type": "scheduling SaaS",
+   "sells": [
+    "scheduling"
+   ],
+   "default_function": "administrative"
+  },
+  "typeform": {
+   "business_type": "forms SaaS",
+   "sells": [
+    "forms"
+   ],
+   "default_function": "administrative"
+  },
+  "docusign": {
+   "business_type": "e-signature SaaS",
+   "sells": [
+    "e-signature"
+   ],
+   "default_function": "administrative"
+  },
+  "1password": {
+   "business_type": "password manager SaaS",
+   "sells": [
+    "security"
+   ],
+   "default_function": "administrative"
+  },
+  "wework": {
+   "business_type": "coworking space",
+   "sells": [
+    "office space"
+   ],
+   "default_function": "administrative"
+  },
+  "vodafone": {
+   "business_type": "telecommunications",
+   "sells": [
+    "mobile"
+   ],
+   "default_function": "administrative"
+  },
+  "bt": {
+   "business_type": "telecommunications",
+   "sells": [
+    "broadband"
+   ],
+   "default_function": "administrative"
+  },
+  "uber": {
+   "business_type": "ride-hailing",
+   "is_platform": true,
+   "sells": [
+    "transport"
+   ],
+   "default_function": "administrative"
+  },
+  "trainline": {
+   "business_type": "rail travel",
+   "sells": [
+    "train tickets"
+   ],
+   "default_function": "administrative"
+  },
+  "booking": {
+   "business_type": "online travel agency",
+   "is_platform": true,
+   "sells": [
+    "hotels"
+   ],
+   "default_function": "administrative"
+  },
+  "british airways": {
+   "business_type": "airline",
+   "sells": [
+    "flights"
+   ],
+   "default_function": "administrative"
+  },
+  "pret": {
+   "business_type": "coffee shop / food",
+   "sells": [
+    "food"
+   ],
+   "default_function": "administrative"
+  },
+  "costa": {
+   "business_type": "coffee shop",
+   "sells": [
+    "coffee"
+   ],
+   "default_function": "administrative"
+  },
+  "spotify": {
+   "business_type": "music streaming",
+   "sells": [
+    "music"
+   ],
+   "default_function": "administrative"
+  },
+  "youtube": {
+   "business_type": "video streaming",
+   "sells": [
+    "video"
+   ],
+   "default_function": "administrative"
+  },
+  "medium": {
+   "business_type": "publishing subscription",
+   "sells": [
+    "articles"
+   ],
+   "default_function": "administrative"
+  },
+  "royal mail": {
+   "business_type": "postal service",
+   "sells": [
+    "postage"
+   ],
+   "default_function": "administrative"
+  },
+  "dpd": {
+   "business_type": "parcel delivery",
+   "sells": [
+    "courier"
+   ],
+   "default_function": "administrative"
+  },
+  "openai": {
+   "business_type": "AI research / LLM API",
+   "sells": [
+    "llm api",
+    "chatgpt"
+   ]
+  },
+  "anthropic": {
+   "business_type": "AI research / LLM API",
+   "sells": [
+    "llm api",
+    "claude"
+   ]
+  },
+  "google": {
+   "business_type": "technology (multi-product)",
+   "sells": [
+    "workspace",
+    "ads",
+    "cloud"
+   ]
+  },
+  "microsoft": {
+   "business_type": "technology (multi-product)",
+   "sells": [
+    "365",
+    "azure"
+   ]
+  },
+  "apple": {
+   "business_type": "technology (hardware + services)",
+   "sells": [
+    "devices",
+    "icloud"
+   ]
+  },
+  "amazon": {
+   "business_type": "e-commerce / cloud (multi)",
+   "is_platform": true,
+   "sells": [
+    "marketplace",
+    "aws"
+   ]
+  },
+  "adobe": {
+   "business_type": "creative/document software",
+   "sells": [
+    "creative cloud"
+   ]
+  },
+  "fiverr": {
+   "business_type": "freelance marketplace",
+   "is_platform": true,
+   "sells": [
+    "gigs"
+   ]
+  },
+  "upwork": {
+   "business_type": "freelance platform",
+   "is_platform": true,
+   "sells": [
+    "freelancers"
+   ]
+  },
+  "meta": {
+   "business_type": "technology / advertising",
+   "sells": [
+    "ads"
+   ]
+  },
+  "dell": {
+   "business_type": "computer hardware manufacturer",
+   "sells": [
+    "computers"
+   ]
+  },
+  "lenovo": {
+   "business_type": "computer hardware manufacturer",
+   "sells": [
+    "computers"
+   ]
+  },
+  "hp": {
+   "business_type": "computer hardware manufacturer",
+   "sells": [
+    "printers",
+    "computers"
+   ]
+  },
+  "currys": {
+   "business_type": "electronics retailer",
+   "sells": [
+    "electronics"
+   ]
+  },
+  "screwfix": {
+   "business_type": "hardware/tools retailer",
+   "sells": [
+    "tools"
+   ]
+  },
+  "argos": {
+   "business_type": "general retailer",
+   "sells": [
+    "electronics",
+    "home"
+   ]
+  },
+  "ikea": {
+   "business_type": "furniture retailer",
+   "sells": [
+    "furniture"
+   ]
+  },
+  "staples": {
+   "business_type": "office supplies retailer",
+   "sells": [
+    "office supplies"
+   ]
+  },
+  "rs components": {
+   "business_type": "electronics distributor",
+   "sells": [
+    "components",
+    "equipment"
+   ]
+  },
+  "wh smith": {
+   "business_type": "stationery retailer",
+   "sells": [
+    "stationery"
+   ]
+  },
+  "hmrc paye ni": {
+   "business_type": "government tax authority",
+   "sells": [],
+   "source": "enricher",
+   "learned_from": "FPS HMRC PAYE NI 489559",
+   "at": "2026-08-16T21:31:07Z",
+   "is_platform": false
+  },
+  "dropbox": {
+   "business_type": "cloud storage service",
+   "sells": [
+    "cloud storage",
+    "file hosting"
+   ],
+   "source": "enricher",
+   "learned_from": "CARD PAYMENT TO DROPBOX*BUSINESS LIVERPOOL,29.45 GBP ON 17-0",
+   "at": "2026-08-16T21:31:08Z",
+   "is_platform": true
+  },
+  "nest pension": {
+   "business_type": "pension provider",
+   "sells": [
+    "pension plans"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT NEST PENSION",
+   "at": "2026-08-16T21:31:10Z",
+   "is_platform": false
+  },
+  "british gas": {
+   "business_type": "energy supplier",
+   "sells": [
+    "gas",
+    "electricity"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT BRITISH GAS",
+   "at": "2026-08-16T21:31:10Z",
+   "is_platform": false
+  },
+  "regus": {
+   "business_type": "office space provider",
+   "sells": [
+    "office space",
+    "business services"
+   ],
+   "source": "enricher",
+   "learned_from": "REGUS UK LTD DDR 7225349028",
+   "at": "2026-08-16T21:31:12Z",
+   "is_platform": false
+  },
+  "lex autolease": {
+   "business_type": "vehicle leasing company",
+   "sells": [
+    "vehicle leasing",
+    "fleet management"
+   ],
+   "source": "enricher",
+   "learned_from": "LEX AUTOLEASE DDR 8379158",
+   "at": "2026-08-16T21:31:13Z",
+   "is_platform": false
+  },
+  "hmrc vat": {
+   "business_type": "government tax authority",
+   "sells": [],
+   "source": "enricher",
+   "learned_from": "FASTER PAYMENT TO HMRC VAT REF P99JDAXZ",
+   "at": "2026-08-16T21:31:14Z",
+   "is_platform": false
+  },
+  "severn trent": {
+   "business_type": "water utility company",
+   "sells": [
+    "water supply",
+    "wastewater services"
+   ],
+   "source": "enricher",
+   "learned_from": "SEVERN TRENT DDR 7465504179",
+   "at": "2026-08-16T21:31:15Z",
+   "is_platform": false
+  },
+  "arval": {
+   "business_type": "vehicle leasing and fleet management",
+   "sells": [
+    "vehicle leasing",
+    "fleet management services"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT ARVAL UK LTD",
+   "at": "2026-08-16T21:31:16Z",
+   "is_platform": false
+  },
+  "ee": {
+   "business_type": "telecommunications company",
+   "sells": [
+    "mobile phone services",
+    "broadband"
+   ],
+   "source": "enricher",
+   "learned_from": "EE LIMITED DDR 8234011105",
+   "at": "2026-08-16T21:31:17Z",
+   "is_platform": false
+  },
+  "thames water": {
+   "business_type": "water utility company",
+   "sells": [
+    "water supply",
+    "wastewater services"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT THAMES WATER",
+   "at": "2026-08-16T21:31:18Z",
+   "is_platform": false
+  },
+  "edf energy": {
+   "business_type": "utility company",
+   "sells": [
+    "electricity",
+    "gas"
+   ],
+   "source": "enricher",
+   "learned_from": "EDF ENERGY DDR 3008363183",
+   "at": "2026-08-16T21:31:19Z",
+   "is_platform": false
+  },
+  "gocardless": {
+   "business_type": "payment processing platform",
+   "sells": [
+    "payment services"
+   ],
+   "source": "enricher",
+   "learned_from": "GOCARDLESS LTD*LM9ZAZ",
+   "at": "2026-08-16T21:31:21Z",
+   "is_platform": true
+  },
+  "kestrel hr consult": {
+   "business_type": "HR consulting",
+   "sells": [
+    "HR services"
+   ],
+   "source": "enricher",
+   "learned_from": "FASTER PAYMENT TO KESTREL HR CONSULT REF V7RA68EA",
+   "at": "2026-08-16T21:31:21Z",
+   "is_platform": false
+  },
+  "herman miller": {
+   "business_type": "furniture manufacturer",
+   "sells": [
+    "office furniture",
+    "home furniture"
+   ],
+   "source": "enricher",
+   "learned_from": "HERMAN MILLER UK*WS9LSK",
+   "at": "2026-08-16T21:31:22Z",
+   "is_platform": false
+  },
+  "meridian it support": {
+   "business_type": "IT services",
+   "sells": [
+    "IT support",
+    "technology services"
+   ],
+   "source": "enricher",
+   "learned_from": "FASTER PAYMENT TO MERIDIAN IT SUPPORT REF S5BUP2JD",
+   "at": "2026-08-16T21:31:23Z",
+   "is_platform": false
+  },
+  "sage software": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE*Q6F2G1",
+   "at": "2026-08-16T21:31:25Z",
+   "is_platform": false
+  },
+  "indeed ireland": {
+   "business_type": "job search platform",
+   "sells": [
+    "job listings",
+    "recruitment services"
+   ],
+   "source": "enricher",
+   "learned_from": "INDEED IRELAND*QNP5ZN",
+   "at": "2026-08-16T21:31:26Z",
+   "is_platform": true
+  },
+  "blackthorn mktg": {
+   "business_type": "marketing agency",
+   "sells": [
+    "marketing services"
+   ],
+   "source": "enricher",
+   "learned_from": "BLACKTHORN MKTG LTD XA48R0 FP",
+   "at": "2026-08-16T21:31:27Z",
+   "is_platform": false
+  },
+  "axa insurance": {
+   "business_type": "insurance company",
+   "sells": [
+    "insurance"
+   ],
+   "source": "enricher",
+   "learned_from": "AXA INSURANCE UK DDR 7130215936",
+   "at": "2026-08-16T21:31:28Z",
+   "is_platform": false
+  },
+  "facebook ads": {
+   "business_type": "social media platform",
+   "sells": [
+    "advertising"
+   ],
+   "source": "enricher",
+   "learned_from": "FACEBOOK ADS*EZ8BY7",
+   "at": "2026-08-16T21:31:29Z",
+   "is_platform": true
+  },
+  "harbour vine": {
+   "business_type": "restaurant",
+   "sells": [
+    "food",
+    "drinks"
+   ],
+   "source": "enricher",
+   "learned_from": "FASTER PAYMENT TO HARBOUR & VINE LLP REF 0V2FPL2N",
+   "at": "2026-08-16T21:31:30Z",
+   "is_platform": false
+  },
+  "vanarama": {
+   "business_type": "car leasing company",
+   "sells": [
+    "car leasing",
+    "vehicle rental"
+   ],
+   "source": "enricher",
+   "learned_from": "CHAPS PAYMENT VANARAMA LTD REF HA0XRD0U",
+   "at": "2026-08-16T21:31:32Z",
+   "is_platform": false
+  },
+  "hiscox insurance": {
+   "business_type": "insurance company",
+   "sells": [
+    "insurance"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT HISCOX INSURANCE",
+   "at": "2026-08-16T21:31:33Z",
+   "is_platform": false
+  },
+  "aviva insurance": {
+   "business_type": "insurance company",
+   "sells": [
+    "insurance"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT AVIVA INSURANCE",
+   "at": "2026-08-16T21:31:38Z",
+   "is_platform": false
+  },
+  "sage software brighton": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "CARD PAYMENT TO SAGE SOFTWARE BRIGHTON,69.25 GBP ON 27-10-20",
+   "at": "2026-08-16T21:31:40Z",
+   "is_platform": false
+  },
+  "icaew subscription york gb": {
+   "business_type": "professional body",
+   "sells": [
+    "membership",
+    "subscription"
+   ],
+   "source": "enricher",
+   "learned_from": "ICAEW SUBSCRIPTION YORK GB CARD 8126",
+   "at": "2026-08-16T21:31:41Z",
+   "is_platform": false
+  },
+  "caffe nero oxford gb": {
+   "business_type": "coffee shop chain",
+   "sells": [
+    "coffee",
+    "food"
+   ],
+   "source": "enricher",
+   "learned_from": "CAFFE NERO OXFORD GB",
+   "at": "2026-08-16T21:31:47Z",
+   "is_platform": false
+  },
+  "octopus ener": {
+   "business_type": "energy supplier",
+   "sells": [
+    "electricity",
+    "gas"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT OCTOPUS ENER",
+   "at": "2026-08-16T21:31:48Z",
+   "is_platform": false
+  },
+  "hmrc": {
+   "business_type": "government tax authority",
+   "sells": [],
+   "source": "enricher",
+   "learned_from": "FASTER PAYMENT TO HMRC",
+   "at": "2026-08-16T21:31:49Z",
+   "is_platform": false
+  },
+  "lyreco": {
+   "business_type": "office supplies distributor",
+   "sells": [
+    "office supplies",
+    "stationery",
+    "furniture"
+   ],
+   "source": "enricher",
+   "learned_from": "LYRECO UK LTD*CAY01S",
+   "at": "2026-08-16T21:31:50Z",
+   "is_platform": false
+  },
+  "sage software leeds gb": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE LEEDS GB",
+   "at": "2026-08-16T21:31:51Z",
+   "is_platform": false
+  },
+  "sage software sheffield gb": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE SHEFFIELD GB",
+   "at": "2026-08-16T21:31:53Z",
+   "is_platform": false
+  },
+  "sage software liverpool gb": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE LIVERPOOL GB",
+   "at": "2026-08-16T21:31:54Z",
+   "is_platform": false
+  },
+  "ncp car park": {
+   "business_type": "car park operator",
+   "sells": [
+    "parking"
+   ],
+   "source": "enricher",
+   "learned_from": "NCP CAR PARK*FHE7EA",
+   "at": "2026-08-16T21:31:55Z",
+   "is_platform": false
+  },
+  "simply": {
+   "business_type": "insurance provider",
+   "sells": [
+    "business insurance"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT SIMPLY BUSINESS",
+   "at": "2026-08-16T21:31:56Z",
+   "is_platform": false
+  },
+  "council rates": {
+   "business_type": "government service",
+   "sells": [],
+   "source": "enricher",
+   "learned_from": "COUNCIL BUSINESS RATES DDR 8138094608",
+   "at": "2026-08-16T21:33:03Z",
+   "is_platform": false
+  },
+  "council": {
+   "business_type": "government service",
+   "sells": [],
+   "source": "enricher",
+   "learned_from": "COUNCIL BUSINESS RATES DDR 8138094608",
+   "at": "2026-08-16T21:33:03Z",
+   "is_platform": false,
+   "alias_of": "council rates"
+  },
+  "counc": {
+   "business_type": "financial services",
+   "sells": [],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT COUNC",
+   "at": "2026-08-16T21:33:11Z",
+   "is_platform": false
+  },
+  "sage software london gb": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE LONDON GB",
+   "at": "2026-08-16T21:33:12Z",
+   "is_platform": false
+  },
+  "sage": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE LONDON GB",
+   "at": "2026-08-16T21:33:12Z",
+   "is_platform": false,
+   "alias_of": "sage software london gb"
+  },
+  "sage software leicester": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE 2934 LEICESTER",
+   "at": "2026-08-16T21:33:13Z",
+   "is_platform": false
+  },
+  "sage software newcastle gb": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE NEWCASTLE GB",
+   "at": "2026-08-16T21:33:14Z",
+   "is_platform": false
+  },
+  "sage software southampton gb": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE SOUTHAMPTON GB",
+   "at": "2026-08-16T21:33:15Z",
+   "is_platform": false
+  },
+  "sage software glasgow": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE 8760 GLASGOW",
+   "at": "2026-08-16T21:33:16Z",
+   "is_platform": false
+  },
+  "sage software oxford gb": {
+   "business_type": "software company",
+   "sells": [
+    "accounting software",
+    "business management software"
+   ],
+   "source": "enricher",
+   "learned_from": "SAGE SOFTWARE OXFORD GB",
+   "at": "2026-08-16T21:33:17Z",
+   "is_platform": false
+  },
+  "virgin me": {
+   "business_type": "telecommunications company",
+   "sells": [
+    "broadband",
+    "TV",
+    "phone services"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT VIRGIN ME",
+   "at": "2026-08-16T21:33:18Z",
+   "is_platform": false
+  },
+  "virgin": {
+   "business_type": "telecommunications company",
+   "sells": [
+    "broadband",
+    "TV",
+    "phone services"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT VIRGIN ME",
+   "at": "2026-08-16T21:33:18Z",
+   "is_platform": false,
+   "alias_of": "virgin me"
+  },
+  "redwood legal": {
+   "business_type": "law firm",
+   "sells": [
+    "legal services"
+   ],
+   "source": "enricher",
+   "learned_from": "FPS REDWOOD LEGAL LLP 922993",
+   "at": "2026-08-16T21:33:19Z",
+   "is_platform": false
+  },
+  "redwood": {
+   "business_type": "law firm",
+   "sells": [
+    "legal services"
+   ],
+   "source": "enricher",
+   "learned_from": "FPS REDWOOD LEGAL LLP 922993",
+   "at": "2026-08-16T21:33:19Z",
+   "is_platform": false,
+   "alias_of": "redwood legal"
+  },
+  "shell": {
+   "business_type": "petrol station chain",
+   "sells": [
+    "fuel",
+    "convenience store items"
+   ],
+   "source": "enricher",
+   "learned_from": "SHELL*10ECLQ",
+   "at": "2026-08-16T21:33:21Z",
+   "is_platform": false
+  },
+  "esso edinburgh": {
+   "business_type": "petrol station",
+   "sells": [
+    "fuel",
+    "convenience store items"
+   ],
+   "source": "enricher",
+   "learned_from": "ESSO 0164 EDINBURGH",
+   "at": "2026-08-16T21:33:22Z",
+   "is_platform": false
+  },
+  "esso": {
+   "business_type": "petrol station",
+   "sells": [
+    "fuel",
+    "convenience store items"
+   ],
+   "source": "enricher",
+   "learned_from": "ESSO 0164 EDINBURGH",
+   "at": "2026-08-16T21:33:22Z",
+   "is_platform": false,
+   "alias_of": "esso edinburgh"
+  },
+  "hilti gb": {
+   "business_type": "power tools manufacturer",
+   "sells": [
+    "power tools",
+    "fastening systems"
+   ],
+   "source": "enricher",
+   "learned_from": "FPS HILTI GB LTD 583358",
+   "at": "2026-08-16T21:33:23Z",
+   "is_platform": false
+  },
+  "hilti": {
+   "business_type": "power tools manufacturer",
+   "sells": [
+    "power tools",
+    "fastening systems"
+   ],
+   "source": "enricher",
+   "learned_from": "FPS HILTI GB LTD 583358",
+   "at": "2026-08-16T21:33:23Z",
+   "is_platform": false,
+   "alias_of": "hilti gb"
+  },
+  "so regus": {
+   "business_type": "office space provider",
+   "sells": [
+    "office space",
+    "serviced offices"
+   ],
+   "source": "enricher",
+   "learned_from": "SO REGUS UK LTD GZF378",
+   "at": "2026-08-16T21:33:24Z",
+   "is_platform": false
+  },
+  "council b": {
+   "business_type": "financial services",
+   "sells": [
+    "direct debit services"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT COUNCIL B",
+   "at": "2026-08-16T21:33:25Z",
+   "is_platform": false
+  },
+  "nest": {
+   "business_type": "pension provider",
+   "sells": [
+    "pension plans"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT NEST PENSION",
+   "at": "2026-08-16T21:31:10Z",
+   "is_platform": false,
+   "alias_of": "nest pension"
+  },
+  "severn": {
+   "business_type": "water utility company",
+   "sells": [
+    "water supply",
+    "wastewater services"
+   ],
+   "source": "enricher",
+   "learned_from": "SEVERN TRENT DDR 7465504179",
+   "at": "2026-08-16T21:31:15Z",
+   "is_platform": false,
+   "alias_of": "severn trent"
+  },
+  "thames": {
+   "business_type": "water utility company",
+   "sells": [
+    "water supply",
+    "wastewater services"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT THAMES WATER",
+   "at": "2026-08-16T21:31:18Z",
+   "is_platform": false,
+   "alias_of": "thames water"
+  },
+  "kestrel": {
+   "business_type": "HR consulting",
+   "sells": [
+    "HR services"
+   ],
+   "source": "enricher",
+   "learned_from": "FASTER PAYMENT TO KESTREL HR CONSULT REF V7RA68EA",
+   "at": "2026-08-16T21:31:21Z",
+   "is_platform": false,
+   "alias_of": "kestrel hr consult"
+  },
+  "herman": {
+   "business_type": "furniture manufacturer",
+   "sells": [
+    "office furniture",
+    "home furniture"
+   ],
+   "source": "enricher",
+   "learned_from": "HERMAN MILLER UK*WS9LSK",
+   "at": "2026-08-16T21:31:22Z",
+   "is_platform": false,
+   "alias_of": "herman miller"
+  },
+  "meridian": {
+   "business_type": "IT services",
+   "sells": [
+    "IT support",
+    "technology services"
+   ],
+   "source": "enricher",
+   "learned_from": "FASTER PAYMENT TO MERIDIAN IT SUPPORT REF S5BUP2JD",
+   "at": "2026-08-16T21:31:23Z",
+   "is_platform": false,
+   "alias_of": "meridian it support"
+  },
+  "indeed": {
+   "business_type": "job search platform",
+   "sells": [
+    "job listings",
+    "recruitment services"
+   ],
+   "source": "enricher",
+   "learned_from": "INDEED IRELAND*QNP5ZN",
+   "at": "2026-08-16T21:31:26Z",
+   "is_platform": true,
+   "alias_of": "indeed ireland"
+  },
+  "blackthorn": {
+   "business_type": "marketing agency",
+   "sells": [
+    "marketing services"
+   ],
+   "source": "enricher",
+   "learned_from": "BLACKTHORN MKTG LTD XA48R0 FP",
+   "at": "2026-08-16T21:31:27Z",
+   "is_platform": false,
+   "alias_of": "blackthorn mktg"
+  },
+  "facebook": {
+   "business_type": "social media platform",
+   "sells": [
+    "advertising"
+   ],
+   "source": "enricher",
+   "learned_from": "FACEBOOK ADS*EZ8BY7",
+   "at": "2026-08-16T21:31:29Z",
+   "is_platform": true,
+   "alias_of": "facebook ads"
+  },
+  "harbour": {
+   "business_type": "restaurant",
+   "sells": [
+    "food",
+    "drinks"
+   ],
+   "source": "enricher",
+   "learned_from": "FASTER PAYMENT TO HARBOUR & VINE LLP REF 0V2FPL2N",
+   "at": "2026-08-16T21:31:30Z",
+   "is_platform": false,
+   "alias_of": "harbour vine"
+  },
+  "hiscox": {
+   "business_type": "insurance company",
+   "sells": [
+    "insurance"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT HISCOX INSURANCE",
+   "at": "2026-08-16T21:31:33Z",
+   "is_platform": false,
+   "alias_of": "hiscox insurance"
+  },
+  "aviva": {
+   "business_type": "insurance company",
+   "sells": [
+    "insurance"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT AVIVA INSURANCE",
+   "at": "2026-08-16T21:31:38Z",
+   "is_platform": false,
+   "alias_of": "aviva insurance"
+  },
+  "icaew": {
+   "business_type": "professional body",
+   "sells": [
+    "membership",
+    "subscription"
+   ],
+   "source": "enricher",
+   "learned_from": "ICAEW SUBSCRIPTION YORK GB CARD 8126",
+   "at": "2026-08-16T21:31:41Z",
+   "is_platform": false,
+   "alias_of": "icaew subscription york gb"
+  },
+  "caffe": {
+   "business_type": "coffee shop chain",
+   "sells": [
+    "coffee",
+    "food"
+   ],
+   "source": "enricher",
+   "learned_from": "CAFFE NERO OXFORD GB",
+   "at": "2026-08-16T21:31:47Z",
+   "is_platform": false,
+   "alias_of": "caffe nero oxford gb"
+  },
+  "octopus": {
+   "business_type": "energy supplier",
+   "sells": [
+    "electricity",
+    "gas"
+   ],
+   "source": "enricher",
+   "learned_from": "DIRECT DEBIT OCTOPUS ENER",
+   "at": "2026-08-16T21:31:48Z",
+   "is_platform": false,
+   "alias_of": "octopus ener"
+  },
+  "wise": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments",
+    "fx"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "revolut": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments",
+    "fx"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "worldpay": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "adyen": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "sumup": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  },
+  "payoneer": {
+   "business_type": "payment processor",
+   "is_platform": true,
+   "sells": [
+    "payments"
+   ],
+   "default_function": "cost_of_sales"
+  }
+ }
+}

@@ -1,0 +1,770 @@
+{
+ "part": "pilot_jan3",
+ "at": "20261012_135051",
+ "entities_run": 4,
+ "wall_secs": 390.3,
+ "feed_rows": 435,
+ "orphan_rows": 0,
+ "live_root_unchanged": true,
+ "live_root_changed_files": [],
+ "per_entity": [
+  {
+   "entity_id": "beaver",
+   "name": "Beaver Limited",
+   "rows": 183,
+   "secs": 165.3,
+   "joined": 32,
+   "unjoined": 113,
+   "summary": {
+    "opening": {
+     "posted": 7,
+     "accounts": 6,
+     "as_of": "2024-12-31",
+     "opening_balance_equity": "-237182.43"
+    },
+    "documents": [
+     {
+      "read": [],
+      "problems": [],
+      "invoices": 0,
+      "contracts": 0,
+      "payroll_rows": 0,
+      "parked_fx": 0,
+      "parked_fx_value": "0.00"
+     }
+    ],
+    "periods": [
+     {
+      "start": "2025-01-01",
+      "end": "2025-01-31",
+      "bank_rows": 183,
+      "documents": {
+       "read": [],
+       "problems": [],
+       "invoices": 0,
+       "contracts": 0,
+       "payroll_rows": 0,
+       "parked_fx": 0,
+       "parked_fx_value": "0.00"
+      },
+      "processor": {
+       "processor": "workbook",
+       "api_calls": 0,
+       "processor_txns": 68,
+       "contracts_derived": 56,
+       "captured": 56,
+       "halted": 0,
+       "duplicate": 0,
+       "payouts_pending": 16,
+       "refunds": {
+        "refunds": 12,
+        "value": "84.10"
+       },
+       "conversions": 9,
+       "agency": {},
+       "non_functional_currency_parked": 0,
+       "clearing_balance": "27737.96",
+       "clearing_balances": {
+        "Processor clearing": "27737.96"
+       }
+      },
+      "registers": {},
+      "ingest": {
+       "accounts": 5,
+       "dialect": "plaid_synth_v1",
+       "fx_translated": 130,
+       "fx_conversions": 15,
+       "merchants_identified": 25,
+       "INTERNAL_TRANSFER": 16,
+       "TRANSFER(IN_TRANSIT)": 4,
+       "PAYROLL_REMITTANCE": 2,
+       "REVENUE_PAYOUT": 16,
+       "expense": 115,
+       "ASK(CAPITAL_NATURE)": 1,
+       "suspense": 2,
+       "expense_review": 1,
+       "INTEREST_EARNED": 4,
+       "OVERDRAFT_INTEREST": 1,
+       "SUSPENSE(PERSON_PAYMENT)": 5,
+       "cleared_by_pattern": {
+        "by_series": 0,
+        "by_lease_policy": 0,
+        "value": "0.00"
+       },
+       "completeness": {
+        "posted": 159,
+        "linked": 16,
+        "pending": 8
+       },
+       "review_flags": 13
+      },
+      "reconciliation": {
+       "processor": "workbook",
+       "bank_rows_considered": 145,
+       "payouts_matched": 0,
+       "payouts_in_transit": 0,
+       "payouts_unmatched": 0,
+       "payouts_ambiguous": 16,
+       "clearing_balance": "2386.71"
+      },
+      "closes": [
+       {
+        "closed": false,
+        "blockers": [
+         {
+          "kind": "step",
+          "check": "transit_zero",
+          "detail": "-590.02 stranded in transit \u2014 one or more account feeds are missing; the cash position is incomplete by this amount"
+         }
+        ],
+        "steps": [],
+        "checks_failed": [
+         [
+          "No material unresolved suspense (close gate)",
+          "8 open, 5 material (>= 500)"
+         ],
+         [
+          "Normal balances respected (contras declared)",
+          "Transfers in transit -590.02"
+         ],
+         [
+          "Expense allocation complete (close gate)",
+          "1 expenses awaiting a business function"
+         ]
+        ],
+        "checks_total": 40,
+        "period": "2025-01-31"
+       }
+      ],
+      "close": {
+       "closed": false,
+       "blockers": [
+        {
+         "kind": "step",
+         "check": "transit_zero",
+         "detail": "-590.02 stranded in transit \u2014 one or more account feeds are missing; the cash position is incomplete by this amount"
+        }
+       ],
+       "steps": [],
+       "checks_failed": [
+        [
+         "No material unresolved suspense (close gate)",
+         "8 open, 5 material (>= 500)"
+        ],
+        [
+         "Normal balances respected (contras declared)",
+         "Transfers in transit -590.02"
+        ],
+        [
+         "Expense allocation complete (close gate)",
+         "1 expenses awaiting a business function"
+        ]
+       ],
+       "checks_total": 40,
+       "period": "2025-01-31"
+      },
+      "secs": {
+       "begin_period": 0.0,
+       "documents": 0.01,
+       "processor_sync": 0.41,
+       "ingest": 158.79,
+       "reconcile": 0.03,
+       "closes": 4.28
+      },
+      "secs_total": 163.52
+     }
+    ],
+    "registers": {
+     "consumed": {},
+     "not_consumed": {}
+    },
+    "mode": "coverage",
+    "mode_requested": "coverage",
+    "coverage_run": true,
+    "periods_not_fully_closed": true,
+    "paused": null,
+    "period_gate": {
+     "active_through": "2025-01-31",
+     "closed_through": "",
+     "open_periods": [
+      "2025-01-31"
+     ],
+     "next_to_close": "2025-01-31"
+    },
+    "months_worked": 1,
+    "months_closed": 0,
+    "stopped_at_blocker": false,
+    "score": {
+     "unexplained": "7649.63",
+     "gross_assets": "195166.80",
+     "suspense_share": 0.0391953447000207,
+     "open_items": 8,
+     "feed_gap": "0.00",
+     "accounts_not_tying": 0
+    }
+   }
+  },
+  {
+   "entity_id": "denver",
+   "name": "Denver Limited",
+   "rows": 41,
+   "secs": 44.1,
+   "joined": 34,
+   "unjoined": 5,
+   "summary": {
+    "opening": {
+     "posted": 7,
+     "accounts": 6,
+     "as_of": "2024-12-31",
+     "opening_balance_equity": "-107825.31"
+    },
+    "documents": [
+     {
+      "read": [],
+      "problems": [],
+      "invoices": 0,
+      "contracts": 0,
+      "payroll_rows": 0,
+      "parked_fx": 0,
+      "parked_fx_value": "0.00"
+     }
+    ],
+    "periods": [
+     {
+      "start": "2025-01-01",
+      "end": "2025-01-31",
+      "bank_rows": 41,
+      "documents": {
+       "read": [],
+       "problems": [],
+       "invoices": 0,
+       "contracts": 0,
+       "payroll_rows": 0,
+       "parked_fx": 0,
+       "parked_fx_value": "0.00"
+      },
+      "processor": {
+       "processor": "workbook",
+       "api_calls": 0,
+       "processor_txns": 29,
+       "contracts_derived": 27,
+       "captured": 27,
+       "halted": 0,
+       "duplicate": 0,
+       "payouts_pending": 8,
+       "refunds": {
+        "refunds": 2,
+        "value": "31.98"
+       },
+       "conversions": 5,
+       "agency": {},
+       "non_functional_currency_parked": 0,
+       "clearing_balance": "25101.62",
+       "clearing_balances": {
+        "Processor clearing": "25101.62"
+       }
+      },
+      "registers": {},
+      "ingest": {
+       "accounts": 6,
+       "dialect": "plaid_synth_v1",
+       "fx_translated": 5,
+       "merchants_identified": 3,
+       "PAYROLL_REMITTANCE": 2,
+       "REVENUE_PAYOUT": 8,
+       "expense": 20,
+       "INTEREST_EARNED": 5,
+       "SUSPENSE(PERSON_PAYMENT)": 5,
+       "OVERDRAFT_INTEREST": 1,
+       "cleared_by_pattern": {
+        "by_series": 0,
+        "by_lease_policy": 0,
+        "value": "0.00"
+       },
+       "completeness": {
+        "posted": 36,
+        "pending": 5
+       },
+       "review_flags": 15
+      },
+      "reconciliation": {
+       "processor": "workbook",
+       "bank_rows_considered": 39,
+       "payouts_matched": 0,
+       "payouts_in_transit": 0,
+       "payouts_unmatched": 0,
+       "payouts_ambiguous": 8,
+       "clearing_balance": "2617.14"
+      },
+      "closes": [
+       {
+        "closed": false,
+        "blockers": [
+         {
+          "kind": "invariant",
+          "check": "No material unresolved suspense (close gate)",
+          "detail": "5 open, 5 material (>= 500)"
+         }
+        ],
+        "steps": [],
+        "checks_failed": [
+         [
+          "No material unresolved suspense (close gate)",
+          "5 open, 5 material (>= 500)"
+         ]
+        ],
+        "checks_total": 41,
+        "period": "2025-01-31"
+       }
+      ],
+      "close": {
+       "closed": false,
+       "blockers": [
+        {
+         "kind": "invariant",
+         "check": "No material unresolved suspense (close gate)",
+         "detail": "5 open, 5 material (>= 500)"
+        }
+       ],
+       "steps": [],
+       "checks_failed": [
+        [
+         "No material unresolved suspense (close gate)",
+         "5 open, 5 material (>= 500)"
+        ]
+       ],
+       "checks_total": 41,
+       "period": "2025-01-31"
+      },
+      "secs": {
+       "begin_period": 0.01,
+       "documents": 0.01,
+       "processor_sync": 0.17,
+       "ingest": 42.62,
+       "reconcile": 0.01,
+       "closes": 0.17
+      },
+      "secs_total": 42.99
+     }
+    ],
+    "registers": {
+     "consumed": {},
+     "not_consumed": {}
+    },
+    "mode": "coverage",
+    "mode_requested": "coverage",
+    "coverage_run": true,
+    "periods_not_fully_closed": true,
+    "paused": null,
+    "period_gate": {
+     "active_through": "2025-01-31",
+     "closed_through": "",
+     "open_periods": [
+      "2025-01-31"
+     ],
+     "next_to_close": "2025-01-31"
+    },
+    "months_worked": 1,
+    "months_closed": 0,
+    "stopped_at_blocker": false,
+    "score": {
+     "unexplained": "6842.34",
+     "gross_assets": "138487.56",
+     "suspense_share": 0.049407614662284466,
+     "open_items": 5,
+     "feed_gap": "0.00",
+     "accounts_not_tying": 0
+    }
+   }
+  },
+  {
+   "entity_id": "helsinki",
+   "name": "Helsinki Limited",
+   "rows": 177,
+   "secs": 116.4,
+   "joined": 61,
+   "unjoined": 100,
+   "summary": {
+    "opening": {
+     "posted": 7,
+     "accounts": 6,
+     "as_of": "2024-12-31",
+     "opening_balance_equity": "-190939.48"
+    },
+    "documents": [
+     {
+      "read": [],
+      "problems": [],
+      "invoices": 0,
+      "contracts": 0,
+      "payroll_rows": 0,
+      "parked_fx": 0,
+      "parked_fx_value": "0.00"
+     }
+    ],
+    "periods": [
+     {
+      "start": "2025-01-01",
+      "end": "2025-01-31",
+      "bank_rows": 177,
+      "documents": {
+       "read": [],
+       "problems": [],
+       "invoices": 0,
+       "contracts": 0,
+       "payroll_rows": 0,
+       "parked_fx": 0,
+       "parked_fx_value": "0.00"
+      },
+      "processor": {
+       "processor": "workbook",
+       "api_calls": 0,
+       "processor_txns": 202,
+       "contracts_derived": 182,
+       "captured": 182,
+       "halted": 0,
+       "duplicate": 0,
+       "payouts_pending": 50,
+       "refunds": {
+        "refunds": 20,
+        "value": "118.68"
+       },
+       "conversions": 27,
+       "agency": {},
+       "non_functional_currency_parked": 0,
+       "clearing_balance": "26658.93",
+       "clearing_balances": {
+        "Processor clearing": "26658.93"
+       }
+      },
+      "registers": {},
+      "ingest": {
+       "accounts": 6,
+       "dialect": "plaid_synth_v1",
+       "fx_translated": 107,
+       "fx_conversions": 7,
+       "merchants_identified": 17,
+       "INTERNAL_TRANSFER": 7,
+       "PAYROLL_REMITTANCE": 2,
+       "expense": 56,
+       "REVENUE_PAYOUT": 50,
+       "ASK(CAPITAL_NATURE)": 2,
+       "ASK(SUPPLIER_IDENTITY)": 42,
+       "INTEREST_EARNED": 5,
+       "SUSPENSE(PERSON_PAYMENT)": 5,
+       "OVERDRAFT_INTEREST": 1,
+       "cleared_by_pattern": {
+        "by_series": 0,
+        "by_lease_policy": 0,
+        "value": "0.00"
+       },
+       "completeness": {
+        "posted": 121,
+        "pending": 49,
+        "linked": 7
+       },
+       "review_flags": 12
+      },
+      "reconciliation": {
+       "processor": "workbook",
+       "bank_rows_considered": 161,
+       "payouts_matched": 0,
+       "payouts_in_transit": 0,
+       "payouts_unmatched": 0,
+       "payouts_ambiguous": 50,
+       "clearing_balance": "1703.15"
+      },
+      "closes": [
+       {
+        "closed": false,
+        "blockers": [
+         {
+          "kind": "invariant",
+          "check": "No material unresolved suspense (close gate)",
+          "detail": "49 open, 25 material (>= 500)"
+         },
+         {
+          "kind": "invariant",
+          "check": "controls: controls: no caption is one vendor",
+          "detail": "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+         },
+         {
+          "kind": "invariant",
+          "check": "controls: controls: suspense in proportion",
+          "detail": "27854.97 of 201093.28 total assets = 13.9%"
+         }
+        ],
+        "steps": [],
+        "checks_failed": [
+         [
+          "No material unresolved suspense (close gate)",
+          "49 open, 25 material (>= 500)"
+         ],
+         [
+          "controls: controls: no caption is one vendor",
+          "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+         ],
+         [
+          "controls: controls: suspense in proportion",
+          "27854.97 of 201093.28 total assets = 13.9%"
+         ]
+        ],
+        "checks_total": 41,
+        "period": "2025-01-31"
+       }
+      ],
+      "close": {
+       "closed": false,
+       "blockers": [
+        {
+         "kind": "invariant",
+         "check": "No material unresolved suspense (close gate)",
+         "detail": "49 open, 25 material (>= 500)"
+        },
+        {
+         "kind": "invariant",
+         "check": "controls: controls: no caption is one vendor",
+         "detail": "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+        },
+        {
+         "kind": "invariant",
+         "check": "controls: controls: suspense in proportion",
+         "detail": "27854.97 of 201093.28 total assets = 13.9%"
+        }
+       ],
+       "steps": [],
+       "checks_failed": [
+        [
+         "No material unresolved suspense (close gate)",
+         "49 open, 25 material (>= 500)"
+        ],
+        [
+         "controls: controls: no caption is one vendor",
+         "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+        ],
+        [
+         "controls: controls: suspense in proportion",
+         "27854.97 of 201093.28 total assets = 13.9%"
+        ]
+       ],
+       "checks_total": 41,
+       "period": "2025-01-31"
+      },
+      "secs": {
+       "begin_period": 0.0,
+       "documents": 0.01,
+       "processor_sync": 1.18,
+       "ingest": 113.81,
+       "reconcile": 0.03,
+       "closes": 0.48
+      },
+      "secs_total": 115.51
+     }
+    ],
+    "registers": {
+     "consumed": {},
+     "not_consumed": {}
+    },
+    "mode": "coverage",
+    "mode_requested": "coverage",
+    "coverage_run": true,
+    "periods_not_fully_closed": true,
+    "paused": null,
+    "period_gate": {
+     "active_through": "2025-01-31",
+     "closed_through": "",
+     "open_periods": [
+      "2025-01-31"
+     ],
+     "next_to_close": "2025-01-31"
+    },
+    "months_worked": 1,
+    "months_closed": 0,
+    "stopped_at_blocker": false,
+    "score": {
+     "unexplained": "27854.97",
+     "gross_assets": "201093.28",
+     "suspense_share": 0.1385176570793415,
+     "open_items": 49,
+     "feed_gap": "0.00",
+     "accounts_not_tying": 0
+    }
+   }
+  },
+  {
+   "entity_id": "pangur",
+   "name": "Pangur Limited",
+   "rows": 34,
+   "secs": 63.1,
+   "joined": 31,
+   "unjoined": 1,
+   "summary": {
+    "opening": {
+     "posted": 7,
+     "accounts": 6,
+     "as_of": "2024-12-31",
+     "opening_balance_equity": "-289591.58"
+    },
+    "documents": [
+     {
+      "read": [],
+      "problems": [],
+      "invoices": 0,
+      "contracts": 0,
+      "payroll_rows": 0,
+      "parked_fx": 0,
+      "parked_fx_value": "0.00"
+     }
+    ],
+    "periods": [
+     {
+      "start": "2025-01-01",
+      "end": "2025-01-31",
+      "bank_rows": 34,
+      "documents": {
+       "read": [],
+       "problems": [],
+       "invoices": 0,
+       "contracts": 0,
+       "payroll_rows": 0,
+       "parked_fx": 0,
+       "parked_fx_value": "0.00"
+      },
+      "processor": {
+       "processor": "workbook",
+       "api_calls": 0,
+       "processor_txns": 21,
+       "contracts_derived": 15,
+       "captured": 15,
+       "halted": 0,
+       "duplicate": 0,
+       "payouts_pending": 0,
+       "refunds": {
+        "refunds": 6,
+        "value": "268.68"
+       },
+       "conversions": 2,
+       "agency": {},
+       "non_functional_currency_parked": 0,
+       "clearing_balance": "14494.68",
+       "clearing_balances": {
+        "Processor clearing": "14494.68"
+       }
+      },
+      "registers": {},
+      "ingest": {
+       "accounts": 5,
+       "dialect": "plaid_synth_v1",
+       "fx_translated": 1,
+       "merchants_identified": 8,
+       "PAYROLL_REMITTANCE": 2,
+       "LEASE_EXPENSE": 2,
+       "expense": 13,
+       "ASK(CAPITAL_NATURE)": 6,
+       "expense_review": 1,
+       "INTEREST_EARNED": 4,
+       "OVERDRAFT_INTEREST": 1,
+       "SUSPENSE(PERSON_PAYMENT)": 5,
+       "cleared_by_pattern": {
+        "by_series": 0,
+        "by_lease_policy": 0,
+        "value": "0.00"
+       },
+       "completeness": {
+        "posted": 23,
+        "pending": 11
+       },
+       "review_flags": 18
+      },
+      "reconciliation": {
+       "processor": "workbook",
+       "bank_rows_considered": 32,
+       "payouts_matched": 0,
+       "payouts_in_transit": 0,
+       "payouts_unmatched": 0,
+       "payouts_ambiguous": 0,
+       "clearing_balance": "14494.68"
+      },
+      "closes": [
+       {
+        "closed": false,
+        "blockers": [
+         {
+          "kind": "invariant",
+          "check": "No material unresolved suspense (close gate)",
+          "detail": "11 open, 6 material (>= 500)"
+         }
+        ],
+        "steps": [],
+        "checks_failed": [
+         [
+          "No material unresolved suspense (close gate)",
+          "11 open, 6 material (>= 500)"
+         ]
+        ],
+        "checks_total": 40,
+        "period": "2025-01-31"
+       }
+      ],
+      "close": {
+       "closed": false,
+       "blockers": [
+        {
+         "kind": "invariant",
+         "check": "No material unresolved suspense (close gate)",
+         "detail": "11 open, 6 material (>= 500)"
+        }
+       ],
+       "steps": [],
+       "checks_failed": [
+        [
+         "No material unresolved suspense (close gate)",
+         "11 open, 6 material (>= 500)"
+        ]
+       ],
+       "checks_total": 40,
+       "period": "2025-01-31"
+      },
+      "secs": {
+       "begin_period": 0.0,
+       "documents": 0.0,
+       "processor_sync": 0.1,
+       "ingest": 60.41,
+       "reconcile": 0.01,
+       "closes": 1.59
+      },
+      "secs_total": 62.11
+     }
+    ],
+    "registers": {
+     "consumed": {},
+     "not_consumed": {}
+    },
+    "mode": "coverage",
+    "mode_requested": "coverage",
+    "coverage_run": true,
+    "periods_not_fully_closed": true,
+    "paused": null,
+    "period_gate": {
+     "active_through": "2025-01-31",
+     "closed_through": "",
+     "open_periods": [
+      "2025-01-31"
+     ],
+     "next_to_close": "2025-01-31"
+    },
+    "months_worked": 1,
+    "months_closed": 0,
+    "stopped_at_blocker": false,
+    "score": {
+     "unexplained": "10328.09",
+     "gross_assets": "312231.44",
+     "suspense_share": 0.03307831523949029,
+     "open_items": 11,
+     "feed_gap": "0.00",
+     "accounts_not_tying": 0
+    }
+   }
+  }
+ ]
+}

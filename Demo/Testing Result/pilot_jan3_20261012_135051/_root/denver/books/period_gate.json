@@ -1,0 +1,13 @@
+{
+ "open_periods": [
+  "2025-01-31"
+ ],
+ "closed_through": "",
+ "mode": "coverage",
+ "blockers": [
+  {
+   "period": "2025-01-31",
+   "blocker": "5 open, 5 material (>= 500)"
+  }
+ ]
+}

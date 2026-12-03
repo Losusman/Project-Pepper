@@ -1,0 +1,266 @@
+{
+ "Processor clearing|EUR": {
+  "gl": "Processor clearing",
+  "currency": "EUR",
+  "units": "0.00",
+  "carrying": "0.00",
+  "moves": {
+   "refund:workbook:Beaver Stripe EUR:po_192737517:8": [
+    "-2.94",
+    "-2.44"
+   ],
+   "refund:workbook:Beaver Stripe EUR:po_850150533:13": [
+    "-2.15",
+    "-1.78"
+   ],
+   "refund:workbook:Beaver Stripe EUR:po_015573755:30": [
+    "-2.28",
+    "-1.93"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_128829879:0": [
+    "200.58",
+    "166.32"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_128829879:1": [
+    "368.22",
+    "305.32"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_128829879:2": [
+    "2470.98",
+    "2048.89"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_192737517:5": [
+    "224.72",
+    "186.34"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_192737517:6": [
+    "384.14",
+    "318.52"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_850150533:10": [
+    "276.29",
+    "229.30"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_850150533:11": [
+    "402.93",
+    "334.40"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_197047238:15": [
+    "285.49",
+    "238.94"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_197047238:16": [
+    "576.75",
+    "482.70"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_276894238:19": [
+    "199.51",
+    "168.17"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_276894238:20": [
+    "636.10",
+    "536.16"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_989465728:23": [
+    "95.30",
+    "80.49"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_989465728:24": [
+    "250.29",
+    "211.38"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_015573755:27": [
+    "147.47",
+    "124.56"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_015573755:28": [
+    "462.67",
+    "390.80"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_166608381:32": [
+    "129.95",
+    "109.70"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_166608381:33": [
+    "327.28",
+    "276.26"
+   ],
+   "sale:workbook:Beaver Stripe EUR:po_850809211:36": [
+    "118.85",
+    "99.50"
+   ],
+   "conversion:Stripe:po_015573755:2025-01-22": [
+    "-607.86",
+    "-507.34"
+   ],
+   "conversion:Stripe:po_128829879:2025-01-01": [
+    "-3039.78",
+    "-2537.10"
+   ],
+   "conversion:Stripe:po_166608381:2025-01-26": [
+    "-457.23",
+    "-381.62"
+   ],
+   "conversion:Stripe:po_192737517:2025-01-01": [
+    "-605.92",
+    "-505.72"
+   ],
+   "conversion:Stripe:po_197047238:2025-01-10": [
+    "-862.24",
+    "-719.65"
+   ],
+   "conversion:Stripe:po_276894238:2025-01-14": [
+    "-835.61",
+    "-697.43"
+   ],
+   "conversion:Stripe:po_850150533:2025-01-05": [
+    "-677.07",
+    "-565.10"
+   ],
+   "conversion:Stripe:po_850809211:2025-01-29": [
+    "-118.85",
+    "-99.20"
+   ],
+   "conversion:Stripe:po_989465728:2025-01-17": [
+    "-345.59",
+    "-288.44"
+   ]
+  }
+ },
+ "Processor clearing|USD": {
+  "gl": "Processor clearing",
+  "currency": "USD",
+  "units": "2123.36",
+  "carrying": "1712.49",
+  "moves": {
+   "refund:workbook:Beaver Stripe USD:po_128829879:4": [
+    "-66.92",
+    "-53.41"
+   ],
+   "refund:workbook:Beaver Stripe USD:po_192737517:9": [
+    "-7.53",
+    "-6.01"
+   ],
+   "refund:workbook:Beaver Stripe USD:po_989465728:26": [
+    "-4.03",
+    "-3.30"
+   ],
+   "refund:workbook:Beaver Stripe USD:po_015573755:31": [
+    "-5.79",
+    "-4.68"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_128829879:0": [
+    "660.28",
+    "526.99"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_128829879:1": [
+    "772.26",
+    "616.37"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_128829879:2": [
+    "2702.92",
+    "2157.29"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_192737517:6": [
+    "808.94",
+    "645.64"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_192737517:7": [
+    "1090.07",
+    "870.02"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_850150533:11": [
+    "1025.35",
+    "826.26"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_850150533:12": [
+    "1589.25",
+    "1280.68"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_197047238:15": [
+    "1023.29",
+    "831.16"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_197047238:16": [
+    "1318.53",
+    "1070.96"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_276894238:19": [
+    "696.15",
+    "572.74"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_276894238:20": [
+    "802.15",
+    "659.95"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_989465728:23": [
+    "405.19",
+    "332.29"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_989465728:24": [
+    "670.54",
+    "549.90"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_015573755:28": [
+    "471.96",
+    "381.73"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_015573755:29": [
+    "457.66",
+    "370.17"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_166608381:33": [
+    "498.01",
+    "401.44"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_166608381:34": [
+    "515.19",
+    "415.28"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_850809211:37": [
+    "476.67",
+    "383.88"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_850809211:38": [
+    "731.86",
+    "589.40"
+   ],
+   "sale:workbook:Beaver Stripe USD:po_850809211:39": [
+    "914.83",
+    "736.75"
+   ],
+   "payout:c18b1e187252": [
+    "-4068.54",
+    "-3281.27"
+   ],
+   "payout:011d1e13b02c": [
+    "-1891.48",
+    "-1525.48"
+   ],
+   "payout:0111ee0edb70": [
+    "-2614.60",
+    "-2108.67"
+   ],
+   "payout:ce0ab1dd75c4": [
+    "-2341.82",
+    "-1888.68"
+   ],
+   "payout:8e1c4f5f2919": [
+    "-1498.30",
+    "-1208.38"
+   ],
+   "payout:e3b884314025": [
+    "-1071.70",
+    "-864.32"
+   ],
+   "payout:e25e477f8261": [
+    "-923.83",
+    "-745.07"
+   ],
+   "payout:88942072be8e": [
+    "-1013.20",
+    "-817.14"
+   ]
+  }
+ }
+}

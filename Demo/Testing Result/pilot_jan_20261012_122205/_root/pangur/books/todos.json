@@ -1,0 +1,12 @@
+{
+ "rd_purpose:apple developer 4wm8jlr": {
+  "kind": "rd_purpose",
+  "key": "apple developer 4wm8jlr",
+  "ask": "We have booked costs paid to apple developer 4wm8jlr as Research and development. Are you building something new with them - a product, software or a process? If not, they are ordinary running costs and we will move them.",
+  "rows": 1,
+  "amount": "8.08",
+  "first": "2025-01-23",
+  "last": "2025-01-23",
+  "state": "open"
+ }
+}

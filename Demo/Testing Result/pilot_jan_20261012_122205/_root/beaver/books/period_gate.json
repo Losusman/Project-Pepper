@@ -1,0 +1,17 @@
+{
+ "open_periods": [
+  "2025-01-31"
+ ],
+ "closed_through": "",
+ "mode": "coverage",
+ "blockers": [
+  {
+   "period": "2025-01-31",
+   "blocker": "9 open, 4 material (>= 500)"
+  },
+  {
+   "period": "2025-01-31",
+   "blocker": "2 expenses awaiting a business function"
+  }
+ ]
+}

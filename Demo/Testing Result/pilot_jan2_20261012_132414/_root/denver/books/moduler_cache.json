@@ -1,0 +1,39 @@
+{
+ "moduler:linear subscription twsywb:45": {
+  "candidates": [
+   {
+    "item": "Linear subscription, monthly",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   }
+  ]
+ },
+ "moduler:linear subscription:45": {
+  "candidates": [
+   {
+    "item": "Linear subscription, monthly",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   }
+  ]
+ },
+ "moduler:apple developer:36": {
+  "candidates": [
+   {
+    "item": "Apple Developer Program annual membership",
+    "typical_life_months": 12,
+    "kind": "prepaid_service"
+   },
+   {
+    "item": "Apple Developer Program monthly membership",
+    "typical_life_months": 1,
+    "kind": "subscription"
+   },
+   {
+    "item": "App Store Connect annual fee",
+    "typical_life_months": 12,
+    "kind": "prepaid_service"
+   }
+  ]
+ }
+}

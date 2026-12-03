@@ -1,0 +1,78 @@
+{
+ "Processor clearing|EUR": {
+  "gl": "Processor clearing",
+  "currency": "EUR",
+  "units": "0.00",
+  "carrying": "0.00",
+  "moves": {
+   "refund:workbook:Pangur Apple App Store EUR:243K2YER2Y:3": [
+    "-18.11",
+    "-15.19"
+   ],
+   "refund:workbook:Pangur Google Play EUR:QT3GKB8ULA:3": [
+    "-5.14",
+    "-4.31"
+   ],
+   "sale:workbook:Pangur Apple App Store EUR:243K2YER2Y:0": [
+    "1210.91",
+    "1015.57"
+   ],
+   "sale:workbook:Pangur Apple App Store EUR:243K2YER2Y:1": [
+    "621.22",
+    "521.00"
+   ],
+   "sale:workbook:Pangur Google Play EUR:QT3GKB8ULA:0": [
+    "508.50",
+    "426.47"
+   ],
+   "sale:workbook:Pangur Google Play EUR:QT3GKB8ULA:1": [
+    "339.13",
+    "284.42"
+   ],
+   "conversion:Apple App Store:243K2YER2Y:2025-01-28": [
+    "-1814.02",
+    "-1521.38"
+   ],
+   "conversion:Google Play:QT3GKB8ULA:2025-01-28": [
+    "-842.49",
+    "-706.58"
+   ]
+  }
+ },
+ "Processor clearing|USD": {
+  "gl": "Processor clearing",
+  "currency": "USD",
+  "units": "10547.02",
+  "carrying": "8488.20",
+  "moves": {
+   "refund:workbook:Pangur Apple App Store USD:243K2YER2Y:3": [
+    "-202.88",
+    "-163.28"
+   ],
+   "refund:workbook:Pangur Google Play USD:QT3GKB8ULA:3": [
+    "-59.68",
+    "-48.03"
+   ],
+   "sale:workbook:Pangur Apple App Store USD:243K2YER2Y:0": [
+    "3429.66",
+    "2760.18"
+   ],
+   "sale:workbook:Pangur Apple App Store USD:243K2YER2Y:1": [
+    "2648.45",
+    "2131.46"
+   ],
+   "sale:workbook:Pangur Google AdMob USD:H18ZK4UU8:0": [
+    "1383.06",
+    "1113.08"
+   ],
+   "sale:workbook:Pangur Google Play USD:QT3GKB8ULA:0": [
+    "2075.72",
+    "1670.53"
+   ],
+   "sale:workbook:Pangur Google Play USD:QT3GKB8ULA:1": [
+    "1272.69",
+    "1024.26"
+   ]
+  }
+ }
+}

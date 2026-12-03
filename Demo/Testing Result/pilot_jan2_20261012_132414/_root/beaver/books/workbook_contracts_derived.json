@@ -1,0 +1,1742 @@
+[
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_128829879:0",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-01",
+  "contract_value": "171.64",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.32",
+  "fx": {
+   "currency": "EUR",
+   "gross": "207.00",
+   "fee": "6.42",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "171.64",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_128829879:1",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-01",
+  "contract_value": "315.09",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.77",
+  "fx": {
+   "currency": "EUR",
+   "gross": "380.00",
+   "fee": "11.78",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "315.09",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_128829879:2",
+  "customer_id": "Enterprise - per user",
+  "contract_date": "2025-01-01",
+  "contract_value": "2114.41",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "65.52",
+  "fx": {
+   "currency": "EUR",
+   "gross": "2550.00",
+   "fee": "79.02",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "2114.41",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_192737517:5",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-01",
+  "contract_value": "194.03",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "7.69",
+  "fx": {
+   "currency": "EUR",
+   "gross": "234.00",
+   "fee": "9.28",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "194.03",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_192737517:6",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-01",
+  "contract_value": "331.67",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "13.15",
+  "fx": {
+   "currency": "EUR",
+   "gross": "400.00",
+   "fee": "15.86",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "331.67",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_850150533:10",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-05",
+  "contract_value": "239.02",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.72",
+  "fx": {
+   "currency": "EUR",
+   "gross": "288.00",
+   "fee": "11.71",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "239.02",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_850150533:11",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-05",
+  "contract_value": "348.57",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "14.17",
+  "fx": {
+   "currency": "EUR",
+   "gross": "420.00",
+   "fee": "17.07",
+   "rate": "0.82993000",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "348.57",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_197047238:15",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-10",
+  "contract_value": "248.57",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.63",
+  "fx": {
+   "currency": "EUR",
+   "gross": "297.00",
+   "fee": "11.51",
+   "rate": "0.83693000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "248.57",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_197047238:16",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-10",
+  "contract_value": "502.16",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "19.46",
+  "fx": {
+   "currency": "EUR",
+   "gross": "600.00",
+   "fee": "23.25",
+   "rate": "0.83693000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "502.16",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_276894238:19",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-14",
+  "contract_value": "174.48",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.31",
+  "fx": {
+   "currency": "EUR",
+   "gross": "207.00",
+   "fee": "7.49",
+   "rate": "0.84288000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "174.48",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_276894238:20",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-14",
+  "contract_value": "556.30",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "20.14",
+  "fx": {
+   "currency": "EUR",
+   "gross": "660.00",
+   "fee": "23.90",
+   "rate": "0.84288000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "556.30",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_989465728:23",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-17",
+  "contract_value": "83.61",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.12",
+  "fx": {
+   "currency": "EUR",
+   "gross": "99.00",
+   "fee": "3.70",
+   "rate": "0.84453000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "83.61",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_989465728:24",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-17",
+  "contract_value": "219.58",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.20",
+  "fx": {
+   "currency": "EUR",
+   "gross": "260.00",
+   "fee": "9.71",
+   "rate": "0.84453000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "219.58",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_015573755:27",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-22",
+  "contract_value": "129.23",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.67",
+  "fx": {
+   "currency": "EUR",
+   "gross": "153.00",
+   "fee": "5.53",
+   "rate": "0.84466000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "129.23",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_015573755:28",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-22",
+  "contract_value": "405.44",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "14.64",
+  "fx": {
+   "currency": "EUR",
+   "gross": "480.00",
+   "fee": "17.33",
+   "rate": "0.84466000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "405.44",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_166608381:32",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-26",
+  "contract_value": "113.96",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.26",
+  "fx": {
+   "currency": "EUR",
+   "gross": "135.00",
+   "fee": "5.05",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "113.96",
+    "start_date": "2025-01-26",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_166608381:33",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-26",
+  "contract_value": "287.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.74",
+  "fx": {
+   "currency": "EUR",
+   "gross": "340.00",
+   "fee": "12.72",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "287.00",
+    "start_date": "2025-01-26",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe EUR:po_850809211:36",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-29",
+  "contract_value": "105.49",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.99",
+  "fx": {
+   "currency": "EUR",
+   "gross": "126.00",
+   "fee": "7.15",
+   "rate": "0.83723000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "105.49",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_128829879:0",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-01",
+  "contract_value": "207.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.24",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "207.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_128829879:1",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-01",
+  "contract_value": "100.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.46",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "100.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_192737517:6",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-01",
+  "contract_value": "234.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.81",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "234.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_192737517:7",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-01",
+  "contract_value": "80.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "3.70",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "80.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_850150533:11",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-05",
+  "contract_value": "342.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "13.61",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "342.00",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_850150533:12",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-05",
+  "contract_value": "380.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "15.13",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "380.00",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_197047238:16",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-10",
+  "contract_value": "423.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "16.32",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "423.00",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_197047238:17",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-10",
+  "contract_value": "600.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "23.15",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "600.00",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_276894238:21",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-14",
+  "contract_value": "225.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.87",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "225.00",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_276894238:22",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-14",
+  "contract_value": "500.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "15.27",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "500.00",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_276894238:23",
+  "customer_id": "Enterprise - per user",
+  "contract_date": "2025-01-14",
+  "contract_value": "2900.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "88.58",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "2900.00",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_989465728:27",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-17",
+  "contract_value": "126.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "4.65",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "126.00",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_989465728:28",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-17",
+  "contract_value": "280.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.32",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "280.00",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_015573755:33",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-22",
+  "contract_value": "144.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "7.38",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "144.00",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_166608381:38",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-26",
+  "contract_value": "153.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "5.84",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "153.00",
+    "start_date": "2025-01-26",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_166608381:39",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-26",
+  "contract_value": "240.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.16",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "240.00",
+    "start_date": "2025-01-26",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_850809211:44",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-29",
+  "contract_value": "180.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.48",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "180.00",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe GBP:po_850809211:45",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-29",
+  "contract_value": "420.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "15.12",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "420.00",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_128829879:0",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-01",
+  "contract_value": "545.92",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "18.93",
+  "fx": {
+   "currency": "USD",
+   "gross": "684.00",
+   "fee": "23.72",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "545.92",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_128829879:1",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-01",
+  "contract_value": "638.51",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "22.14",
+  "fx": {
+   "currency": "USD",
+   "gross": "800.00",
+   "fee": "27.74",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "638.51",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_128829879:2",
+  "customer_id": "Enterprise - per user",
+  "contract_date": "2025-01-01",
+  "contract_value": "2234.77",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "77.48",
+  "fx": {
+   "currency": "USD",
+   "gross": "2800.00",
+   "fee": "97.08",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "2234.77",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_192737517:6",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-01",
+  "contract_value": "675.22",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "29.58",
+  "fx": {
+   "currency": "USD",
+   "gross": "846.00",
+   "fee": "37.06",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "675.22",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_192737517:7",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-01",
+  "contract_value": "909.87",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "39.85",
+  "fx": {
+   "currency": "USD",
+   "gross": "1140.00",
+   "fee": "49.93",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "909.87",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_850150533:11",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-05",
+  "contract_value": "863.05",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "36.79",
+  "fx": {
+   "currency": "USD",
+   "gross": "1071.00",
+   "fee": "45.65",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "863.05",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_850150533:12",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-05",
+  "contract_value": "1337.69",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "57.01",
+  "fx": {
+   "currency": "USD",
+   "gross": "1660.00",
+   "fee": "70.75",
+   "rate": "0.80583552",
+   "source": "ECB euro reference rate (as at 2025-01-03)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1337.69",
+    "start_date": "2025-01-05",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_197047238:15",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-10",
+  "contract_value": "869.91",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "38.75",
+  "fx": {
+   "currency": "USD",
+   "gross": "1071.00",
+   "fee": "47.71",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "869.91",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_197047238:16",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-10",
+  "contract_value": "1120.89",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "49.93",
+  "fx": {
+   "currency": "USD",
+   "gross": "1380.00",
+   "fee": "61.47",
+   "rate": "0.81223797",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1120.89",
+    "start_date": "2025-01-10",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_276894238:19",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-14",
+  "contract_value": "599.77",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "27.03",
+  "fx": {
+   "currency": "USD",
+   "gross": "729.00",
+   "fee": "32.85",
+   "rate": "0.82272328",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "599.77",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_276894238:20",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-14",
+  "contract_value": "691.09",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "31.14",
+  "fx": {
+   "currency": "USD",
+   "gross": "840.00",
+   "fee": "37.85",
+   "rate": "0.82272328",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "691.09",
+    "start_date": "2025-01-14",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_989465728:23",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-17",
+  "contract_value": "346.90",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "14.61",
+  "fx": {
+   "currency": "USD",
+   "gross": "423.00",
+   "fee": "17.81",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "346.90",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_989465728:24",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-17",
+  "contract_value": "574.06",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "24.16",
+  "fx": {
+   "currency": "USD",
+   "gross": "700.00",
+   "fee": "29.46",
+   "rate": "0.82009128",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "574.06",
+    "start_date": "2025-01-17",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_015573755:28",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-22",
+  "contract_value": "400.37",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "18.64",
+  "fx": {
+   "currency": "USD",
+   "gross": "495.00",
+   "fee": "23.04",
+   "rate": "0.80882888",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "400.37",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_015573755:29",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-22",
+  "contract_value": "388.24",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "18.07",
+  "fx": {
+   "currency": "USD",
+   "gross": "480.00",
+   "fee": "22.34",
+   "rate": "0.80882888",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "388.24",
+    "start_date": "2025-01-22",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_166608381:33",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-26",
+  "contract_value": "420.78",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "19.34",
+  "fx": {
+   "currency": "USD",
+   "gross": "522.00",
+   "fee": "23.99",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "420.78",
+    "start_date": "2025-01-26",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_166608381:34",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-26",
+  "contract_value": "435.28",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "20.00",
+  "fx": {
+   "currency": "USD",
+   "gross": "540.00",
+   "fee": "24.81",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "435.28",
+    "start_date": "2025-01-26",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_850809211:37",
+  "customer_id": "Pro",
+  "contract_date": "2025-01-29",
+  "contract_value": "398.64",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "14.76",
+  "fx": {
+   "currency": "USD",
+   "gross": "495.00",
+   "fee": "18.33",
+   "rate": "0.80533859",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "398.64",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_850809211:38",
+  "customer_id": "Team - per user",
+  "contract_date": "2025-01-29",
+  "contract_value": "612.06",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "22.66",
+  "fx": {
+   "currency": "USD",
+   "gross": "760.00",
+   "fee": "28.14",
+   "rate": "0.80533859",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "612.06",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Beaver Stripe USD:po_850809211:39",
+  "customer_id": "Enterprise - per user",
+  "contract_date": "2025-01-29",
+  "contract_value": "765.07",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "28.32",
+  "fx": {
+   "currency": "USD",
+   "gross": "950.00",
+   "fee": "35.17",
+   "rate": "0.80533859",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "765.07",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ }
+]

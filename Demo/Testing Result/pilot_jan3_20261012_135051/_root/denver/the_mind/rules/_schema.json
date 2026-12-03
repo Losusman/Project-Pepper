@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pepper.example/the_mind/rule.schema.json",
+  "title": "Pepper Mind Rule",
+  "description": "A deterministic IFRS posting template. Authored by humans, validated by pepper/mind/loader.py. A rule may emit a primary entry and an optional schedule of future entries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rule_id", "version", "vendor_type", "vat", "posting_template"],
+  "properties": {
+    "rule_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$",
+      "description": "Stable identifier, e.g. PREPAID_ANNUAL_SAAS."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Bump on any change. Past postings retain their version."
+    },
+    "vendor_type": {
+      "type": "string",
+      "description": "Human label, e.g. 'Annual SaaS subscription'."
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["debit_expense", "credit_income", "asset_movement", "liability_movement"],
+      "description": "Sanity guard describing the rule's economic direction."
+    },
+    "vat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatment"],
+      "properties": {
+        "treatment": {
+          "type": "string",
+          "enum": ["standard", "reverse_charge", "exempt", "zero_rated", "out_of_scope"]
+        },
+        "rate_profile": {
+          "type": "string",
+          "description": "Key into vat/vat_profiles.json (e.g. 'standard_20')."
+        }
+      }
+    },
+    "posting_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/line" },
+          "description": "Lines posted immediately. Must balance for any amount."
+        },
+        "schedule": { "$ref": "#/$defs/schedule" }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Authoring notes / IFRS reference."
+    }
+  },
+  "$defs": {
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["account_role", "side", "basis"],
+      "properties": {
+        "account_role": {
+          "type": "string",
+          "description": "Logical slot mapped to a real account per tenant, e.g. 'prepaid_expense'."
+        },
+        "side": { "type": "string", "enum": ["debit", "credit"] },
+        "basis": {
+          "type": "string",
+          "enum": ["gross", "net", "vat", "net_per_period"],
+          "description": "Closed vocabulary for how the line amount is derived. No free-form formulas."
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "method", "periods", "unit", "emit"],
+      "properties": {
+        "trigger": { "type": "string", "enum": ["on_post"] },
+        "method": { "type": "string", "enum": ["straight_line"] },
+        "periods": { "type": "integer", "minimum": 1 },
+        "unit": { "type": "string", "enum": ["month"] },
+        "emit": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/line" },
+          "description": "Lines emitted PER period. Must balance per period."
+        }
+      }
+    }
+  }
+}

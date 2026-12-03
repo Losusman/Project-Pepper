@@ -1,0 +1,25 @@
+{
+ "default": "beaver",
+ "entities": {
+  "beaver": {
+   "root": "_root/beaver",
+   "name": "Beaver Limited",
+   "description": "Beaver Limited hosts open-weight AI models. Developers call Llama-, Mistral- and Qwen-style models through Beaver's API, or spin up a one-click hosted endpoint. Price list (same number in USD, GBP and EUR): - Pro: 9 a month - Team: 20 per user a month - Enterprise: 50 per user a month VAT: most customers are businesses outside the UK. The GPU providers are overseas. Applies to all four companies: - UK companies, accounts kept in pounds sterling. The financial year is 1 January to 31 December 2025. - One price list, charged as the SAME NUMBER in whichever currency the buyer pays in: a 20 plan is $20 in the US, GBP 20 in the UK and EUR 20 in Europe. What a sale is worth in sterling therefore depends on the buyer's country. - Dollars are converted into sterling from time to time, between the company's own accounts, when sterling is needed to pay staff and UK suppliers. - Every company keeps a savings reserve that earns interest and an overdraft facility."
+  },
+  "denver": {
+   "root": "_root/denver",
+   "name": "Denver Limited",
+   "description": "Denver Limited builds an AI assistant for messages. It pulls a person's email, WhatsApp, Slack and LinkedIn into one inbox, prioritises what matters, summarises threads and drafts replies. Price list (same number in USD, GBP and EUR): - Monthly: 59 a month - Yearly: 530 a year, paid in one payment at the start of the year - Small Business (under 20 employees): 2,400 a month - Business (20 to 50 employees): 4,500 a month VAT: Denver was not VAT-registered at the start of the year. Its turnover passed the registration threshold during the year and registration took effect on 1 September 2025. Applies to all four companies: - UK companies, accounts kept in pounds sterling. The financial year is 1 January to 31 December 2025. - One price list, charged as the SAME NUMBER in whichever currency the buyer pays in: a 20 plan is $20 in the US, GBP 20 in the UK and EUR 20 in Europe. What a sale is worth in sterling therefore depends on the buyer's country. - Dollars are converted into sterling from time to time, between the company's own accounts, when sterling is needed to pay staff and UK suppliers. - Every company keeps a savings reserve that earns interest and an overdraft facility."
+  },
+  "helsinki": {
+   "root": "_root/helsinki",
+   "name": "Helsinki Limited",
+   "description": "Helsinki Limited runs an AI video and image generation platform. Customers type a prompt or upload a photo and get back a short video, a cinematic camera-motion clip or an image effect. Price list (same number in USD, GBP and EUR): - Monthly: 20 a month - Monthly Max: 100 a month - Yearly: 180 a year, paid in one payment at the start of the year - Business: 200 per seat a month Credits: every plan buys generation credits, and generating a video or image uses them up. Credits expire at the end of the plan period they were bought for - a monthly plan's at the end of that month, a yearly plan's at the end of that year - and a good many are never used. Everyone who signs up is given between GBP 10 and GBP 50 of free credit to try the product; no money is paid for it. Applies to all four companies: - UK companies, accounts kept in pounds sterling. The financial year is 1 January to 31 December 2025. - One price list, charged as the SAME NUMBER in whichever currency the buyer pays in: a 20 plan is $20 in the US, GBP 20 in the UK and EUR 20 in Europe. What a sale is worth in sterling therefore depends on the buyer's country. - Dollars are converted into sterling from time to time, between the company's own accounts, when sterling is needed to pay staff and UK suppliers. - Every company keeps a savings reserve that earns interest and an overdraft facility."
+  },
+  "pangur": {
+   "root": "_root/pangur",
+   "name": "Pangur Limited",
+   "description": "Pangur Limited makes a nutrition and fitness app. People log meals, calories, macros, water and workouts; there is a barcode scanner and an AI recogniser that reads a photo of a plate. Price list (same number in USD, GBP and EUR): - Free: 0 - Premium Monthly: 19.99 a month - Premium Yearly: 79.99 a year, paid in one payment at the start of the year Applies to all four companies: - UK companies, accounts kept in pounds sterling. The financial year is 1 January to 31 December 2025. - One price list, charged as the SAME NUMBER in whichever currency the buyer pays in: a 20 plan is $20 in the US, GBP 20 in the UK and EUR 20 in Europe. What a sale is worth in sterling therefore depends on the buyer's country. - Dollars are converted into sterling from time to time, between the company's own accounts, when sterling is needed to pay staff and UK suppliers. - Every company keeps a savings reserve that earns interest and an overdraft facility."
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "rule_id": "PREPAID_ANNUAL_SAAS",
+  "version": 1,
+  "vendor_type": "Annual SaaS subscription paid up front (e.g. Adobe annual plan)",
+  "direction": "asset_movement",
+  "vat": { "treatment": "standard", "rate_profile": "standard_20" },
+  "posting_template": {
+    "primary": [
+      { "account_role": "prepaid_expense", "side": "debit",  "basis": "net"   },
+      { "account_role": "vat_input",       "side": "debit",  "basis": "vat"   },
+      { "account_role": "bank",            "side": "credit", "basis": "gross" }
+    ],
+    "schedule": {
+      "trigger": "on_post",
+      "method": "straight_line",
+      "periods": 12,
+      "unit": "month",
+      "emit": [
+        { "account_role": "subscription_expense", "side": "debit",  "basis": "net_per_period" },
+        { "account_role": "prepaid_expense",       "side": "credit", "basis": "net_per_period" }
+      ]
+    }
+  },
+  "notes": "The vendor-wise showcase. On payment: park the whole net in prepaid_expense (an asset), reclaim VAT, credit bank for gross. Then each month for 12 months, move net/12 from prepaid_expense into subscription_expense. After month 1: ~1/12 in expense, ~11/12 still in prepayment. The final schedule leg absorbs the rounding remainder so the legs sum exactly to the net."
+}

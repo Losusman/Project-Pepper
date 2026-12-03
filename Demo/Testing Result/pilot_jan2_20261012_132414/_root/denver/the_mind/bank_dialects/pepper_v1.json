@@ -1,0 +1,12 @@
+{
+  "id": "pepper_v1",
+  "description": "Pepper synthetic feed: Type,Date,Description,Reference,Amount (signed)",
+  "fingerprint": ["Type", "Date", "Description", "Reference", "Amount"],
+  "columns": {"type": "Type", "date": "Date", "description": "Description",
+              "reference": "Reference", "amount": "Amount"},
+  "date_format": "iso",
+  "order": "forward",
+  "currency": "GBP",
+  "rail_map": {"TOPUP": "topup", "TRANSFER": "transfer", "CARD": "card",
+               "FEE": "fee", "EXCHANGE": "fx", "DD": "direct_debit"}
+}

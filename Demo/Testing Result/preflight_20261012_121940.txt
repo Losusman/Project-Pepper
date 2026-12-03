@@ -1,0 +1,48 @@
+PEPPER PREFLIGHT  2026-10-12 12:19
+
+1. CODE
+  PASS  test_balance_history.py            13/13 passed (0s)
+  PASS  test_bank_events.py                20/20 passed (0s)
+  PASS  test_cold_start.py                 11/11 passed (0s)
+  PASS  test_core.py                       216/216 passed (30s)
+  PASS  test_cost_review.py                Ran 12 tests in 1.349s, OK (2s)
+  PASS  test_provider_budget.py            14/14 passed (1s)
+  PASS  test_strict_period_gate.py         10/10 passed (0s)
+  PASS  test_ui.py                         7/7 passed (1s)
+  PASS  every Python file compiles         
+  PASS  every app script parses            
+  WARN  app calls only routes the API serves calls missing routes: /api/settings
+  PASS  the Mind passes its gates          
+  PASS  benchmarks measure production      
+  SKIP  saboteur                           run with --deep (10-20 min)
+
+2. MODELS
+  PASS  local model qwen2.5:7b             loaded and warm (18s); unloads after 30m idle
+  PASS  primary model deepseek-v4-flash    answered in 1.6s
+  PASS  DeepSeek balance                   3.51 USD
+
+3. MACHINE
+  PASS  results folder writable            C:\Users\losus\OneDrive\Documents\Project Pepper\Demo\Testing Result (0 earlier runs there)
+  PASS  disk space                         48.6 GB free
+  WARN  memory                             0.5 GB free of 7.7 GB - close other apps; a run will spill to disk and slow down
+  PASS  no other run in progress           
+  WARN  work is committed                  254 uncommitted file(s); last commit 2026-10-09
+
+4. DATA
+  PASS  test data in Testing Data          test5: Pro Test 5 FEED.xlsx (12 Oct 12:11)
+  PASS  answer key is a separate file      Pro Test 5 LABELS.xlsx (12 Oct 12:11)
+  PASS  every data file is read by the runner 
+        beaver       GBP | holds stock: False | Beaver Limited hosts open-weight AI models. Developers call Llama-, Mistral- and Qwen-styl
+        denver       GBP | holds stock: False | Denver Limited builds an AI assistant for messages. It pulls a person's email, WhatsApp, S
+        helsinki     GBP | holds stock: False | Helsinki Limited runs an AI video and image generation platform. Customers type a prompt o
+        pangur       GBP | holds stock: False | Pangur Limited makes a nutrition and fitness app. People log meals, calories, macros, wate
+  PASS  every company loads with its own settings PREFLIGHT ONLY: 4 companies loaded and checked; 4241 rows ready. Nothing was processed.
+        read the lines above: currency and 'holds stock' must match each description
+
+==============================================================================
+READY TO RUN
+Worth a look (3):
+  - app calls only routes the API serves: calls missing routes: /api/settings
+  - memory: 0.5 GB free of 7.7 GB - close other apps; a run will spill to disk and slow down
+  - work is committed: 254 uncommitted file(s); last commit 2026-10-09
+(26 checks, 77 s)

@@ -1,0 +1,13 @@
+{
+ "capitalisation": {
+  "floor": "250.00",
+  "unit": "IAS 16.9 - individually insignificant items aggregated, recognition criteria applied to their combined value",
+  "group_window_days": 31,
+  "outside_the_floor": [
+   "components of an asset already on the register (IAS 16.13)",
+   "deposits",
+   "prepayments"
+  ],
+  "basis": "IAS 8.10 accounting policy; materiality IAS 1.31"
+ }
+}

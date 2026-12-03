@@ -1,0 +1,75 @@
+{
+ "4e91ebd7e336": {
+  "desc": "DD REGUS SHOREDITCH JYV3L2",
+  "counterparty": "regus",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "d6a2e9b6aaea": {
+  "desc": "POSTMARK 8X9FMTW",
+  "counterparty": "postmark",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "faa1e58562fb": {
+  "desc": "POSTMARK VET6VBW",
+  "counterparty": "postmark",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "3b5e04acb724": {
+  "desc": "BACS MOHAMMED HARGREAVES ZHPB4C",
+  "counterparty": "mohammed",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "513e1ae58760": {
+  "desc": "BACS RYAN IQBAL VFQLSD",
+  "counterparty": "ryan",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "5a57bfac7b77": {
+  "desc": "BACS THOMAS NKEMDIRIM CYW09R",
+  "counterparty": "thomas",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "dc4ee10191c0": {
+  "desc": "BACS NATHAN NASSER P1RKN0",
+  "counterparty": "nathan",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "e62aa3fb9c49": {
+  "desc": "BACS HANNAH OKONKWO DDA809",
+  "counterparty": "hannah",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "e9d8a2132070": {
+  "desc": "CREDIT INTEREST 1.50% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ },
+ "b72d4345dca6": {
+  "desc": "CREDIT INTEREST 1.13% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ },
+ "bbb6fee6231b": {
+  "desc": "CREDIT INTEREST 1.06% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "Processor clearing|EUR": {
+  "gl": "Processor clearing",
+  "currency": "EUR",
+  "units": "0.00",
+  "carrying": "0.00",
+  "moves": {
+   "refund:workbook:Denver Stripe EUR:po_862970990:10": [
+    "-4.13",
+    "-3.48"
+   ],
+   "sale:workbook:Denver Stripe EUR:po_701489996:0": [
+    "228.16",
+    "189.19"
+   ],
+   "sale:workbook:Denver Stripe EUR:po_943525856:3": [
+    "400.74",
+    "332.27"
+   ],
+   "sale:workbook:Denver Stripe EUR:po_943525856:4": [
+    "514.27",
+    "426.41"
+   ],
+   "sale:workbook:Denver Stripe EUR:po_943525856:5": [
+    "2328.79",
+    "1930.92"
+   ],
+   "sale:workbook:Denver Stripe EUR:po_862970990:8": [
+    "570.39",
+    "480.60"
+   ],
+   "sale:workbook:Denver Stripe EUR:po_705187877:12": [
+    "343.61",
+    "290.05"
+   ],
+   "sale:workbook:Denver Stripe EUR:po_705187877:13": [
+    "4367.87",
+    "3687.06"
+   ],
+   "sale:workbook:Denver Stripe EUR:po_286236551:16": [
+    "399.27",
+    "334.28"
+   ],
+   "conversion:Stripe:po_286236551:2025-01-29": [
+    "-399.27",
+    "-334.61"
+   ],
+   "conversion:Stripe:po_701489996:2025-01-01": [
+    "-228.16",
+    "-191.21"
+   ],
+   "conversion:Stripe:po_705187877:2025-01-25": [
+    "-4711.48",
+    "-3948.46"
+   ],
+   "conversion:Stripe:po_862970990:2025-01-16": [
+    "-566.26",
+    "-474.55"
+   ],
+   "conversion:Stripe:po_943525856:2025-01-07": [
+    "-3243.80",
+    "-2718.47"
+   ]
+  }
+ },
+ "Processor clearing|USD": {
+  "gl": "Processor clearing",
+  "currency": "USD",
+  "units": "2188.61",
+  "carrying": "1767.19",
+  "moves": {
+   "refund:workbook:Denver Stripe USD:po_286236551:22": [
+    "-35.39",
+    "-28.50"
+   ],
+   "sale:workbook:Denver Stripe USD:po_701489996:0": [
+    "686.65",
+    "548.04"
+   ],
+   "sale:workbook:Denver Stripe USD:po_701489996:1": [
+    "514.02",
+    "410.26"
+   ],
+   "sale:workbook:Denver Stripe USD:po_701489996:2": [
+    "2327.63",
+    "1857.76"
+   ],
+   "sale:workbook:Denver Stripe USD:po_943525856:5": [
+    "1486.63",
+    "1186.03"
+   ],
+   "sale:workbook:Denver Stripe USD:po_943525856:6": [
+    "513.63",
+    "409.77"
+   ],
+   "sale:workbook:Denver Stripe USD:po_943525856:7": [
+    "2325.88",
+    "1855.58"
+   ],
+   "sale:workbook:Denver Stripe USD:po_862970990:10": [
+    "1487.55",
+    "1220.19"
+   ],
+   "sale:workbook:Denver Stripe USD:po_862970990:11": [
+    "513.95",
+    "421.57"
+   ],
+   "sale:workbook:Denver Stripe USD:po_862970990:12": [
+    "4363.74",
+    "3579.44"
+   ],
+   "sale:workbook:Denver Stripe USD:po_705187877:15": [
+    "1198.45",
+    "966.05"
+   ],
+   "sale:workbook:Denver Stripe USD:po_705187877:16": [
+    "512.65",
+    "413.23"
+   ],
+   "sale:workbook:Denver Stripe USD:po_286236551:19": [
+    "1711.51",
+    "1378.35"
+   ],
+   "sale:workbook:Denver Stripe USD:po_286236551:20": [
+    "512.49",
+    "412.73"
+   ],
+   "payout:15cbad79b63a": [
+    "-3528.30",
+    "-2848.93"
+   ],
+   "payout:d22cd195aafa": [
+    "-4326.14",
+    "-3493.14"
+   ],
+   "payout:92f688a7df78": [
+    "-6365.24",
+    "-5139.61"
+   ],
+   "payout:7d0f6345b940": [
+    "-1711.10",
+    "-1381.63"
+   ]
+  }
+ }
+}

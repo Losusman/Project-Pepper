@@ -1,0 +1,86 @@
+{
+ "453699fc78cf": {
+  "desc": "WEWORK HOT DESKS 12ZDFQV",
+  "counterparty": "wework hot desks",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "23611363b5c3": {
+  "desc": "META ADS TOP-UP EH88EMR",
+  "counterparty": "meta ads top up",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "aa836fa7525c": {
+  "desc": "INFLUENCER FEE TF722ZH",
+  "counterparty": "influencer fee",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "5e05296fa449": {
+  "desc": "INFLUENCER FEE P965LNF",
+  "counterparty": "influencer fee",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "ec972bd3dcdb": {
+  "desc": "INFLUENCER FEE KD0LEYW",
+  "counterparty": "influencer fee",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "9df8b5fe137b": {
+  "desc": "META ADS TOP-UP KN8F0QQ",
+  "counterparty": "meta ads top up",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "24f46e8e24c1": {
+  "desc": "BACS JAMES DOYLE 8DJNJ5",
+  "counterparty": "james",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "be916e9d6ba7": {
+  "desc": "BACS PRIYA BRAMLEY ZKSPK2",
+  "counterparty": "priya",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "c7bac84fc5b7": {
+  "desc": "BACS REBECCA DOYLE 8ECYGA",
+  "counterparty": "rebecca",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "f3652feeceb1": {
+  "desc": "BACS EMILY OKONKWO W0TB65",
+  "counterparty": "emily",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "fcbdd3748a98": {
+  "desc": "BACS MOHAMMED BRAMLEY RMT55E",
+  "counterparty": "mohammed",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ }
+}

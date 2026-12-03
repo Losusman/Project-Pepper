@@ -1,0 +1,66 @@
+TRIAL BALANCE
+  Suspense                           6842.34              
+  Processor clearing                 2617.14              
+  Deferred revenue                                17754.69
+  Revenue                                          8170.61
+  Other Income                                      215.42
+  Sales returns                        31.98              
+  Cost of sales                      2916.77              
+  Payment processing fees             954.12              
+  Research and development            127.52              
+  Selling and marketing                24.55              
+  Distribution                        190.59              
+  Administration                     1856.02              
+  Staff costs                        2638.40              
+  Finance costs                       108.50              
+  Foreign exchange gains/(losses)                      226.19
+  Opening balance equity                         107825.31
+  Handelsbanken Denver              13283.68              
+  Wise Business Denver              30706.52              
+  Lloyds Bank Denver                24661.57              
+  Allica Bank Denver Reserve        29572.33              
+  Citi Bank Denver Facility                       13143.79
+  Wise Business Denver USD (USD)      30803.98              
+  TOTALS                           147336.01     147336.01   TIES
+
+P&L — IAS 1 STATUTORY (by function)
+  Revenue 8138.63 | Cost of sales (3870.89) | Gross 4267.74
+    Research and development            (127.52)
+    Selling and distribution expenses   (215.14)
+    Expenses awaiting allocation        (0.00)
+    Administrative expenses             (4494.42)
+    Other expenses                      (-226.19)
+    Finance costs                       (108.50)
+  Operating profit -451.65 -> Net -236.23
+
+IAS 1 PRESENTATION  (23 principles loaded; every line cites its paragraph)
+
+STATEMENT OF FINANCIAL POSITION @ 2026-10-12
+  Current assets
+    Suspense                              £6,842.34   [IAS 1.66]
+    Processor clearing                    £2,617.14   [IAS 1.66]
+    Handelsbanken Denver                 £13,283.68   [IAS 1.66]
+    Wise Business Denver                 £30,706.52   [IAS 1.66]
+    Lloyds Bank Denver                   £24,661.57   [IAS 1.66]
+    Allica Bank Denver Reserve           £29,572.33   [IAS 1.66]
+    Wise Business Denver USD (USD)       £30,803.98   [IAS 1.66]
+  Equity
+    Opening balance equity              £107,825.31   [IAS 1.54(r)]
+    Retained earnings (result for the period)     £-236.23   [IAS 1.106]
+  Current liabilities
+    Deferred revenue                     £17,754.69   [IAS 1.69]
+    Citi Bank Denver Facility            £13,143.79   [IAS 1.69]
+  -------------------------------------------------
+  TOTAL ASSETS                        £138,487.56
+  TOTAL EQUITY + LIABILITIES          £138,487.56
+  >>> BALANCES  (IAS 1.60 current/non-current)
+
+NOTE — NATURE OF EXPENSES (IAS 1.104, required with the by-function P&L)
+    Employee benefits expense             £2,638.40   [IAS 1.104]
+
+GENERAL FEATURES / COMPLIANCE
+    Accrual basis          [IAS 1.27  ] payables recognised when incurred; subledger ties to GL OK
+    No offsetting          [IAS 1.32  ] assets and liabilities presented gross; no netting
+    Going concern          [IAS 1.25  ] prepared on a going concern basis; no material uncertainties
+    Materiality            [IAS 1.29  ] every item treated as material (v1 policy)
+    No extraordinary items [IAS 1.87  ] no item presented as extraordinary

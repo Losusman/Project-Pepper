@@ -1,0 +1,458 @@
+{
+ "workbook:Pangur Apple App Store EUR:243K2YER2Y:0": {
+  "contract_id": "workbook:Pangur Apple App Store EUR:243K2YER2Y:0",
+  "customer_id": "Premium - Monthly",
+  "contract_date": "2025-01-28",
+  "contract_value": "1307.69",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "292.12",
+  "fx": {
+   "currency": "EUR",
+   "gross": "1559.22",
+   "fee": "348.31",
+   "rate": "0.83868000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1307.69",
+    "start_date": "2025-01-28",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Apple App Store EUR:243K2YER2Y:1": {
+  "contract_id": "workbook:Pangur Apple App Store EUR:243K2YER2Y:1",
+  "customer_id": "Premium - Yearly",
+  "contract_date": "2025-01-28",
+  "contract_value": "670.86",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "149.86",
+  "fx": {
+   "currency": "EUR",
+   "gross": "799.90",
+   "fee": "178.68",
+   "rate": "0.83868000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "670.86",
+    "start_date": "2025-01-28",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Apple App Store GBP:243K2YER2Y:0": {
+  "contract_id": "workbook:Pangur Apple App Store GBP:243K2YER2Y:0",
+  "customer_id": "Premium - Monthly",
+  "contract_date": "2025-01-28",
+  "contract_value": "1859.07",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "526.67",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1859.07",
+    "start_date": "2025-01-28",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Apple App Store GBP:243K2YER2Y:1": {
+  "contract_id": "workbook:Pangur Apple App Store GBP:243K2YER2Y:1",
+  "customer_id": "Premium - Yearly",
+  "contract_date": "2025-01-28",
+  "contract_value": "1119.86",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "317.25",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1119.86",
+    "start_date": "2025-01-28",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Apple App Store USD:243K2YER2Y:0": {
+  "contract_id": "workbook:Pangur Apple App Store USD:243K2YER2Y:0",
+  "customer_id": "Premium - Monthly",
+  "contract_date": "2025-01-28",
+  "contract_value": "3668.04",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "907.86",
+  "fx": {
+   "currency": "USD",
+   "gross": "4557.72",
+   "fee": "1128.06",
+   "rate": "0.80479800",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "3668.04",
+    "start_date": "2025-01-28",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Apple App Store USD:243K2YER2Y:1": {
+  "contract_id": "workbook:Pangur Apple App Store USD:243K2YER2Y:1",
+  "customer_id": "Premium - Yearly",
+  "contract_date": "2025-01-28",
+  "contract_value": "2832.53",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "701.07",
+  "fx": {
+   "currency": "USD",
+   "gross": "3519.56",
+   "fee": "871.11",
+   "rate": "0.80479800",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "2832.53",
+    "start_date": "2025-01-28",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Awin GBP:TTK63HHV:0": {
+  "contract_id": "workbook:Pangur Awin GBP:TTK63HHV:0",
+  "customer_id": "Affiliate commission",
+  "contract_date": "2025-01-15",
+  "contract_value": "627.07",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "0",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "SALE",
+    "type": "one_off_sale",
+    "satisfaction_pattern": "point_in_time",
+    "standalone_selling_price": "627.07",
+    "satisfied_date": "2025-01-15"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Awin GBP:QSVFNNK4:1": {
+  "contract_id": "workbook:Pangur Awin GBP:QSVFNNK4:1",
+  "customer_id": "Affiliate commission",
+  "contract_date": "2025-01-21",
+  "contract_value": "250.09",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "0",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "SALE",
+    "type": "one_off_sale",
+    "satisfaction_pattern": "point_in_time",
+    "standalone_selling_price": "250.09",
+    "satisfied_date": "2025-01-21"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Google AdMob USD:H18ZK4UU8:0": {
+  "contract_id": "workbook:Pangur Google AdMob USD:H18ZK4UU8:0",
+  "customer_id": "Ad earnings",
+  "contract_date": "2025-01-28",
+  "contract_value": "1113.08",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "0.00",
+  "fx": {
+   "currency": "USD",
+   "gross": "1383.06",
+   "fee": "0",
+   "rate": "0.80479800",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "SALE",
+    "type": "one_off_sale",
+    "satisfaction_pattern": "point_in_time",
+    "standalone_selling_price": "1113.08",
+    "satisfied_date": "2025-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Google Play EUR:QT3GKB8ULA:0": {
+  "contract_id": "workbook:Pangur Google Play EUR:QT3GKB8ULA:0",
+  "customer_id": "Premium - Monthly",
+  "contract_date": "2025-01-28",
+  "contract_value": "502.96",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "76.49",
+  "fx": {
+   "currency": "EUR",
+   "gross": "599.70",
+   "fee": "91.20",
+   "rate": "0.83868000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "502.96",
+    "start_date": "2025-01-28",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Google Play EUR:QT3GKB8ULA:1": {
+  "contract_id": "workbook:Pangur Google Play EUR:QT3GKB8ULA:1",
+  "customer_id": "Premium - Yearly",
+  "contract_date": "2025-01-28",
+  "contract_value": "335.43",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "51.01",
+  "fx": {
+   "currency": "EUR",
+   "gross": "399.95",
+   "fee": "60.82",
+   "rate": "0.83868000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "335.43",
+    "start_date": "2025-01-28",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Google Play GBP:QT3GKB8ULA:0": {
+  "contract_id": "workbook:Pangur Google Play GBP:QT3GKB8ULA:0",
+  "customer_id": "Premium - Monthly",
+  "contract_date": "2025-01-28",
+  "contract_value": "639.68",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "178.18",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "639.68",
+    "start_date": "2025-01-28",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Google Play GBP:QT3GKB8ULA:1": {
+  "contract_id": "workbook:Pangur Google Play GBP:QT3GKB8ULA:1",
+  "customer_id": "Premium - Yearly",
+  "contract_date": "2025-01-28",
+  "contract_value": "479.94",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "133.69",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "479.94",
+    "start_date": "2025-01-28",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Google Play USD:QT3GKB8ULA:0": {
+  "contract_id": "workbook:Pangur Google Play USD:QT3GKB8ULA:0",
+  "customer_id": "Premium - Monthly",
+  "contract_date": "2025-01-28",
+  "contract_value": "1994.90",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "324.37",
+  "fx": {
+   "currency": "USD",
+   "gross": "2478.76",
+   "fee": "403.04",
+   "rate": "0.80479800",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1994.90",
+    "start_date": "2025-01-28",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ "workbook:Pangur Google Play USD:QT3GKB8ULA:1": {
+  "contract_id": "workbook:Pangur Google Play USD:QT3GKB8ULA:1",
+  "customer_id": "Premium - Yearly",
+  "contract_date": "2025-01-28",
+  "contract_value": "1223.14",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "198.88",
+  "fx": {
+   "currency": "USD",
+   "gross": "1519.81",
+   "fee": "247.12",
+   "rate": "0.80479800",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1223.14",
+    "start_date": "2025-01-28",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "workbook:Beaver Stripe EUR:po_192737517:8": {
+  "amount": "2.44",
+  "date": "2025-01-01",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe EUR:po_850150533:13": {
+  "amount": "1.78",
+  "date": "2025-01-05",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe EUR:po_015573755:30": {
+  "amount": "1.93",
+  "date": "2025-01-22",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe GBP:po_128829879:3": {
+  "amount": "0.98",
+  "date": "2025-01-01",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe GBP:po_989465728:30": {
+  "amount": "1.75",
+  "date": "2025-01-17",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe GBP:po_015573755:35": {
+  "amount": "0.42",
+  "date": "2025-01-22",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe GBP:po_166608381:41": {
+  "amount": "3.18",
+  "date": "2025-01-26",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe GBP:po_850809211:47": {
+  "amount": "4.22",
+  "date": "2025-01-29",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe USD:po_128829879:4": {
+  "amount": "53.41",
+  "date": "2025-01-01",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe USD:po_192737517:9": {
+  "amount": "6.01",
+  "date": "2025-01-01",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe USD:po_989465728:26": {
+  "amount": "3.30",
+  "date": "2025-01-17",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ },
+ "workbook:Beaver Stripe USD:po_015573755:31": {
+  "amount": "4.68",
+  "date": "2025-01-22",
+  "processor": "Stripe",
+  "settled_by": "processor"
+ }
+}

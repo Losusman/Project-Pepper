@@ -1,0 +1,562 @@
+[
+ {
+  "counterparty_id": "regus",
+  "entry_type": "PAYABLE",
+  "original_amount": "1403.98",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-01",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "cae483879067",
+  "settlement_history": [
+   {
+    "bank_id": "4e91ebd7e336",
+    "date": "2025-01-01",
+    "amount": "1403.98"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "twilio",
+  "entry_type": "PAYABLE",
+  "original_amount": "81.29",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-03",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "966f8cfb29fc",
+  "settlement_history": [
+   {
+    "bank_id": "0eb946bdbc63",
+    "date": "2025-01-03",
+    "amount": "81.29"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "680.18",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-04",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "cdca1426deb3",
+  "settlement_history": [
+   {
+    "bank_id": "38de2e36a060",
+    "date": "2025-01-04",
+    "amount": "680.18"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "unipile",
+  "entry_type": "PAYABLE",
+  "original_amount": "90.71",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-06",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "cb16aae4221d",
+  "settlement_history": [
+   {
+    "bank_id": "d305c766df6f",
+    "date": "2025-01-06",
+    "amount": "90.71"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "linear subscription twsywb",
+  "entry_type": "PAYABLE",
+  "original_amount": "45.36",
+  "outstanding_amount": "0.00",
+  "account": "Research and development",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-08",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "749f6f9e5cb0",
+  "settlement_history": [
+   {
+    "bank_id": "13d3d7d235a0",
+    "date": "2025-01-08",
+    "amount": "45.36"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "357.15",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-08",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "53769bf4f0dd",
+  "settlement_history": [
+   {
+    "bank_id": "ed26ed1819bb",
+    "date": "2025-01-08",
+    "amount": "357.15"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "293.77",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-09",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "6266379ec9b3",
+  "settlement_history": [
+   {
+    "bank_id": "d527fd512a1f",
+    "date": "2025-01-09",
+    "amount": "293.77"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "postmark",
+  "entry_type": "PAYABLE",
+  "original_amount": "136.31",
+  "outstanding_amount": "0.00",
+  "account": "Distribution",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-11",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "85df192964b6",
+  "settlement_history": [
+   {
+    "bank_id": "d6a2e9b6aaea",
+    "date": "2025-01-11",
+    "amount": "136.31"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "trainline",
+  "entry_type": "PAYABLE",
+  "original_amount": "205.96",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-12",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "3e903d51c082",
+  "settlement_history": [
+   {
+    "bank_id": "167681db8182",
+    "date": "2025-01-12",
+    "amount": "205.96"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "google play console jwnlxjp",
+  "entry_type": "PAYABLE",
+  "original_amount": "24.55",
+  "outstanding_amount": "0.00",
+  "account": "Selling and marketing",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-13",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "acb12698b41f",
+  "settlement_history": [
+   {
+    "bank_id": "167da1bed03c",
+    "date": "2025-01-13",
+    "amount": "24.55"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "unipile",
+  "entry_type": "PAYABLE",
+  "original_amount": "159.12",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-14",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "9155cad8abb0",
+  "settlement_history": [
+   {
+    "bank_id": "6286909ba60e",
+    "date": "2025-01-14",
+    "amount": "159.12"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "postmark",
+  "entry_type": "PAYABLE",
+  "original_amount": "54.28",
+  "outstanding_amount": "0.00",
+  "account": "Distribution",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-16",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "7385a14f599e",
+  "settlement_history": [
+   {
+    "bank_id": "faa1e58562fb",
+    "date": "2025-01-16",
+    "amount": "54.28"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "linear subscription",
+  "entry_type": "PAYABLE",
+  "original_amount": "45.36",
+  "outstanding_amount": "0.00",
+  "account": "Research and development",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-18",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "c2074b9ce972",
+  "settlement_history": [
+   {
+    "bank_id": "5dbb1bb4f6f0",
+    "date": "2025-01-18",
+    "amount": "45.36"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "twilio",
+  "entry_type": "PAYABLE",
+  "original_amount": "125.78",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-18",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "c0dc4d2566ac",
+  "settlement_history": [
+   {
+    "bank_id": "e2185421d4db",
+    "date": "2025-01-18",
+    "amount": "125.78"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "aws",
+  "entry_type": "PAYABLE",
+  "original_amount": "428.42",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-22",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "d7d4c3f92f18",
+  "settlement_history": [
+   {
+    "bank_id": "554856764607",
+    "date": "2025-01-22",
+    "amount": "428.42"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "twilio",
+  "entry_type": "PAYABLE",
+  "original_amount": "281.95",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-23",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "9d544f2c5a50",
+  "settlement_history": [
+   {
+    "bank_id": "17ff8f649bb2",
+    "date": "2025-01-23",
+    "amount": "281.95"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "twilio",
+  "entry_type": "PAYABLE",
+  "original_amount": "382.46",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-24",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "2b17e3d91f91",
+  "settlement_history": [
+   {
+    "bank_id": "00750919641c",
+    "date": "2025-01-24",
+    "amount": "382.46"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "apple developer",
+  "entry_type": "PAYABLE",
+  "original_amount": "36.80",
+  "outstanding_amount": "0.00",
+  "account": "Research and development",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-26",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "64559b70f987",
+  "settlement_history": [
+   {
+    "bank_id": "088b74ed8cfc",
+    "date": "2025-01-26",
+    "amount": "36.80"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "trainline",
+  "entry_type": "PAYABLE",
+  "original_amount": "246.08",
+  "outstanding_amount": "0.00",
+  "account": "Administration",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-26",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "8d57052335f3",
+  "settlement_history": [
+   {
+    "bank_id": "5545c84816fd",
+    "date": "2025-01-26",
+    "amount": "246.08"
+   }
+  ]
+ },
+ {
+  "counterparty_id": "unipile",
+  "entry_type": "PAYABLE",
+  "original_amount": "35.94",
+  "outstanding_amount": "0.00",
+  "account": "Cost of sales",
+  "ifrs_classification": "IAS_1_103",
+  "created_by_rule": "purchase purpose: ",
+  "basis": "llm:unattributed",
+  "rationale": "purchase purpose: ",
+  "invoice_no": "",
+  "invoice_date": "",
+  "due_date": "2025-01-27",
+  "status": "GHOST",
+  "inception_type": "BANK_INFERRED",
+  "currency": "",
+  "fx_rate": "",
+  "original_fc": "",
+  "outstanding_fc": "",
+  "item_id": "e878ecd90905",
+  "settlement_history": [
+   {
+    "bank_id": "49d7f6b4d4bc",
+    "date": "2025-01-27",
+    "amount": "35.94"
+   }
+  ]
+ }
+]

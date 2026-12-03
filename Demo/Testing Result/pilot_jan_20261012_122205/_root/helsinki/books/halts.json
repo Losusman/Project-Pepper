@@ -1,0 +1,117 @@
+{
+ "453699fc78cf": {
+  "desc": "WEWORK HOT DESKS 12ZDFQV",
+  "counterparty": "wework hot desks 12zdfqv",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "fdb6b85ba53d": {
+  "desc": "RUNWAY*API Q56RUXN",
+  "counterparty": "runway",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "ea49799e673c": {
+  "desc": "RUNWAY*API CSBZ5NA",
+  "counterparty": "runway",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "23611363b5c3": {
+  "desc": "META ADS TOP-UP EH88EMR",
+  "counterparty": "meta ads top up",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "fa5714a1d198": {
+  "desc": "RUNWAY*API X68YZ5G",
+  "counterparty": "runway",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "70e4e4e36c64": {
+  "desc": "RUNWAY*API X6T01DC",
+  "counterparty": "runway",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "7b4ee73c35af": {
+  "desc": "RUNWAY*API 9G8JMV6",
+  "counterparty": "runway",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "9df8b5fe137b": {
+  "desc": "META ADS TOP-UP KN8F0QQ",
+  "counterparty": "meta ads top up kn8f0qq",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "24f46e8e24c1": {
+  "desc": "BACS JAMES DOYLE 8DJNJ5",
+  "counterparty": "james",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "6c3738a26d3b": {
+  "desc": "CREDIT INTEREST 1.93% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ },
+ "be916e9d6ba7": {
+  "desc": "BACS PRIYA BRAMLEY ZKSPK2",
+  "counterparty": "priya",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "c7bac84fc5b7": {
+  "desc": "BACS REBECCA DOYLE 8ECYGA",
+  "counterparty": "rebecca",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "f3652feeceb1": {
+  "desc": "BACS EMILY OKONKWO W0TB65",
+  "counterparty": "emily",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "fcbdd3748a98": {
+  "desc": "BACS MOHAMMED BRAMLEY RMT55E",
+  "counterparty": "mohammed",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "9211668641c0": {
+  "desc": "CREDIT INTEREST 0.85% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ },
+ "0be57c2d744a": {
+  "desc": "CREDIT INTEREST 1.40% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ }
+}

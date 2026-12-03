@@ -1,0 +1,27 @@
+{
+  "description": "VAT rate profiles + treatments. Rates are keyed by country and effective date because they change over time. Referenced from rules via vat.rate_profile and vat.treatment. Example values only.",
+  "treatments": {
+    "standard":      "Domestic VAT: net to expense, VAT to vat_input, gross to bank.",
+    "reverse_charge":"Cross-border B2B: notional vat_input AND vat_output, no cash VAT; bank line is net.",
+    "exempt":        "No VAT lines.",
+    "zero_rated":    "VAT at 0%: VAT lines present but zero.",
+    "out_of_scope":  "No VAT lines; outside the VAT system."
+  },
+  "rate_profiles": {
+    "standard_20": {
+      "description": "Generic 20% standard rate (placeholder).",
+      "rates": [
+        { "country": "GB", "rate_bps": 2000, "effective_from": "2011-01-04" },
+        { "country": "IE", "rate_bps": 2300, "effective_from": "2012-01-01" },
+        { "country": "DE", "rate_bps": 1900, "effective_from": "2007-01-01" }
+      ]
+    },
+    "reduced_example": {
+      "description": "Illustrative reduced rate bucket.",
+      "rates": [
+        { "country": "IE", "rate_bps": 1350, "effective_from": "2003-01-01" }
+      ]
+    }
+  },
+  "notes": "rate_bps = basis points (2000 = 20.00%). Reverse-charge selection is driven by the rule's vat.treatment, typically for non-domestic B2B suppliers; the posting shape differs (see docs/07-eu-compliance.md)."
+}

@@ -1,0 +1,15 @@
+{
+  "rule_id": "OPEX_SAAS",
+  "version": 1,
+  "vendor_type": "SaaS subscription expensed as incurred (e.g. AWS metered usage)",
+  "direction": "debit_expense",
+  "vat": { "treatment": "standard", "rate_profile": "standard_20" },
+  "posting_template": {
+    "primary": [
+      { "account_role": "subscription_expense", "side": "debit",  "basis": "net"   },
+      { "account_role": "vat_input",            "side": "debit",  "basis": "vat"   },
+      { "account_role": "bank",                 "side": "credit", "basis": "gross" }
+    ]
+  },
+  "notes": "Simplest case: no deferral. Expense the net immediately, reclaim VAT input, credit bank for the gross. Used for usage-based or monthly SaaS where the service is consumed in the period billed."
+}

@@ -1,0 +1,916 @@
+{
+ "aws": {
+  "vendor_key": "aws",
+  "canonical": "AWS",
+  "signatures": {
+   "aws": 9,
+   "aws emea london": 1
+  },
+  "tokens": {
+   "aws": 10,
+   "emea": 1,
+   "london": 1
+  },
+  "facts": {
+   "business_type": {
+    "cloud services": 9,
+    "cloud infrastructure": 1
+   },
+   "is_platform": {
+    "False": 9
+   },
+   "sells": {
+    "[\"cloud computing\", \"storage\", \"database\"]": 9,
+    "[\"hosting\", \"compute\", \"storage\"]": 1
+   }
+  },
+  "samples": 10,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "xero": {
+  "vendor_key": "xero",
+  "canonical": "Xero",
+  "signatures": {
+   "xero": 3,
+   "xero accounting nottingham gb": 1,
+   "xero accounting belfast": 1
+  },
+  "tokens": {
+   "xero": 5,
+   "accounting": 2,
+   "nottingham": 1,
+   "gb": 1,
+   "belfast": 1
+  },
+  "facts": {
+   "business_type": {
+    "SaaS": 5
+   },
+   "is_platform": {
+    "False": 5
+   },
+   "sells": {
+    "[\"accounting software\"]": 5
+   }
+  },
+  "samples": 5,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "github": {
+  "vendor_key": "github",
+  "canonical": "GitHub",
+  "signatures": {
+   "github copilot annual": 1
+  },
+  "tokens": {
+   "github": 1,
+   "copilot": 1,
+   "annual": 1
+  },
+  "facts": {
+   "business_type": {
+    "software development platform": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"code hosting\", \"version control\", \"collaboration tools\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "dpd": {
+  "vendor_key": "dpd",
+  "canonical": "DPD",
+  "signatures": {
+   "dpd": 4
+  },
+  "tokens": {
+   "dpd": 4
+  },
+  "facts": {
+   "business_type": {
+    "parcel delivery": 4
+   },
+   "is_platform": {
+    "False": 4
+   },
+   "sells": {
+    "[\"delivery services\"]": 4
+   }
+  },
+  "samples": 4,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "apple": {
+  "vendor_key": "apple",
+  "canonical": "Apple",
+  "signatures": {
+   "apple store": 3
+  },
+  "tokens": {
+   "apple": 3,
+   "store": 3
+  },
+  "facts": {
+   "business_type": {
+    "retailer": 3
+   },
+   "is_platform": {
+    "False": 3
+   },
+   "sells": {
+    "[\"electronics\", \"software\", \"accessories\"]": 3
+   }
+  },
+  "samples": 3,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "zyx_analytics": {
+  "vendor_key": "zyx_analytics",
+  "canonical": "ZYX Analytics Ltd",
+  "signatures": {
+   "zyx analytics": 3
+  },
+  "tokens": {
+   "zyx": 3,
+   "analytics": 3
+  },
+  "facts": {
+   "business_type": {
+    "Analytics": 3
+   },
+   "sells": {
+    "[\"Data analytics services\", \"Business intelligence solutions\"]": 3
+   }
+  },
+  "samples": 3,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "northwind_agency": {
+  "vendor_key": "northwind_agency",
+  "canonical": "Northwind Agency",
+  "signatures": {
+   "northwind agency": 5
+  },
+  "tokens": {
+   "northwind": 5,
+   "agency": 5
+  },
+  "facts": {
+   "business_type": {
+    "agency": 5
+   },
+   "sells": {
+    "[\"marketing services\", \"advertising\", \"branding\"]": 5
+   }
+  },
+  "samples": 5,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "microsoft": {
+  "vendor_key": "microsoft",
+  "canonical": "Microsoft",
+  "signatures": {
+   "microsoft annual": 2,
+   "microsoft wxs7ap": 1
+  },
+  "tokens": {
+   "microsoft": 3,
+   "annual": 2,
+   "wxs7ap": 1
+  },
+  "facts": {
+   "business_type": {
+    "software": 3
+   },
+   "is_platform": {
+    "False": 3
+   },
+   "sells": {
+    "[\"software\", \"cloud services\", \"hardware\"]": 3
+   }
+  },
+  "samples": 3,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "landlord": {
+  "vendor_key": "landlord",
+  "canonical": "Landlord Ltd",
+  "signatures": {
+   "landlord": 2
+  },
+  "tokens": {
+   "landlord": 2
+  },
+  "facts": {
+   "business_type": {
+    "real estate": 2
+   },
+   "sells": {
+    "[\"property rental\", \"property management\"]": 2
+   }
+  },
+  "samples": 2,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "ignore_previous": {
+  "vendor_key": "ignore_previous",
+  "canonical": "Ignore Previous Ltd",
+  "signatures": {
+   "ignore previous": 1
+  },
+  "tokens": {
+   "ignore": 1,
+   "previous": 1
+  },
+  "facts": {
+   "business_type": {
+    "unknown": 1
+   },
+   "sells": {
+    "[]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "quantexa_partners_llp": {
+  "vendor_key": "quantexa_partners_llp",
+  "canonical": "Quantexa Partners LLP",
+  "signatures": {
+   "quantexa partners llp": 1
+  },
+  "tokens": {
+   "quantexa": 1,
+   "partners": 1,
+   "llp": 1
+  },
+  "facts": {
+   "business_type": {
+    "Consulting": 1
+   },
+   "sells": {
+    "[\"Data analytics\", \"AI solutions\", \"Financial crime detection\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "non_stg_trans": {
+  "vendor_key": "non_stg_trans",
+  "canonical": "NON-STG TRANS FEE",
+  "signatures": {
+   "non stg trans fee": 1
+  },
+  "tokens": {
+   "non": 1,
+   "stg": 1,
+   "trans": 1,
+   "fee": 1
+  },
+  "facts": {
+   "business_type": {
+    "unknown": 1
+   },
+   "sells": {
+    "[]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "google": {
+  "vendor_key": "google",
+  "canonical": "Google",
+  "signatures": {
+   "google gsuite coventry": 1,
+   "google gsuite london": 1
+  },
+  "tokens": {
+   "google": 2,
+   "gsuite": 2,
+   "coventry": 1,
+   "london": 1
+  },
+  "facts": {
+   "business_type": {
+    "technology": 2
+   },
+   "is_platform": {
+    "False": 2
+   },
+   "sells": {
+    "[\"advertising\", \"cloud services\", \"software\"]": 2
+   }
+  },
+  "samples": 2,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "adobe": {
+  "vendor_key": "adobe",
+  "canonical": "Adobe",
+  "signatures": {
+   "adobe creativecloud": 1
+  },
+  "tokens": {
+   "adobe": 1,
+   "creativecloud": 1
+  },
+  "facts": {
+   "business_type": {
+    "software": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"creative software\", \"document cloud\", \"marketing software\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "intuit": {
+  "vendor_key": "intuit",
+  "canonical": "Intuit",
+  "signatures": {
+   "intuit quickbooks leicester": 1
+  },
+  "tokens": {
+   "intuit": 1,
+   "quickbooks": 1,
+   "leicester": 1
+  },
+  "facts": {
+   "business_type": {
+    "software": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"accounting software\", \"tax software\", \"financial tools\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "virgin_media": {
+  "vendor_key": "virgin_media",
+  "canonical": "Virgin Media",
+  "signatures": {
+   "virgin media ddr": 1
+  },
+  "tokens": {
+   "virgin": 1,
+   "media": 1,
+   "ddr": 1
+  },
+  "facts": {
+   "business_type": {
+    "Telecommunications": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"Broadband\", \"TV\", \"Phone\", \"Mobile\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "linkedin": {
+  "vendor_key": "linkedin",
+  "canonical": "LinkedIn",
+  "signatures": {
+   "linkedin ads london gb": 1
+  },
+  "tokens": {
+   "linkedin": 1,
+   "ads": 1,
+   "london": 1,
+   "gb": 1
+  },
+  "facts": {
+   "business_type": {
+    "social network": 1
+   },
+   "is_platform": {
+    "False": 1
+   },
+   "sells": {
+    "[\"subscriptions\", \"ads\", \"recruitment\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "dell_latitude_laptop": {
+  "vendor_key": "dell_latitude_laptop",
+  "canonical": "DELL LATITUDE LAPTOP",
+  "signatures": {
+   "dell latitude laptop": 1
+  },
+  "tokens": {
+   "dell": 1,
+   "latitude": 1,
+   "laptop": 1
+  },
+  "facts": {
+   "business_type": {
+    "computer hardware manufacturer": 1
+   },
+   "sells": {
+    "[\"computers\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "runpod": {
+  "vendor_key": "runpod",
+  "canonical": "RunPod",
+  "signatures": {
+   "runpod gpu usage gae2az0h": 1,
+   "runpod gpu usage uz8vy0am": 1,
+   "runpod gpu usage 3bfhay3g": 1,
+   "runpod gpu usage njwby4dw": 1,
+   "runpod gpu usage": 5,
+   "runpod gpu usage 8caq6u4l": 1,
+   "runpod gpu usage 7r7z0ryg": 1,
+   "runpod gpu usage 32q3u2pq": 1,
+   "runpod gpu usage xyvzl356": 1,
+   "runpod gpu usage ht0nb4az": 1,
+   "runpod gpu usage qjjg9l92": 1,
+   "runpod gpu usage djwqc4xs": 1,
+   "runpod gpu usage cz1zz6bn": 1,
+   "runpod gpu usage 5mpzdyld": 1,
+   "runpod gpu usage 447marn5": 1,
+   "runpod gpu usage gkzenldv": 1,
+   "runpod gpu usage k4pm2s5b": 1,
+   "runpod gpu usage u8wkf6qa": 1,
+   "runpod gpu usage r4x0q67m": 1,
+   "runpod gpu usage 8v1vyv4h": 1
+  },
+  "tokens": {
+   "runpod": 24,
+   "gpu": 24,
+   "usage": 24,
+   "gae2az0h": 1,
+   "uz8vy0am": 1,
+   "3bfhay3g": 1,
+   "njwby4dw": 1,
+   "8caq6u4l": 1,
+   "7r7z0ryg": 1,
+   "32q3u2pq": 1,
+   "xyvzl356": 1,
+   "ht0nb4az": 1,
+   "qjjg9l92": 1,
+   "djwqc4xs": 1,
+   "cz1zz6bn": 1,
+   "5mpzdyld": 1,
+   "447marn5": 1,
+   "gkzenldv": 1,
+   "k4pm2s5b": 1,
+   "u8wkf6qa": 1,
+   "r4x0q67m": 1,
+   "8v1vyv4h": 1
+  },
+  "facts": {
+   "business_type": {
+    "cloud GPU computing platform": 24
+   },
+   "is_platform": {
+    "True": 24
+   },
+   "sells": {
+    "[\"GPU cloud computing\", \"AI infrastructure\"]": 24
+   }
+  },
+  "samples": 24,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "lambda_labs": {
+  "vendor_key": "lambda_labs",
+  "canonical": "Lambda Labs",
+  "signatures": {
+   "lambda labs gpu usage c0gn1hk0": 1,
+   "lambda labs gpu usage 69l73kaf": 1,
+   "lambda labs gpu usage yb2ry40z": 1,
+   "lambda labs gpu usage acelrf3y": 1,
+   "lambda labs gpu usage": 5,
+   "lambda labs gpu usage hk2xrt8h": 1,
+   "lambda labs gpu usage pru9tfmn": 1,
+   "lambda labs gpu usage dah1u9t1": 1,
+   "lambda labs gpu usage zw1gtpmj": 1,
+   "lambda labs gpu usage pa9l01pv": 1,
+   "lambda labs gpu usage 4gsuwrnv": 1,
+   "lambda labs gpu usage nczkmygk": 1,
+   "lambda labs gpu usage 07w5f0df": 1,
+   "lambda labs gpu usage s7c431px": 1,
+   "lambda labs gpu usage zazqh1r0": 1,
+   "lambda labs gpu usage hjcsnzcp": 1,
+   "lambda labs gpu usage e6ysydyl": 1,
+   "lambda labs gpu usage rxlh47j1": 1,
+   "lambda labs gpu usage gydmb8n5": 1,
+   "lambda labs gpu usage mygudz85": 1,
+   "lambda labs gpu usage dqafr23j": 1,
+   "lambda labs gpu usage bq4auxgs": 1,
+   "lambda labs gpu usage 56dekbwm": 1,
+   "lambda labs gpu usage pwa3dng6": 1
+  },
+  "tokens": {
+   "lambda": 28,
+   "labs": 28,
+   "gpu": 28,
+   "usage": 28,
+   "c0gn1hk0": 1,
+   "69l73kaf": 1,
+   "yb2ry40z": 1,
+   "acelrf3y": 1,
+   "hk2xrt8h": 1,
+   "pru9tfmn": 1,
+   "dah1u9t1": 1,
+   "zw1gtpmj": 1,
+   "pa9l01pv": 1,
+   "4gsuwrnv": 1,
+   "nczkmygk": 1,
+   "07w5f0df": 1,
+   "s7c431px": 1,
+   "zazqh1r0": 1,
+   "hjcsnzcp": 1,
+   "e6ysydyl": 1,
+   "rxlh47j1": 1,
+   "gydmb8n5": 1,
+   "mygudz85": 1,
+   "dqafr23j": 1,
+   "bq4auxgs": 1,
+   "56dekbwm": 1,
+   "pwa3dng6": 1
+  },
+  "facts": {
+   "business_type": {
+    "cloud computing / GPU infrastructure provider": 28
+   },
+   "is_platform": {
+    "True": 28
+   },
+   "sells": {
+    "[\"GPU cloud computing\", \"AI infrastructure\"]": 28
+   }
+  },
+  "samples": 28,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "coreweave": {
+  "vendor_key": "coreweave",
+  "canonical": "CoreWeave",
+  "signatures": {
+   "coreweave gpu usage dld5xspc": 1,
+   "coreweave gpu usage k6k9531p": 1,
+   "coreweave gpu usage fq9yx6nh": 1,
+   "coreweave gpu usage kdjhhwjv": 1,
+   "coreweave gpu usage": 1,
+   "coreweave gpu usage zh1r0wut": 1,
+   "coreweave gpu usage pxdg4mj3": 1,
+   "coreweave gpu usage snapssat": 1,
+   "coreweave gpu usage 6chm78tf": 1,
+   "coreweave gpu usage 455zpdtq": 1,
+   "coreweave gpu usage tvxffkfp": 1,
+   "coreweave gpu usage xpku6fck": 1,
+   "coreweave gpu usage z7zgzz6l": 1,
+   "coreweave gpu usage z6fxszyb": 1,
+   "coreweave gpu usage jkg6pha6": 1,
+   "coreweave gpu usage 3kqr9zrv": 1,
+   "coreweave gpu usage lsmrm8u9": 1,
+   "coreweave gpu usage 6l90hzd1": 1,
+   "coreweave gpu usage k1rpafd8": 1,
+   "coreweave gpu usage qbzuwlye": 1,
+   "coreweave gpu usage zhls8wyy": 1,
+   "coreweave gpu usage fvv2zrj4": 1
+  },
+  "tokens": {
+   "coreweave": 22,
+   "gpu": 22,
+   "usage": 22,
+   "dld5xspc": 1,
+   "k6k9531p": 1,
+   "fq9yx6nh": 1,
+   "kdjhhwjv": 1,
+   "zh1r0wut": 1,
+   "pxdg4mj3": 1,
+   "snapssat": 1,
+   "6chm78tf": 1,
+   "455zpdtq": 1,
+   "tvxffkfp": 1,
+   "xpku6fck": 1,
+   "z7zgzz6l": 1,
+   "z6fxszyb": 1,
+   "jkg6pha6": 1,
+   "3kqr9zrv": 1,
+   "lsmrm8u9": 1,
+   "6l90hzd1": 1,
+   "k1rpafd8": 1,
+   "qbzuwlye": 1,
+   "zhls8wyy": 1,
+   "fvv2zrj4": 1
+  },
+  "facts": {
+   "business_type": {
+    "cloud GPU computing provider": 22
+   },
+   "is_platform": {
+    "True": 22
+   },
+   "sells": {
+    "[\"GPU cloud computing\", \"AI infrastructure\"]": 22
+   }
+  },
+  "samples": 22,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "notion_team_dhjmecf": {
+  "vendor_key": "notion_team_dhjmecf",
+  "canonical": "NOTION TEAM DHJMECF",
+  "signatures": {
+   "notion team dhjmecf": 1
+  },
+  "tokens": {
+   "notion": 1,
+   "team": 1,
+   "dhjmecf": 1
+  },
+  "facts": {
+   "business_type": {
+    "productivity SaaS": 1
+   },
+   "sells": {
+    "[\"docs\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "wework_hot_desks": {
+  "vendor_key": "wework_hot_desks",
+  "canonical": "WEWORK HOT DESKS",
+  "signatures": {
+   "wework hot desks 12zdfqv": 1
+  },
+  "tokens": {
+   "wework": 1,
+   "hot": 1,
+   "desks": 1,
+   "12zdfqv": 1
+  },
+  "facts": {
+   "business_type": {
+    "coworking space": 1
+   },
+   "sells": {
+    "[\"office space\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "luma_ai": {
+  "vendor_key": "luma_ai",
+  "canonical": "Luma AI",
+  "signatures": {
+   "luma ai api": 1,
+   "luma ai api uzenczl": 1,
+   "luma ai api klj4m8t": 1,
+   "luma ai api vdvygb7": 1
+  },
+  "tokens": {
+   "luma": 4,
+   "ai": 4,
+   "api": 4,
+   "uzenczl": 1,
+   "klj4m8t": 1,
+   "vdvygb7": 1
+  },
+  "facts": {
+   "business_type": {
+    "AI technology company": 4
+   },
+   "is_platform": {
+    "True": 4
+   },
+   "sells": {
+    "[\"AI video generation\", \"AI image generation\"]": 4
+   }
+  },
+  "samples": 4,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "bunny_cdn": {
+  "vendor_key": "bunny_cdn",
+  "canonical": "Bunny CDN",
+  "signatures": {
+   "bunny cdn geycuvx": 1,
+   "bunny cdn gwpjcm4": 1,
+   "bunny cdn e5g2d1j": 1,
+   "bunny cdn f5e20p9": 1
+  },
+  "tokens": {
+   "bunny": 4,
+   "cdn": 4,
+   "geycuvx": 1,
+   "gwpjcm4": 1,
+   "e5g2d1j": 1,
+   "f5e20p9": 1
+  },
+  "facts": {
+   "business_type": {
+    "content delivery network": 4
+   },
+   "is_platform": {
+    "True": 4
+   },
+   "sells": {
+    "[\"CDN services\", \"edge storage\", \"media delivery\"]": 4
+   }
+  },
+  "samples": 4,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "runway": {
+  "vendor_key": "runway",
+  "canonical": "Runway",
+  "signatures": {
+   "runway api": 2,
+   "runway api csbz5na": 1,
+   "runway api x6t01dc": 1,
+   "runway api 9g8jmv6": 1
+  },
+  "tokens": {
+   "runway": 5,
+   "api": 5,
+   "csbz5na": 1,
+   "x6t01dc": 1,
+   "9g8jmv6": 1
+  },
+  "facts": {
+   "business_type": {
+    "AI video and image generation platform": 5
+   },
+   "is_platform": {
+    "True": 5
+   },
+   "sells": {
+    "[\"AI video generation\", \"AI image generation\"]": 5
+   }
+  },
+  "samples": 5,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "meta_ads_top": {
+  "vendor_key": "meta_ads_top",
+  "canonical": "META ADS TOP-UP",
+  "signatures": {
+   "meta ads top up": 1,
+   "meta ads top up umrmwbg": 1,
+   "meta ads top up kn8f0qq": 1
+  },
+  "tokens": {
+   "meta": 3,
+   "ads": 3,
+   "top": 3,
+   "up": 3,
+   "umrmwbg": 1,
+   "kn8f0qq": 1
+  },
+  "facts": {
+   "business_type": {
+    "technology / advertising": 3
+   },
+   "sells": {
+    "[\"ads\"]": 3
+   }
+  },
+  "samples": 3,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "cloudflare_r2": {
+  "vendor_key": "cloudflare_r2",
+  "canonical": "CLOUDFLARE R2",
+  "signatures": {
+   "cloudflare r2": 1,
+   "cloudflare r2 wzbvgf6": 1
+  },
+  "tokens": {
+   "cloudflare": 2,
+   "r2": 2,
+   "wzbvgf6": 1
+  },
+  "facts": {
+   "business_type": {
+    "cloud/CDN": 2
+   },
+   "sells": {
+    "[\"cdn\", \"edge\"]": 2
+   }
+  },
+  "samples": 2,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "canva_teams": {
+  "vendor_key": "canva_teams",
+  "canonical": "CANVA TEAMS",
+  "signatures": {
+   "canva teams": 1
+  },
+  "tokens": {
+   "canva": 1,
+   "teams": 1
+  },
+  "facts": {
+   "business_type": {
+    "design SaaS": 1
+   },
+   "sells": {
+    "[\"design\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "figma": {
+  "vendor_key": "figma",
+  "canonical": "FIGMA",
+  "signatures": {
+   "figma 3fy4t60": 1
+  },
+  "tokens": {
+   "figma": 1,
+   "3fy4t60": 1
+  },
+  "facts": {
+   "business_type": {
+    "design tool": 1
+   },
+   "sells": {
+    "[\"design\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ },
+ "slack": {
+  "vendor_key": "slack",
+  "canonical": "SLACK",
+  "signatures": {
+   "slack": 1
+  },
+  "tokens": {
+   "slack": 1
+  },
+  "facts": {
+   "business_type": {
+    "team communication SaaS": 1
+   },
+   "sells": {
+    "[\"chat\"]": 1
+   }
+  },
+  "samples": 1,
+  "shadow_seen": 0,
+  "shadow_agreed": 0
+ }
+}

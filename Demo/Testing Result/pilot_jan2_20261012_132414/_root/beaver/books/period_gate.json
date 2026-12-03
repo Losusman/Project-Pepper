@@ -1,0 +1,13 @@
+{
+ "open_periods": [
+  "2025-01-31"
+ ],
+ "closed_through": "",
+ "mode": "coverage",
+ "blockers": [
+  {
+   "period": "2025-01-31",
+   "blocker": "-590.02 stranded in transit \u2014 one or more account feeds are missing; the cash position is incomplete by this amount"
+  }
+ ]
+}

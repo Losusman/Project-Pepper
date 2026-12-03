@@ -1,0 +1,39 @@
+{
+ "cost-v3:4583f491fb1e56b6610c2113b028958a6820cfa801be028988a9d752273b7aba": {
+  "state": "resolved",
+  "counterparty": "creator fee",
+  "items": {
+   "5d91c7e0547f": {
+    "date": "2025-01-15",
+    "amount": "155.00",
+    "account": "Selling and marketing",
+    "description": "CREATOR FEE WE58ALU",
+    "state": "resolved",
+    "evidence": {
+     "facet": "core"
+    },
+    "profile": {
+     "canonical_name": "Creator Fee",
+     "business_type": "creator (supplier not named)",
+     "sells": [
+      "creator content"
+     ]
+    },
+    "recognition": {
+     "current_expense": true,
+     "source": "purchase_pipeline",
+     "basis": "IAS 16.7 not met; identified vendor below the checking level"
+    },
+    "original_review_key": "cost-v3:4583f491fb1e56b6610c2113b028958a6820cfa801be028988a9d752273b7aba",
+    "function": "selling"
+   }
+  },
+  "relationship": "REL-3B9C6C",
+  "evidence": {
+   "facet": "core"
+  },
+  "ask": "Which team or business activity uses creator fee?",
+  "reason": "model was unsure which IAS 1 function this serves",
+  "kind": "needs_purpose"
+ }
+}

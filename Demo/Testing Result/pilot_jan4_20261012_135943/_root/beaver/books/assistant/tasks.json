@@ -1,0 +1,269 @@
+{
+ "t_ae34b95754": {
+  "id": "t_ae34b95754",
+  "key": "757ecd4533c41f889f6f",
+  "kind": "report",
+  "request": "Show my biggest suppliers",
+  "actor": "founder",
+  "actor_name": "Founder",
+  "books": "c27fb233f876ae12",
+  "status": "completed",
+  "created": "2026-10-15T12:55:21+00:00",
+  "updated": "2026-10-15T12:56:23+00:00",
+  "history": [
+   {
+    "status": "received",
+    "ts": "2026-10-15T12:55:21+00:00",
+    "note": ""
+   },
+   {
+    "status": "processing",
+    "ts": "2026-10-15T12:55:21+00:00",
+    "note": "planning the queries"
+   },
+   {
+    "status": "completed",
+    "ts": "2026-10-15T12:56:23+00:00",
+    "note": "report ready"
+   }
+  ],
+  "plan": {
+   "model": "qwen/qwen3.6-35b-a3b",
+   "understood": "Plan queries to identify the largest suppliers by cost.",
+   "record": false,
+   "queries": [
+    {
+     "query": "coverage",
+     "args": {}
+    },
+    {
+     "query": "spend_by_counterparty",
+     "args": {
+      "start": "2024-12",
+      "end": "2025-01"
+     }
+    },
+    {
+     "query": "signals",
+     "args": {
+      "start": "2024-12",
+      "end": "2025-01"
+     }
+    },
+    {
+     "query": "waiting_in_inbox",
+     "args": {
+      "start": "2024-12",
+      "end": "2025-01"
+     }
+    }
+   ],
+   "dropped": [],
+   "cannot_answer": [],
+   "clarify": null
+  },
+  "story": {
+   "model": "google/gemma-4-31b-it",
+   "headline": "RunPod, Hetzner, and Crusoe dominate your spend, collectively taking 69.5% of all costs.",
+   "headline_unverified": [],
+   "findings": [
+    {
+     "text": "RunPod is your largest supplier at \u00a322,405.87, which alone represents 189.4% of your revenue.",
+     "query": "spend_by_counterparty",
+     "verified": true,
+     "unverified_figures": []
+    },
+    {
+     "text": "Your top four suppliers (RunPod, Hetzner, Crusoe, and Lambda Labs) are all new as of January 2025.",
+     "query": "signals",
+     "verified": true,
+     "unverified_figures": []
+    },
+    {
+     "text": "There is \u00a36,852.14 in your Inbox awaiting allocation, including payments to Individual 1 (\u00a31,739.85), Individual 3 (\u00a31,703.97), and Individual 2 (\u00a31,233.55).",
+     "query": "waiting_in_inbox",
+     "verified": true,
+     "unverified_figures": []
+    }
+   ],
+   "caveats": []
+  },
+  "missing": [],
+  "models": {
+   "plan": "qwen/qwen3.6-35b-a3b",
+   "explain": "google/gemma-4-31b-it"
+  },
+  "queries": [
+   {
+    "query": "coverage",
+    "args": {},
+    "rows": 5
+   },
+   {
+    "query": "spend_by_counterparty",
+    "args": {
+     "start": "2024-12",
+     "end": "2025-01"
+    },
+    "rows": 14
+   },
+   {
+    "query": "signals",
+    "args": {
+     "start": "2024-12",
+     "end": "2025-01"
+    },
+    "rows": 4
+   },
+   {
+    "query": "waiting_in_inbox",
+    "args": {
+     "start": "2024-12",
+     "end": "2025-01"
+    },
+    "rows": 5
+   }
+  ],
+  "unverified": 0
+ },
+ "t_768598e74b": {
+  "id": "t_768598e74b",
+  "key": "d3fac8865ace458eb694",
+  "kind": "report",
+  "request": "Show customer credit consumption by month",
+  "actor": "founder",
+  "actor_name": "Founder",
+  "books": "c27fb233f876ae12",
+  "status": "awaiting_information",
+  "created": "2026-10-15T12:55:47+00:00",
+  "updated": "2026-10-15T12:56:44+00:00",
+  "history": [
+   {
+    "status": "received",
+    "ts": "2026-10-15T12:55:47+00:00",
+    "note": ""
+   },
+   {
+    "status": "processing",
+    "ts": "2026-10-15T12:55:47+00:00",
+    "note": "planning the queries"
+   },
+   {
+    "status": "awaiting_information",
+    "ts": "2026-10-15T12:56:44+00:00",
+    "note": "report ready - data missing"
+   }
+  ],
+  "plan": {
+   "model": "google/gemma-4-31b-it",
+   "understood": "The user wants to see the customer credit consumption per month based on usage records.",
+   "record": false,
+   "queries": [
+    {
+     "query": "coverage",
+     "args": {}
+    },
+    {
+     "query": "usage_by_month",
+     "args": {
+      "start": "2024-12",
+      "end": "2025-01"
+     }
+    },
+    {
+     "query": "waiting_in_inbox",
+     "args": {
+      "start": "2024-12",
+      "end": "2025-01"
+     }
+    },
+    {
+     "query": "signals",
+     "args": {
+      "start": "2024-12",
+      "end": "2025-01"
+     }
+    }
+   ],
+   "dropped": [],
+   "cannot_answer": [
+    {
+     "what": "customer credit consumption",
+     "why": "no usage file has been sent for this company, so credit consumption cannot be reported",
+     "ask": "send the usage/consumption export (one row per usage event with an id, date and amount)"
+    }
+   ],
+   "clarify": null
+  },
+  "story": {
+   "model": "google/gemma-4-31b-it",
+   "headline": "Customer credit consumption is not in the books",
+   "headline_unverified": [],
+   "findings": [
+    {
+     "text": "Credit consumption cannot be reported because no usage records have been provided for the period December 2024 to January 2025.",
+     "query": "usage_by_month",
+     "verified": true,
+     "unverified_figures": []
+    },
+    {
+     "text": "While consumption is missing, \u00a36,852.14 in payments to individuals (including Individual 1, Individual 3, and Individual 2) is waiting in your Inbox and missing from your cost totals.",
+     "query": "waiting_in_inbox",
+     "verified": true,
+     "unverified_figures": []
+    }
+   ],
+   "caveats": [
+    "Send the usage/consumption export (one row per usage event with an id, date and amount) to enable this reporting."
+   ]
+  },
+  "missing": [
+   {
+    "what": "usage records",
+    "why": "these books hold no usage records for the period; consumption is never estimated from payments",
+    "ask": "send the usage/consumption export for the period"
+   },
+   {
+    "what": "customer credit consumption",
+    "why": "no usage file has been sent for this company, so credit consumption cannot be reported",
+    "ask": "send the usage/consumption export (one row per usage event with an id, date and amount)"
+   }
+  ],
+  "models": {
+   "plan": "google/gemma-4-31b-it",
+   "explain": "google/gemma-4-31b-it"
+  },
+  "queries": [
+   {
+    "query": "coverage",
+    "args": {},
+    "rows": 5
+   },
+   {
+    "query": "usage_by_month",
+    "args": {
+     "start": "2024-12",
+     "end": "2025-01"
+    },
+    "rows": 0
+   },
+   {
+    "query": "waiting_in_inbox",
+    "args": {
+     "start": "2024-12",
+     "end": "2025-01"
+    },
+    "rows": 5
+   },
+   {
+    "query": "signals",
+    "args": {
+     "start": "2024-12",
+     "end": "2025-01"
+    },
+    "rows": 4
+   }
+  ],
+  "unverified": 0
+ }
+}

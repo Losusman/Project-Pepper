@@ -1,0 +1,4 @@
+ENTITY beaver: 113 engine records could not be joined to a txn_uid
+ENTITY denver: 5 engine records could not be joined to a txn_uid
+ENTITY helsinki: 100 engine records could not be joined to a txn_uid
+ENTITY pangur: 1 engine records could not be joined to a txn_uid

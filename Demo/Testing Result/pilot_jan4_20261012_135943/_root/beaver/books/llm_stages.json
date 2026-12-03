@@ -1,0 +1,226 @@
+{
+ "active": true,
+ "summary": {
+  "attempts": 63,
+  "timeouts": 0,
+  "retries": 0,
+  "fallbacks": 0,
+  "refused_open": 0,
+  "budget_exhausted": 0,
+  "seconds": 71.9
+ },
+ "slowest": [
+  {
+   "row": "e14b92cb9b3d",
+   "task": "function_classify",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 2.04,
+   "detail": "",
+   "at": "2026-10-12T14:01:08"
+  },
+  {
+   "row": "eb34d03b7e38",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.69,
+   "detail": "",
+   "at": "2026-10-12T14:00:52"
+  },
+  {
+   "row": "82d43f8a3763",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.64,
+   "detail": "",
+   "at": "2026-10-12T14:01:24"
+  },
+  {
+   "row": "",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.62,
+   "detail": "",
+   "at": "2026-10-12T14:00:28"
+  },
+  {
+   "row": "",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.54,
+   "detail": "",
+   "at": "2026-10-12T13:59:50"
+  },
+  {
+   "row": "",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.44,
+   "detail": "",
+   "at": "2026-10-12T14:00:07"
+  },
+  {
+   "row": "82d43f8a3763",
+   "task": "general",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.43,
+   "detail": "",
+   "at": "2026-10-12T14:01:23"
+  },
+  {
+   "row": "",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.39,
+   "detail": "",
+   "at": "2026-10-12T13:59:56"
+  },
+  {
+   "row": "81ffff84a87b",
+   "task": "function_classify",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.38,
+   "detail": "",
+   "at": "2026-10-12T14:01:00"
+  },
+  {
+   "row": "82d43f8a3763",
+   "task": "function_classify",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.38,
+   "detail": "",
+   "at": "2026-10-12T14:01:26"
+  },
+  {
+   "row": "",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.36,
+   "detail": "",
+   "at": "2026-10-12T14:00:06"
+  },
+  {
+   "row": "0238a2ecbbb9",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.36,
+   "detail": "",
+   "at": "2026-10-12T14:00:47"
+  },
+  {
+   "row": "82d43f8a3763",
+   "task": "facet",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.35,
+   "detail": "",
+   "at": "2026-10-12T14:01:21"
+  },
+  {
+   "row": "56e527a809da",
+   "task": "facet",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.35,
+   "detail": "",
+   "at": "2026-10-12T14:01:29"
+  },
+  {
+   "row": "211acccc0155",
+   "task": "facet",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.31,
+   "detail": "",
+   "at": "2026-10-12T14:01:10"
+  },
+  {
+   "row": "",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.28,
+   "detail": "",
+   "at": "2026-10-12T13:59:57"
+  },
+  {
+   "row": "",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.28,
+   "detail": "",
+   "at": "2026-10-12T14:00:35"
+  },
+  {
+   "row": "01c84543f55e",
+   "task": "general",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.28,
+   "detail": "",
+   "at": "2026-10-12T14:00:55"
+  },
+  {
+   "row": "",
+   "task": "vendor_enrich",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.24,
+   "detail": "",
+   "at": "2026-10-12T14:00:05"
+  },
+  {
+   "row": "f0f9c1ec955f",
+   "task": "function_classify",
+   "provider": "deepseek",
+   "attempt": 1,
+   "outcome": "ok",
+   "seconds": 1.23,
+   "detail": "",
+   "at": "2026-10-12T14:01:03"
+  }
+ ],
+ "breaker": {
+  "state": "closed",
+  "trips": 0,
+  "threshold": 6,
+  "cooldown": 120.0
+ },
+ "limits": {
+  "row_budget_seconds": 90.0,
+  "attempt_timeout_seconds": 45.0,
+  "max_attempts": 2
+ },
+ "retry_queue": 0
+}

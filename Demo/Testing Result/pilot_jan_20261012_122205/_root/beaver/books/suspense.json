@@ -1,0 +1,155 @@
+{
+ "e14b92cb9b3d": {
+  "date": "2025-01-10",
+  "desc": "CONTRIBUTOR BOUNTY UDF5CRJ",
+  "amount": "-493.97",
+  "event": "UNKNOWN",
+  "status": "UNKNOWN",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)",
+  "state": "open",
+  "reason": "unidentified",
+  "says": "Nothing in this row identifies what it is.",
+  "remedy": "A person must say what this was.",
+  "asks_person": true,
+  "retry": false
+ },
+ "7dae834cc57a": {
+  "date": "2025-01-17",
+  "desc": "CONTRIBUTOR BOUNTY 5TJVM89",
+  "amount": "-196.38",
+  "event": "UNKNOWN",
+  "status": "UNKNOWN",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)",
+  "state": "open",
+  "reason": "unidentified",
+  "says": "Nothing in this row identifies what it is.",
+  "remedy": "A person must say what this was.",
+  "asks_person": true,
+  "retry": false
+ },
+ "b6dae462ca38": {
+  "date": "2025-01-17",
+  "desc": "CONTRIBUTOR BOUNTY ACZ33S0",
+  "amount": "-107.14",
+  "event": "UNKNOWN",
+  "status": "UNKNOWN",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)",
+  "state": "open",
+  "reason": "unidentified",
+  "says": "Nothing in this row identifies what it is.",
+  "remedy": "A person must say what this was.",
+  "asks_person": true,
+  "retry": false
+ },
+ "1f8e740568cb": {
+  "date": "2025-01-31",
+  "desc": "BACS NATHAN ELLWOOD HUARDZ",
+  "amount": "-1739.85",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "4feecd730fea": {
+  "date": "2025-01-31",
+  "desc": "BACS ADAM BRAMLEY 33S5A5",
+  "amount": "-1141.44",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "60c93010d36a": {
+  "date": "2025-01-31",
+  "desc": "CREDIT INTEREST 1.29% AER TO 31-01-25",
+  "amount": "38.52",
+  "event": "INTEREST_EARNED",
+  "status": "UNKNOWN",
+  "missing": [
+   "Two sources disagree about this row: conflict:account-subtype"
+  ],
+  "ask": "What economic event was this?",
+  "state": "open",
+  "reason": "sources_conflict",
+  "says": "Two sources disagree about this row: conflict:account-subtype",
+  "remedy": "This needs a person. A disagreement is not resolved by waiting.",
+  "asks_person": true,
+  "retry": false
+ },
+ "92858157cbf8": {
+  "date": "2025-01-31",
+  "desc": "BACS SARAH FAIRBANKS RRXK2B",
+  "amount": "-1233.55",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "e66b8b6c6b18": {
+  "date": "2025-01-31",
+  "desc": "BACS REBECCA BRAMLEY 6SVGLL",
+  "amount": "-1703.97",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "2aeff2e85804": {
+  "date": "2025-01-31",
+  "desc": "CREDIT INTEREST 1.41% AER TO 31-01-25",
+  "amount": "66.07",
+  "event": "INTEREST_EARNED",
+  "status": "UNKNOWN",
+  "missing": [
+   "Two sources disagree about this row: conflict:account-subtype"
+  ],
+  "ask": "What economic event was this?",
+  "state": "open",
+  "reason": "sources_conflict",
+  "says": "Two sources disagree about this row: conflict:account-subtype",
+  "remedy": "This needs a person. A disagreement is not resolved by waiting.",
+  "asks_person": true,
+  "retry": false
+ }
+}

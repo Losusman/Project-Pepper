@@ -1,0 +1,172 @@
+{
+ "d6a2e9b6aaea": {
+  "date": "2025-01-11",
+  "desc": "POSTMARK 8X9FMTW",
+  "amount": "-136.31",
+  "event": "UNKNOWN",
+  "status": "UNKNOWN",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)",
+  "state": "open",
+  "reason": "unidentified",
+  "says": "Nothing in this row identifies what it is.",
+  "remedy": "A person must say what this was.",
+  "asks_person": true,
+  "retry": false
+ },
+ "faa1e58562fb": {
+  "date": "2025-01-16",
+  "desc": "POSTMARK VET6VBW",
+  "amount": "-54.28",
+  "event": "UNKNOWN",
+  "status": "UNKNOWN",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)",
+  "state": "open",
+  "reason": "unidentified",
+  "says": "Nothing in this row identifies what it is.",
+  "remedy": "A person must say what this was.",
+  "asks_person": true,
+  "retry": false
+ },
+ "3b5e04acb724": {
+  "date": "2025-01-31",
+  "desc": "BACS MOHAMMED HARGREAVES ZHPB4C",
+  "amount": "-964.36",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "513e1ae58760": {
+  "date": "2025-01-31",
+  "desc": "BACS RYAN IQBAL VFQLSD",
+  "amount": "-1454.98",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "5a57bfac7b77": {
+  "date": "2025-01-31",
+  "desc": "BACS THOMAS NKEMDIRIM CYW09R",
+  "amount": "-1513.58",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "dc4ee10191c0": {
+  "date": "2025-01-31",
+  "desc": "BACS NATHAN NASSER P1RKN0",
+  "amount": "-1534.94",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "e62aa3fb9c49": {
+  "date": "2025-01-31",
+  "desc": "BACS HANNAH OKONKWO DDA809",
+  "amount": "-1374.48",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "e9d8a2132070": {
+  "date": "2025-01-31",
+  "desc": "CREDIT INTEREST 1.50% AER TO 31-01-25",
+  "amount": "21.85",
+  "event": "INTEREST_EARNED",
+  "status": "UNKNOWN",
+  "missing": [
+   "Two sources disagree about this row: conflict:account-subtype"
+  ],
+  "ask": "What economic event was this?",
+  "state": "open",
+  "reason": "sources_conflict",
+  "says": "Two sources disagree about this row: conflict:account-subtype",
+  "remedy": "This needs a person. A disagreement is not resolved by waiting.",
+  "asks_person": true,
+  "retry": false
+ },
+ "b72d4345dca6": {
+  "date": "2025-01-31",
+  "desc": "CREDIT INTEREST 1.13% AER TO 31-01-25",
+  "amount": "29.44",
+  "event": "INTEREST_EARNED",
+  "status": "UNKNOWN",
+  "missing": [
+   "Two sources disagree about this row: conflict:account-subtype"
+  ],
+  "ask": "What economic event was this?",
+  "state": "open",
+  "reason": "sources_conflict",
+  "says": "Two sources disagree about this row: conflict:account-subtype",
+  "remedy": "This needs a person. A disagreement is not resolved by waiting.",
+  "asks_person": true,
+  "retry": false
+ },
+ "bbb6fee6231b": {
+  "date": "2025-01-31",
+  "desc": "CREDIT INTEREST 1.06% AER TO 31-01-25",
+  "amount": "22.18",
+  "event": "INTEREST_EARNED",
+  "status": "UNKNOWN",
+  "missing": [
+   "Two sources disagree about this row: conflict:account-subtype"
+  ],
+  "ask": "What economic event was this?",
+  "state": "open",
+  "reason": "sources_conflict",
+  "says": "Two sources disagree about this row: conflict:account-subtype",
+  "remedy": "This needs a person. A disagreement is not resolved by waiting.",
+  "asks_person": true,
+  "retry": false
+ }
+}

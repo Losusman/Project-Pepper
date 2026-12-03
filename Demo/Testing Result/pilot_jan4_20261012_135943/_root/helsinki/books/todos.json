@@ -1,0 +1,22 @@
+{
+ "processor_reconciliation:stripe": {
+  "kind": "processor_reconciliation",
+  "key": "stripe",
+  "ask": "Upload the Stripe customer reconciliation so each payout can be recognised per contract (IFRS 15.35) rather than on the day the batch arrived",
+  "rows": 50,
+  "amount": "24990.65",
+  "first": "2025-01-01",
+  "last": "2025-01-28",
+  "state": "open"
+ },
+ "rd_purpose:figma": {
+  "kind": "rd_purpose",
+  "key": "figma",
+  "ask": "We have booked costs paid to figma as Research and development. Are you building something new with them - a product, software or a process? If not, they are ordinary running costs and we will move them.",
+  "rows": 1,
+  "amount": "20.60",
+  "first": "2025-01-26",
+  "last": "2025-01-26",
+  "state": "open"
+ }
+}

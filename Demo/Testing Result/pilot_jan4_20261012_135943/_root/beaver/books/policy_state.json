@@ -1,0 +1,29 @@
+{
+ "groups": {},
+ "pending": {},
+ "rd": {
+  "answers": {},
+  "pending": {
+   "contributor bounty": [
+    {
+     "bank_id": "e14b92cb9b3d",
+     "amount": "493.97",
+     "date": "2025-01-10",
+     "account_id": "GB24REVO04461703173384"
+    },
+    {
+     "bank_id": "7dae834cc57a",
+     "amount": "196.38",
+     "date": "2025-01-17",
+     "account_id": "GB24REVO04461703173384"
+    },
+    {
+     "bank_id": "b6dae462ca38",
+     "amount": "107.14",
+     "date": "2025-01-17",
+     "account_id": "GB24REVO04461703173384"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "cost-v3:fb39043fb1940180cbee627244f1c5da3735c0be018bd2d10f8d352e5d309b4b": {
+  "state": "resolved",
+  "counterparty": "nutritionist content",
+  "items": {
+   "59af330681ba": {
+    "date": "2025-01-12",
+    "amount": "476.11",
+    "account": "Cost of sales",
+    "description": "NUTRITIONIST CONTENT 6XM1SKM",
+    "state": "resolved",
+    "evidence": {
+     "facet": "core"
+    },
+    "profile": {
+     "canonical_name": "Nutritionist Content",
+     "business_type": "nutritionist (supplier not named)",
+     "sells": [
+      "nutritionist content"
+     ],
+     "supply": "service"
+    },
+    "recognition": {
+     "current_expense": true,
+     "source": "purchase_pipeline",
+     "basis": "service expense"
+    },
+    "original_review_key": "cost-v3:fb39043fb1940180cbee627244f1c5da3735c0be018bd2d10f8d352e5d309b4b",
+    "function": "cost_of_sales"
+   }
+  },
+  "relationship": "REL-A0B10D",
+  "evidence": {
+   "facet": "core"
+  },
+  "ask": "Which team or business activity uses nutritionist content?",
+  "reason": "model was unsure which IAS 1 function this serves",
+  "kind": "needs_purpose"
+ }
+}

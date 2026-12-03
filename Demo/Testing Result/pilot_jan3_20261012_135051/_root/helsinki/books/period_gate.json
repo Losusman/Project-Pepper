@@ -1,0 +1,21 @@
+{
+ "open_periods": [
+  "2025-01-31"
+ ],
+ "closed_through": "",
+ "mode": "coverage",
+ "blockers": [
+  {
+   "period": "2025-01-31",
+   "blocker": "49 open, 25 material (>= 500)"
+  },
+  {
+   "period": "2025-01-31",
+   "blocker": "Foreign exchange gains/(losses) is 100% stripe stripe payout awaiting customer reconciliation usd settled at carrying received exchange loss ias"
+  },
+  {
+   "period": "2025-01-31",
+   "blocker": "27854.97 of 201093.28 total assets = 13.9%"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "cost-v3:3914185b7302bec2ee66599c701fe3b93472fb660982b6f1983d1846df01b325": {
+  "state": "open",
+  "counterparty": "sticker mule",
+  "items": {
+   "82d43f8a3763": {
+    "date": "2025-01-20",
+    "amount": "226.35",
+    "account": "Expenses awaiting allocation",
+    "description": "STICKERMULE WRUZG6P",
+    "state": "open",
+    "evidence": {
+     "facet": "stickermule"
+    },
+    "profile": {
+     "canonical_name": "Sticker Mule",
+     "business_type": "custom printing company",
+     "sells": [
+      "stickers",
+      "labels",
+      "magnets",
+      "buttons",
+      "pins"
+     ],
+     "is_platform": false
+    },
+    "recognition": {
+     "current_expense": true,
+     "source": "purchase_pipeline",
+     "basis": "IAS 16.7 not met; identified vendor below the checking level"
+    },
+    "original_review_key": "cost-v3:3914185b7302bec2ee66599c701fe3b93472fb660982b6f1983d1846df01b325"
+   }
+  },
+  "relationship": "REL-BE6CA1",
+  "evidence": {
+   "facet": "stickermule"
+  },
+  "ask": "Which team or business activity uses stickermule?",
+  "reason": "model was unsure which IAS 1 function this serves",
+  "kind": "needs_purpose"
+ }
+}

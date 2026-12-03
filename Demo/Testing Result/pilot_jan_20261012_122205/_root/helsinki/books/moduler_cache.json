@@ -1,0 +1,21 @@
+{
+ "moduler:figma 3fy4t60:20": {
+  "candidates": [
+   {
+    "item": "Figma Professional seat, monthly",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "Figma Organization seat, monthly",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "Figma starter/extra seat, monthly",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   }
+  ]
+ }
+}

@@ -1,0 +1,857 @@
+[
+ {
+  "contract_id": "workbook:Denver Stripe EUR:po_701489996:0",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "195.69",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "6.50",
+  "fx": {
+   "currency": "EUR",
+   "gross": "236.00",
+   "fee": "7.84",
+   "rate": "0.82918000",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "195.69",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe EUR:po_943525856:3",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-07",
+  "contract_value": "342.44",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "10.17",
+  "fx": {
+   "currency": "EUR",
+   "gross": "413.00",
+   "fee": "12.26",
+   "rate": "0.82915000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "342.44",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe EUR:po_943525856:4",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-07",
+  "contract_value": "439.45",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "13.04",
+  "fx": {
+   "currency": "EUR",
+   "gross": "530.00",
+   "fee": "15.73",
+   "rate": "0.82915000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "439.45",
+    "start_date": "2025-01-07",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe EUR:po_943525856:5",
+  "customer_id": "Small Business - under 20 employees",
+  "contract_date": "2025-01-07",
+  "contract_value": "1989.96",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "59.04",
+  "fx": {
+   "currency": "EUR",
+   "gross": "2400.00",
+   "fee": "71.21",
+   "rate": "0.82915000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1989.96",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe EUR:po_862970990:8",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-16",
+  "contract_value": "497.12",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "16.52",
+  "fx": {
+   "currency": "EUR",
+   "gross": "590.00",
+   "fee": "19.61",
+   "rate": "0.84258000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "497.12",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe EUR:po_705187877:12",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-25",
+  "contract_value": "298.82",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "8.77",
+  "fx": {
+   "currency": "EUR",
+   "gross": "354.00",
+   "fee": "10.39",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "298.82",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe EUR:po_705187877:13",
+  "customer_id": "Business - 20 to 50 employees",
+  "contract_date": "2025-01-25",
+  "contract_value": "3798.59",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "111.53",
+  "fx": {
+   "currency": "EUR",
+   "gross": "4500.00",
+   "fee": "132.13",
+   "rate": "0.84413000",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "3798.59",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe EUR:po_286236551:16",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-29",
+  "contract_value": "345.78",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "11.50",
+  "fx": {
+   "currency": "EUR",
+   "gross": "413.00",
+   "fee": "13.73",
+   "rate": "0.83723000",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "345.78",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe GBP:po_701489996:0",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "295.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "9.55",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "295.00",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe GBP:po_943525856:4",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-07",
+  "contract_value": "472.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "15.29",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "472.00",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe GBP:po_862970990:8",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-16",
+  "contract_value": "590.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "19.11",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "590.00",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe GBP:po_705187877:12",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-25",
+  "contract_value": "472.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "14.54",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "472.00",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe GBP:po_705187877:13",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-25",
+  "contract_value": "530.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "16.32",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "530.00",
+    "start_date": "2025-01-25",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe GBP:po_286236551:17",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-29",
+  "contract_value": "531.00",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "17.20",
+  "fx": null,
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "531.00",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_701489996:0",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-01",
+  "contract_value": "565.08",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "17.04",
+  "fx": {
+   "currency": "USD",
+   "gross": "708.00",
+   "fee": "21.35",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "565.08",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_701489996:1",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-01",
+  "contract_value": "423.01",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "12.75",
+  "fx": {
+   "currency": "USD",
+   "gross": "530.00",
+   "fee": "15.98",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "423.01",
+    "start_date": "2025-01-01",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_701489996:2",
+  "customer_id": "Small Business - under 20 employees",
+  "contract_date": "2025-01-01",
+  "contract_value": "1915.52",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "57.76",
+  "fx": {
+   "currency": "USD",
+   "gross": "2400.00",
+   "fee": "72.37",
+   "rate": "0.79813264",
+   "source": "ECB euro reference rate (as at 2024-12-31)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1915.52",
+    "start_date": "2025-01-01",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_943525856:5",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-07",
+  "contract_value": "1223.82",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "37.79",
+  "fx": {
+   "currency": "USD",
+   "gross": "1534.00",
+   "fee": "47.37",
+   "rate": "0.79779659",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1223.82",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_943525856:6",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-07",
+  "contract_value": "422.83",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "13.06",
+  "fx": {
+   "currency": "USD",
+   "gross": "530.00",
+   "fee": "16.37",
+   "rate": "0.79779659",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "422.83",
+    "start_date": "2025-01-07",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_943525856:7",
+  "customer_id": "Small Business - under 20 employees",
+  "contract_date": "2025-01-07",
+  "contract_value": "1914.71",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "59.13",
+  "fx": {
+   "currency": "USD",
+   "gross": "2400.00",
+   "fee": "74.12",
+   "rate": "0.79779659",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1914.71",
+    "start_date": "2025-01-07",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_862970990:10",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-16",
+  "contract_value": "1258.29",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "38.10",
+  "fx": {
+   "currency": "USD",
+   "gross": "1534.00",
+   "fee": "46.45",
+   "rate": "0.82026869",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1258.29",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_862970990:11",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-16",
+  "contract_value": "434.74",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "13.17",
+  "fx": {
+   "currency": "USD",
+   "gross": "530.00",
+   "fee": "16.05",
+   "rate": "0.82026869",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "434.74",
+    "start_date": "2025-01-16",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_862970990:12",
+  "customer_id": "Business - 20 to 50 employees",
+  "contract_date": "2025-01-16",
+  "contract_value": "3691.21",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "111.77",
+  "fx": {
+   "currency": "USD",
+   "gross": "4500.00",
+   "fee": "136.26",
+   "rate": "0.82026869",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "3691.21",
+    "start_date": "2025-01-16",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_705187877:15",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-25",
+  "contract_value": "998.74",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "32.69",
+  "fx": {
+   "currency": "USD",
+   "gross": "1239.00",
+   "fee": "40.55",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "998.74",
+    "start_date": "2025-01-25",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_705187877:16",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-25",
+  "contract_value": "427.22",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "13.99",
+  "fx": {
+   "currency": "USD",
+   "gross": "530.00",
+   "fee": "17.35",
+   "rate": "0.80608289",
+   "source": "ECB euro reference rate (as at 2025-01-24)"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "427.22",
+    "start_date": "2025-01-25",
+    "end_date": "2026-01-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_286236551:19",
+  "customer_id": "Monthly",
+  "contract_date": "2025-01-29",
+  "contract_value": "1425.45",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "47.10",
+  "fx": {
+   "currency": "USD",
+   "gross": "1770.00",
+   "fee": "58.49",
+   "rate": "0.80533859",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "1425.45",
+    "start_date": "2025-01-29",
+    "end_date": "2025-02-28"
+   }
+  ],
+  "source": "workbook"
+ },
+ {
+  "contract_id": "workbook:Denver Stripe USD:po_286236551:20",
+  "customer_id": "Yearly",
+  "contract_date": "2025-01-29",
+  "contract_value": "426.83",
+  "currency": "GBP",
+  "settlement": "processor",
+  "clearing_account": "Processor clearing",
+  "processor_fee": "14.10",
+  "fx": {
+   "currency": "USD",
+   "gross": "530.00",
+   "fee": "17.51",
+   "rate": "0.80533859",
+   "source": "ECB euro reference rate"
+  },
+  "approved": true,
+  "rights_identifiable": true,
+  "payment_terms": true,
+  "commercial_substance": true,
+  "collection_probable": true,
+  "obligations": [
+   {
+    "obligation_id": "PERIOD",
+    "type": "subscription_period",
+    "satisfaction_pattern": "over_time",
+    "standalone_selling_price": "426.83",
+    "start_date": "2025-01-29",
+    "end_date": "2026-01-29"
+   }
+  ],
+  "source": "workbook"
+ }
+]

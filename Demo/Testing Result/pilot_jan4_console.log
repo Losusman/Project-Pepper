@@ -1,0 +1,19 @@
+corpus: Pro Test 5 FEED.xlsx
+loading Pro Test 5 FEED.xlsx ...
+  4241 feed rows | 4 companies | 24 accounts | 7 columns (a bank statement)
+building isolated test roots, one per entity ...
+company settings, as the engine will read them:
+  beaver       GBP | holds stock: False | Beaver Limited hosts open-weight AI models. Developers call Llama-, Mistral- and Qwen-styl
+  denver       GBP | holds stock: False | Denver Limited builds an AI assistant for messages. It pulls a person's email, WhatsApp, S
+  helsinki     GBP | holds stock: False | Helsinki Limited runs an AI video and image generation platform. Customers type a prompt o
+  pangur       GBP | holds stock: False | Pangur Limited makes a nutrition and fitness app. People log meals, calories, macros, wate
+[1/4] Beaver Limited                       183 rows    105.8s  {"opening": {"posted": 7, "accounts": 6, "as_of": "2024-12-31", "opening_balance_equity": 
+[2/4] Denver Limited                        41 rows     44.2s  {"opening": {"posted": 7, "accounts": 6, "as_of": "2024-12-31", "opening_balance_equity": 
+[3/4] Helsinki Limited                     177 rows    123.2s  {"opening": {"posted": 7, "accounts": 6, "as_of": "2024-12-31", "opening_balance_equity": 
+[4/4] Pangur Limited                        34 rows     80.2s  {"opening": {"posted": 7, "accounts": 6, "as_of": "2024-12-31", "opening_balance_equity": 
+        -> reports refreshed (4 entities)
+
+==========================================================================
+entities 4 | rows 435 | wall 354.5s
+live root unchanged: True
+-> C:\Users\losus\OneDrive\Documents\Project Pepper\Demo\Testing Result\pilot_jan4_20261012_135943

@@ -1,0 +1,51 @@
+{
+ "01c84543f55e": {
+  "desc": "DD HUCKLETREE OFFICE V46JAX",
+  "counterparty": "huckletree",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "e14b92cb9b3d": {
+  "desc": "CONTRIBUTOR BOUNTY UDF5CRJ",
+  "counterparty": "contributor bounty",
+  "missing": [
+   "tangible",
+   "purpose",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, purpose, benefit_period_months"
+ },
+ "1f8e740568cb": {
+  "desc": "BACS NATHAN ELLWOOD HUARDZ",
+  "counterparty": "nathan",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "4feecd730fea": {
+  "desc": "BACS ADAM BRAMLEY 33S5A5",
+  "counterparty": "adam",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "92858157cbf8": {
+  "desc": "BACS SARAH FAIRBANKS RRXK2B",
+  "counterparty": "sarah",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "a9f6236c8966": {
+  "desc": "BACS GRACE IQBAL Q161WH",
+  "counterparty": "grace",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "e66b8b6c6b18": {
+  "desc": "BACS REBECCA BRAMLEY 6SVGLL",
+  "counterparty": "rebecca",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ }
+}

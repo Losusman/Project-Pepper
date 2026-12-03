@@ -1,0 +1,71 @@
+{
+ "01c84543f55e": {
+  "desc": "DD HUCKLETREE OFFICE V46JAX",
+  "counterparty": "huckletree",
+  "missing": [
+   "tangible",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, benefit_period_months"
+ },
+ "e14b92cb9b3d": {
+  "desc": "CONTRIBUTOR BOUNTY UDF5CRJ",
+  "counterparty": "contributor",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "7dae834cc57a": {
+  "desc": "CONTRIBUTOR BOUNTY 5TJVM89",
+  "counterparty": "contributor",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "b6dae462ca38": {
+  "desc": "CONTRIBUTOR BOUNTY ACZ33S0",
+  "counterparty": "contributor",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "1f8e740568cb": {
+  "desc": "BACS NATHAN ELLWOOD HUARDZ",
+  "counterparty": "nathan",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "4feecd730fea": {
+  "desc": "BACS ADAM BRAMLEY 33S5A5",
+  "counterparty": "adam",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "60c93010d36a": {
+  "desc": "CREDIT INTEREST 1.29% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ },
+ "92858157cbf8": {
+  "desc": "BACS SARAH FAIRBANKS RRXK2B",
+  "counterparty": "sarah",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "e66b8b6c6b18": {
+  "desc": "BACS REBECCA BRAMLEY 6SVGLL",
+  "counterparty": "rebecca",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "2aeff2e85804": {
+  "desc": "CREDIT INTEREST 1.41% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ }
+}

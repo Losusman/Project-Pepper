@@ -1,0 +1,86 @@
+[
+ {
+  "account_id": "GB67ALLI60455848317035",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Allica Bank Pangur",
+  "aliases": [
+   "allica bank pangur"
+  ],
+  "opening_balance": 31557.83,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "pangur"
+ },
+ {
+  "account_id": "GB73REVO04197957822289",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Revolut Business Pangur",
+  "aliases": [
+   "revolut business pangur"
+  ],
+  "opening_balance": 37131.25,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "pangur"
+ },
+ {
+  "account_id": "GB72CLRB04608542895055",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Tide Business Pangur",
+  "aliases": [
+   "tide business pangur"
+  ],
+  "opening_balance": 37482.5,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "pangur"
+ },
+ {
+  "account_id": "GB36CLRB04783510948429",
+  "subtype": "savings",
+  "currency": "GBP",
+  "mask": "",
+  "name": "ClearBank Pangur Reserve",
+  "aliases": [
+   "clearbank pangur reserve"
+  ],
+  "opening_balance": 182875.98,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "pangur"
+ },
+ {
+  "account_id": "GB44MYMB23346004004375",
+  "subtype": "overdraft",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Metro Bank Pangur Facility",
+  "aliases": [
+   "metro bank pangur facility"
+  ],
+  "opening_balance": -14558.22,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "pangur"
+ },
+ {
+  "account_id": "95968297669",
+  "subtype": "fx",
+  "currency": "USD",
+  "mask": "",
+  "name": "Wise Business Pangur USD",
+  "aliases": [
+   "wise business pangur usd"
+  ],
+  "opening_balance": 18921.97,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "pangur"
+ }
+]

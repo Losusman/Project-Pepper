@@ -1,0 +1,86 @@
+[
+ {
+  "account_id": "GB41HAND40296213611226",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Handelsbanken Denver",
+  "aliases": [
+   "handelsbanken denver"
+  ],
+  "opening_balance": 18236.85,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "denver"
+ },
+ {
+  "account_id": "GB42TRWI23892086150176",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Wise Business Denver",
+  "aliases": [
+   "wise business denver"
+  ],
+  "opening_balance": 30677.08,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "denver"
+ },
+ {
+  "account_id": "GB98LOYD30316676962444",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Lloyds Bank Denver",
+  "aliases": [
+   "lloyds bank denver"
+  ],
+  "opening_balance": 24639.39,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "denver"
+ },
+ {
+  "account_id": "GB82ALLI60320399304669",
+  "subtype": "savings",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Allica Bank Denver Reserve",
+  "aliases": [
+   "allica bank denver reserve"
+  ],
+  "opening_balance": 29478.44,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "denver"
+ },
+ {
+  "account_id": "GB50CITI18556980379192",
+  "subtype": "overdraft",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Citi Bank Denver Facility",
+  "aliases": [
+   "citi bank denver facility"
+  ],
+  "opening_balance": -13035.29,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "denver"
+ },
+ {
+  "account_id": "15313942638",
+  "subtype": "fx",
+  "currency": "USD",
+  "mask": "",
+  "name": "Wise Business Denver USD",
+  "aliases": [
+   "wise business denver usd"
+  ],
+  "opening_balance": 22338.19,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "denver"
+ }
+]

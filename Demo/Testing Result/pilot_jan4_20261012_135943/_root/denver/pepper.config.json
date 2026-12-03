@@ -1,0 +1,59 @@
+{
+ "entity": "Denver Limited builds an AI assistant for messages. It pulls a person's email, WhatsApp, Slack and LinkedIn into one inbox, prioritises what matters, summarises threads and drafts replies. Price list (same number in USD, GBP and EUR): - Monthly: 59 a month - Yearly: 530 a year, paid in one payment at the start of the year - Small Business (under 20 employees): 2,400 a month - Business (20 to 50 employees): 4,500 a month VAT: Denver was not VAT-registered at the start of the year. Its turnover passed the registration threshold during the year and registration took effect on 1 September 2025. Applies to all four companies: - UK companies, accounts kept in pounds sterling. The financial year is 1 January to 31 December 2025. - One price list, charged as the SAME NUMBER in whichever currency the buyer pays in: a 20 plan is $20 in the US, GBP 20 in the UK and EUR 20 in Europe. What a sale is worth in sterling therefore depends on the buyer's country. - Dollars are converted into sterling from time to time, between the company's own accounts, when sterling is needed to pay staff and UK suppliers. - Every company keeps a savings reserve that earns interest and an overdraft facility.",
+ "functional_currency": "GBP",
+ "ppe_life_months": 36,
+ "review_threshold": 500,
+ "capitalisation_floor": 250,
+ "own_accounts": [
+  "savings pot",
+  "vault",
+  "reserve"
+ ],
+ "payout_providers": [
+  "stripe"
+ ],
+ "policy": {
+  "ias16_model": "cost",
+  "ias40_model": "fair_value",
+  "inventory": "FIFO"
+ },
+ "llm": {
+  "provider": "deepseek",
+  "row_budget_seconds": 90,
+  "attempt_timeout_seconds": 45,
+  "max_attempts": 2,
+  "breaker_failures": 6,
+  "breaker_cooldown_seconds": 120
+ },
+ "llm_shadow": {
+  "provider": "openai-compatible",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "model": "qwen2.5:7b",
+  "class": "clerk"
+ },
+ "llm_tasks": {
+  "question_word": "local",
+  "reply_interpret": "local"
+ },
+ "llm_force_primary": false,
+ "llm_candidates": {
+  "gemma4": {
+   "provider": "openai-compatible",
+   "base_url": "https://openrouter.ai/api/v1",
+   "key_name": "openrouter",
+   "model": "google/gemma-4-26b-a4b-it",
+   "supports_json_mode": false
+  },
+  "glimmer": {
+   "provider": "openai-compatible",
+   "base_url": "https://openrouter.ai/api/v1",
+   "key_name": "openrouter",
+   "model": "meta/muse-glimmer-30b",
+   "supports_json_mode": false
+  }
+ },
+ "semantic_shadow": {},
+ "llm_task_models": {},
+ "legal_name": "Denver Limited",
+ "holds_inventory": false
+}

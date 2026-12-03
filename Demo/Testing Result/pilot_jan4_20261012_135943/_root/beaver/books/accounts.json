@@ -1,0 +1,86 @@
+[
+ {
+  "account_id": "GB24REVO04461703173384",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Revolut Business Beaver",
+  "aliases": [
+   "revolut business beaver"
+  ],
+  "opening_balance": 44549.71,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "beaver"
+ },
+ {
+  "account_id": "GB45ALLI60761681069909",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Allica Bank Beaver",
+  "aliases": [
+   "allica bank beaver"
+  ],
+  "opening_balance": 51984.65,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "beaver"
+ },
+ {
+  "account_id": "GB66CLRB04523669200977",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "ClearBank Beaver",
+  "aliases": [
+   "clearbank beaver"
+  ],
+  "opening_balance": 55171.94,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "beaver"
+ },
+ {
+  "account_id": "GB98HAND40923842963585",
+  "subtype": "savings",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Handelsbanken Beaver Reserve",
+  "aliases": [
+   "handelsbanken beaver reserve"
+  ],
+  "opening_balance": 71996.22,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "beaver"
+ },
+ {
+  "account_id": "GB22MYMB23724778275698",
+  "subtype": "overdraft",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Metro Bank Beaver Facility",
+  "aliases": [
+   "metro bank beaver facility"
+  ],
+  "opening_balance": -13767.96,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "beaver"
+ },
+ {
+  "account_id": "56287135423",
+  "subtype": "fx",
+  "currency": "USD",
+  "mask": "",
+  "name": "Wise Business Beaver USD",
+  "aliases": [
+   "wise business beaver usd"
+  ],
+  "opening_balance": 34139.52,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "beaver"
+ }
+]

@@ -1,0 +1,66 @@
+TRIAL BALANCE
+  Lease and rental costs             1309.82              
+  Suspense                           9524.70              
+  Processor clearing                14494.68              
+  Deferred revenue                                15274.34
+  Revenue                                          3350.00
+  Other Income                                      663.07
+  Sales returns                       268.68              
+  Cost of sales                      1926.00              
+  Payment processing fees            3902.84              
+  Research and development              8.08              
+  Selling and marketing              1202.54              
+  Staff costs                        2474.67              
+  Bank charges                        958.39              
+  Finance costs                       121.17              
+  Foreign exchange gains/(losses)                       41.86
+  Opening balance equity                         289591.58
+  Allica Bank Pangur                14177.73              
+  Revolut Business Pangur           37159.32              
+  Tide Business Pangur              37482.50              
+  ClearBank Pangur Reserve         183458.43              
+  Metro Bank Pangur Facility                      14679.39
+  Wise Business Pangur USD (USD)      15130.69              
+  TOTALS                           323600.24     323600.24   TIES
+
+P&L — IAS 1 STATUTORY (by function)
+  Revenue 3081.32 | Cost of sales (5828.84) | Gross -2747.52
+    Research and development            (8.08)
+    Selling and distribution expenses   (1202.54)
+    Expenses awaiting allocation        (0.00)
+    Administrative expenses             (4742.88)
+    Other expenses                      (-41.86)
+    Finance costs                       (121.17)
+  Operating profit -8780.33 -> Net -8117.26
+
+IAS 1 PRESENTATION  (23 principles loaded; every line cites its paragraph)
+
+STATEMENT OF FINANCIAL POSITION @ 2026-10-12
+  Current assets
+    Suspense                              £9,524.70   [IAS 1.66]
+    Processor clearing                   £14,494.68   [IAS 1.66]
+    Allica Bank Pangur                   £14,177.73   [IAS 1.66]
+    Revolut Business Pangur              £37,159.32   [IAS 1.66]
+    Tide Business Pangur                 £37,482.50   [IAS 1.66]
+    ClearBank Pangur Reserve            £183,458.43   [IAS 1.66]
+    Wise Business Pangur USD (USD)       £15,130.69   [IAS 1.66]
+  Equity
+    Opening balance equity              £289,591.58   [IAS 1.54(r)]
+    Retained earnings (result for the period)   £-8,117.26   [IAS 1.106]
+  Current liabilities
+    Deferred revenue                     £15,274.34   [IAS 1.69]
+    Metro Bank Pangur Facility           £14,679.39   [IAS 1.69]
+  -------------------------------------------------
+  TOTAL ASSETS                        £311,428.05
+  TOTAL EQUITY + LIABILITIES          £311,428.05
+  >>> BALANCES  (IAS 1.60 current/non-current)
+
+NOTE — NATURE OF EXPENSES (IAS 1.104, required with the by-function P&L)
+    Employee benefits expense             £2,474.67   [IAS 1.104]
+
+GENERAL FEATURES / COMPLIANCE
+    Accrual basis          [IAS 1.27  ] payables recognised when incurred; subledger ties to GL OK
+    No offsetting          [IAS 1.32  ] assets and liabilities presented gross; no netting
+    Going concern          [IAS 1.25  ] prepared on a going concern basis; no material uncertainties
+    Materiality            [IAS 1.29  ] every item treated as material (v1 policy)
+    No extraordinary items [IAS 1.87  ] no item presented as extraordinary

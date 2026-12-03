@@ -1,0 +1,105 @@
+{
+ "ae9114e667a0": {
+  "desc": "DD ARGYLE STREET OFFICES JG9MXU",
+  "counterparty": "argyle street offices",
+  "missing": [
+   "tangible",
+   "purpose",
+   "benefit_period_months"
+  ],
+  "ask": "cannot determine which IFRS standard owns this without: tangible, purpose, benefit_period_months"
+ },
+ "59af330681ba": {
+  "desc": "NUTRITIONIST CONTENT 6XM1SKM",
+  "counterparty": "nutritionist",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "b34aaeb97d59": {
+  "desc": "CLARIFAI*API QA5NDF0",
+  "counterparty": "clarifai",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 403.79? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "amount": "403.79"
+ },
+ "0a8989a0abd5": {
+  "desc": "NUTRITIONIST CONTENT ZE2K74U",
+  "counterparty": "nutritionist",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "214e3e5e9d93": {
+  "desc": "CLARIFAI*API 2KQTH6W",
+  "counterparty": "clarifai",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 351.22? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "amount": "351.22"
+ },
+ "0fa26ee62f58": {
+  "desc": "MIXPANEL DQ8X5BB",
+  "counterparty": "mixpanel",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)"
+ },
+ "935a3c820105": {
+  "desc": "CLARIFAI*API NKXG0L7",
+  "counterparty": "clarifai",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 394.19? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "amount": "394.19"
+ },
+ "181a4220f9c0": {
+  "desc": "BACS PRIYA OKONKWO ASLREN",
+  "counterparty": "priya",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "845062b8cc31": {
+  "desc": "BACS RYAN RUTHERFORD U0TC4Z",
+  "counterparty": "ryan",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "893685210eb6": {
+  "desc": "BACS CHLOE BHATTI F9AHC0",
+  "counterparty": "chloe",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "e8a8a0203f00": {
+  "desc": "BACS GRACE HARGREAVES 91USSG",
+  "counterparty": "grace",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "f35a565f7a1b": {
+  "desc": "BACS EMILY FAIRBANKS KQ5JGZ",
+  "counterparty": "emily",
+  "missing": [],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?"
+ },
+ "f7435b4487b3": {
+  "desc": "CREDIT INTEREST 1.11% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ },
+ "f45213bd0600": {
+  "desc": "CREDIT INTEREST 0.89% AER TO 31-01-25",
+  "counterparty": "credit interest aer to",
+  "missing": [],
+  "ask": "What economic event was this?"
+ }
+}

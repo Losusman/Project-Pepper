@@ -1,0 +1,66 @@
+TRIAL BALANCE
+  Suspense                          27788.21              
+  Processor clearing                 2531.75              
+  Deferred revenue                                18543.87
+  Revenue                                          9219.77
+  Other Income                                      235.60
+  Sales returns                       118.68              
+  Cost of sales                     16246.84              
+  Payment processing fees            1076.50              
+  Research and development             20.60              
+  Selling and marketing              1500.31              
+  Administration                     1325.63              
+  Staff costs                        1973.89              
+  Bank charges                       1800.70              
+  Finance costs                        59.47              
+  Foreign exchange gains/(losses)                      113.82
+  Opening balance equity                         190939.48
+  Revolut Business Helsinki         34851.08              
+  Allica Bank Helsinki              37419.98              
+  HSBC UK Helsinki                  26622.20              
+  Wells Fargo Helsinki Reserve      70244.62              
+  Lloyds Bank Helsinki Facility                     7205.02
+  Wise Business Helsinki USD (USD)       2677.10              
+  TOTALS                           226257.56     226257.56   TIES
+
+P&L — IAS 1 STATUTORY (by function)
+  Revenue 9101.09 | Cost of sales (17323.34) | Gross -8222.25
+    Research and development            (20.60)
+    Selling and distribution expenses   (1500.31)
+    Expenses awaiting allocation        (0.00)
+    Administrative expenses             (5100.22)
+    Other expenses                      (-113.82)
+    Finance costs                       (59.47)
+  Operating profit -14789.03 -> Net -14553.43
+
+IAS 1 PRESENTATION  (23 principles loaded; every line cites its paragraph)
+
+STATEMENT OF FINANCIAL POSITION @ 2026-10-12
+  Current assets
+    Suspense                             £27,788.21   [IAS 1.66]
+    Processor clearing                    £2,531.75   [IAS 1.66]
+    Revolut Business Helsinki            £34,851.08   [IAS 1.66]
+    Allica Bank Helsinki                 £37,419.98   [IAS 1.66]
+    HSBC UK Helsinki                     £26,622.20   [IAS 1.66]
+    Wells Fargo Helsinki Reserve         £70,244.62   [IAS 1.66]
+    Wise Business Helsinki USD (USD)      £2,677.10   [IAS 1.66]
+  Equity
+    Opening balance equity              £190,939.48   [IAS 1.54(r)]
+    Retained earnings (result for the period)  £-14,553.43   [IAS 1.106]
+  Current liabilities
+    Deferred revenue                     £18,543.87   [IAS 1.69]
+    Lloyds Bank Helsinki Facility         £7,205.02   [IAS 1.69]
+  -------------------------------------------------
+  TOTAL ASSETS                        £202,134.94
+  TOTAL EQUITY + LIABILITIES          £202,134.94
+  >>> BALANCES  (IAS 1.60 current/non-current)
+
+NOTE — NATURE OF EXPENSES (IAS 1.104, required with the by-function P&L)
+    Employee benefits expense             £1,973.89   [IAS 1.104]
+
+GENERAL FEATURES / COMPLIANCE
+    Accrual basis          [IAS 1.27  ] payables recognised when incurred; subledger ties to GL OK
+    No offsetting          [IAS 1.32  ] assets and liabilities presented gross; no netting
+    Going concern          [IAS 1.25  ] prepared on a going concern basis; no material uncertainties
+    Materiality            [IAS 1.29  ] every item treated as material (v1 policy)
+    No extraordinary items [IAS 1.87  ] no item presented as extraordinary

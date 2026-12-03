@@ -1,0 +1,79 @@
+{
+ "cost-v3:29ba43ca9c4644af27843c2a0f09230c915a05cf969569d5f5ba02c5e980bacc": {
+  "state": "open",
+  "counterparty": "discord",
+  "items": {
+   "762ea34330d9": {
+    "date": "2025-01-15",
+    "amount": "113.59",
+    "account": "Expenses awaiting allocation",
+    "description": "DISCORD MOD TOOLING JGA4AFH",
+    "state": "open",
+    "evidence": {
+     "facet": "mod tooling"
+    },
+    "profile": {
+     "canonical_name": "Discord",
+     "business_type": "communication platform",
+     "sells": [
+      "voice, video, and text chat services",
+      "server subscriptions"
+     ],
+     "is_platform": true
+    },
+    "recognition": {
+     "current_expense": true,
+     "source": "purchase_pipeline",
+     "basis": "service expense"
+    },
+    "original_review_key": "cost-v3:29ba43ca9c4644af27843c2a0f09230c915a05cf969569d5f5ba02c5e980bacc"
+   }
+  },
+  "relationship": "REL-D8E62B",
+  "evidence": {
+   "facet": "mod tooling"
+  },
+  "ask": "Which team or business activity uses discord mod tooling?",
+  "reason": "model was unsure which IAS 1 function this serves",
+  "kind": "needs_purpose"
+ },
+ "cost-v3:b97657e86f914e3a63e2dbc7d208209b7641fd2999f0dc2a979ce85eebeaad81": {
+  "state": "open",
+  "counterparty": "stickermule",
+  "items": {
+   "82d43f8a3763": {
+    "date": "2025-01-20",
+    "amount": "226.35",
+    "account": "Expenses awaiting allocation",
+    "description": "STICKERMULE WRUZG6P",
+    "state": "open",
+    "evidence": {
+     "facet": "core"
+    },
+    "profile": {
+     "canonical_name": "Stickermule",
+     "business_type": "custom sticker printing company",
+     "sells": [
+      "custom stickers",
+      "labels",
+      "decals"
+     ],
+     "is_platform": false
+    },
+    "recognition": {
+     "current_expense": true,
+     "source": "purchase_pipeline",
+     "basis": "IAS 16.7 not met; identified vendor below the checking level"
+    },
+    "original_review_key": "cost-v3:b97657e86f914e3a63e2dbc7d208209b7641fd2999f0dc2a979ce85eebeaad81"
+   }
+  },
+  "relationship": "REL-44B5B2",
+  "evidence": {
+   "facet": "core"
+  },
+  "ask": "Which team or business activity uses stickermule?",
+  "reason": "model was unsure which IAS 1 function this serves",
+  "kind": "needs_purpose"
+ }
+}

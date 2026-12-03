@@ -1,0 +1,163 @@
+{
+ "argyle street offices": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-02",
+    795.31
+   ]
+  ]
+ },
+ "onesignal": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-04",
+    32.72
+   ]
+  ]
+ },
+ "aws": {
+  "essences": {
+   "general": 4
+  },
+  "recent": [
+   [
+    "2025-01-05",
+    343.22
+   ],
+   [
+    "2025-01-16",
+    186.82
+   ],
+   [
+    "2025-01-22",
+    376.67
+   ],
+   [
+    "2025-01-24",
+    61.09
+   ]
+  ]
+ },
+ "google play console": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-08",
+    16.22
+   ]
+  ]
+ },
+ "nutritionix": {
+  "essences": {
+   "saas_seat": 1
+  },
+  "recent": [
+   [
+    "2025-01-09",
+    881.84
+   ]
+  ]
+ },
+ "apple search ads": {
+  "essences": {
+   "advertising": 3
+  },
+  "recent": [
+   [
+    "2025-01-09",
+    181.97
+   ],
+   [
+    "2025-01-15",
+    300.51
+   ],
+   [
+    "2025-01-22",
+    494.36
+   ]
+  ]
+ },
+ "nutritionist content": {
+  "essences": {
+   "general": 2
+  },
+  "recent": [
+   [
+    "2025-01-12",
+    476.11
+   ],
+   [
+    "2025-01-15",
+    489.37
+   ]
+  ]
+ },
+ "clarifai": {
+  "essences": {
+   "api_compute": 4
+  },
+  "recent": [
+   [
+    "2025-01-13",
+    403.79
+   ],
+   [
+    "2025-01-14",
+    76.36
+   ],
+   [
+    "2025-01-18",
+    351.22
+   ],
+   [
+    "2025-01-26",
+    394.19
+   ]
+  ]
+ },
+ "creator fee": {
+  "essences": {
+   "saas_seat": 2
+  },
+  "recent": [
+   [
+    "2025-01-15",
+    155.0
+   ],
+   [
+    "2025-01-23",
+    803.39
+   ]
+  ]
+ },
+ "mixpanel": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-20",
+    176.76
+   ]
+  ]
+ },
+ "apple developer": {
+  "essences": {
+   "general": 1
+  },
+  "recent": [
+   [
+    "2025-01-23",
+    8.08
+   ]
+  ]
+ }
+}

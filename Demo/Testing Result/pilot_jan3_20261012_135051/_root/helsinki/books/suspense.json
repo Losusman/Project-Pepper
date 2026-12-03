@@ -1,0 +1,831 @@
+{
+ "aa836fa7525c": {
+  "date": "2025-01-12",
+  "desc": "INFLUENCER FEE TF722ZH",
+  "amount": "-581.80",
+  "event": "UNKNOWN",
+  "status": "UNCLASSIFIED",
+  "missing": [
+   "tangible",
+   "control_obtained",
+   "benefit_period_months"
+  ],
+  "ask": "is this for the business's own long-term use? (influencer fee, 581.80)",
+  "state": "open",
+  "reason": "named_fact_required"
+ },
+ "6d7d37ebbf41": {
+  "date": "2025-01-13",
+  "desc": "LAMBDA LABS GPU USAGE PA9L01PV",
+  "amount": "-868.26",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 15 time(s); 5834.06 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "4299b2f7d756": {
+  "date": "2025-01-14",
+  "desc": "RUNPOD GPU USAGE J07TQYJ6",
+  "amount": "-802.62",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 13 time(s); 5698.81 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "dae896fab5cd": {
+  "date": "2025-01-14",
+  "desc": "LAMBDA LABS GPU USAGE 4GSUWRNV",
+  "amount": "-721.29",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 16 time(s); 5687.09 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "72b411f67b77": {
+  "date": "2025-01-15",
+  "desc": "RUNPOD GPU USAGE QJJG9L92",
+  "amount": "-239.58",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 14 time(s); 5135.77 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "5e05296fa449": {
+  "date": "2025-01-15",
+  "desc": "INFLUENCER FEE P965LNF",
+  "amount": "-725.92",
+  "event": "UNKNOWN",
+  "status": "UNCLASSIFIED",
+  "missing": [
+   "tangible",
+   "control_obtained",
+   "benefit_period_months"
+  ],
+  "ask": "is this for the business's own long-term use? (influencer fee, 725.92)",
+  "state": "open",
+  "reason": "named_fact_required"
+ },
+ "551f2355cf78": {
+  "date": "2025-01-16",
+  "desc": "RUNPOD GPU USAGE DJWQC4XS",
+  "amount": "-844.55",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 15 time(s); 5740.74 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "ebb7bd029471": {
+  "date": "2025-01-16",
+  "desc": "LAMBDA LABS GPU USAGE NCZKMYGK",
+  "amount": "-834.71",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 17 time(s); 5800.51 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "45a904b0db71": {
+  "date": "2025-01-17",
+  "desc": "LAMBDA LABS GPU USAGE 07W5F0DF",
+  "amount": "-742.15",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 18 time(s); 5707.95 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "8ad5cffe2b2c": {
+  "date": "2025-01-17",
+  "desc": "COREWEAVE GPU USAGE XPKU6FCK",
+  "amount": "-850.92",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 17 time(s); 5818.13 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "f324bdfbc9db": {
+  "date": "2025-01-17",
+  "desc": "RUNPOD GPU USAGE CZ1ZZ6BN",
+  "amount": "-315.46",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 16 time(s); 5211.65 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "742ca30d0b1f": {
+  "date": "2025-01-18",
+  "desc": "COREWEAVE GPU USAGE Z7ZGZZ6L",
+  "amount": "-833.60",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 18 time(s); 5800.81 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "a9870e904906": {
+  "date": "2025-01-18",
+  "desc": "RUNPOD GPU USAGE 5MPZDYLD",
+  "amount": "-301.19",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 17 time(s); 5197.38 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "ecc2331cab0d": {
+  "date": "2025-01-18",
+  "desc": "LAMBDA LABS GPU USAGE S7C431PX",
+  "amount": "-276.61",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 19 time(s); 5242.41 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "21a4e221c6d3": {
+  "date": "2025-01-19",
+  "desc": "LAMBDA LABS GPU USAGE ZAZQH1R0",
+  "amount": "-311.89",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 20 time(s); 5277.69 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "7cb2e4452aca": {
+  "date": "2025-01-19",
+  "desc": "RUNPOD GPU USAGE 447MARN5",
+  "amount": "-727.24",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 18 time(s); 5623.43 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "971f027a2e4c": {
+  "date": "2025-01-19",
+  "desc": "COREWEAVE GPU USAGE Z6FXSZYB",
+  "amount": "-416.89",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 19 time(s); 5384.10 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "4101d9c0e1a4": {
+  "date": "2025-01-20",
+  "desc": "LAMBDA LABS GPU USAGE HJCSNZCP",
+  "amount": "-581.49",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 21 time(s); 5547.29 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "4c6ffaf7aff9": {
+  "date": "2025-01-20",
+  "desc": "RUNPOD GPU USAGE GKZENLDV",
+  "amount": "-790.66",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 19 time(s); 5686.85 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "b650a6dbd35c": {
+  "date": "2025-01-21",
+  "desc": "LAMBDA LABS GPU USAGE E6YSYDYL",
+  "amount": "-514.81",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 22 time(s); 5480.61 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "ccc2a7948dee": {
+  "date": "2025-01-21",
+  "desc": "RUNPOD GPU USAGE P13X8686",
+  "amount": "-305.72",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 20 time(s); 5201.91 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "1e5539c64772": {
+  "date": "2025-01-22",
+  "desc": "LAMBDA LABS GPU USAGE RXLH47J1",
+  "amount": "-456.81",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 23 time(s); 5422.61 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "3f3f1c31a053": {
+  "date": "2025-01-22",
+  "desc": "COREWEAVE GPU USAGE JKG6PHA6",
+  "amount": "-311.92",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 20 time(s); 5279.13 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "49bb486c0ddf": {
+  "date": "2025-01-22",
+  "desc": "RUNPOD GPU USAGE K4PM2S5B",
+  "amount": "-413.49",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 21 time(s); 5309.68 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "1242be15e664": {
+  "date": "2025-01-23",
+  "desc": "RUNPOD GPU USAGE U8WKF6QA",
+  "amount": "-553.32",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 22 time(s); 5449.51 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "3b6254e5377d": {
+  "date": "2025-01-23",
+  "desc": "LAMBDA LABS GPU USAGE UQ04494V",
+  "amount": "-201.87",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 24 time(s); 5167.67 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "a27211317b25": {
+  "date": "2025-01-23",
+  "desc": "COREWEAVE GPU USAGE 3KQR9ZRV",
+  "amount": "-626.82",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 21 time(s); 5594.03 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "34fc41bc8fea": {
+  "date": "2025-01-24",
+  "desc": "COREWEAVE GPU USAGE LSMRM8U9",
+  "amount": "-477.18",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 22 time(s); 5444.39 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "caaeb24cd4ea": {
+  "date": "2025-01-24",
+  "desc": "RUNPOD GPU USAGE R4X0Q67M",
+  "amount": "-196.99",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 23 time(s); 5093.18 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "8a792a7ae157": {
+  "date": "2025-01-25",
+  "desc": "LAMBDA LABS GPU USAGE Z15Q40QN",
+  "amount": "-652.17",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 25 time(s); 5617.97 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "e94bd8356495": {
+  "date": "2025-01-25",
+  "desc": "COREWEAVE GPU USAGE 6L90HZD1",
+  "amount": "-719.77",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 23 time(s); 5686.98 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "02d10190c609": {
+  "date": "2025-01-26",
+  "desc": "RUNPOD GPU USAGE S87AJ96R",
+  "amount": "-453.37",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 24 time(s); 5349.56 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "04dd549fc70d": {
+  "date": "2025-01-26",
+  "desc": "LAMBDA LABS GPU USAGE GYDMB8N5",
+  "amount": "-825.57",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 26 time(s); 5791.37 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "549da519dd9c": {
+  "date": "2025-01-26",
+  "desc": "COREWEAVE GPU USAGE K1RPAFD8",
+  "amount": "-444.49",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 24 time(s); 5411.70 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "0b199b863ec4": {
+  "date": "2025-01-27",
+  "desc": "LAMBDA LABS GPU USAGE MYGUDZ85",
+  "amount": "-599.71",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 27 time(s); 5565.51 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "616765777643": {
+  "date": "2025-01-28",
+  "desc": "COREWEAVE GPU USAGE QBZUWLYE",
+  "amount": "-234.08",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 25 time(s); 5201.29 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "81c511d9e59e": {
+  "date": "2025-01-28",
+  "desc": "LAMBDA LABS GPU USAGE DQAFR23J",
+  "amount": "-82.97",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 28 time(s); 5048.77 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "88aadc5ba96a": {
+  "date": "2025-01-28",
+  "desc": "RUNPOD GPU USAGE 8V1VYV4H",
+  "amount": "-106.68",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 25 time(s); 5002.87 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "874818dad1a9": {
+  "date": "2025-01-29",
+  "desc": "COREWEAVE GPU USAGE ZHLS8WYY",
+  "amount": "-133.12",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 26 time(s); 5100.33 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "ca3c65ede9bb": {
+  "date": "2025-01-29",
+  "desc": "LAMBDA LABS GPU USAGE BQ4AUXGS",
+  "amount": "-449.27",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 29 time(s); 5415.07 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "8785bd4002cc": {
+  "date": "2025-01-30",
+  "desc": "LAMBDA LABS GPU USAGE 56DEKBWM",
+  "amount": "-53.55",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 30 time(s); 5019.35 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "c3055b05c724": {
+  "date": "2025-01-30",
+  "desc": "RUNPOD GPU USAGE B03VFVXD",
+  "amount": "-149.68",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who RunPod is and what they supply"
+  ],
+  "ask": "Who is RunPod to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing platform), seen 26 time(s); 5045.87 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "RunPod",
+   "guessed: cloud GPU computing platform"
+  ]
+ },
+ "f48922d8988e": {
+  "date": "2025-01-30",
+  "desc": "COREWEAVE GPU USAGE FVV2ZRJ4",
+  "amount": "-434.55",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who CoreWeave is and what they supply"
+  ],
+  "ask": "Who is CoreWeave to you? Pepper's only evidence is a model's guess from the bank text (cloud GPU computing provider), seen 27 time(s); 5401.76 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "CoreWeave",
+   "guessed: cloud GPU computing provider"
+  ]
+ },
+ "fcf168f03e16": {
+  "date": "2025-01-31",
+  "desc": "LAMBDA LABS GPU USAGE PWA3DNG6",
+  "amount": "-304.33",
+  "event": "SUPPLIER_IDENTITY",
+  "status": "INFERRED",
+  "missing": [
+   "who Lambda Labs is and what they supply"
+  ],
+  "ask": "Who is Lambda Labs to you? Pepper's only evidence is a model's guess from the bank text (cloud computing / GPU infrastructure provider), seen 31 time(s); 5270.13 now rests on this guess (material). Tell Pepper what they supply you - goods you sell or use to make them, a service, equipment - or attach an invoice.",
+  "state": "open",
+  "reason": "named_fact_required",
+  "identified_as": [
+   "Lambda Labs",
+   "guessed: cloud computing / GPU infrastructure provider"
+  ]
+ },
+ "24f46e8e24c1": {
+  "date": "2025-01-31",
+  "desc": "BACS JAMES DOYLE 8DJNJ5",
+  "amount": "-1257.02",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "be916e9d6ba7": {
+  "date": "2025-01-31",
+  "desc": "BACS PRIYA BRAMLEY ZKSPK2",
+  "amount": "-1822.91",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "c7bac84fc5b7": {
+  "date": "2025-01-31",
+  "desc": "BACS REBECCA DOYLE 8ECYGA",
+  "amount": "-1356.47",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "f3652feeceb1": {
+  "date": "2025-01-31",
+  "desc": "BACS EMILY OKONKWO W0TB65",
+  "amount": "-889.56",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "fcbdd3748a98": {
+  "date": "2025-01-31",
+  "desc": "BACS MOHAMMED BRAMLEY RMT55E",
+  "amount": "-1059.94",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ }
+}

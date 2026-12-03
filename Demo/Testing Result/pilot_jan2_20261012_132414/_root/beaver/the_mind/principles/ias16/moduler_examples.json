@@ -1,0 +1,7807 @@
+{
+ "_what_this_is": "600 worked examples: a bank line, what was actually bought, and what the engine should conclude. Items and labels are supplied evidence, not guesses from the statement.",
+ "_kind_is_derived": "`kind` is derived from the ITEM TEXT here, not from the label, so the examples describe what a thing IS rather than teaching the conclusion back to itself.",
+ "_expect_is_the_answer_key": "Never shown to the model. Only `candidates` is used as few-shot; showing `expect` would train the model to answer the accounting question it is banned from.",
+ "examples": [
+  {
+   "vendor": "EURO CAR PARTS 3840 MANCHESTER",
+   "amount": 2214.73,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 7897 OXFORD",
+   "amount": 320.53,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 1144 COVENTRY",
+   "amount": 339.42,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 8397 CAMBRIDGE",
+   "amount": 94.36,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 3ETU3F",
+   "amount": 14.73,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD UP5CQ2",
+   "amount": 137.51,
+   "candidates": [
+    {
+     "item": "Annual boiler service",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 7339 CARDIFF",
+   "amount": 243.44,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 4863 SHEFFIELD",
+   "amount": 4354.72,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "VIKING DIRECT LONDON",
+   "amount": 24.38,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 0WWUQ1",
+   "amount": 15.25,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE GLASGOW",
+   "amount": 203.03,
+   "candidates": [
+    {
+     "item": "AppleCare+ for Mac, 3 year, paid up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 19.29,
+   "candidates": [
+    {
+     "item": "20W USB-C power adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT EDINBURGH",
+   "amount": 93.99,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE NEWCASTLE",
+   "amount": 83.66,
+   "candidates": [
+    {
+     "item": "Magic Mouse",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BRIGHTON",
+   "amount": 156.46,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 1326 EDIN",
+   "amount": 17.93,
+   "candidates": [
+    {
+     "item": "Surge protected extension lead",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE NEWCASTLE",
+   "amount": 19.48,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CISCO SYSTEMS UK 2N55RW",
+   "amount": 293.62,
+   "candidates": [
+    {
+     "item": "8-port managed switch",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "HALFORDS AUTOCENTRE BRIGHTON",
+   "amount": 196.29,
+   "candidates": [
+    {
+     "item": "Van annual service and MOT",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 177.26,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE READING",
+   "amount": 134.66,
+   "candidates": [
+    {
+     "item": "AirPods (4th generation)",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BIRMINGHAM",
+   "amount": 56.58,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LYRECO UK LTD T0M1BY",
+   "amount": 94.54,
+   "candidates": [
+    {
+     "item": "Toner cartridge, Brother TN-3512",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 2157 M",
+   "amount": 13.1,
+   "candidates": [
+    {
+     "item": "HDMI cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS BRISTOL",
+   "amount": 203.39,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6763 CARD",
+   "amount": 35.95,
+   "candidates": [
+    {
+     "item": "Drill bit set, 100 piece",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS MANCHESTER",
+   "amount": 199.28,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 4964 BRIGHTON",
+   "amount": 133.18,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS XUQEF2",
+   "amount": 300.04,
+   "candidates": [
+    {
+     "item": "Amazon gift card balance top-up",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "HERMAN MILLER UK 6AHLPQ",
+   "amount": 655.63,
+   "candidates": [
+    {
+     "item": "Aeron task chair, refurbished",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS YU1TTC",
+   "amount": 313.88,
+   "candidates": [
+    {
+     "item": "Monitor, 27in QHD",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD MYLNVU",
+   "amount": 46.71,
+   "candidates": [
+    {
+     "item": "Laptop power adapter 65W",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "HERMAN MILLER UK P91Z5Q",
+   "amount": 673.59,
+   "candidates": [
+    {
+     "item": "Aeron task chair, refurbished",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 8548 BIRMINGHAM",
+   "amount": 165.76,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 8575 MILTON KEYNES",
+   "amount": 266.18,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "MICROSOFT*J6FF26",
+   "amount": 215.61,
+   "candidates": [
+    {
+     "item": "Office LTSC 2024 perpetual licence",
+     "kind": "software_licence",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "intangible",
+   "label": "IAS38_INTANGIBLE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7562 LEEDS",
+   "amount": 87.44,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE COVENTRY",
+   "amount": 18.84,
+   "candidates": [
+    {
+     "item": "Polishing cloth",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 4685 LONDON",
+   "amount": 159.91,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 5643 READING",
+   "amount": 130.59,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP LEICESTER",
+   "amount": 28.59,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 9963 BRISTOL",
+   "amount": 23.58,
+   "candidates": [
+    {
+     "item": "Circular saw blades, 3 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE CAMBRIDGE",
+   "amount": 19.89,
+   "candidates": [
+    {
+     "item": "Polishing cloth",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "KWIK FIT 2360 SOUTHAMPTON",
+   "amount": 278.76,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP EDINBURGH",
+   "amount": 2973.38,
+   "candidates": [
+    {
+     "item": "Replacement flat roof covering, unit 4",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 2779 YORK",
+   "amount": 345.3,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT GLASGOW",
+   "amount": 93.98,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "KWIK FIT 3510 SHEFFIELD",
+   "amount": 271.9,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD ABYRKC",
+   "amount": 3675.83,
+   "candidates": [
+    {
+     "item": "Replacement commercial boiler, installed",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "MICROSOFT*TAM5C5",
+   "amount": 219.65,
+   "candidates": [
+    {
+     "item": "Office LTSC 2024 perpetual licence",
+     "kind": "software_licence",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "intangible",
+   "label": "IAS38_INTANGIBLE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 2399 BRIGHTON",
+   "amount": 2199.51,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "OTIS LTD EP6NBB",
+   "amount": 5833.06,
+   "candidates": [
+    {
+     "item": "Lift motor replacement",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE COVENTRY",
+   "amount": 197.05,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "MICROSOFT*0T91XU",
+   "amount": 222.45,
+   "candidates": [
+    {
+     "item": "Microsoft 365 Business Premium, annual",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 1526 COVENTRY",
+   "amount": 327.39,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 3144 SHEFFIELD",
+   "amount": 510.68,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6262 LEEDS",
+   "amount": 259.33,
+   "candidates": [
+    {
+     "item": "Care & Repair plan, 3 year, up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 56.2,
+   "candidates": [
+    {
+     "item": "Apple Gift Card",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "IKEA BUSINESS MILTON KEYNES",
+   "amount": 205.35,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP NEWCASTLE",
+   "amount": 2902.9,
+   "candidates": [
+    {
+     "item": "Replacement flat roof covering, unit 4",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE BRISTOL",
+   "amount": 18.71,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS CAMBRIDGE",
+   "amount": 250.45,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT LEICESTER",
+   "amount": 88.05,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BRISTOL",
+   "amount": 53.34,
+   "candidates": [
+    {
+     "item": "App Store and iCloud+ charges, month",
+     "kind": "subscription",
+     "typical_life_months": 1
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE EDINBURGH",
+   "amount": 202.75,
+   "candidates": [
+    {
+     "item": "MacBook battery service, out of warranty",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 5230 BIRMINGHAM",
+   "amount": 34.8,
+   "candidates": [
+    {
+     "item": "Drill bit set, 100 piece",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD 7B08CP",
+   "amount": 119.63,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP SOUTHAMPTON",
+   "amount": 27.95,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE CARDIFF",
+   "amount": 193.64,
+   "candidates": [
+    {
+     "item": "MacBook battery service, out of warranty",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LIVERPOOL",
+   "amount": 18.87,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 85KSL5",
+   "amount": 315.22,
+   "candidates": [
+    {
+     "item": "Monitor, 27in QHD",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD 788R6G",
+   "amount": 44.32,
+   "candidates": [
+    {
+     "item": "Laptop power adapter 65W",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT CAMBRIDGE",
+   "amount": 88.06,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT LIVERPOOL",
+   "amount": 93.5,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 5487 OXFORD",
+   "amount": 490.04,
+   "candidates": [
+    {
+     "item": "Refundable deposit on scaffold tower",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP LEEDS",
+   "amount": 28.32,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 2743 OXFORD",
+   "amount": 498.84,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE OXFORD",
+   "amount": 19.57,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS GLASGOW",
+   "amount": 206.8,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 8806 NOTTINGHAM",
+   "amount": 2153.64,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "MICROSOFT*921V2V",
+   "amount": 214.45,
+   "candidates": [
+    {
+     "item": "Office LTSC 2024 perpetual licence",
+     "kind": "software_licence",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "intangible",
+   "label": "IAS38_INTANGIBLE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9180 READING",
+   "amount": 88.8,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "TOOLSTATION 8881 OXFORD",
+   "amount": 22.34,
+   "candidates": [
+    {
+     "item": "Circular saw blades, 3 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD 67KVC9",
+   "amount": 124.1,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 2650 BELFAST",
+   "amount": 256.24,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9737 GLASGOW",
+   "amount": 134.16,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6755 BRISTOL",
+   "amount": 250.29,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT MANCHESTER",
+   "amount": 147.36,
+   "candidates": [
+    {
+     "item": "Toner cartridge, HP 26X black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9286 YORK",
+   "amount": 88.87,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "TOOLSTATION 7826 EDINBURGH",
+   "amount": 87.94,
+   "candidates": [
+    {
+     "item": "Wet and dry vacuum 30L",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 4500 LONDON",
+   "amount": 426.41,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "OTIS LTD ZNBD9P",
+   "amount": 5862.19,
+   "candidates": [
+    {
+     "item": "Lift motor replacement",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "HALFORDS AUTOCENTRE EDINBURGH",
+   "amount": 196.23,
+   "candidates": [
+    {
+     "item": "Van annual service and MOT",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE CAMBRIDGE",
+   "amount": 19.55,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7864 LIVERPOOL",
+   "amount": 93.37,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 5L9YWH",
+   "amount": 301.62,
+   "candidates": [
+    {
+     "item": "Amazon gift card balance top-up",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "DELL UK LTD ZKVZM1",
+   "amount": 46.25,
+   "candidates": [
+    {
+     "item": "Laptop power adapter 65W",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "HALFORDS AUTOCENTRE BRISTOL",
+   "amount": 189.31,
+   "candidates": [
+    {
+     "item": "Van annual service and MOT",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS NEWCASTL",
+   "amount": 249.5,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP CA",
+   "amount": 27.65,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 3729 BRISTOL",
+   "amount": 168.11,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "IKEA BUSINESS OXFORD",
+   "amount": 207.27,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 2768 LEICESTER",
+   "amount": 231.19,
+   "candidates": [
+    {
+     "item": "Logitech conference webcam",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT READING",
+   "amount": 88.94,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 ZCMAB7",
+   "amount": 13.26,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS D",
+   "amount": 139.88,
+   "candidates": [
+    {
+     "item": "Annual boiler service",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "B & Q 4044 READING",
+   "amount": 14.7,
+   "candidates": [
+    {
+     "item": "Dust sheets, pack of 5",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS SHEFFIELD",
+   "amount": 198.36,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE OXFORD",
+   "amount": 18.68,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 9487 EDINBURGH",
+   "amount": 256.61,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9385 COVENTRY",
+   "amount": 27.39,
+   "candidates": [
+    {
+     "item": "Screws, assorted, 1200 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD 77DPNF",
+   "amount": 187.95,
+   "candidates": [
+    {
+     "item": "WD19S docking station",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6350 NEWCASTLE",
+   "amount": 323.35,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS S819M2",
+   "amount": 136.55,
+   "candidates": [
+    {
+     "item": "Ubiquiti access point",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 WUTZWS",
+   "amount": 12.9,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD L4T16C",
+   "amount": 176.48,
+   "candidates": [
+    {
+     "item": "WD19S docking station",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 8958 BIRMINGHAM",
+   "amount": 445.23,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS SZ2XFE",
+   "amount": 14.51,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LYRECO UK LTD DCT5FX",
+   "amount": 101.39,
+   "candidates": [
+    {
+     "item": "Toner cartridge, Brother TN-3512",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 3372 SHEFF",
+   "amount": 11.77,
+   "candidates": [
+    {
+     "item": "Masking tape, 12 rolls",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 5687 CARDIFF",
+   "amount": 243.97,
+   "candidates": [
+    {
+     "item": "Care & Repair plan, 3 year, up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "APPLE STORE COVENTRY",
+   "amount": 52.5,
+   "candidates": [
+    {
+     "item": "Apple Gift Card",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "TOOLSTATION 5407 CAMBRIDGE",
+   "amount": 23.81,
+   "candidates": [
+    {
+     "item": "Circular saw blades, 3 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 4013 YORK",
+   "amount": 257.44,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE EDINBURGH",
+   "amount": 129.4,
+   "candidates": [
+    {
+     "item": "Apple Pencil (USB-C) plus case",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 2252 SHEFFIELD",
+   "amount": 273.74,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 MLD3KT",
+   "amount": 13.09,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1486 SOUTHAMPTON",
+   "amount": 159.46,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 7408 SHEFFIELD",
+   "amount": 2287.38,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "VIKING DIRECT YORK",
+   "amount": 90.84,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 29BA4V",
+   "amount": 139.37,
+   "candidates": [
+    {
+     "item": "Ubiquiti access point",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE GLASGOW",
+   "amount": 19.45,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS XM9DAR",
+   "amount": 140.4,
+   "candidates": [
+    {
+     "item": "Ubiquiti access point",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE MILTON KEYNES",
+   "amount": 195.3,
+   "candidates": [
+    {
+     "item": "AppleCare+ for Mac, 3 year, paid up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 5HM65C",
+   "amount": 143.0,
+   "candidates": [
+    {
+     "item": "Ubiquiti access point",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 4531 LONDON",
+   "amount": 635.27,
+   "candidates": [
+    {
+     "item": "Mitre saw, sliding compound",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6995 SOUTHAMPTON",
+   "amount": 291.93,
+   "candidates": [
+    {
+     "item": "Synology 2-bay NAS enclosure",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS NVKKFF",
+   "amount": 9.12,
+   "candidates": [
+    {
+     "item": "Cable ties, 500 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9827 MANCHESTER",
+   "amount": 93.66,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD EZE53W",
+   "amount": 132.73,
+   "candidates": [
+    {
+     "item": "Annual boiler service",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 4957 MILTON KEYNES",
+   "amount": 652.72,
+   "candidates": [
+    {
+     "item": "Mitre saw, sliding compound",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 8364 EDINBURGH",
+   "amount": 261.96,
+   "candidates": [
+    {
+     "item": "Care & Repair plan, 3 year, up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 209.0,
+   "candidates": [
+    {
+     "item": "AppleCare+ for Mac, 3 year, paid up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "VIKING DIRECT LIVERPOOL",
+   "amount": 93.33,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 1732 LEEDS",
+   "amount": 4133.97,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE NEWCASTLE",
+   "amount": 202.56,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 1DA14W",
+   "amount": 315.44,
+   "candidates": [
+    {
+     "item": "Amazon gift card balance top-up",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 7009 OXFORD",
+   "amount": 2201.95,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS G1AVZT",
+   "amount": 300.39,
+   "candidates": [
+    {
+     "item": "Business Prime annual membership",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "DELL UK LTD NX0JQL",
+   "amount": 115.68,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT MILTON KEYNES",
+   "amount": 86.73,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 9184 OXFORD",
+   "amount": 186.58,
+   "candidates": [
+    {
+     "item": "Brother mono laser printer",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE MILTON KEYNES",
+   "amount": 19.81,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE OXFORD",
+   "amount": 56.16,
+   "candidates": [
+    {
+     "item": "App Store and iCloud+ charges, month",
+     "kind": "subscription",
+     "typical_life_months": 1
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6220 YORK",
+   "amount": 34.19,
+   "candidates": [
+    {
+     "item": "Drill bit set, 100 piece",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS LIVERPOOL",
+   "amount": 238.92,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT BRISTOL",
+   "amount": 24.96,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 6873 NEWCASTLE",
+   "amount": 12.2,
+   "candidates": [
+    {
+     "item": "Masking tape, 12 rolls",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LIVERPOOL",
+   "amount": 390.1,
+   "candidates": [
+    {
+     "item": "Studio Display stand adjustment",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD B8NSDB",
+   "amount": 116.76,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 173.11,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE READING",
+   "amount": 130.16,
+   "candidates": [
+    {
+     "item": "Magic Trackpad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 2145 BRIGHTON",
+   "amount": 432.13,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 6115 LONDON",
+   "amount": 12.14,
+   "candidates": [
+    {
+     "item": "Masking tape, 12 rolls",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY 5S1VYW",
+   "amount": 98.53,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BELFAST",
+   "amount": 19.7,
+   "candidates": [
+    {
+     "item": "20W USB-C power adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BELFAST",
+   "amount": 134.95,
+   "candidates": [
+    {
+     "item": "Apple Pencil (USB-C) plus case",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT LONDON",
+   "amount": 90.55,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE CAMBRIDGE",
+   "amount": 136.32,
+   "candidates": [
+    {
+     "item": "AirPods (4th generation)",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 134.19,
+   "candidates": [
+    {
+     "item": "AirPods (4th generation)",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD 60JA41",
+   "amount": 29.29,
+   "candidates": [
+    {
+     "item": "USB-C to HDMI adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6332 MILTON KEYNES",
+   "amount": 330.21,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY R1ABW9",
+   "amount": 93.42,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 164.72,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE LEEDS",
+   "amount": 144.75,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD KUDNAA",
+   "amount": 43.92,
+   "candidates": [
+    {
+     "item": "Laptop power adapter 65W",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 8KF9YV",
+   "amount": 14.5,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "RS COMPONENTS LXBL2C",
+   "amount": 9.95,
+   "candidates": [
+    {
+     "item": "Thermal paste, 5g",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 3570 CAMBRIDGE",
+   "amount": 13.14,
+   "candidates": [
+    {
+     "item": "HDMI cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LYRECO UK LTD RYJ44J",
+   "amount": 93.9,
+   "candidates": [
+    {
+     "item": "Toner cartridge, Brother TN-3512",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "HERMAN MILLER UK H0HNDH",
+   "amount": 641.4,
+   "candidates": [
+    {
+     "item": "Aeron task chair, refurbished",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD FYL39D",
+   "amount": 31.48,
+   "candidates": [
+    {
+     "item": "USB-C to HDMI adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7973 SHEFFIELD",
+   "amount": 87.44,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "IKEA BUSINESS COVENTRY",
+   "amount": 242.27,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9270 B",
+   "amount": 159.25,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "MICROSOFT*KFP66H",
+   "amount": 212.63,
+   "candidates": [
+    {
+     "item": "Office LTSC 2024 perpetual licence",
+     "kind": "software_licence",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "intangible",
+   "label": "IAS38_INTANGIBLE"
+  },
+  {
+   "vendor": "DELL UK LTD W6WH2G",
+   "amount": 974.65,
+   "candidates": [
+    {
+     "item": "Latitude 5550 laptop",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE COVENTRY",
+   "amount": 390.31,
+   "candidates": [
+    {
+     "item": "Studio Display stand adjustment",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS F155KT",
+   "amount": 8.97,
+   "candidates": [
+    {
+     "item": "Cable ties, 500 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS SCYH37",
+   "amount": 9.29,
+   "candidates": [
+    {
+     "item": "Cable ties, 500 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS BRIGHTON",
+   "amount": 193.11,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 7217 READING",
+   "amount": 451.35,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "OTIS LTD AU7294",
+   "amount": 5931.75,
+   "candidates": [
+    {
+     "item": "Lift motor replacement",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "TOOLSTATION 1628 LEEDS",
+   "amount": 11.84,
+   "candidates": [
+    {
+     "item": "Masking tape, 12 rolls",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 9873 LEEDS",
+   "amount": 200.76,
+   "candidates": [
+    {
+     "item": "Brother mono laser printer",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "RS COMPONENTS ETA26B",
+   "amount": 9.46,
+   "candidates": [
+    {
+     "item": "Thermal paste, 5g",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 9545 OXFORD",
+   "amount": 519.82,
+   "candidates": [
+    {
+     "item": "Refundable deposit on scaffold tower",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 8LPFQ8",
+   "amount": 293.56,
+   "candidates": [
+    {
+     "item": "Amazon gift card balance top-up",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "MICROSOFT*H87GE7",
+   "amount": 230.84,
+   "candidates": [
+    {
+     "item": "Office LTSC 2024 perpetual licence",
+     "kind": "software_licence",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "intangible",
+   "label": "IAS38_INTANGIBLE"
+  },
+  {
+   "vendor": "APPLE STORE SOUTHAMPTON",
+   "amount": 130.08,
+   "candidates": [
+    {
+     "item": "Magic Trackpad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 7980 SOUTHAMPTON",
+   "amount": 421.59,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9506 CAMBRIDGE",
+   "amount": 19.28,
+   "candidates": [
+    {
+     "item": "Disposable nitrile gloves, 200",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LEICESTER",
+   "amount": 79.47,
+   "candidates": [
+    {
+     "item": "Magic Mouse",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT CARDIFF",
+   "amount": 93.12,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "OTIS LTD 7V8MCX",
+   "amount": 5692.3,
+   "candidates": [
+    {
+     "item": "Lift motor replacement",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "TOOLSTATION 8162 LIVERPOOL",
+   "amount": 12.38,
+   "candidates": [
+    {
+     "item": "Masking tape, 12 rolls",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 204.57,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "IKEA BUSINESS EDINBURGH",
+   "amount": 200.64,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 1SCTQR",
+   "amount": 311.87,
+   "candidates": [
+    {
+     "item": "Monitor, 27in QHD",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD 32S7MY",
+   "amount": 178.39,
+   "candidates": [
+    {
+     "item": "WD19S docking station",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "RS COMPONENTS F94KTB",
+   "amount": 17.67,
+   "candidates": [
+    {
+     "item": "Fuses, assorted, 100 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BELFAST",
+   "amount": 128.44,
+   "candidates": [
+    {
+     "item": "Apple Pencil (USB-C) plus case",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 2052 MANCHESTER",
+   "amount": 435.99,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 195.1,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS RUYLU0",
+   "amount": 138.2,
+   "candidates": [
+    {
+     "item": "Ubiquiti access point",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "HALFORDS AUTOCENTRE NOTTINGHAM",
+   "amount": 190.53,
+   "candidates": [
+    {
+     "item": "Van annual service and MOT",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 4047 READING",
+   "amount": 127.12,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BRIGHTON",
+   "amount": 52.76,
+   "candidates": [
+    {
+     "item": "App Store and iCloud+ charges, month",
+     "kind": "subscription",
+     "typical_life_months": 1
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 8268 YORK",
+   "amount": 200.79,
+   "candidates": [
+    {
+     "item": "Brother mono laser printer",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6211 NEWCASTLE",
+   "amount": 87.77,
+   "candidates": [
+    {
+     "item": "Bench grinder 150mm",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9364 YORK",
+   "amount": 127.7,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 5270 MILTON KEYNES",
+   "amount": 88.51,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 8799 YORK",
+   "amount": 19.57,
+   "candidates": [
+    {
+     "item": "Disposable nitrile gloves, 200",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT COVENTRY",
+   "amount": 90.38,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE OXFORD",
+   "amount": 18.6,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 3794 LONDON",
+   "amount": 494.56,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT BIRMINGHAM",
+   "amount": 93.86,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 5333 BRIGH",
+   "amount": 12.2,
+   "candidates": [
+    {
+     "item": "Masking tape, 12 rolls",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP LEICESTER",
+   "amount": 29.28,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "OTIS LTD 3NN6K7",
+   "amount": 5441.5,
+   "candidates": [
+    {
+     "item": "Lift motor replacement",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE EDINBURGH",
+   "amount": 54.2,
+   "candidates": [
+    {
+     "item": "App Store and iCloud+ charges, month",
+     "kind": "subscription",
+     "typical_life_months": 1
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BIRMINGHAM",
+   "amount": 19.91,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 4262T1",
+   "amount": 13.85,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 2212 LONDON",
+   "amount": 503.92,
+   "candidates": [
+    {
+     "item": "Refundable deposit on scaffold tower",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "RYMAN STATIONERY 2324 CARDIFF",
+   "amount": 22.05,
+   "candidates": [
+    {
+     "item": "Box files, pack of 10",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 413.47,
+   "candidates": [
+    {
+     "item": "Studio Display stand adjustment",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "HALFORDS AUTOCENTRE BRISTOL",
+   "amount": 188.4,
+   "candidates": [
+    {
+     "item": "Van annual service and MOT",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 8864 MILTON KEYNES",
+   "amount": 90.21,
+   "candidates": [
+    {
+     "item": "Bench grinder 150mm",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 171.86,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD VBSTSC",
+   "amount": 31.44,
+   "candidates": [
+    {
+     "item": "USB-C to HDMI adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 3693 MILT",
+   "amount": 29.06,
+   "candidates": [
+    {
+     "item": "Screws, assorted, 1200 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 2QVHXJ",
+   "amount": 293.14,
+   "candidates": [
+    {
+     "item": "Monitor, 27in QHD",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 8207 MANCHESTER",
+   "amount": 421.15,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "RS COMPONENTS JUKYRJ",
+   "amount": 9.32,
+   "candidates": [
+    {
+     "item": "Thermal paste, 5g",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 767NA6",
+   "amount": 13.52,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 6VQ05F",
+   "amount": 9.08,
+   "candidates": [
+    {
+     "item": "Cable ties, 500 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 133.73,
+   "candidates": [
+    {
+     "item": "AirPods (4th generation)",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD 67TTFR",
+   "amount": 931.32,
+   "candidates": [
+    {
+     "item": "Latitude 5550 laptop",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 165.98,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD 94YDTM",
+   "amount": 44.86,
+   "candidates": [
+    {
+     "item": "Laptop power adapter 65W",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS CAMBRIDGE",
+   "amount": 199.91,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 4557 BELFAST",
+   "amount": 269.99,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 2922 GLASGOW",
+   "amount": 162.95,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "RYMAN STATIONERY 8973 CARDIFF",
+   "amount": 21.59,
+   "candidates": [
+    {
+     "item": "Box files, pack of 10",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD PNNXRS",
+   "amount": 115.3,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 1875 CAMBRIDGE",
+   "amount": 344.43,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT EDINBURGH",
+   "amount": 151.45,
+   "candidates": [
+    {
+     "item": "Toner cartridge, HP 26X black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS BRISTOL",
+   "amount": 243.17,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 194.31,
+   "candidates": [
+    {
+     "item": "AppleCare+ for Mac, 3 year, paid up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "B & Q 4545 COVENTRY",
+   "amount": 14.69,
+   "candidates": [
+    {
+     "item": "Dust sheets, pack of 5",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 164.88,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE MILTON KEYNES",
+   "amount": 125.41,
+   "candidates": [
+    {
+     "item": "AirPods (4th generation)",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 2220 OXFORD",
+   "amount": 4331.78,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "TOOLSTATION 4302 EDINBURGH",
+   "amount": 12.59,
+   "candidates": [
+    {
+     "item": "Masking tape, 12 rolls",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 1171 BRISTOL",
+   "amount": 93.72,
+   "candidates": [
+    {
+     "item": "Wet and dry vacuum 30L",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 19.09,
+   "candidates": [
+    {
+     "item": "20W USB-C power adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS CARDIFF",
+   "amount": 194.51,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "IKEA BUSINESS MILTON KEYNES",
+   "amount": 256.62,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE READING",
+   "amount": 128.24,
+   "candidates": [
+    {
+     "item": "Apple Pencil (USB-C) plus case",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT NOTTINGHAM",
+   "amount": 24.37,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "RS COMPONENTS HEYCGE",
+   "amount": 9.85,
+   "candidates": [
+    {
+     "item": "Thermal paste, 5g",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 7992 LIVER",
+   "amount": 22.66,
+   "candidates": [
+    {
+     "item": "Circular saw blades, 3 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 5106 MANCHESTER",
+   "amount": 484.46,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY 7N9YSX",
+   "amount": 101.33,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD 73TX7Y",
+   "amount": 134.42,
+   "candidates": [
+    {
+     "item": "Annual boiler service",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 5850 BIRMINGHAM",
+   "amount": 257.41,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT BELFAST",
+   "amount": 90.43,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "KWIK FIT 7679 LEICESTER",
+   "amount": 268.33,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 4969 GLASGOW",
+   "amount": 4138.13,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS USL3Y6",
+   "amount": 308.56,
+   "candidates": [
+    {
+     "item": "Business Prime annual membership",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "VIKING DIRECT MILTON KEYNES",
+   "amount": 25.44,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LIVERPOOL",
+   "amount": 201.88,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6384 NEWCASTLE",
+   "amount": 250.92,
+   "candidates": [
+    {
+     "item": "Care & Repair plan, 3 year, up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "AMAZON BUSINESS QDA33A",
+   "amount": 14.96,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 133.13,
+   "candidates": [
+    {
+     "item": "AirPods (4th generation)",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 5905 SHEFFIELD",
+   "amount": 18.65,
+   "candidates": [
+    {
+     "item": "Surge protected extension lead",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7548 LEICESTER",
+   "amount": 92.03,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "B & Q 8174 LEICESTER",
+   "amount": 15.51,
+   "candidates": [
+    {
+     "item": "Dust sheets, pack of 5",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BRIGHTON",
+   "amount": 53.01,
+   "candidates": [
+    {
+     "item": "App Store and iCloud+ charges, month",
+     "kind": "subscription",
+     "typical_life_months": 1
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CISCO SYSTEMS UK F6NCR4",
+   "amount": 298.49,
+   "candidates": [
+    {
+     "item": "8-port managed switch",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 2353 CAMBRIDGE",
+   "amount": 89.88,
+   "candidates": [
+    {
+     "item": "Bench grinder 150mm",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP LEEDS",
+   "amount": 27.83,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "MICROSOFT*PFU38D",
+   "amount": 213.77,
+   "candidates": [
+    {
+     "item": "Microsoft 365 Business Premium, annual",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 2983 LIVERPOOL",
+   "amount": 164.82,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE LIVERPOOL",
+   "amount": 18.72,
+   "candidates": [
+    {
+     "item": "20W USB-C power adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BRIGHTON",
+   "amount": 194.21,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 6817 MANCHESTER",
+   "amount": 2260.61,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7236 OXFORD",
+   "amount": 37.06,
+   "candidates": [
+    {
+     "item": "Drill bit set, 100 piece",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP BIRMINGHAM",
+   "amount": 29.9,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT EDINBURGH",
+   "amount": 93.91,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS CWD2AB",
+   "amount": 14.32,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS UBVAD6",
+   "amount": 292.26,
+   "candidates": [
+    {
+     "item": "Amazon gift card balance top-up",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "TOOLSTATION 9093 COVENTRY",
+   "amount": 22.76,
+   "candidates": [
+    {
+     "item": "Circular saw blades, 3 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 197.54,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 5036 SHEFFIELD",
+   "amount": 258.16,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BIRMINGHAM",
+   "amount": 55.97,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD DQ07ED",
+   "amount": 116.58,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP CARDIFF",
+   "amount": 28.02,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY 6QUMZN",
+   "amount": 95.4,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 3499 BIRMINGHAM",
+   "amount": 328.14,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT SOUTHAMPTON",
+   "amount": 148.26,
+   "candidates": [
+    {
+     "item": "Toner cartridge, HP 26X black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BIRMINGHAM",
+   "amount": 203.64,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 394.87,
+   "candidates": [
+    {
+     "item": "Studio Display stand adjustment",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7251 MANCHESTER",
+   "amount": 635.93,
+   "candidates": [
+    {
+     "item": "Trade account gift card",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "APPLE STORE LONDON",
+   "amount": 208.24,
+   "candidates": [
+    {
+     "item": "MacBook battery service, out of warranty",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS SHEFFIELD",
+   "amount": 202.75,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BRISTOL",
+   "amount": 53.35,
+   "candidates": [
+    {
+     "item": "App Store and iCloud+ charges, month",
+     "kind": "subscription",
+     "typical_life_months": 1
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE GLASGOW",
+   "amount": 19.75,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT COVENTRY",
+   "amount": 25.38,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD 0SVDH3",
+   "amount": 973.77,
+   "candidates": [
+    {
+     "item": "Latitude 5550 laptop",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS RNF7F5",
+   "amount": 294.03,
+   "candidates": [
+    {
+     "item": "Business Prime annual membership",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "RS COMPONENTS 7MHAHJ",
+   "amount": 16.98,
+   "candidates": [
+    {
+     "item": "Fuses, assorted, 100 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 9220 BRIGHTON",
+   "amount": 485.64,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 8399 GLASGOW",
+   "amount": 4166.01,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 0F4S0H",
+   "amount": 13.08,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 8983 READING",
+   "amount": 22.15,
+   "candidates": [
+    {
+     "item": "Circular saw blades, 3 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT COVENTRY",
+   "amount": 26.16,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE MANCHESTER",
+   "amount": 53.98,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 6453 GLASGOW",
+   "amount": 2271.99,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD TCP50A",
+   "amount": 3506.5,
+   "candidates": [
+    {
+     "item": "Replacement commercial boiler, installed",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 172.54,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BRISTOL",
+   "amount": 20.06,
+   "candidates": [
+    {
+     "item": "Polishing cloth",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP BRIGHTON",
+   "amount": 2907.22,
+   "candidates": [
+    {
+     "item": "Replacement flat roof covering, unit 4",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE YORK",
+   "amount": 404.9,
+   "candidates": [
+    {
+     "item": "Studio Display stand adjustment",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD RNB90E",
+   "amount": 115.63,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 MSD91Y",
+   "amount": 13.98,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 8302 COVENTRY",
+   "amount": 338.18,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS QC4NS1",
+   "amount": 14.39,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1985 LONDON",
+   "amount": 129.85,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "MICROSOFT*BQ2XHM",
+   "amount": 218.56,
+   "candidates": [
+    {
+     "item": "Microsoft 365 Business Premium, annual",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6763 BIRMINGHAM",
+   "amount": 90.46,
+   "candidates": [
+    {
+     "item": "Bench grinder 150mm",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 7170 NOTTINGHAM",
+   "amount": 4438.47,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1340 N",
+   "amount": 668.61,
+   "candidates": [
+    {
+     "item": "Mitre saw, sliding compound",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT LONDON",
+   "amount": 89.33,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LIVERPOOL",
+   "amount": 205.25,
+   "candidates": [
+    {
+     "item": "MacBook battery service, out of warranty",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6018 LEICESTER",
+   "amount": 632.24,
+   "candidates": [
+    {
+     "item": "Mitre saw, sliding compound",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD Q7NE8L",
+   "amount": 3547.56,
+   "candidates": [
+    {
+     "item": "Replacement commercial boiler, installed",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1697 LEEDS",
+   "amount": 135.18,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE READING",
+   "amount": 18.94,
+   "candidates": [
+    {
+     "item": "Polishing cloth",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 3080 NEWCASTLE",
+   "amount": 19.73,
+   "candidates": [
+    {
+     "item": "Disposable nitrile gloves, 200",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6166 BRISTOL",
+   "amount": 196.01,
+   "candidates": [
+    {
+     "item": "Brother mono laser printer",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD 9SVUN4",
+   "amount": 131.89,
+   "candidates": [
+    {
+     "item": "Annual boiler service",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT MILTON KEYNES",
+   "amount": 24.99,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT LEICESTER",
+   "amount": 90.07,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 1893 BRISTOL",
+   "amount": 522.39,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6247 BELF",
+   "amount": 187.38,
+   "candidates": [
+    {
+     "item": "Brother mono laser printer",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE CAMBRIDGE",
+   "amount": 18.98,
+   "candidates": [
+    {
+     "item": "Polishing cloth",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE GLASGOW",
+   "amount": 19.88,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE SOUTHAMPTON",
+   "amount": 80.95,
+   "candidates": [
+    {
+     "item": "Magic Mouse",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "IKEA BUSINESS BELFAST",
+   "amount": 202.57,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6104 BRISTOL",
+   "amount": 278.4,
+   "candidates": [
+    {
+     "item": "Synology 2-bay NAS enclosure",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "RS COMPONENTS MC8ZQV",
+   "amount": 17.73,
+   "candidates": [
+    {
+     "item": "Fuses, assorted, 100 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 2243 EDINBURGH",
+   "amount": 34.13,
+   "candidates": [
+    {
+     "item": "Drill bit set, 100 piece",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 7361 CARDIFF",
+   "amount": 2236.14,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "DELL UK LTD 4W464B",
+   "amount": 932.41,
+   "candidates": [
+    {
+     "item": "Latitude 5550 laptop",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 3769 CARDIFF",
+   "amount": 275.46,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6576 EDINBURGH",
+   "amount": 93.41,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE NEWCASTLE",
+   "amount": 128.53,
+   "candidates": [
+    {
+     "item": "Apple Pencil (USB-C) plus case",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 2331 READING",
+   "amount": 218.57,
+   "candidates": [
+    {
+     "item": "Logitech conference webcam",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "OTIS LTD ME69Y6",
+   "amount": 5517.0,
+   "candidates": [
+    {
+     "item": "Lift motor replacement",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE CARDIFF",
+   "amount": 148.78,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD RURKWK",
+   "amount": 960.41,
+   "candidates": [
+    {
+     "item": "Latitude 5550 laptop",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BIRMINGHAM",
+   "amount": 393.27,
+   "candidates": [
+    {
+     "item": "Studio Display stand adjustment",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS KVTV58",
+   "amount": 291.97,
+   "candidates": [
+    {
+     "item": "Business Prime annual membership",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "DELL UK LTD Z0CSS3",
+   "amount": 977.35,
+   "candidates": [
+    {
+     "item": "Latitude 5550 laptop",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 9720 LEEDS",
+   "amount": 322.24,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE CAMBRIDGE",
+   "amount": 416.79,
+   "candidates": [
+    {
+     "item": "Studio Display stand adjustment",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 7649 CAMBRIDGE",
+   "amount": 17.95,
+   "candidates": [
+    {
+     "item": "Surge protected extension lead",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "RS COMPONENTS 8PRHQN",
+   "amount": 16.45,
+   "candidates": [
+    {
+     "item": "Fuses, assorted, 100 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 166.34,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1437 BELFAST",
+   "amount": 91.8,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 5229 LIVERPOOL",
+   "amount": 18.85,
+   "candidates": [
+    {
+     "item": "Disposable nitrile gloves, 200",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT LEEDS",
+   "amount": 87.81,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9276 MILTON KEYNES",
+   "amount": 164.29,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 C3NDRH",
+   "amount": 12.82,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7941 YORK",
+   "amount": 94.32,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BRIGHTON",
+   "amount": 18.45,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 3319 OXFO",
+   "amount": 29.5,
+   "candidates": [
+    {
+     "item": "Screws, assorted, 1200 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LYRECO UK LTD CTB2HZ",
+   "amount": 97.4,
+   "candidates": [
+    {
+     "item": "Toner cartridge, Brother TN-3512",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 4797 MILTON KEYNES",
+   "amount": 18.69,
+   "candidates": [
+    {
+     "item": "Disposable nitrile gloves, 200",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BRIGHTON",
+   "amount": 19.56,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY XTPEFG",
+   "amount": 96.48,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 3121 BRIGHTON",
+   "amount": 4499.39,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1881 NOTTINGHAM",
+   "amount": 93.93,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 9216 BRIGHTON",
+   "amount": 2271.75,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 4414 COVENTRY",
+   "amount": 507.49,
+   "candidates": [
+    {
+     "item": "Refundable deposit on scaffold tower",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "B & Q 8592 COVENTRY",
+   "amount": 15.9,
+   "candidates": [
+    {
+     "item": "Dust sheets, pack of 5",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CISCO SYSTEMS UK 7HDCQZ",
+   "amount": 301.62,
+   "candidates": [
+    {
+     "item": "8-port managed switch",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9500 BIRMINGHAM",
+   "amount": 94.82,
+   "candidates": [
+    {
+     "item": "Bench grinder 150mm",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 5523 BIRM",
+   "amount": 223.98,
+   "candidates": [
+    {
+     "item": "Logitech conference webcam",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "TOOLSTATION 8436 NOTTINGHAM",
+   "amount": 12.45,
+   "candidates": [
+    {
+     "item": "Masking tape, 12 rolls",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS GLASGOW",
+   "amount": 241.1,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 5212 GL",
+   "amount": 521.32,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD Y9PZKU",
+   "amount": 3518.87,
+   "candidates": [
+    {
+     "item": "Replacement commercial boiler, installed",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "HALFORDS AUTOCENTRE NOTTINGHAM",
+   "amount": 187.08,
+   "candidates": [
+    {
+     "item": "Van annual service and MOT",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 6537 YORK",
+   "amount": 4426.5,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE LONDON",
+   "amount": 209.59,
+   "candidates": [
+    {
+     "item": "MacBook battery service, out of warranty",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE CARDIFF",
+   "amount": 131.67,
+   "candidates": [
+    {
+     "item": "Apple Pencil (USB-C) plus case",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP LIVERPOOL",
+   "amount": 3005.74,
+   "candidates": [
+    {
+     "item": "Replacement flat roof covering, unit 4",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS SM4N4X",
+   "amount": 296.79,
+   "candidates": [
+    {
+     "item": "Monitor, 27in QHD",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "B & Q 1719 LEICESTER",
+   "amount": 15.01,
+   "candidates": [
+    {
+     "item": "Dust sheets, pack of 5",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS MA339D",
+   "amount": 300.97,
+   "candidates": [
+    {
+     "item": "Monitor, 27in QHD",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 154.56,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD 2EBECJ",
+   "amount": 29.12,
+   "candidates": [
+    {
+     "item": "USB-C to HDMI adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1358 BIRMINGHAM",
+   "amount": 93.86,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT BRIGHTON",
+   "amount": 154.39,
+   "candidates": [
+    {
+     "item": "Toner cartridge, HP 26X black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS M4USZR",
+   "amount": 14.89,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 5232 OXFORD",
+   "amount": 23.73,
+   "candidates": [
+    {
+     "item": "Circular saw blades, 3 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD HCAG3X",
+   "amount": 120.5,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 9668 BIRMINGHAM",
+   "amount": 18.08,
+   "candidates": [
+    {
+     "item": "Surge protected extension lead",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD UEUMBR",
+   "amount": 175.49,
+   "candidates": [
+    {
+     "item": "WD19S docking station",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD EPVTLR",
+   "amount": 31.56,
+   "candidates": [
+    {
+     "item": "USB-C to HDMI adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 2254 COVENTRY",
+   "amount": 94.03,
+   "candidates": [
+    {
+     "item": "Wet and dry vacuum 30L",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "HALFORDS AUTOCENTRE LEEDS",
+   "amount": 198.56,
+   "candidates": [
+    {
+     "item": "Van annual service and MOT",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT MILTON KEYNES",
+   "amount": 25.84,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 8950 COVENTRY",
+   "amount": 136.0,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9434 LEICESTER",
+   "amount": 666.07,
+   "candidates": [
+    {
+     "item": "Mitre saw, sliding compound",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 6477 LEEDS",
+   "amount": 502.18,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE GLASGOW",
+   "amount": 423.22,
+   "candidates": [
+    {
+     "item": "Studio Display stand adjustment",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 7899 NOTTINGHAM",
+   "amount": 265.99,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9432 BELFAST",
+   "amount": 91.91,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6107 MILTON KEYNES",
+   "amount": 34.95,
+   "candidates": [
+    {
+     "item": "Drill bit set, 100 piece",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 9588 LEEDS",
+   "amount": 18.82,
+   "candidates": [
+    {
+     "item": "Disposable nitrile gloves, 200",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 8914 LEEDS",
+   "amount": 162.67,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 5311 BELFAST",
+   "amount": 126.14,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CISCO SYSTEMS UK KJCVQA",
+   "amount": 281.57,
+   "candidates": [
+    {
+     "item": "8-port managed switch",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD 2SBGU7",
+   "amount": 3552.78,
+   "candidates": [
+    {
+     "item": "Replacement commercial boiler, installed",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 3442 L",
+   "amount": 257.63,
+   "candidates": [
+    {
+     "item": "Care & Repair plan, 3 year, up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "DELL UK LTD W8CLU5",
+   "amount": 1004.62,
+   "candidates": [
+    {
+     "item": "Latitude 5550 laptop",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 9371 LONDON",
+   "amount": 216.71,
+   "candidates": [
+    {
+     "item": "Logitech conference webcam",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD E1XDN3",
+   "amount": 181.36,
+   "candidates": [
+    {
+     "item": "WD19S docking station",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "LYRECO UK LTD GSVJBV",
+   "amount": 99.21,
+   "candidates": [
+    {
+     "item": "Toner cartridge, Brother TN-3512",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE NOTTINGHAM",
+   "amount": 52.46,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE CAMBRIDGE",
+   "amount": 57.02,
+   "candidates": [
+    {
+     "item": "App Store and iCloud+ charges, month",
+     "kind": "subscription",
+     "typical_life_months": 1
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD Z0BPWH",
+   "amount": 137.51,
+   "candidates": [
+    {
+     "item": "Annual boiler service",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS LEICESTER",
+   "amount": 206.51,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD 8FVB61",
+   "amount": 174.31,
+   "candidates": [
+    {
+     "item": "WD19S docking station",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS W067RE",
+   "amount": 310.63,
+   "candidates": [
+    {
+     "item": "Amazon gift card balance top-up",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 2763 CAMBRIDGE",
+   "amount": 91.36,
+   "candidates": [
+    {
+     "item": "Bench grinder 150mm",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 9228 EDINBURGH",
+   "amount": 340.29,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "RYMAN STATIONERY 5316 EDINBURG",
+   "amount": 22.39,
+   "candidates": [
+    {
+     "item": "Box files, pack of 10",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "HERMAN MILLER UK 1JLTNQ",
+   "amount": 651.42,
+   "candidates": [
+    {
+     "item": "Aeron task chair, refurbished",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT NEWCASTLE",
+   "amount": 90.34,
+   "candidates": [
+    {
+     "item": "Whiteboard markers and refills, bulk",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 5427 GLASGOW",
+   "amount": 95.03,
+   "candidates": [
+    {
+     "item": "Wet and dry vacuum 30L",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD UEM0UC",
+   "amount": 31.25,
+   "candidates": [
+    {
+     "item": "USB-C to HDMI adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 177.03,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 4966 LEEDS",
+   "amount": 197.14,
+   "candidates": [
+    {
+     "item": "Brother mono laser printer",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE NEWCASTLE",
+   "amount": 19.7,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LONDON",
+   "amount": 18.87,
+   "candidates": [
+    {
+     "item": "20W USB-C power adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "RS COMPONENTS FHCKN3",
+   "amount": 16.31,
+   "candidates": [
+    {
+     "item": "Fuses, assorted, 100 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT OXFORD",
+   "amount": 87.89,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "MICROSOFT*VMX60A",
+   "amount": 217.61,
+   "candidates": [
+    {
+     "item": "Microsoft 365 Business Premium, annual",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 80.35,
+   "candidates": [
+    {
+     "item": "Magic Mouse",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT BELFAST",
+   "amount": 90.47,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "RS COMPONENTS XJSE73",
+   "amount": 17.75,
+   "candidates": [
+    {
+     "item": "Fuses, assorted, 100 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TOOLSTATION 1178 NOTTINGHAM",
+   "amount": 23.5,
+   "candidates": [
+    {
+     "item": "Circular saw blades, 3 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "RS COMPONENTS 8M48DK",
+   "amount": 16.97,
+   "candidates": [
+    {
+     "item": "Fuses, assorted, 100 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 2685 NEWCASTLE",
+   "amount": 2183.82,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "CISCO SYSTEMS UK C4R3VC",
+   "amount": 300.67,
+   "candidates": [
+    {
+     "item": "8-port managed switch",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "IKEA BUSINESS SHEFFIELD",
+   "amount": 252.08,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT NEWCASTLE",
+   "amount": 87.01,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 8667 COVENTRY",
+   "amount": 493.49,
+   "candidates": [
+    {
+     "item": "Timber and fixings for fit-out",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP CAMBRIDGE",
+   "amount": 3040.33,
+   "candidates": [
+    {
+     "item": "Replacement flat roof covering, unit 4",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 BW68MW",
+   "amount": 13.67,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD JRMPYQ",
+   "amount": 128.25,
+   "candidates": [
+    {
+     "item": "Annual boiler service",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LEICESTER",
+   "amount": 19.81,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7047 CAMBRIDGE",
+   "amount": 29.47,
+   "candidates": [
+    {
+     "item": "Screws, assorted, 1200 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "B & Q 7541 NEWCASTLE",
+   "amount": 14.79,
+   "candidates": [
+    {
+     "item": "Dust sheets, pack of 5",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BIRMINGHAM",
+   "amount": 77.83,
+   "candidates": [
+    {
+     "item": "Magic Mouse",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD 77AN6U",
+   "amount": 115.38,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 8628 OXFORD",
+   "amount": 91.92,
+   "candidates": [
+    {
+     "item": "Bench grinder 150mm",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE NEWCASTLE",
+   "amount": 149.66,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "RS COMPONENTS HFPYKU",
+   "amount": 17.8,
+   "candidates": [
+    {
+     "item": "Fuses, assorted, 100 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD 1P1TDR",
+   "amount": 120.55,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS W6C1ZA",
+   "amount": 145.35,
+   "candidates": [
+    {
+     "item": "Ubiquiti access point",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT SOUTHAMPTON",
+   "amount": 151.33,
+   "candidates": [
+    {
+     "item": "Toner cartridge, HP 26X black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BIRMINGHAM",
+   "amount": 155.01,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS QRV0E7",
+   "amount": 9.32,
+   "candidates": [
+    {
+     "item": "Cable ties, 500 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 175.08,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 5838 OXFORD",
+   "amount": 27.28,
+   "candidates": [
+    {
+     "item": "Screws, assorted, 1200 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "EURO CAR PARTS 6638 READING",
+   "amount": 2202.7,
+   "candidates": [
+    {
+     "item": "Replacement gearbox, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 2YC7H1",
+   "amount": 308.05,
+   "candidates": [
+    {
+     "item": "Business Prime annual membership",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "APPLE STORE CARDIFF",
+   "amount": 205.74,
+   "candidates": [
+    {
+     "item": "AppleCare+ for Mac, 3 year, paid up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "APPLE STORE BIRMINGHAM",
+   "amount": 19.98,
+   "candidates": [
+    {
+     "item": "20W USB-C power adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS H5QECM",
+   "amount": 142.86,
+   "candidates": [
+    {
+     "item": "Ubiquiti access point",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 7961 SHEFFIELD",
+   "amount": 187.65,
+   "candidates": [
+    {
+     "item": "Brother mono laser printer",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS G69GS4",
+   "amount": 313.1,
+   "candidates": [
+    {
+     "item": "Amazon gift card balance top-up",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "APPLE STORE CAMBRIDGE",
+   "amount": 19.07,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE EDINBURGH",
+   "amount": 18.57,
+   "candidates": [
+    {
+     "item": "Polishing cloth",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 5155 GLASGOW",
+   "amount": 94.79,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT BRISTOL",
+   "amount": 93.42,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY 0JK6RG",
+   "amount": 98.33,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS A2CXU7",
+   "amount": 14.61,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 3994 CAMB",
+   "amount": 13.45,
+   "candidates": [
+    {
+     "item": "HDMI cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LEEDS",
+   "amount": 198.52,
+   "candidates": [
+    {
+     "item": "MacBook battery service, out of warranty",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6354 BRIGHTON",
+   "amount": 88.65,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT LEICESTER",
+   "amount": 87.28,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS CARDIFF",
+   "amount": 242.51,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 2928 MANCHESTER",
+   "amount": 87.97,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT NEWCASTLE",
+   "amount": 91.68,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "HERMAN MILLER UK BBRGRQ",
+   "amount": 676.85,
+   "candidates": [
+    {
+     "item": "Aeron task chair, refurbished",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 2944 EDINBURGH",
+   "amount": 257.25,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6254 COVENTRY",
+   "amount": 12.73,
+   "candidates": [
+    {
+     "item": "HDMI cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LONDON",
+   "amount": 205.58,
+   "candidates": [
+    {
+     "item": "MacBook battery service, out of warranty",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY V10FNR",
+   "amount": 94.91,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD 0K9KM1",
+   "amount": 44.13,
+   "candidates": [
+    {
+     "item": "Laptop power adapter 65W",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP BELFAST",
+   "amount": 2991.23,
+   "candidates": [
+    {
+     "item": "Replacement flat roof covering, unit 4",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "DELL UK LTD 6K3C3F",
+   "amount": 31.03,
+   "candidates": [
+    {
+     "item": "USB-C to HDMI adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 2241 SOUTHAMPTON",
+   "amount": 251.58,
+   "candidates": [
+    {
+     "item": "Care & Repair plan, 3 year, up front",
+     "kind": "prepaid_service",
+     "typical_life_months": 36
+    }
+   ],
+   "expect": "prepayment",
+   "label": "PREPAYMENT"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP MANCHESTER",
+   "amount": 28.97,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 7412 GLASGOW",
+   "amount": 18.65,
+   "candidates": [
+    {
+     "item": "Disposable nitrile gloves, 200",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 2193 BRIGHTON",
+   "amount": 93.84,
+   "candidates": [
+    {
+     "item": "Impact driver, bare unit",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT LIVERPOOL",
+   "amount": 156.88,
+   "candidates": [
+    {
+     "item": "Toner cartridge, HP 26X black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "LENOVO UNITED KINGDOM",
+   "amount": 175.96,
+   "candidates": [
+    {
+     "item": "ThinkVision 24in monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1050 YORK",
+   "amount": 131.75,
+   "candidates": [
+    {
+     "item": "Site transformer 3.3kVA",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE LIVERPOOL",
+   "amount": 134.85,
+   "candidates": [
+    {
+     "item": "Magic Trackpad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 1581 SOUTHAMPTON",
+   "amount": 13.72,
+   "candidates": [
+    {
+     "item": "HDMI cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 7844 MANCHESTER",
+   "amount": 18.11,
+   "candidates": [
+    {
+     "item": "Surge protected extension lead",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 7058 LEICESTER",
+   "amount": 214.03,
+   "candidates": [
+    {
+     "item": "Logitech conference webcam",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 2624 LEEDS",
+   "amount": 229.79,
+   "candidates": [
+    {
+     "item": "Logitech conference webcam",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE LEEDS",
+   "amount": 52.48,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "HERMAN MILLER UK KZ2G95",
+   "amount": 627.29,
+   "candidates": [
+    {
+     "item": "Aeron task chair, refurbished",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "EURO CAR PARTS 6417 GLASGOW",
+   "amount": 4186.32,
+   "candidates": [
+    {
+     "item": "Replacement engine, Transit, fitted",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 19.29,
+   "candidates": [
+    {
+     "item": "Polishing cloth",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE LEEDS",
+   "amount": 53.84,
+   "candidates": [
+    {
+     "item": "USB-C charge cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "HALFORDS AUTOCENTRE OXFORD",
+   "amount": 192.02,
+   "candidates": [
+    {
+     "item": "Van annual service and MOT",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD THR49Z",
+   "amount": 122.73,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 6711 BRIGHTON",
+   "amount": 263.8,
+   "candidates": [
+    {
+     "item": "Laser printer, colour",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1339 LONDON",
+   "amount": 29.0,
+   "candidates": [
+    {
+     "item": "Screws, assorted, 1200 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "HERMAN MILLER UK 9UNUEX",
+   "amount": 638.56,
+   "candidates": [
+    {
+     "item": "Aeron task chair, refurbished",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD N982S3",
+   "amount": 3655.92,
+   "candidates": [
+    {
+     "item": "Replacement commercial boiler, installed",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1788 LEEDS",
+   "amount": 168.94,
+   "candidates": [
+    {
+     "item": "DeWalt combi drill 18V",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS GU6NH3",
+   "amount": 296.12,
+   "candidates": [
+    {
+     "item": "Monitor, 27in QHD",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP YORK",
+   "amount": 2909.99,
+   "candidates": [
+    {
+     "item": "Replacement flat roof covering, unit 4",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 3815 EDINBURGH",
+   "amount": 17.52,
+   "candidates": [
+    {
+     "item": "Surge protected extension lead",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 0R1RAG",
+   "amount": 298.51,
+   "candidates": [
+    {
+     "item": "Amazon gift card balance top-up",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS SBUTQ5",
+   "amount": 9.24,
+   "candidates": [
+    {
+     "item": "Cable ties, 500 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 6283 YORK",
+   "amount": 624.03,
+   "candidates": [
+    {
+     "item": "Mitre saw, sliding compound",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1942 BIRMINGHAM",
+   "amount": 93.56,
+   "candidates": [
+    {
+     "item": "Ladder, 3 section",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BRISTOL",
+   "amount": 19.12,
+   "candidates": [
+    {
+     "item": "20W USB-C power adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 9084 SHEFFIELD",
+   "amount": 227.5,
+   "candidates": [
+    {
+     "item": "Logitech conference webcam",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT OXFORD",
+   "amount": 90.4,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE READING",
+   "amount": 82.44,
+   "candidates": [
+    {
+     "item": "Magic Mouse",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE BELFAST",
+   "amount": 128.23,
+   "candidates": [
+    {
+     "item": "Magic Trackpad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "IKEA BUSINESS READING",
+   "amount": 237.81,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "FARNELL ELEMENT14 JXQPBN",
+   "amount": 12.82,
+   "candidates": [
+    {
+     "item": "Jumper wire kit",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "OTIS LTD R2DT00",
+   "amount": 5632.31,
+   "candidates": [
+    {
+     "item": "Lift motor replacement",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "APPLE STORE SHEFFIELD",
+   "amount": 133.19,
+   "candidates": [
+    {
+     "item": "Magic Trackpad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT GLASGOW",
+   "amount": 90.84,
+   "candidates": [
+    {
+     "item": "A4 paper, 20 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 4505 Y",
+   "amount": 18.33,
+   "candidates": [
+    {
+     "item": "Surge protected extension lead",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE BRISTOL",
+   "amount": 127.83,
+   "candidates": [
+    {
+     "item": "Apple Pencil (USB-C) plus case",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP LONDON",
+   "amount": 28.84,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 3268 EDINBURGH",
+   "amount": 12.98,
+   "candidates": [
+    {
+     "item": "HDMI cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 7941 BRIGHTON",
+   "amount": 337.13,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE LIVERPOOL",
+   "amount": 204.23,
+   "candidates": [
+    {
+     "item": "Magic Keyboard with Touch ID and numeric keypad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT MILTON KEYNES",
+   "amount": 25.88,
+   "candidates": [
+    {
+     "item": "A4 paper, 5 reams",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 6275 NO",
+   "amount": 513.49,
+   "candidates": [
+    {
+     "item": "Refundable deposit on scaffold tower",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "APPLE STORE NEWCASTLE",
+   "amount": 18.66,
+   "candidates": [
+    {
+     "item": "USB-C to Lightning cable 1m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD L0UWG8",
+   "amount": 44.96,
+   "candidates": [
+    {
+     "item": "Laptop power adapter 65W",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS 03UDDG",
+   "amount": 15.08,
+   "candidates": [
+    {
+     "item": "AA batteries, pack of 24",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD WP4LED",
+   "amount": 31.41,
+   "candidates": [
+    {
+     "item": "USB-C to HDMI adapter",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "TRAVIS PERKINS 7959 LIVERPOOL",
+   "amount": 494.3,
+   "candidates": [
+    {
+     "item": "Refundable deposit on scaffold tower",
+     "kind": "stored_value",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "asset",
+   "label": "ASSET_NOT_EXPENSE"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD 6L16EU",
+   "amount": 3649.91,
+   "candidates": [
+    {
+     "item": "Replacement commercial boiler, installed",
+     "kind": "part_replacement",
+     "typical_life_months": 60
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_PPE"
+  },
+  {
+   "vendor": "RS COMPONENTS Z7DFSP",
+   "amount": 9.35,
+   "candidates": [
+    {
+     "item": "Thermal paste, 5g",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS LEEDS",
+   "amount": 256.82,
+   "candidates": [
+    {
+     "item": "Bekant desk 160x80",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "VIKING DIRECT CARDIFF",
+   "amount": 87.36,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CISCO SYSTEMS UK 6JVJUV",
+   "amount": 297.09,
+   "candidates": [
+    {
+     "item": "8-port managed switch",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY ULDCR4",
+   "amount": 99.09,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD WUBGUC",
+   "amount": 44.71,
+   "candidates": [
+    {
+     "item": "Laptop power adapter 65W",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "IKEA BUSINESS NEWCASTLE",
+   "amount": 209.05,
+   "candidates": [
+    {
+     "item": "Office chair, Markus",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "BRITISH GAS BUSINESS DD BTSXAX",
+   "amount": 129.34,
+   "candidates": [
+    {
+     "item": "Annual boiler service",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 4878 OXFORD",
+   "amount": 12.75,
+   "candidates": [
+    {
+     "item": "HDMI cable 2m",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE CAMBRIDGE",
+   "amount": 130.43,
+   "candidates": [
+    {
+     "item": "Magic Trackpad",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "KWIK FIT 1407 BIRMINGHAM",
+   "amount": 419.52,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 1385 YORK",
+   "amount": 18.48,
+   "candidates": [
+    {
+     "item": "Surge protected extension lead",
+     "kind": "accessory",
+     "typical_life_months": 24
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CHUBB FIRE & SECURITY 39281B",
+   "amount": 96.57,
+   "candidates": [
+    {
+     "item": "Fire extinguisher annual inspection",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "SCREWFIX DIRECT 1357 GLASGOW",
+   "amount": 88.7,
+   "candidates": [
+    {
+     "item": "Bench grinder 150mm",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "WICKES BUILDING SUP YORK",
+   "amount": 29.46,
+   "candidates": [
+    {
+     "item": "Filler and sealant, 6 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "AMAZON BUSINESS G621ME",
+   "amount": 297.67,
+   "candidates": [
+    {
+     "item": "Monitor, 27in QHD",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS BQUM2M",
+   "amount": 9.11,
+   "candidates": [
+    {
+     "item": "Cable ties, 500 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "VIKING DIRECT EDINBURGH",
+   "amount": 92.17,
+   "candidates": [
+    {
+     "item": "Toner, Canon 055 black",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "APPLE STORE READING",
+   "amount": 82.24,
+   "candidates": [
+    {
+     "item": "Magic Mouse",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "DELL UK LTD MY8M44",
+   "amount": 120.54,
+   "candidates": [
+    {
+     "item": "Laptop keyboard replacement, repair",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "CURRYS BUSINESS 5088 MANCHESTER",
+   "amount": 323.61,
+   "candidates": [
+    {
+     "item": "Dell 27in 4K monitor",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE MANCHESTER",
+   "amount": 77.86,
+   "candidates": [
+    {
+     "item": "Magic Mouse",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "AMAZON BUSINESS V7VFW0",
+   "amount": 9.19,
+   "candidates": [
+    {
+     "item": "Cable ties, 500 pack",
+     "kind": "consumable",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "DELL UK LTD ZUHQJ1",
+   "amount": 941.24,
+   "candidates": [
+    {
+     "item": "Latitude 5550 laptop",
+     "kind": "standalone",
+     "typical_life_months": 48
+    }
+   ],
+   "expect": "capitalise",
+   "label": "IAS16_CANDIDATE"
+  },
+  {
+   "vendor": "APPLE STORE READING",
+   "amount": 53.13,
+   "candidates": [
+    {
+     "item": "App Store and iCloud+ charges, month",
+     "kind": "subscription",
+     "typical_life_months": 1
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "KWIK FIT 5871 READING",
+   "amount": 268.73,
+   "candidates": [
+    {
+     "item": "Brake pads and discs, front",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  },
+  {
+   "vendor": "KWIK FIT 6270 EDINBURGH",
+   "amount": 422.8,
+   "candidates": [
+    {
+     "item": "Four tyres fitted, Transit",
+     "kind": "servicing",
+     "typical_life_months": 0
+    }
+   ],
+   "expect": "expense",
+   "label": "OPEX"
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "moduler:argyle street offices:795": {
+  "candidates": [
+   {
+    "item": "Office rent, one month",
+    "typical_life_months": 0,
+    "kind": "lease"
+   },
+   {
+    "item": "Serviced office desk, one month",
+    "typical_life_months": 0,
+    "kind": "lease"
+   },
+   {
+    "item": "Meeting room hire, one day",
+    "typical_life_months": 0,
+    "kind": "lease"
+   },
+   {
+    "item": "Office cleaning contract, one month",
+    "typical_life_months": 0,
+    "kind": "servicing"
+   },
+   {
+    "item": "Business rates, one quarter",
+    "typical_life_months": 0,
+    "kind": "unknown"
+   },
+   {
+    "item": "Utilities, one quarter",
+    "typical_life_months": 0,
+    "kind": "unknown"
+   },
+   {
+    "item": "Office furniture, desk and chair",
+    "typical_life_months": 60,
+    "kind": "standalone"
+   },
+   {
+    "item": "Office supplies, bulk order",
+    "typical_life_months": 0,
+    "kind": "consumable"
+   },
+   {
+    "item": "Security deposit, refundable",
+    "typical_life_months": 0,
+    "kind": "stored_value"
+   }
+  ]
+ },
+ "moduler:apple search ads:181": {
+  "candidates": [
+   {
+    "item": "App Store search ads campaign",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   }
+  ]
+ },
+ "moduler:clarifai:403": {
+  "candidates": [
+   {
+    "item": "AI API usage, monthly subscription",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "AI API prepaid credits",
+    "typical_life_months": 0,
+    "kind": "prepaid_service"
+   },
+   {
+    "item": "AI platform annual plan",
+    "typical_life_months": 12,
+    "kind": "subscription"
+   },
+   {
+    "item": "AI model training compute credits",
+    "typical_life_months": 0,
+    "kind": "consumable"
+   }
+  ]
+ },
+ "moduler:clarifai:76": {
+  "candidates": [
+   {
+    "item": "API usage subscription",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "API prepaid credits",
+    "typical_life_months": 0,
+    "kind": "prepaid_service"
+   },
+   {
+    "item": "API account top-up",
+    "typical_life_months": 0,
+    "kind": "stored_value"
+   }
+  ]
+ },
+ "moduler:apple search ads:300": {
+  "candidates": [
+   {
+    "item": "Apple Search Ads campaign spend",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   }
+  ]
+ },
+ "moduler:clarifai:351": {
+  "candidates": [
+   {
+    "item": "Clarifai API usage, monthly subscription",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "Clarifai annual API plan, prepaid",
+    "typical_life_months": 12,
+    "kind": "prepaid_service"
+   },
+   {
+    "item": "Clarifai account credit top-up",
+    "typical_life_months": 0,
+    "kind": "stored_value"
+   }
+  ]
+ },
+ "moduler:apple search ads:494": {
+  "candidates": [
+   {
+    "item": "Apple Search Ads campaign spend",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   }
+  ]
+ },
+ "moduler:apple developer:8": {
+  "candidates": [
+   {
+    "item": "Apple Developer Program annual membership",
+    "typical_life_months": 12,
+    "kind": "prepaid_service"
+   },
+   {
+    "item": "Apple Developer Program monthly subscription",
+    "typical_life_months": 1,
+    "kind": "subscription"
+   },
+   {
+    "item": "App Store Connect / developer account fee",
+    "typical_life_months": 12,
+    "kind": "prepaid_service"
+   }
+  ]
+ },
+ "moduler:clarifai:394": {
+  "candidates": [
+   {
+    "item": "Clarifai API usage, monthly plan",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   },
+   {
+    "item": "Clarifai annual API plan, prepaid",
+    "typical_life_months": 12,
+    "kind": "prepaid_service"
+   },
+   {
+    "item": "Clarifai enterprise API subscription",
+    "typical_life_months": 0,
+    "kind": "subscription"
+   }
+  ]
+ }
+}

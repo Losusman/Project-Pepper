@@ -1,0 +1,25 @@
+{
+  "_comment": "Global Vendor System — PRICING. Bank amount -> plan -> term_months (the months ONE payment covers). A match needs zero API; an unregistered price triggers one API pull, then it is appended to vendor_pricing_learned.jsonl. term_months reflects the PAYMENT's coverage, not the contract length: a monthly-billed annual contract is term 1; only an upfront lump is term 12.",
+  "vendors": {
+    "anthropic": {"vendor": "Anthropic (Claude)", "plans": [
+      {"name": "Claude Pro Monthly", "price": 20.00, "currency": "USD", "term_months": 1, "period": "monthly"},
+      {"name": "Claude Pro Annual", "price": 120.00, "currency": "USD", "term_months": 12, "period": "annual"},
+      {"name": "Claude Team Monthly", "price": 30.00, "currency": "USD", "term_months": 1, "period": "monthly"}
+    ]},
+    "openai": {"vendor": "OpenAI", "plans": [
+      {"name": "ChatGPT Plus", "price": 20.00, "currency": "USD", "term_months": 1, "period": "monthly"}
+    ]},
+    "github": {"vendor": "GitHub", "plans": [
+      {"name": "Copilot Monthly", "price": 10.00, "currency": "USD", "term_months": 1, "period": "monthly"},
+      {"name": "Copilot Annual", "price": 100.00, "currency": "USD", "term_months": 12, "period": "annual"}
+    ]},
+    "google": {"vendor": "Google Workspace", "plans": [
+      {"name": "Business Starter (monthly)", "price": 6.00, "currency": "GBP", "term_months": 1, "period": "monthly"},
+      {"name": "Business Starter (annual prepaid)", "price": 57.60, "currency": "GBP", "term_months": 12, "period": "annual"}
+    ]},
+    "microsoft": {"vendor": "Microsoft 365", "plans": [
+      {"name": "365 Business Standard (monthly)", "price": 11.00, "currency": "GBP", "term_months": 1, "period": "monthly"},
+      {"name": "365 Business Standard (annual)", "price": 132.00, "currency": "GBP", "term_months": 12, "period": "annual"}
+    ]}
+  }
+}

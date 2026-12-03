@@ -1,0 +1,211 @@
+{
+ "59af330681ba": {
+  "date": "2025-01-12",
+  "desc": "NUTRITIONIST CONTENT 6XM1SKM",
+  "amount": "-476.11",
+  "event": "UNKNOWN",
+  "status": "UNKNOWN",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)",
+  "state": "open",
+  "reason": "unidentified",
+  "says": "Nothing in this row identifies what it is.",
+  "remedy": "A person must say what this was.",
+  "asks_person": true,
+  "retry": false
+ },
+ "b34aaeb97d59": {
+  "date": "2025-01-13",
+  "desc": "CLARIFAI*API QA5NDF0",
+  "amount": "-403.79",
+  "event": "UNKNOWN",
+  "status": "UNCLASSIFIED",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 403.79? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "state": "open",
+  "reason": "named_fact_required"
+ },
+ "0a8989a0abd5": {
+  "date": "2025-01-15",
+  "desc": "NUTRITIONIST CONTENT ZE2K74U",
+  "amount": "-489.37",
+  "event": "UNKNOWN",
+  "status": "UNKNOWN",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)",
+  "state": "open",
+  "reason": "unidentified",
+  "says": "Nothing in this row identifies what it is.",
+  "remedy": "A person must say what this was.",
+  "asks_person": true,
+  "retry": false
+ },
+ "214e3e5e9d93": {
+  "date": "2025-01-18",
+  "desc": "CLARIFAI*API 2KQTH6W",
+  "amount": "-351.22",
+  "event": "UNKNOWN",
+  "status": "UNCLASSIFIED",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 351.22? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "state": "open",
+  "reason": "named_fact_required"
+ },
+ "0fa26ee62f58": {
+  "date": "2025-01-20",
+  "desc": "MIXPANEL DQ8X5BB",
+  "amount": "-176.76",
+  "event": "UNKNOWN",
+  "status": "UNKNOWN",
+  "missing": [
+   "any earned evidence"
+  ],
+  "ask": "What economic event was this? (No detector earned enough evidence.)",
+  "state": "open",
+  "reason": "unidentified",
+  "says": "Nothing in this row identifies what it is.",
+  "remedy": "A person must say what this was.",
+  "asks_person": true,
+  "retry": false
+ },
+ "935a3c820105": {
+  "date": "2025-01-26",
+  "desc": "CLARIFAI*API NKXG0L7",
+  "amount": "-394.19",
+  "event": "UNKNOWN",
+  "status": "UNCLASSIFIED",
+  "missing": [
+   "what was bought"
+  ],
+  "ask": "What did you buy from clarifai for 394.19? A lasting item (a laptop, a desk, a screen) is an asset; accessories and supplies are a cost.",
+  "state": "open",
+  "reason": "named_fact_required"
+ },
+ "181a4220f9c0": {
+  "date": "2025-01-31",
+  "desc": "BACS PRIYA OKONKWO ASLREN",
+  "amount": "-1683.93",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "845062b8cc31": {
+  "date": "2025-01-31",
+  "desc": "BACS RYAN RUTHERFORD U0TC4Z",
+  "amount": "-1049.78",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "893685210eb6": {
+  "date": "2025-01-31",
+  "desc": "BACS CHLOE BHATTI F9AHC0",
+  "amount": "-1753.01",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "e8a8a0203f00": {
+  "date": "2025-01-31",
+  "desc": "BACS GRACE HARGREAVES 91USSG",
+  "amount": "-1442.41",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "f35a565f7a1b": {
+  "date": "2025-01-31",
+  "desc": "BACS EMILY FAIRBANKS KQ5JGZ",
+  "amount": "-1480.89",
+  "event": "PERSON_PAYMENT",
+  "status": "CORROBORATED",
+  "missing": [
+   "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative."
+  ],
+  "ask": "Payment to a person \u2014 contractor invoice, loan, owner drawing, or expense?",
+  "state": "open",
+  "reason": "evidence_below_bar",
+  "says": "Identified as PERSON_PAYMENT at CORROBORATED, which needs PROVEN. Present: transport, pattern. Missing: 1 more independent witness(es) - transport and pattern only says how the money travelled and the wording of the narrative.",
+  "remedy": "Supply the missing witness, or confirm the event directly.",
+  "asks_person": true,
+  "retry": false
+ },
+ "f7435b4487b3": {
+  "date": "2025-01-31",
+  "desc": "CREDIT INTEREST 1.11% AER TO 31-01-25",
+  "amount": "24.10",
+  "event": "INTEREST_EARNED",
+  "status": "UNKNOWN",
+  "missing": [
+   "Two sources disagree about this row: conflict:account-subtype"
+  ],
+  "ask": "What economic event was this?",
+  "state": "open",
+  "reason": "sources_conflict",
+  "says": "Two sources disagree about this row: conflict:account-subtype",
+  "remedy": "This needs a person. A disagreement is not resolved by waiting.",
+  "asks_person": true,
+  "retry": false
+ },
+ "f45213bd0600": {
+  "date": "2025-01-31",
+  "desc": "CREDIT INTEREST 0.89% AER TO 31-01-25",
+  "amount": "28.07",
+  "event": "INTEREST_EARNED",
+  "status": "UNKNOWN",
+  "missing": [
+   "Two sources disagree about this row: conflict:account-subtype"
+  ],
+  "ask": "What economic event was this?",
+  "state": "open",
+  "reason": "sources_conflict",
+  "says": "Two sources disagree about this row: conflict:account-subtype",
+  "remedy": "This needs a person. A disagreement is not resolved by waiting.",
+  "asks_person": true,
+  "retry": false
+ }
+}

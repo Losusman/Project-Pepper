@@ -1,0 +1,86 @@
+[
+ {
+  "account_id": "GB37REVO04475488313018",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Revolut Business Helsinki",
+  "aliases": [
+   "revolut business helsinki"
+  ],
+  "opening_balance": 50247.94,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "helsinki"
+ },
+ {
+  "account_id": "GB71ALLI60759862102452",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Allica Bank Helsinki",
+  "aliases": [
+   "allica bank helsinki"
+  ],
+  "opening_balance": 37375.54,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "helsinki"
+ },
+ {
+  "account_id": "GB50HBUK40578010464249",
+  "subtype": "current",
+  "currency": "GBP",
+  "mask": "",
+  "name": "HSBC UK Helsinki",
+  "aliases": [
+   "hsbc uk helsinki"
+  ],
+  "opening_balance": 26602.99,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "helsinki"
+ },
+ {
+  "account_id": "GB72PNBP16104144166800",
+  "subtype": "savings",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Wells Fargo Helsinki Reserve",
+  "aliases": [
+   "wells fargo helsinki reserve"
+  ],
+  "opening_balance": 70021.61,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "helsinki"
+ },
+ {
+  "account_id": "GB78LOYD30865281645567",
+  "subtype": "overdraft",
+  "currency": "GBP",
+  "mask": "",
+  "name": "Lloyds Bank Helsinki Facility",
+  "aliases": [
+   "lloyds bank helsinki facility"
+  ],
+  "opening_balance": -7145.55,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "helsinki"
+ },
+ {
+  "account_id": "08814286560",
+  "subtype": "fx",
+  "currency": "USD",
+  "mask": "",
+  "name": "Wise Business Helsinki USD",
+  "aliases": [
+   "wise business helsinki usd"
+  ],
+  "opening_balance": 17336.65,
+  "limit": null,
+  "rate_ref": "",
+  "entity_id": "helsinki"
+ }
+]
