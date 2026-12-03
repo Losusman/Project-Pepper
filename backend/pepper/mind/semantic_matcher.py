@@ -48,6 +48,21 @@ class EmbedderUnavailable(RuntimeError):
     expense every asset bought while it lasted."""
 
 
+# 429 codes that mean the ACCOUNT cannot be served - waiting does not change them.
+ACCOUNT_REFUSALS = frozenset({"billing_not_active", "insufficient_quota",
+                              "billing_hard_limit_reached", "account_deactivated"})
+DOWN_COOLDOWN_SECONDS = 120
+
+
+def _refusal_code(http_error):
+    """The provider's own error code from a 429 body, or "" when it does not say."""
+    try:
+        body = json.loads(http_error.read() or b"{}").get("error") or {}
+        return str(body.get("code") or body.get("type") or "")
+    except Exception:
+        return ""
+
+
 def _norm(v):
     n = math.sqrt(sum(x * x for x in v)) or 1.0
     return [x / n for x in v]
@@ -82,6 +97,8 @@ class OpenAIEmbedder:
         self.key, self.model, self.base = api_key, model, base_url.rstrip("/")
         self.name = "openai-" + model
         self.calls = 0
+        self._down_until = 0.0          # monotonic time; while in the future, do not call
+        self._down_why = ""
         self._mem = {}
 
     def embed(self, text, retries=10, wait=10):
@@ -101,12 +118,23 @@ class OpenAIEmbedder:
         so the caller can tell "the embedder is down" from "this text has no match". They
         are not the same answer: the second is evidence, the first is the absence of it,
         and treating one as the other is how a network fault silently becomes an
-        accounting decision."""
+        accounting decision.
+
+        A REFUSAL THAT WAITING CANNOT CHANGE IS NOT A BLIP. A 429 also means "your account
+        cannot pay" (billing_not_active, insufficient_quota). On 3 Dec 2026 that answer was
+        retried as if the service were busy - ten tries, ten seconds apart, on EVERY row -
+        and a 183-row company took 23 minutes instead of under two, while preflight said
+        READY. Such a refusal now stops at once, and the embedder stays down for the rest of
+        this run: every later row parks for retry without calling. A transient fault that
+        outlasts its retries stays down for a cooldown, so one outage costs one wait, not
+        one wait per row."""
         if text in self._mem:
             return self._mem[text]
         import time
         import urllib.error
         import urllib.request
+        if time.monotonic() < self._down_until:
+            raise EmbedderUnavailable("embedder down: " + self._down_why)
         last = None
         for attempt in range(1, max(1, retries) + 1):
             self.calls += 1
@@ -125,14 +153,20 @@ class OpenAIEmbedder:
                 # 429/5xx are worth waiting out; 4xx auth/shape errors never resolve
                 if e.code not in (429, 500, 502, 503, 504):
                     raise
+                code = _refusal_code(e) if e.code == 429 else ""
+                if code in ACCOUNT_REFUSALS:
+                    self._down_until = float("inf")
+                    self._down_why = "the provider refused the account (%s)" % code
+                    raise EmbedderUnavailable(self._down_why)
                 last = e
             except Exception as e:                     # URLError, socket timeout, DNS
                 last = e
             if attempt < retries:
                 time.sleep(wait)
-        raise EmbedderUnavailable(
-            "embedder unreachable after %d attempts %ds apart: %s: %s"
-            % (retries, wait, type(last).__name__, str(last)[:120]))
+        self._down_until = time.monotonic() + DOWN_COOLDOWN_SECONDS
+        self._down_why = "unreachable after %d attempts %ds apart: %s: %s" % (
+            retries, wait, type(last).__name__, str(last)[:120])
+        raise EmbedderUnavailable("embedder " + self._down_why)
 
 
 # Plain-language description of WHAT each function covers, in transaction terms — this is

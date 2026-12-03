@@ -9089,6 +9089,53 @@ def t_the_accountability_log_names_every_attempt_and_cannot_be_edited():
     shutil.rmtree(root, ignore_errors=True)
 
 
+def t_an_embedder_refusal_that_waiting_cannot_change_stops_at_once():
+    """3 Dec 2026: the OpenAI account's billing was inactive. Every embedding came back
+    429 billing_not_active, was retried as a busy server - ten tries, ten seconds apart,
+    on every row - and a 183-row company took 23 minutes. An account refusal stops on the
+    first answer and the embedder stays down for the run; a transient fault that outlasts
+    its retries waits ONCE, then later rows skip the call during the cooldown. Either way
+    the row gets EmbedderUnavailable, so the pipeline parks it for retry, never guesses."""
+    import io, time as _time, urllib.error, urllib.request
+    from backend.pepper.mind import semantic_matcher as smx
+    calls, sleeps = [], []
+    real_open, real_sleep = urllib.request.urlopen, _time.sleep
+
+    def refuse(code, body):
+        def opener(req, timeout=None):
+            calls.append(req.full_url)
+            raise urllib.error.HTTPError(req.full_url, code, "refused", {},
+                                         io.BytesIO(json.dumps(body).encode()))
+        return opener
+    try:
+        _time.sleep = lambda s: sleeps.append(s)
+        urllib.request.urlopen = refuse(429, {"error": {"code": "billing_not_active",
+                                                        "type": "insufficient_quota"}})
+        emb = smx.OpenAIEmbedder("test-key")
+        for text in ("office chair", "laptop", "printer"):
+            try:
+                emb.embed(text)
+                assert False, "a refused account cannot return a vector"
+            except smx.EmbedderUnavailable as e:
+                assert "billing_not_active" in str(e), str(e)
+        assert len(calls) == 1 and not sleeps, \
+            "one call, no waiting, then down for the run: %d calls, %d sleeps" % (len(calls), len(sleeps))
+
+        calls.clear(); sleeps.clear()
+        urllib.request.urlopen = refuse(503, {"error": {"message": "busy"}})
+        emb = smx.OpenAIEmbedder("test-key")
+        for text in ("office chair", "laptop"):
+            try:
+                emb.embed(text, retries=3, wait=10)
+                assert False
+            except smx.EmbedderUnavailable:
+                pass
+        assert len(calls) == 3 and sleeps == [10, 10], \
+            "a busy server is waited out once, then the cooldown skips: %d calls %s" % (len(calls), sleeps)
+    finally:
+        urllib.request.urlopen, _time.sleep = real_open, real_sleep
+
+
 def t_settings_show_the_company_and_never_the_deployment():
     """Company > Settings reads /api/settings. It serves the company's own choices, read
     through the engine's loader (so a value left out shows the default the engine uses),
@@ -11396,6 +11443,7 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_nobody_gives_out_what_they_do_not_hold,
          t_a_staff_answer_settles_but_does_not_teach_the_ai,
          t_the_accountability_log_names_every_attempt_and_cannot_be_edited,
+         t_an_embedder_refusal_that_waiting_cannot_change_stops_at_once,
          t_settings_show_the_company_and_never_the_deployment,
          t_the_web_api_asks_who_is_acting_and_logs_it,
          t_the_assistant_reads_the_books_and_never_writes_them,

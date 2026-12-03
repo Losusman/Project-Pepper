@@ -189,6 +189,23 @@ def check_models():
                    "%.2f %s%s" % (bal, cur, " - nearly out; top up before a run" if bal < LOW_BALANCE_USD else ""))
         except Exception as e:
             record("WARN", "models", "DeepSeek balance", "could not read: %s" % str(e)[:100])
+    # the embeddings service: the rung that picks the IFRS rule for a purchase. It was not
+    # checked here, so on 3 Dec 2026 an inactive OpenAI account passed as READY and the run
+    # crawled. One real call; the key never leaves the embedder.
+    if getattr(p, "semantic", "") != "openai":
+        record("WARN", "models", "embeddings",
+               "no OpenAI key - rule matching runs on the offline fallback")
+    else:
+        from backend.pepper.mind import semantic_matcher as smx
+        t = time.time()
+        try:
+            p.matcher.embedder.embed("preflight %f" % t, retries=1)
+            record("PASS", "models", "embeddings " + p.matcher.embedder.name,
+                   "answered in %.1fs" % (time.time() - t))
+        except smx.EmbedderUnavailable as e:
+            record("FAIL", "models", "embeddings", str(e)[:120])
+        except Exception as e:
+            record("FAIL", "models", "embeddings", "%s: %s" % (type(e).__name__, str(e)[:100]))
     if getattr(p.cfg, "llm_force_primary", False):
         record("WARN", "models", "kill switch", "llm_force_primary is ON - everything goes to the cloud")
 
