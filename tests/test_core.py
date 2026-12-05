@@ -12,6 +12,7 @@ from decimal import Decimal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+os.environ["PEPPER_HMAC_KEY"] = "42" * 32
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
@@ -3465,12 +3466,24 @@ def t_gateway_asks_the_suspense_queue():
     import time
     import gateway as gw
 
-    # A TIMEOUT IS NOT AN ANSWER. Silence must skip and leave the item exactly as it was;
-    # a resolver that recorded silence as a decision would fill the books with answers
-    # nobody gave.
-    started = time.time()
-    assert gw.timed_input("", 1) is None, "an unanswered question must return None"
-    assert 0.9 < time.time() - started < 4, "the window must actually bound the wait"
+    if os.name == "nt":
+        started = time.time()
+        assert gw.timed_input("", 1) is None, "an unanswered question must return None"
+        assert 0.9 < time.time() - started < 4, "the window must actually bound the wait"
+    else:
+        import io, select
+        old_stdin, old_select = sys.stdin, select.select
+        try:
+            sys.stdin = io.StringIO("")
+            select.select = lambda *args: ([sys.stdin], [], [])
+            assert gw.timed_input("", 1) is None, "EOF is not an answer"
+            select.select = lambda ready, writable, exceptional, timeout: (
+                time.sleep(timeout) or [], [], [])
+            started = time.time()
+            assert gw.timed_input("", 0.1) is None
+            assert 0.09 < time.time() - started < 1, "the window must actually bound the wait"
+        finally:
+            sys.stdin, select.select = old_stdin, old_select
 
     # five consecutive silences end the session — somebody has walked away, and a resolver
     # talking to an empty room should stop rather than march through a hundred items
@@ -11251,6 +11264,406 @@ def t_a_customer_can_be_invoiced_in_a_foreign_currency_on_the_accrual_basis():
     shutil.rmtree(root, ignore_errors=True)
 
 
+def _security_http(server, method, path, headers=None, body=None):
+    import http.client
+    conn = http.client.HTTPConnection("127.0.0.1", server.server_address[1], timeout=2)
+    try:
+        conn.request(method, path, body=body, headers=headers or {})
+        response = conn.getresponse()
+        return response.status, response.read()
+    except Exception as exc:
+        return None, str(exc).encode()
+    finally:
+        conn.close()
+
+
+def _write_legacy_hmac_record(path, record, prev, secret):
+    import hashlib
+    import hmac
+    record = dict(record, prev=prev)
+    body = json.dumps({k: v for k, v in record.items() if k not in ("hash", "prev")},
+                      sort_keys=True, default=str)
+    record["hash"] = hmac.new(secret, (prev + body).encode(), hashlib.sha256).hexdigest()[:16]
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record) + "\n")
+    return record["hash"]
+
+
+def t_api_rejects_cross_origin_and_non_json_posts():
+    import shutil, threading
+    from backend.pepper.web import api as web
+
+    saved_hosts = os.environ.pop("PEPPER_ALLOWED_HOSTS", None)
+    root, _ = _invoice_books()
+    server = web._ExclusiveServer(("127.0.0.1", 0),
+                                  web.make_handler(root, web._Engine(root), False,
+                                                   os.path.join(root, "x.html")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    failures = []
+    payload = json.dumps({"id": "csrf-test", "filename": "invoice.pdf",
+                          "content_type": "application/pdf", "data": "ZmFrZQ=="}).encode()
+    try:
+        code, body = _security_http(server, "POST", "/api/attachment",
+                                    {"Content-Type": "text/plain"}, payload)
+        if code != 415 or json.loads(body).get("error") != "json_only":
+            failures.append("text/plain POST returned %s %r" % (code, body))
+        if os.path.exists(os.path.join(root, "books", "attachments")):
+            failures.append("text/plain POST wrote an attachment")
+
+        code, body = _security_http(server, "POST", "/api/attachment",
+                                    {"Content-Type": "application/json",
+                                     "Origin": "https://evil.example"}, payload)
+        if code != 403 or json.loads(body).get("error") != "cross_origin":
+            failures.append("evil Origin returned %s %r" % (code, body))
+        if os.path.exists(os.path.join(root, "books", "attachments")):
+            failures.append("cross-origin POST wrote an attachment")
+
+        os.environ["PEPPER_ALLOWED_HOSTS"] = "Proxy.Example:443"
+        code, body = _security_http(
+            server, "POST", "/api/not-a-route",
+            {"Host": "proxy.example:443", "Origin": "https://PROXY.EXAMPLE:443",
+             "Content-Type": "application/json"}, b"{}")
+        if code != 404:
+            failures.append("configured HTTPS proxy origin returned %s %r" % (code, body))
+    finally:
+        server.shutdown()
+        server.server_close()
+        shutil.rmtree(root, ignore_errors=True)
+        if saved_hosts is not None:
+            os.environ["PEPPER_ALLOWED_HOSTS"] = saved_hosts
+        else:
+            os.environ.pop("PEPPER_ALLOWED_HOSTS", None)
+    assert not failures, "\n".join(failures)
+
+
+def t_api_checks_host_and_body_size():
+    import shutil, threading
+    from backend.pepper.web import api as web
+
+    saved_hosts = os.environ.pop("PEPPER_ALLOWED_HOSTS", None)
+    root, _ = _invoice_books()
+    server = web._ExclusiveServer(("127.0.0.1", 0),
+                                  web.make_handler(root, web._Engine(root), False,
+                                                   os.path.join(root, "x.html")))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    failures = []
+    try:
+        code, body = _security_http(server, "GET", "/api/health",
+                                    {"Host": "attacker.example:%d" %
+                                     server.server_address[1]})
+        if code != 403 or json.loads(body).get("error") != "bad_host":
+            failures.append("attacker Host returned %s %r" % (code, body))
+
+        code, body = _security_http(server, "GET", "/api/health")
+        if code != 200:
+            failures.append("loopback Host returned %s %r" % (code, body))
+
+        code, body = _security_http(
+            server, "GET", "/ui/missing.css",
+            {"Host": "attacker.example:%d" % server.server_address[1]})
+        if code != 403 or json.loads(body).get("error") != "bad_host":
+            failures.append("static request bypassed Host check: %s %r" % (code, body))
+
+        max_body = getattr(web, "MAX_BODY_BYTES", 36 * 1024 * 1024)
+        if max_body != 36 * 1024 * 1024:
+            failures.append("MAX_BODY_BYTES is %r" % max_body)
+        code, body = _security_http(
+            server, "POST", "/api/attachment",
+            {"Content-Type": "application/json", "Content-Length": str(max_body + 1)})
+        if code != 413 or json.loads(body).get("error") != "too_large":
+            failures.append("oversized body returned %s %r" % (code, body))
+    finally:
+        server.shutdown()
+        server.server_close()
+        shutil.rmtree(root, ignore_errors=True)
+        if saved_hosts is not None:
+            os.environ["PEPPER_ALLOWED_HOSTS"] = saved_hosts
+        else:
+            os.environ.pop("PEPPER_ALLOWED_HOSTS", None)
+    assert not failures, "\n".join(failures)
+
+
+def t_stripe_status_and_callback_are_sanitized():
+    import json, shutil, threading
+    from types import SimpleNamespace
+    from backend.pepper.integrations.stripe import routes
+
+    root = tempfile.mkdtemp()
+    connector = SimpleNamespace(
+        connections={"demo": {"status": "connected", "scope": "read_only",
+                              "connected_at": "2026-01-01", "updated_at": "2026-01-02",
+                              "sealed": "private", "access_token": "secret",
+                              "unexpected": "not public"}},
+        handle_callback=lambda q: {"ok": False, "error": "<script>alert(1)</script>"})
+    server = routes.ThreadingHTTPServer(("127.0.0.1", 0), routes.make_handler(
+        connector, lambda: None))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    failures = []
+    try:
+        code, body = _security_http(server, "GET", "/integrations/stripe/status?tenant=demo")
+        status = json.loads(body)
+        if code != 200 or set(status) != {
+                "status", "scope", "connected_at", "updated_at"}:
+            failures.append("status response was not whitelisted: %s %r" % (code, status))
+
+        code, body = _security_http(server, "GET", "/integrations/stripe/status?tenant=missing")
+        if code != 200 or json.loads(body) != {"status": "not_connected"}:
+            failures.append("missing status response was %s %r" % (code, body))
+
+        code, body = _security_http(server, "GET", "/integrations/stripe/callback")
+        page = body.decode("utf-8")
+        if code != 400 or "<script>" in page or "&lt;script&gt;" not in page:
+            failures.append("callback error was not HTML-escaped: %s %r" % (code, page))
+    finally:
+        server.shutdown()
+        server.server_close()
+        shutil.rmtree(root, ignore_errors=True)
+    assert not failures, "\n".join(failures)
+
+
+def t_hmac_key_requires_32_bytes():
+    root = tempfile.mkdtemp()
+    saved = os.environ.get("PEPPER_HMAC_KEY")
+    os.environ["PEPPER_HMAC_KEY"] = "too-short"
+    try:
+        try:
+            crypto.load_secret_strict(root)
+            assert False, "a short environment key was accepted"
+        except crypto.KeyUnavailableError as exc:
+            assert "at least 32 bytes (64 hex characters)" in str(exc), str(exc)
+    finally:
+        if saved is None:
+            os.environ.pop("PEPPER_HMAC_KEY", None)
+        else:
+            os.environ["PEPPER_HMAC_KEY"] = saved
+        import shutil
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def t_v2_seals_preserve_legacy_tokens():
+    import base64, hashlib, hmac
+
+    secret = b"fixture root key used only in tests"
+    text = "portable token"
+    token = crypto.seal(text, secret)
+    failures = []
+    if not token.startswith("v2:") or crypto.unseal(token, secret) != text:
+        failures.append("v2 seal did not round-trip with a version prefix")
+
+    nonce = b"0123456789abcdef"
+    data = b"legacy OAuth token"
+    stream, counter = b"", 0
+    while len(stream) < len(data):
+        stream += hmac.new(secret, b"seal|" + nonce + counter.to_bytes(8, "big"),
+                           hashlib.sha256).digest()
+        counter += 1
+    ciphertext = bytes(a ^ b for a, b in zip(data, stream))
+    tag = hmac.new(secret, b"tag|" + nonce + ciphertext, hashlib.sha256).digest()
+    legacy = base64.b64encode(nonce + ciphertext + tag).decode()
+    try:
+        opened = crypto.unseal(legacy, secret)
+    except Exception as exc:
+        opened = "raised %r" % exc
+    if opened != data.decode():
+        failures.append("legacy token did not open: %s" % opened)
+    assert not failures, "\n".join(failures)
+
+
+def t_secure_keys_are_sealed_off_windows():
+    import shutil
+    import stat
+
+    if crypto.dpapi_available():
+        return
+    root = tempfile.mkdtemp()
+    saved = os.environ.get("PEPPER_HMAC_KEY")
+    key = "unit-test-api-key-not-a-real-credential"
+    os.environ["PEPPER_HMAC_KEY"] = "ab" * 32
+    failures = []
+    try:
+        with open(os.path.join(root, "API Key.txt"), "w", encoding="utf-8") as fh:
+            fh.write(key)
+        crypto.secure_keys(root)
+        with open(os.path.join(root, ".pepper.keys"), encoding="utf-8") as fh:
+            store_text = fh.read()
+        store = json.loads(store_text)
+        if "sealed" not in store["deepseek"] or "blob" in store["deepseek"]:
+            failures.append("off-Windows key store entry was not sealed")
+        if key in store_text:
+            failures.append("key store contains a plaintext API key")
+        if crypto.get_api_key(root, "deepseek") != key:
+            failures.append("sealed key did not round-trip")
+        if stat.S_IMODE(os.stat(os.path.join(root, ".pepper.keys")).st_mode) != 0o600:
+            failures.append(".pepper.keys mode is not 0600")
+    finally:
+        if saved is None:
+            os.environ.pop("PEPPER_HMAC_KEY", None)
+        else:
+            os.environ["PEPPER_HMAC_KEY"] = saved
+        secret_root = tempfile.mkdtemp()
+        try:
+            os.environ.pop("PEPPER_HMAC_KEY", None)
+            crypto.load_secret_strict(secret_root)
+            if stat.S_IMODE(os.stat(os.path.join(secret_root, ".pepper.secret")).st_mode) != 0o600:
+                failures.append(".pepper.secret mode is not 0600")
+        finally:
+            if saved is None:
+                os.environ.pop("PEPPER_HMAC_KEY", None)
+            else:
+                os.environ["PEPPER_HMAC_KEY"] = saved
+            shutil.rmtree(secret_root, ignore_errors=True)
+            shutil.rmtree(root, ignore_errors=True)
+    assert not failures, "\n".join(failures)
+
+
+def t_audit_chains_upgrade_to_full_hashes():
+    import hashlib
+
+    secret = b"audit test root key"
+    directory = tempfile.mkdtemp()
+    path = os.path.join(directory, "decisions.jsonl")
+    _write_legacy_hmac_record(
+        path, {"decision_id": "old", "ref": "old", "route": "expense",
+               "alg": "hmac-sha256"}, al.GENESIS, secret)
+    log = al.DecisionLog(path, secret=secret)
+    new = log.append({"decision_id": "new", "ref": "new", "route": "expense"})
+    failures = []
+    if new.get("alg") != "hmac-sha256-full" or len(new.get("hash", "")) != 64:
+        failures.append("new keyed decision record was not a full hash")
+    ok, count, bad = al.DecisionLog(path, secret=secret).verify()
+    if not ok or count != 2:
+        failures.append("mixed legacy/full decision chain failed: %r %s %s" % (ok, count, bad))
+    with open(path, encoding="utf-8") as fh:
+        rows = [json.loads(line) for line in fh if line.strip()]
+    rows[-1]["route"] = "tampered"
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.writelines(json.dumps(row) + "\n" for row in rows)
+    ok, _, bad = al.DecisionLog(path, secret=secret).verify()
+    if ok or bad != 1:
+        failures.append("tampering with a full decision record was not detected")
+
+    plain_path = os.path.join(directory, "plain.jsonl")
+    previous = al.GENESIS
+    for record in ({"ref": "untagged"}, {"ref": "legacy", "alg": "sha256"}):
+        record["prev"] = previous
+        body = al._body(record)
+        record["hash"] = hashlib.sha256((previous + body).encode()).hexdigest()[:16]
+        previous = record["hash"]
+        with open(plain_path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record) + "\n")
+    plain = al.DecisionLog(plain_path).append({"ref": "full"})
+    ok, count, bad = al.DecisionLog(plain_path).verify()
+    if plain.get("alg") != "sha256-full" or len(plain.get("hash", "")) != 64 \
+            or not ok or count != 3:
+        failures.append("legacy unkeyed records did not upgrade to full SHA-256")
+    import shutil
+    shutil.rmtree(directory, ignore_errors=True)
+    assert not failures, "\n".join(failures)
+
+
+def t_mixed_journal_chains_verify():
+    from backend.pepper.ledger.posting import ChainedLedger, verify_books
+
+    directory = tempfile.mkdtemp()
+    journal = os.path.join(directory, "journal.jsonl")
+    decisions = os.path.join(directory, "decisions.jsonl")
+    secret = b"journal test root key"
+    lines = [["PPE", "100.00", "dr"], ["Bank", "100.00", "cr"]]
+    journal_hash = _write_legacy_hmac_record(
+        journal, {"date": "2026-01-01", "narrative": "legacy", "lines": lines,
+                  "did": "old-did", "alg": "hmac-sha256"}, al.GENESIS, secret)
+    _write_legacy_hmac_record(
+        decisions, {"decision_id": "old-did", "ref": "old", "route": "fixture",
+                    "journal": lines, "alg": "hmac-sha256"}, al.GENESIS, secret)
+
+    ledger = ChainedLedger({"Bank": "asset", "PPE": "asset"}, journal, secret=secret)
+    ledger.begin("new-did")
+    ledger.post("2026-01-02", "new", ("PPE", D(50), "dr"), ("Bank", D(50), "cr"))
+    log = al.DecisionLog(decisions, secret=secret)
+    log.append({"decision_id": "new-did", "ref": "new", "route": "fixture",
+                "journal": ledger.take("new-did")})
+    failures = []
+    with open(journal, encoding="utf-8") as fh:
+        journal_rows = [json.loads(line) for line in fh if line.strip()]
+    if journal_rows[0]["hash"] != journal_hash \
+            or journal_rows[1].get("alg") != "hmac-sha256-full" \
+            or len(journal_rows[1].get("hash", "")) != 64:
+        failures.append("new journal record was not full-length")
+    ok, detail = verify_books(journal, decisions, secret)
+    if not ok:
+        failures.append("mixed journal/decision chains failed: %s" % detail)
+
+    journal_rows[1]["narrative"] = "tampered"
+    with open(journal, "w", encoding="utf-8") as fh:
+        fh.writelines(json.dumps(row) + "\n" for row in journal_rows)
+    ok, detail = verify_books(journal, decisions, secret)
+    if ok or "journal chain broken" not in detail:
+        failures.append("tampering with a full journal record was not detected")
+    import shutil
+    shutil.rmtree(directory, ignore_errors=True)
+    assert not failures, "\n".join(failures)
+
+
+def t_register_csv_cells_neutralize_formulas():
+    import csv
+    import shutil
+    from backend.pepper.orchestrator.pipeline import Pepper
+
+    class Records:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def records(self):
+            return iter(self.rows)
+
+    engine = object.__new__(Pepper)
+    engine.events_log = Records([{"date": "2026-01-01", "bank_id": "formula",
+                                  "desc": "=HYPERLINK(\"https://example.invalid\")",
+                                  "amount": "-12.50", "event": "EXPENSE"}])
+    engine.decisions = Records([])
+    engine.suspense = {}
+    path = os.path.join(tempfile.mkdtemp(), "register.csv")
+    try:
+        engine.transaction_register(path)
+        with open(path, encoding="utf-8-sig", newline="") as fh:
+            row = next(csv.DictReader(fh))
+        assert row["description"] == "'=HYPERLINK(\"https://example.invalid\")", row
+        assert row["amount"] == "-12.50", row
+    finally:
+        shutil.rmtree(os.path.dirname(path), ignore_errors=True)
+
+
+def t_webhook_verifiers_reject_bad_timestamps():
+    from backend.pepper.ingestion import email_in, webhooks
+
+    failures = []
+    try:
+        result = webhooks.verify_stripe_signature(b"{}", "t=not-a-number,v1=bad", "secret")
+    except Exception as exc:
+        result = "raised %r" % exc
+    if result is not False:
+        failures.append("Stripe verifier returned %r for a non-integer timestamp" % result)
+
+    headers = {"svix-id": "event-1", "svix-timestamp": "not-a-number",
+               "svix-signature": "v1,AAAA"}
+    try:
+        result = email_in.verify_svix(b"{}", headers, "dGVzdA==")
+    except Exception as exc:
+        result = "raised %r" % exc
+    if result is not False:
+        failures.append("Svix verifier returned %r for a non-integer timestamp" % result)
+
+    import time
+    headers["svix-timestamp"] = str(int(time.time()))
+    try:
+        result = email_in.verify_svix(b"{}", headers, "whsec_%%%not-base64")
+    except Exception as exc:
+        result = "raised %r" % exc
+    if result is not False:
+        failures.append("Svix verifier returned %r for malformed base64 secret" % result)
+    assert not failures, "\n".join(failures)
+
+
 TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_clerk_layering,
          t_subledger_invariants, t_prepayment_no_penny_leak, t_temporal_register_idempotent,
          t_period_gate_keeps_future_sources_out_of_an_open_month,
@@ -11440,7 +11853,17 @@ TESTS = [t_double_entry_rejects_unbalanced, t_kernel_routes_by_substance, t_cler
          t_connect_stripe_then_an_invoice_is_paid_online_and_its_receivable_clears,
          t_online_payment_is_refused_until_stripe_is_ready,
          t_a_foreign_invoice_is_retranslated_at_year_end_and_settled_with_its_difference,
-         t_a_customer_can_be_invoiced_in_a_foreign_currency_on_the_accrual_basis]
+         t_a_customer_can_be_invoiced_in_a_foreign_currency_on_the_accrual_basis,
+         t_api_rejects_cross_origin_and_non_json_posts,
+         t_api_checks_host_and_body_size,
+         t_stripe_status_and_callback_are_sanitized,
+         t_hmac_key_requires_32_bytes,
+         t_v2_seals_preserve_legacy_tokens,
+         t_secure_keys_are_sealed_off_windows,
+         t_audit_chains_upgrade_to_full_hashes,
+         t_mixed_journal_chains_verify,
+         t_register_csv_cells_neutralize_formulas,
+         t_webhook_verifiers_reject_bad_timestamps]
 
 if __name__ == "__main__":
     failed = 0
