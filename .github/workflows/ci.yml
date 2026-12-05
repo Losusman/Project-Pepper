@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependency
+        run: pip install openpyxl
+      - name: Core tests
+        run: python tests/test_core.py
+      - name: Bank events tests
+        run: python tests/test_bank_events.py
+      - name: UI tests
+        run: python tests/test_ui.py
+      - name: Balance history tests
+        run: python tests/test_balance_history.py
+      - name: Cold start tests
+        run: python tests/test_cold_start.py
+      - name: Provider budget tests
+        run: python tests/test_provider_budget.py
+      - name: Strict period gate tests
+        run: python tests/test_strict_period_gate.py
+      - name: Cost review tests
+        run: python tests/test_cost_review.py
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

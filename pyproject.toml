@@ -25,6 +25,8 @@ requires-python = ">=3.11"
 # ]
 
 [project.optional-dependencies]
+xlsx = ["openpyxl"]
+dev = ["openpyxl", "ruff"]
 # dev = ["pytest", "ruff", "mypy"]
 
 [tool.ruff]
