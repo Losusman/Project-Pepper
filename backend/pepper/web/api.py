@@ -43,6 +43,8 @@ Three deliberate limits:
 
   * Binds 127.0.0.1 ONLY. Same posture as the Connect surface — if this is ever
     exposed, TLS and auth terminate at the founder's reverse proxy, not here.
+  * Host and Origin are checked, POST accepts JSON only, and request bodies are
+    limited to 36 MB.
   * Writes are OFF unless --writes is passed. A POST /api/answer runs
     resolve_suspense, which POSTS TO THE LEDGER. Turning that on should be a
     deliberate act, not a default that ships quietly.
@@ -64,6 +66,7 @@ import re
 from decimal import Decimal
 
 ZERO = Decimal("0.00")
+MAX_BODY_BYTES = 36 * 1024 * 1024
 import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -563,6 +566,34 @@ def make_handler(root, _engine, allow_writes, ui_path):
             self._code = code
             self._send(code, json.dumps(payload, indent=1))
 
+        def _allowed_hosts(self):
+            port = self.server.server_address[1]
+            loopback = ["127.0.0.1:%d" % port, "localhost:%d" % port,
+                        "[::1]:%d" % port]
+            proxy = [host.strip() for host in
+                     os.environ.get("PEPPER_ALLOWED_HOSTS", "").split(",")
+                     if host.strip()]
+            return loopback, proxy
+
+        def _host_ok(self):
+            host = self.headers.get("Host")
+            if host is None:
+                return True
+            loopback, proxy = self._allowed_hosts()
+            return host.strip().casefold() in {
+                item.casefold() for item in loopback + proxy}
+
+        def _origin_ok(self):
+            origin = self.headers.get("Origin")
+            if origin is None:
+                return True
+            loopback, proxy = self._allowed_hosts()
+            allowed = {"http://" + host for host in loopback}
+            allowed.update("http://" + host for host in proxy)
+            allowed.update("https://" + host for host in proxy)
+            return origin.strip().casefold() in {
+                item.casefold() for item in allowed}
+
         def _identify(self, pep, action, target=""):
             """(actor, refused). The person named in X-Pepper-User, checked against this
             company's people. Founder mode (nobody set up) is the founder.
@@ -610,6 +641,8 @@ def make_handler(root, _engine, allow_writes, ui_path):
 
         # ── GET ──────────────────────────────────────────────────────────────
         def do_GET(self):
+            if not self._host_ok():
+                return self._json(403, {"error": "bad_host"})
             url = urllib.parse.urlparse(self.path)
             path = url.path.rstrip("/") or "/"
             query = urllib.parse.parse_qs(url.query)
@@ -1813,12 +1846,26 @@ def make_handler(root, _engine, allow_writes, ui_path):
         PEOPLE_ROUTES = ("/api/people-user", "/api/people-role", "/api/people-role-delete")
 
         def do_POST(self):
+            if not self._host_ok():
+                return self._json(403, {"error": "bad_host"})
+            if not self._origin_ok():
+                return self._json(403, {"error": "cross_origin"})
+            if not self.headers.get("Content-Type", "").lower().startswith("application/json"):
+                return self._json(415, {"error": "json_only"})
+            content_length = self.headers.get("Content-Length")
+            try:
+                length = int(content_length) if content_length is not None else 0
+            except Exception:
+                return self._json(400, {"error": "bad_json"})
+            if length < 0:
+                return self._json(400, {"error": "bad_json"})
+            if length > MAX_BODY_BYTES:
+                return self._json(413, {"error": "too_large"})
             url = urllib.parse.urlparse(self.path)
             route = url.path.rstrip("/")
             if route not in self.ROUTE_ACTION and route not in self.PEOPLE_ROUTES:
                 return self._json(404, {"error": "no route %s" % url.path})
             try:
-                length = int(self.headers.get("Content-Length") or 0)
                 self._payload = json.loads(self.rfile.read(length) or b"{}")
             except Exception:
                 return self._json(400, {"error": "bad_json"})

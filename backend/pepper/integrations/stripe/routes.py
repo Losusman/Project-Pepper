@@ -15,6 +15,7 @@ Cloudflare), which forwards to this. Routes:
 Sync runs on the LIVE engine (founder's testing rule) in a background thread,
 serialized by a lock — webhook retries and double-clicks cannot double-post
 (the sync itself is idempotent by Stripe object id anyway)."""
+import html
 import json
 import threading
 import urllib.parse
@@ -159,7 +160,7 @@ def make_handler(connector, pepper_factory):
                                     "your data — you can close this window.</p>")
                 else:
                     self._send(400, "<h2>Connection failed.</h2><p>%s</p>"
-                               % r.get("error", "unknown"))
+                               % html.escape(str(r.get("error", "unknown"))))
             elif url.path == "/webhooks/whatsapp":
                 from ...messaging import whatsapp as wa
                 p = pepper_factory()
@@ -170,7 +171,8 @@ def make_handler(connector, pepper_factory):
                     self._send(200, echo, "text/plain")
             elif url.path == "/integrations/stripe/status":
                 rec = connector.connections.get(q.get("tenant", "default"))
-                safe = {k: v for k, v in (rec or {}).items() if "sealed" not in k}
+                safe = {k: rec[k] for k in
+                        ("status", "scope", "connected_at", "updated_at") if rec and k in rec}
                 self._send(200, json.dumps(safe or {"status": "not_connected"}),
                            "application/json")
             else:
