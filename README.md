@@ -76,6 +76,11 @@ with the recovery path: `key-export` on the original machine -> password manager
 -> `PEPPER_HMAC_KEY` (or `key-import`) elsewhere. API keys live in the encrypted
 store (`secure-keys`); OAuth tokens are sealed (encrypt-then-MAC) at rest.
 
+**Security posture.** The local API accepts loopback or configured proxy Host values,
+checks POST Origin, requires JSON POST bodies, and limits request bodies to 36 MB. The
+root HMAC key is separate from sealing and off-Windows key-store keys; `.pepper.secret`
+and `.pepper.keys` are created with mode `0600` on non-Windows systems.
+
 ## Data layout
 
 - `books/` + `seals/` — the DEMO tenant's chained books, deliberately tracked:

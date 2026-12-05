@@ -159,7 +159,8 @@ class ChainedLedger(de.Ledger):
         out = super().post(when, narrative, *lines)
         rec = {"date": str(when), "narrative": narrative,
                "lines": [[a, str(x), s] for a, x, s in lines],
-               "did": self._did, "alg": "hmac-sha256" if self.secret else "sha256",
+               "did": self._did,
+               "alg": "hmac-sha256-full" if self.secret else "sha256-full",
                "prev": self.head}
         if self._src:
             rec["src"] = self._src

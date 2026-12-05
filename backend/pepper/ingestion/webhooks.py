@@ -39,7 +39,11 @@ def verify_stripe_signature(payload, sig_header, secret, tolerance_secs=300):
         ts, given = parts["t"], parts["v1"]
     except (KeyError, ValueError):
         return False
-    if abs(time.time() - int(ts)) > tolerance_secs:
+    try:
+        stale = abs(time.time() - int(ts)) > tolerance_secs
+    except (TypeError, ValueError, OverflowError):
+        return False
+    if stale:
         return False
     signed = ("%s.%s" % (ts, payload if isinstance(payload, str)
                          else payload.decode("utf-8"))).encode("utf-8")

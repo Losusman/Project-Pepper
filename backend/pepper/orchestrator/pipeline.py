@@ -4248,7 +4248,15 @@ class Pepper(CostReviewMixin, settlement.SettlementMixin, contracts.ContractsMix
         with open(out_path, "w", encoding="utf-8-sig", newline="") as fh:
             w = _csv.DictWriter(fh, fieldnames=cols)
             w.writeheader()
-            w.writerows(sorted(rows, key=lambda r: (r["date"], r["bank_id"])))
+
+            def safe_cell(value):
+                if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")) \
+                        and not re.fullmatch(r"[+-]?\d[\d,]*(\.\d+)?", value):
+                    return "'" + value
+                return value
+
+            w.writerows(({k: safe_cell(v) for k, v in row.items()} for row in
+                         sorted(rows, key=lambda r: (r["date"], r["bank_id"]))))
         return len(rows)
 
     # ---------- statements ----------

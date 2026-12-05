@@ -80,6 +80,7 @@ def verify_svix(payload, headers, secret):
     "{id}.{timestamp}.{payload}" keyed by the base64 part of whsec_...; constant-time,
     5-minute replay window. Fail CLOSED on anything missing."""
     import base64
+    import binascii
     import hashlib
     import hmac
     import time
@@ -87,9 +88,18 @@ def verify_svix(payload, headers, secret):
     mid, ts, sigs = h.get("svix-id"), h.get("svix-timestamp"), h.get("svix-signature", "")
     if not (mid and ts and sigs and secret):
         return False
-    if abs(time.time() - int(ts)) > 300:
+    try:
+        stale = abs(time.time() - int(ts)) > 300
+    except (TypeError, ValueError, OverflowError):
         return False
-    key = base64.b64decode(secret.split("_", 1)[1] if secret.startswith("whsec_") else secret)
+    if stale:
+        return False
+    try:
+        key = base64.b64decode(
+            secret.split("_", 1)[1] if secret.startswith("whsec_") else secret,
+            validate=True)
+    except (ValueError, binascii.Error):
+        return False
     body = payload if isinstance(payload, str) else payload.decode("utf-8")
     want = base64.b64encode(hmac.new(key, ("%s.%s.%s" % (mid, ts, body)).encode(),
                                      hashlib.sha256).digest()).decode()

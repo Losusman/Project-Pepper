@@ -68,7 +68,8 @@ def timed_input(prompt, seconds):
         if not ready:
             sys.stdout.write("\n")
             return None
-        return sys.stdin.readline().rstrip("\n")
+        line = sys.stdin.readline()
+        return line.rstrip("\n") if line else None
     while True:
         if msvcrt.kbhit():
             ch = msvcrt.getwch()

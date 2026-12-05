@@ -1,0 +1,5 @@
+[allowlist]
+description = "Synthetic vendor identifiers in the checked-in pilot output."
+paths = [
+  '''^Demo/Testing Result/pilot_jan_20261012_122205/_root/(denver|helsinki)/the_mind/(navigation_log\.jsonl|vendor_model\.json)$''',
+]

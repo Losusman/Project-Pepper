@@ -46,11 +46,14 @@ def chain_hash(record, prev, secret=None):
     """The chained hash of a record: HMAC-SHA256 under the root key when the record is
     keyed, plain SHA-256 for legacy records."""
     msg = (prev + _body(record)).encode()
-    if record.get("alg") == "hmac-sha256":
+    alg = record.get("alg")
+    if alg in ("hmac-sha256", "hmac-sha256-full"):
         if not secret:
             return None                                   # unverifiable without the key
-        return hmac_mod.new(secret, msg, hashlib.sha256).hexdigest()[:16]
-    return hashlib.sha256(msg).hexdigest()[:16]
+        digest = hmac_mod.new(secret, msg, hashlib.sha256).hexdigest()
+        return digest if alg == "hmac-sha256-full" else digest[:16]
+    digest = hashlib.sha256(msg).hexdigest()
+    return digest if alg == "sha256-full" else digest[:16]
 
 
 def full_digest(record):
@@ -73,7 +76,7 @@ class DecisionLog:
 
     def append(self, record):
         rec = dict(record)
-        rec["alg"] = "hmac-sha256" if self.secret else "sha256"
+        rec["alg"] = "hmac-sha256-full" if self.secret else "sha256-full"
         rec["prev"] = self._last
         rec["hash"] = chain_hash(rec, self._last, self.secret)
         self._last = rec["hash"]

@@ -93,6 +93,27 @@ def secret_mode(root):
     return "unset"
 
 
+def _write_private(path, data):
+    if dpapi_available():
+        with open(path, "wb") as fh:
+            fh.write(data)
+        return
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        try:
+            os.chmod(path, 0o600)
+        except OSError:
+            pass
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+    except Exception:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        raise
+
+
 def get_secret(root):
     """The HMAC root key protecting every chain. Never printed, never committed.
     FAIL-CLOSED: a foreign runtime that cannot decrypt the DPAPI blob gets a
@@ -112,7 +133,12 @@ def get_api_key(root, name):
     """Encrypted store first; falls back to the plaintext .txt (legacy)."""
     store = _load_store(root)
     if name in store:
-        return decrypt(base64.b64decode(store[name]["blob"])).decode("utf-8")
+        record = store[name]
+        if "sealed" in record:
+            secret = load_secret_strict(root)
+            return unseal(record["sealed"], _subkey(secret, b"keystore"))
+        if "blob" in record:
+            return decrypt(base64.b64decode(record["blob"])).decode("utf-8")
     src = os.path.join(root, _KEY_SOURCES.get(name, ""))
     if os.path.exists(src):
         with open(src, encoding="utf-8-sig") as fh:
@@ -122,20 +148,26 @@ def get_api_key(root, name):
 
 
 def secure_keys(root):
-    """Import every plaintext key file into the DPAPI-encrypted store. Non-destructive:
+    """Import every plaintext key file into the protected store. Non-destructive:
     the .txt files are left in place (delete them yourself once happy)."""
     store, imported = _load_store(root), []
+    root_secret = None
     for name, fname in _KEY_SOURCES.items():
         src = os.path.join(root, fname)
         if os.path.exists(src):
             with open(src, encoding="utf-8-sig") as fh:
                 k = extract_key(fh.read())
             if k:
-                store[name] = {"dpapi": dpapi_available(),
-                               "blob": base64.b64encode(encrypt(k.encode())).decode()}
+                if dpapi_available():
+                    store[name] = {"dpapi": True,
+                                   "blob": base64.b64encode(encrypt(k.encode())).decode()}
+                else:
+                    if root_secret is None:
+                        root_secret = load_secret_strict(root)
+                    store[name] = {"sealed": seal(k, _subkey(root_secret, b"keystore"))}
                 imported.append(name)
-    with open(os.path.join(root, _KEYS_FILE), "w", encoding="utf-8") as fh:
-        json.dump(store, fh, indent=1)
+    _write_private(os.path.join(root, _KEYS_FILE),
+                   json.dumps(store, indent=1).encode("utf-8"))
     return imported
 
 
@@ -158,23 +190,33 @@ def _keystream(secret, nonce, n):
     return out[:n]
 
 
+def _subkey(secret, label):
+    return _hmac.new(secret, b"pepper-subkey|" + label, _hl.sha256).digest()
+
+
 def seal(text, secret):
-    """text (str) -> base64 token: nonce || ciphertext || tag. Never logs plaintext."""
+    """text (str) -> versioned base64 token: nonce || ciphertext || tag."""
     data = text.encode("utf-8")
     nonce = _secrets.token_bytes(16)
-    ct = bytes(a ^ b for a, b in zip(data, _keystream(secret, nonce, len(data))))
-    tag = _hmac.new(secret, b"tag|" + nonce + ct, _hl.sha256).digest()
-    return base64.b64encode(nonce + ct + tag).decode()
+    enc_key, mac_key = _subkey(secret, b"seal-enc"), _subkey(secret, b"seal-mac")
+    ct = bytes(a ^ b for a, b in zip(data, _keystream(enc_key, nonce, len(data))))
+    tag = _hmac.new(mac_key, b"tag|" + nonce + ct, _hl.sha256).digest()
+    return "v2:" + base64.b64encode(nonce + ct + tag).decode()
 
 
 def unseal(token, secret):
     """Verify the tag (constant-time) then decrypt. Raises ValueError on tamper."""
-    raw = base64.b64decode(token)
+    if token.startswith("v2:"):
+        raw = base64.b64decode(token[3:])
+        enc_key, mac_key = _subkey(secret, b"seal-enc"), _subkey(secret, b"seal-mac")
+    else:
+        raw = base64.b64decode(token)
+        enc_key = mac_key = secret
     nonce, ct, tag = raw[:16], raw[16:-32], raw[-32:]
-    want = _hmac.new(secret, b"tag|" + nonce + ct, _hl.sha256).digest()
+    want = _hmac.new(mac_key, b"tag|" + nonce + ct, _hl.sha256).digest()
     if not _hmac.compare_digest(want, tag):
         raise ValueError("sealed token failed integrity check")
-    return bytes(a ^ b for a, b in zip(ct, _keystream(secret, nonce, len(ct)))).decode("utf-8")
+    return bytes(a ^ b for a, b in zip(ct, _keystream(enc_key, nonce, len(ct)))).decode("utf-8")
 
 
 class KeyUnavailableError(RuntimeError):
@@ -193,8 +235,12 @@ def load_secret_strict(root):
     intact chains look broken)."""
     env = os.environ.get("PEPPER_HMAC_KEY")
     if env:
-        return bytes.fromhex(env) if all(c in "0123456789abcdefABCDEF" for c in env) \
+        key = bytes.fromhex(env) if all(c in "0123456789abcdefABCDEF" for c in env) \
             else env.encode()
+        if len(key) < 32:
+            raise KeyUnavailableError(
+                "PEPPER_HMAC_KEY must be at least 32 bytes (64 hex characters) for use.")
+        return key
     path = os.path.join(root, _SECRET_FILE)
     remedy = ("this runtime cannot decrypt .pepper.secret (DPAPI is bound to the "
               "original Windows account).\nRecovery: on the ORIGINAL machine run "
@@ -211,8 +257,7 @@ def load_secret_strict(root):
         except OSError:
             raise KeyUnavailableError(remedy)
     key = os.urandom(32)
-    with open(path, "wb") as fh:
-        fh.write(encrypt(key))
+    _write_private(path, encrypt(key))
     return key
 
 
@@ -232,6 +277,5 @@ def import_secret(root, hex_path):
     is re-protected with THIS runtime's DPAPI (or plain-file mode off Windows)."""
     with open(hex_path, encoding="utf-8") as fh:
         key = bytes.fromhex(fh.read().strip())
-    with open(os.path.join(root, _SECRET_FILE), "wb") as fh:
-        fh.write(encrypt(key))
+    _write_private(os.path.join(root, _SECRET_FILE), encrypt(key))
     return len(key)
